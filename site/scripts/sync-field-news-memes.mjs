@@ -49,6 +49,10 @@ const MEMES = [
   {
     src: "scripts/meme_workflow/output/i-can-see-control-panel.jpg",
     dest: "field-news/memes/2026-10-i-can-see-control-panel.jpg"
+  },
+  {
+    src: "scripts/meme_workflow/output/christiano-plane-as-you-fly.jpg",
+    dest: "field-news/memes/2026-11-christiano-plane-as-you-fly.jpg"
   }
 ];
 

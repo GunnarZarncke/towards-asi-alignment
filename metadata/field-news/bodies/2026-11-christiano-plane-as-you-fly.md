@@ -11,6 +11,10 @@ external:
 
 **If you remember one thing:** The plan is to let the AIs find the alignment path. And to stop if they don't.
 
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-11-christiano-plane-as-you-fly.jpg" alt="Illustration of a passenger jet built from toy bricks mid-flight, with workers still assembling wings and engines in the sky." />
+</figure>
+
 The [Dwarkesh RSI news](/cards/field-news-dwarkesh-rsi-alignment-gap-nov-2026/) concluded that capability has a path to growth and alignment hasn't. Now Dwarkesh asked Paul Christiano what the plan is.
 
 ## Patching a hack trains hiding

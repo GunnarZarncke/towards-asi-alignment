@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-11-19 | **Christiano plane-as-you-fly meme** — Static in-flight assembly illustration on the field-news card (no caption overlay). | [2026-11-19-christiano-plane-meme.md](2026-11-19-christiano-plane-meme.md) |
 | 2026-11-19 | **LW scan and score-5 cites** — User asked for a two-month LessWrong karma≥30 scan for TSA relevance (Composer prescreen, Grok de... | [2026-11-19-lw-scan-score5-cites.md](2026-11-19-lw-scan-score5-cites.md) |
 | 2026-11-19 | **Dual-mandate pattern (App M, Ch 26)** — User asked to center the build-authority plus uncapped-claim problem in App M (not a news card or... | [2026-11-19-dual-mandate-appm-ch26.md](2026-11-19-dual-mandate-appm-ch26.md) |
 | 2026-11-19 | **Ch.45 failure-modes cites** — Add references for civilizational failure modes in `sec:failure-modes-ch45`; calibrate citation d... | [2026-11-19-ch45-failure-modes-cites.md](2026-11-19-ch45-failure-modes-cites.md) |

@@ -34,6 +34,8 @@ Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archiv
 
 **2026-11-19:** **Ch.45 failure modes** — `sec:failure-modes-ch45`: lightweight documented anchors + backward pointers (not full re-lit review). Log: `2026-11-19-ch45-failure-modes-cites.md`.
 
+**2026-11-19:** **Christiano plane meme** — Static “build plane as you fly” illustration on field-news card (no caption overlay). Log: `2026-11-19-christiano-plane-meme.md`.
+
 **2026-11-18:** **Christiano “plane as you fly it”** — Follow-on field news after Dwarkesh RSI card: Christiano on patch→hide, no alignment loop, two saving throws; quiz takeaway; `/predictions/` link. Log: `2026-11-18-christiano-plane-as-you-fly.md`.
 
 **2026-11-16:** **Kaufman on Good + home news** — Ch. 14 epigraph footnote + `kaufman2026goodreading`; homepage latest field news before Continue reading (`More news` → `/news/#field-news`). Log: `2026-11-16-good-docile-proviso.md`.
