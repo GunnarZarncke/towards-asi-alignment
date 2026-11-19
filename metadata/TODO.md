@@ -108,7 +108,7 @@ Card-notes triage **closed** 2026-08-17 — [`drafts/attic/site-card-notes-triag
 - [ ] **Standalone publish — Goodhart-as-selector instrument (M).** W-5/W-6/W-12/W-16 tables as the result; not yet drafted.
 - [ ] **Standalone publish — agent-discovery / negative-results line (M).** UAD, embedded/lab sims, or negatives methodology piece.
 - [ ] **Alignment Crux Map grant (M, funding-gated).** Draft listing and S-process text ready 2026-09-04; 12 deliverables unchecked until funded — [`drafts/plans/field/alignment-crux-map.md`](../drafts/plans/field/alignment-crux-map.md). Public record is the site funding card only (full applications are local, by design).
-- [ ] **LW wiki tag pilot / Iliad canon lessons (S each, unscheduled).** Sketches [`lw-wiki-tags.md`](../drafts/plans/outreach/lw-wiki-tags.md), [`iliad-communal-canon.md`](../drafts/plans/outreach/iliad-communal-canon.md).
+- [ ] **LW wiki tag remaining splices / Iliad canon lessons (S each, unscheduled).** Catalog [`lw-wiki-tags.md`](../drafts/plans/outreach/lw-wiki-tags.md) (corrigibility + embedded agency already live; remaining rows one-clause); [`iliad-communal-canon.md`](../drafts/plans/outreach/iliad-communal-canon.md).
 - [ ] **Pairwise researcher-interest matching — Bubble Connector (M+).** Details TBD.
 
 ---

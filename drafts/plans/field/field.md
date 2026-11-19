@@ -151,7 +151,7 @@ Notes derived from [aisafetyagendas.com] related to field structure and [./const
 - [`alignment-crux-map.md`](alignment-crux-map.md) — funder-facing job map + outsider tests (Field lane grant)
 - [`cousin-product-comparison-plan.md`](../../attic/cousin-product-comparison-plan.md) (closed) — spec sheet for what programs *ship* (Start Here, not Field hub)
 - [`../iliad-communal-canon.md`](../iliad-communal-canon.md) — Iliad lessons (concept)
-- [`../lw-wiki-tags.md`](../lw-wiki-tags.md) — offer TSA object-splits to the LW wiki (Arbital fold-in)
+- [`../outreach/lw-wiki-tags.md`](../outreach/lw-wiki-tags.md) — offer TSA object-splits to the LW wiki (Arbital fold-in)
 
 - [`reference/field-agendas/data/bridges.yml`](../../../reference/field-agendas/data/bridges.yml) — nouns + crux wording
 - [`reference/field-agendas/inter-agenda-term-glossary.md`](../../../reference/field-agendas/inter-agenda-term-glossary.md) — homograph headwords
