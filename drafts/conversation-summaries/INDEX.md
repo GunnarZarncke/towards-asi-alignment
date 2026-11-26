@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-11-26 | **ACX 2027 question suggestions** — Five Metaculus-style paste blocks near bridge markets; user submitted 1–4; Q5 coding-agent held back. | [2026-11-26-acx-2027-questions.md](2026-11-26-acx-2027-questions.md) |
 | 2026-11-19 | **Christiano plane-as-you-fly meme** — Static in-flight assembly illustration on the field-news card (no caption overlay). | [2026-11-19-christiano-plane-meme.md](2026-11-19-christiano-plane-meme.md) |
 | 2026-11-19 | **LW scan and score-5 cites** — User asked for a two-month LessWrong karma≥30 scan for TSA relevance (Composer prescreen, Grok de... | [2026-11-19-lw-scan-score5-cites.md](2026-11-19-lw-scan-score5-cites.md) |
 | 2026-11-19 | **Dual-mandate pattern (App M, Ch 26)** — User asked to center the build-authority plus uncapped-claim problem in App M (not a news card or... | [2026-11-19-dual-mandate-appm-ch26.md](2026-11-19-dual-mandate-appm-ch26.md) |

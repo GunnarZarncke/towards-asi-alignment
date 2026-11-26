@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-11-19 (dual-mandate App M + Ch. 26).
+Last updated: 2026-11-26 (ACX 2027 question draft).
 
 ---
 
@@ -27,6 +27,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
+
+**2026-11-26:** **ACX 2027 questions** — `drafts/predictions/acx-2027-question-suggestions.md`: five proxy markets (behavior framework count, eval invalidation, monitor bypass report, jailbreak bounty, coding-agent monitor bounty); **1–4 submitted** to ACX contest form. Log: `2026-11-26-acx-2027-questions.md`.
 
 **2026-11-19:** **Dual-mandate genesis** — App M three founding forms (EIC flagship + Plan R untested remedy); Ch. 26 ValidRef founding-failure paragraph; Ch. 34 specialized section removed. Bib: Stern, Dalrymple, Roko Plan R. Log: `2026-11-19-dual-mandate-appm-ch26.md`.
 
