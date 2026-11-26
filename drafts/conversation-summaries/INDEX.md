@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-11-26 | **Bubble connector embed** — `knowledge-export/tsa/` pulse feed, `bin/kx`, imports slot; not published yet. | [2026-11-26-bubble-connector-embed.md](2026-11-26-bubble-connector-embed.md) |
 | 2026-11-26 | **Session logs exclude personal data** — Identifiable biographies, rosters, and rates stay out of tracked logs. | [2026-11-26-session-log-personal-data.md](2026-11-26-session-log-personal-data.md) |
 | 2026-11-26 | **Nayebi agreement on the score lens** — Cite arXiv:2502.05934 on the state-utility card; TODO to formalize the agreement bounds in Lean. | [2026-11-26-nayebi-agreement-score-lens.md](2026-11-26-nayebi-agreement-score-lens.md) |
 | 2026-11-26 | **ACX 2027 question suggestions** — Five Metaculus-style paste blocks near bridge markets; user submitted 1–4; Q5 coding-agent held back. | [2026-11-26-acx-2027-questions.md](2026-11-26-acx-2027-questions.md) |

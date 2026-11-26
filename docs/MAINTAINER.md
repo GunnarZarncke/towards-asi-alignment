@@ -220,3 +220,18 @@ Full incident index: [`drafts/conversation-summaries/archive/`](../drafts/conver
 After load-bearing changes: per-session log in [`drafts/conversation-summaries/`](../drafts/conversation-summaries/), update [`HANDOFF.md`](../drafts/conversation-summaries/HANDOFF.md) when open work shifts. Template: [`drafts/conversation-summaries/README.md`](../drafts/conversation-summaries/README.md).
 
 Open work boards live in [`metadata/TODO.md`](../metadata/TODO.md) — not duplicated in HANDOFF.
+
+---
+
+## Bubble connector (`tsa` feed)
+
+Pulse extract for collaborators; canonical work map stays HANDOFF + TODO.
+
+| Action | When | Check |
+|--------|------|--------|
+| Draft or refresh SUMMARY/LOG | User asks to share or refresh the feed | Edit only under `knowledge-export/tsa/`; absolute GitHub/site URLs only (the folder becomes the root of `knowledge-tsa`, so `../` links break); update `SYNTHESIS.md` if connections change; withhold list in `SYNTHESIS.md` |
+| Publish | Explicit request after review | `bin/kx publish tsa --message "…"` from repo root; first time without `gh`: `bin/kx create tsa --visibility public` prints manual steps, then remote + `publish` (see [`KNOWLEDGE_EXCHANGE.md`](../KNOWLEDGE_EXCHANGE.md)) |
+| Import another feed | Explicit request | `bin/kx import …`; digest in `SYNTHESIS.md`; no republish without decision |
+| Tests | After changing `bin/kx` or feed layout | `bash tests/kx_test.sh` |
+
+Do not conflate drafting with publish. Do not pass reader names to `kx create` unless you intend `add-reader` semantics.

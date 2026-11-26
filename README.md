@@ -64,6 +64,7 @@ In the PDF: **Executive Overview** (two pages) → **Introduction** (six claims)
 | Formal spine | Lean 4 dependency spine — field-claim finite models, `BridgeCruxes`, construction interface — [`formal/README.md`](formal/README.md) |
 | Predictions | Appendix H: 18 catalog markets (YES/NO/OTHER; 7 draft, 11 funding-gated) plus draft Markets 19–21 — [`metadata/predictions.yml`](metadata/predictions.yml) · [site hub](https://towards-alignment.com/predictions/) |
 | Symbol census | Symbol/formula census with contribution audit and dependency graphs — [`metadata/symbol-census/README.md`](metadata/symbol-census/README.md) |
+| Bubble pulse (`tsa`) | Curated share extract — [`knowledge-export/tsa/`](knowledge-export/tsa/) ([`KNOWLEDGE_EXCHANGE.md`](KNOWLEDGE_EXCHANGE.md)); not yet published to `knowledge-tsa` |
 
 Full editorial reference: [`docs/MANUSCRIPT.md`](docs/MANUSCRIPT.md).
 
