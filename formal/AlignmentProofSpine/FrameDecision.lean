@@ -45,6 +45,12 @@ n-fold retargetability `copies_count_le` and its corrigibility corollary
 `correction_avoided_card_fold`; decided instances on his example
 (`turner_corrigible_quarter`, `option_preserving_correction_half`); and the ∀ form
 `subset_branch_never_strictly_better`.
+
+Nayebi (2025), arXiv:2502.05934 (`nayebi2025agreement`), is cited on the state-utility
+lens card. TODO: formalize ⟨M,N,ε,δ⟩-agreement in this scores cluster — the
+communication lower bound for large M or N, the matching upper bounds, and the
+finite-sample under-coverage claim. Not started. Tracked in
+`drafts/plans/spine/spine.md`.
 -/
 
 namespace AlignmentProofSpine

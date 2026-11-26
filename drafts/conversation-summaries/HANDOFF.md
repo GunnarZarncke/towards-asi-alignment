@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-11-26 (ACX 2027 question draft).
+Last updated: 2026-11-26 (session logs exclude personal data).
 
 ---
 
@@ -27,6 +27,10 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
+
+**2026-11-26:** **Session logs exclude personal data** — biographies, rosters, contact details, and rates are not written into tracked logs. Log: `2026-11-26-session-log-personal-data.md`.
+
+**2026-11-26:** **Nayebi agreement on the score lens** — `nayebi2025agreement` (arXiv:2502.05934) on the state-utility card. Lean TODO: ⟨M,N,ε,δ⟩-agreement bounds in `FrameDecision.lean` (spine P3). Log: `2026-11-26-nayebi-agreement-score-lens.md`.
 
 **2026-11-26:** **ACX 2027 questions** — `drafts/predictions/acx-2027-question-suggestions.md`: five proxy markets (behavior framework count, eval invalidation, monitor bypass report, jailbreak bounty, coding-agent monitor bounty); **1–4 submitted** to ACX contest form. Log: `2026-11-26-acx-2027-questions.md`.
 

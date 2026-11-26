@@ -25,6 +25,7 @@ Align **drafted chapter formalism** with the **Lean dependency spine**: finite m
 - [ ] **P3** — `{leanbox}` on remaining high-value chapters (~26 without)
 - [x] **P3** — Bridge first-use: Ch. 10 genus + home-chapter `\leanspine{bridge}` only ([`bridge-first-use.md`](bridge-first-use.md)); freeze Lean/`MB*` before Ch. 10 (2026-09-01)
 - [ ] **P3** — Chapter ↔ Lean gaps opportunistically: `Bundles.lean`, ch13 `P12`, ch07 boundaries, ch48 basins, ch42 `P40` (do not scatter extra `{bridge}` tags; see first-use plan)
+- [ ] **P3** — Formalize Nayebi 2025 ⟨M,N,ε,δ⟩-agreement in `FrameDecision.lean` (scores cluster): communication lower bound for large M or N, matching upper bounds, finite-sample under-coverage. Source `nayebi2025agreement` (arXiv:2502.05934), cited on the state-utility lens card. Not a bridge.
 - [ ] **P3 (optional)** — Population/overlap finite toy for ch15 `sec:overlapping-environments-ch15`: pooled `PolicyProfile`s from two demonstrators identify shared salience but not per-person residual; bearer-map divergence already covered by `P17`. No new `MB*`; `MB2Crux` stays single-experiment.
 - [ ] **P3** — App G translation spine opener (**author**); wire `BundleEvidenceAdequate` to experiments
 - [ ] **P3 (deferred)** — CCI coordinates in the corrector model: four decision classes (reach, timing, source, uptake), waiting on measured coordinates per class. Scalar blindness step done (`scalar_floor_blind_to_process`). Plan: [`corrector-cci-vector.md`](corrector-cci-vector.md).

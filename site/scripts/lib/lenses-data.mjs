@@ -94,9 +94,17 @@ It composes with correction as “route residue inside the region,” not as a s
     lwTag: { label: "LessWrong tag: Expected utility formalism", url: "https://www.lesswrong.com/w/expected-utility-formalism" },
     related: ["static-target-trap", "pointing-problem", "outer-alignment", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/chai-russell", "field-agendas/miri", "field-agendas/openai-lab"],
+    external: [
+      {
+        label: "Nayebi — Intrinsic Barriers and Practical Pathways (2025)",
+        url: "https://arxiv.org/abs/2502.05934"
+      }
+    ],
     body: `This is the default welfare object. In RL, the per-step state reward summed along a path is a route value, not this (\`markov_reward_not_state_utility\`); its optimal value function is a state utility, and that is where Omohundro-style instrumental arguments meet correction. *State* means the bare state, with no record of how it was reached; adding the record gives the record-carrying state lens, where round trips can have value.
 
-Fixed *U* is incompatible with correction only for updates that make the agent pick an outcome *U* ranks strictly lower — not for every change of *U*. At its optimum it accepts a correction only if the target ties the optimum, and it never prefers keeping the channel (\`soares_button_neutrality_iff\`). That is the red edge \`stateCorrectionIncompat\`, not “utility hates all revision.” It holds by the choice of situation class; what correction endorses is not modeled.`
+Fixed *U* is incompatible with correction only for updates that make the agent pick an outcome *U* ranks strictly lower — not for every change of *U*. At its optimum it accepts a correction only if the target ties the optimum, and it never prefers keeping the channel (\`soares_button_neutrality_iff\`). That is the red edge \`stateCorrectionIncompat\`, not “utility hates all revision.” It holds by the choice of situation class; what correction endorses is not modeled.
+
+[Nayebi (2025)](https://arxiv.org/abs/2502.05934) treats alignment as agreement on scalar state scores: N agents must match posterior expectations on each of M objectives to within a tolerance ε, with probability at least 1−δ. Large M or N forces a communication cost no amount of rationality removes, and finite samples of a large state space leave rare high-loss states under-covered. Those bounds are not in the Lean scores cluster yet.`
   },
   {
     nodeId: "hstate",
