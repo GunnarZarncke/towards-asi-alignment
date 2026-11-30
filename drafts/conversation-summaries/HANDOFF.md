@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-11-27 (`knowledge-tsa` live).
+Last updated: 2026-11-30 (Observatory import; tsa export LOG; not re-published to `knowledge-tsa` yet).
 
 ---
 
@@ -27,6 +27,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
+
+**2026-11-30:** **Observatory bubble import** — `knowledge-import/AntoniaFi/observatory`; site + App B pointers; `2026-11-30_tsa_LOG.md`; `kx publish tsa` pending. Log: `2026-11-30-observatory-knowledge-integration.md`.
 
 **2026-11-27:** **Bubble pulse live** — [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) (`bin/kx publish`, no `gh`). Log: `2026-11-26-bubble-connector-embed.md`.
 

@@ -6,6 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-11-30 | **Observatory knowledge integration** — Import `knowledge-observatory`; site/App B/tsa export; append-only LOG; bubble doc dedup. | [2026-11-30-observatory-knowledge-integration.md](2026-11-30-observatory-knowledge-integration.md) |
+| 2026-11-30 | **Deal with doom quicktake draft** — Archive LW shortform "You can deal with doom" under `drafts/outreach/`. | [2026-11-30-deal-with-doom-quicktake-draft.md](2026-11-30-deal-with-doom-quicktake-draft.md) |
 | 2026-11-26 | **Bubble connector embed** — `knowledge-export/tsa/` pulse feed, `bin/kx`, imports slot; not published yet. | [2026-11-26-bubble-connector-embed.md](2026-11-26-bubble-connector-embed.md) |
 | 2026-11-26 | **Session logs exclude personal data** — Identifiable biographies, rosters, and rates stay out of tracked logs. | [2026-11-26-session-log-personal-data.md](2026-11-26-session-log-personal-data.md) |
 | 2026-11-26 | **Nayebi agreement on the score lens** — Cite arXiv:2502.05934 on the state-utility card; TODO to formalize the agreement bounds in Lean. | [2026-11-26-nayebi-agreement-score-lens.md](2026-11-26-nayebi-agreement-score-lens.md) |
