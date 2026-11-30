@@ -13,4 +13,9 @@ Fork decisions are written in [`SYNTHESIS.md`](SYNTHESIS.md). Until the answers 
 - Each publication records **Source-Commit** with the host-repo commit SHA.
 - `bin/kx import` and `bin/kx refresh` commit locally and do not push unless fork decisions say otherwise.
 
+## Feed files (`knowledge-export/tsa/`)
+
+- **SUMMARY** — current state for readers; may be revised between publications.
+- **LOG** — append-only. After a dated `*_tsa_LOG.md` has been published, do not edit it. New disclosure → new `YYYY-MM-DD_tsa_LOG.md` (one entry line per event is enough). Put ongoing status in SUMMARY, not by rewriting old LOG files.
+
 Commands and recovery: [`KNOWLEDGE_EXCHANGE.md`](KNOWLEDGE_EXCHANGE.md).

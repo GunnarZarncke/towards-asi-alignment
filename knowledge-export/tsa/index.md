@@ -7,3 +7,5 @@ Shareable pulse for **Towards Superintelligence Alignment (TSA)**: what is in mo
 **Publication repo:** When published, readers clone `knowledge-tsa`; the root of that repository is this directory. Each publication commit includes a `Source-Commit:` trailer with the full SHA of the matching commit on the host repo, so readers can correlate a pulse with the tree state that produced it.
 
 **Imports:** Material under `knowledge-import/` in the host repo is not part of this export unless explicitly republished.
+
+**SUMMARY vs LOG:** The SUMMARY is the current pulse (replace or refresh when you publish). Each LOG file is append-only: after a LOG has been published, never edit it again. Add a new `YYYY-MM-DD_tsa_LOG.md` for each disclosure event (typically one `[tag]` line under the date).
