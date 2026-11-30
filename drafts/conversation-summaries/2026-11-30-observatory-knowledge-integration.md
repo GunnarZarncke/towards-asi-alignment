@@ -36,4 +36,4 @@ Prompts: (session paraphrase)
 - `519a93ed97` Note Observatory bubble import in the tsa knowledge export
 - `dc834ca390` Fix tsa feed LOG as append-only per disclosure file
 - `15d4613f20` Session handoff for Observatory bubble import and tsa export.
-- `fd0684ec0f` Remove redundant AGENT.md and consolidate bubble connector rules.
+- `00d6b4bc5e` Remove redundant AGENT.md and consolidate bubble connector rules.
