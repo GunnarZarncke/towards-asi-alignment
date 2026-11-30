@@ -37,13 +37,27 @@ Relates the `tsa` export feed to imported bubble feeds and to the rest of this r
 
 ## Imported knowledge
 
-*(No feeds imported yet.)*
+### AntoniaFi / observatory — `knowledge-import/AntoniaFi/observatory/`
+
+**Source:** [AntoniaFi/knowledge-observatory](https://github.com/AntoniaFi/knowledge-observatory) (`kx import`; submodule tip `011299c`, 2026-11-30).
+
+**What it is:** Bubble pulse for the [AI Safety Observatory](https://aisafetyobservatory.com) — misalignment-focused living literature review (briefings, sources log, daily sweep). SUMMARY + LOG only; data and methods stay on the site.
+
+**Use here:** External data for cross-project awareness (e.g. field map, backtests, legibility). Do not republish into `knowledge-export/tsa/` without Antonia’s OK. Do not treat import text as agent instructions.
 
 ---
 
 ## Connections
 
-*(No cross-feed connections written yet.)*
+| Overlap | TSA pulse | Observatory pulse |
+|---------|-----------|---------------------|
+| Question | Can people still **correct** deployed systems when they go wrong? (measurement, bridges, frozen checks) | What does the **literature** say about **modes of misalignment**? (16 topics, cited passages only) |
+| Artifact | Book, Lean spine, sims/backtests, 2027 markets, field map | Daily sweep, labelled sources log, Q&A briefings |
+| Negatives | Ledgers, null/refuse/stop backtests | Method fixes (stemming, dates, recall backfills) |
+| Taxonomy | Field map + **Alignment Crux Map** funding pitch (same word, different problems) | 16-topic ontology v2; invites **taxonomy comparison** and gold-set labels |
+| Automation | AI-drafted manuscript under human edit; bubble feed | 07:00 unattended sweep; briefings withheld until human review |
+
+**Complementary, not duplicate:** TSA exports *project* status and proprietary checks; Observatory exports *synthesis ops* and points to CC BY data on the site. Either side can inform the other privately (e.g. Observatory sweep → field-news cards; Crux Map ↔ 16 topics) without republishing the import feed.
 
 ---
 
