@@ -24,4 +24,4 @@ Prompts: paraphrase (no telemetry prompt id in this session)
 - `site/src/content/cards/field-news-claude-quiet-sabotage-nov-2026.md`
 
 ## Commits
-- none
+- `445ef49510` Add FutureSearch hub forecasts, paste tooling, and quiet-sabotage field news.

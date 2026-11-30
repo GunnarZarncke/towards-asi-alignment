@@ -29,4 +29,4 @@ Prompts: (session paraphrase — user supplied report URLs and verbatim rational
 - `drafts/predictions/README.md`
 
 ## Commits
-- (this session)
+- `445ef49510` Add FutureSearch hub forecasts, paste tooling, and quiet-sabotage field news.
