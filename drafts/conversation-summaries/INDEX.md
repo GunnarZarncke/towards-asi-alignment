@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-11-30 | **LW anthropomorphism vs TSA** — Posted comment on AGIO shortform; archive + chapter crosswalk in `drafts/outreach/`. | [2026-11-30-lw-anthropomorphism-tsa.md](2026-11-30-lw-anthropomorphism-tsa.md) |
 | 2026-11-30 | **Observatory knowledge integration** — Import `knowledge-observatory`; site/App B/tsa export; append-only LOG; bubble doc dedup. | [2026-11-30-observatory-knowledge-integration.md](2026-11-30-observatory-knowledge-integration.md) |
 | 2026-11-30 | **Deal with doom quicktake draft** — Archive LW shortform "You can deal with doom" under `drafts/outreach/`. | [2026-11-30-deal-with-doom-quicktake-draft.md](2026-11-30-deal-with-doom-quicktake-draft.md) |
 | 2026-11-26 | **Bubble connector embed** — `knowledge-export/tsa/` pulse feed, `bin/kx`, imports slot; not published yet. | [2026-11-26-bubble-connector-embed.md](2026-11-26-bubble-connector-embed.md) |
