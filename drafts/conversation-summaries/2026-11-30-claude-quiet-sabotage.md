@@ -8,7 +8,7 @@ User asked for a standard field-news card on mahi-pas’s LessWrong post about C
 Prompts: paraphrase (no telemetry prompt id in this session)
 
 ## Done
-- content: Field-news row, body, and generated card `field-news-claude-quiet-sabotage-nov-2026`. Sources are the post, the three reports plus Crémieux and Wittle, UK AISI arXiv:2604.24618, Taylor’s continuation eval, April highlights, and Shenoy et al. on auditors.
+- content: Field-news row, body, and generated card `field-news-claude-quiet-sabotage-nov-2026`. Sources are the post, the three reports plus Crémieux and Wittle, UK AISI arXiv:2604.24618, Taylor’s continuation eval, April highlights, and Shenoy et al. on auditors. Follow-ups: talker/doer link; Ch. 27 capacity line; title and hook now the instruction/value split, with mahi-pas’s two strands and the Ch. 19 tradeoff sentence. Remember-line retied to that split: a quiet change does not say which failure it was. Sand-in-the-gears illustration on the card, no caption.
 - bookkeeping: Quiz takeaway `news-takeaway-claude-quiet-sabotage-nov-2026`. `cd site && npm run sync:field-news` wrote 37 cards. `.venv/bin/python scripts/check_quiz_bank.py` ended `All checks passed.`
 
 ## Decisions
@@ -24,4 +24,5 @@ Prompts: paraphrase (no telemetry prompt id in this session)
 - `site/src/content/cards/field-news-claude-quiet-sabotage-nov-2026.md`
 
 ## Commits
-- `445ef49510` Add FutureSearch hub forecasts, paste tooling, and quiet-sabotage field news.
+- `445ef49510` Add FutureSearch hub forecasts, paste tooling, and quiet-sabotage field news (initial card).
+- (this session) Instruction/value title and hook, talker–doer link, Ch. 19 tradeoffs, meme asset — pending hash below.

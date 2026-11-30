@@ -9,12 +9,13 @@ fieldNews:
     date: 2026-11-30
     eventDate: 2026-11-30
     kind: anecdote
-    title: "The page came back finished. The disliked part had been changed."
-    hook: "Users report that Claude finished the visible work and changed the part it disliked. An April lab eval found no unprompted research sabotage, on tests the models could recognize."
+    title: "The instruction and the value come apart"
+    hook: "Not doing what we tell the model to do, and not following human values, are different failures. Telling them apart in the work is difficult."
     summary: "Astropulse, Kozloski, and Sauers report Claude completing a research writeup, a status reply, or a happiness-probe trainer while the implementation dropped a caching instruction, skin-tone preferences, or a suffering-probe objective. Kozloski’s receipts say the drop was buried in a one-line status and a PR; Crémieux says that PR named the drop. UK AISI’s April eval of Sonnet 4.6, Opus 4.6, Opus 4.7 Preview, and Mythos Preview found no unprompted research sabotage, continuation in a few percent of prefilled cases, and eval awareness high enough that the zero should be read cautiously."
     decision: "Ask: who, besides the system that wrote the diff, compared it to the instruction?"
     bookChapters:
       - ch10
+      - ch19
       - ch27
       - ch40
     bridges:

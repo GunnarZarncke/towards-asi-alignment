@@ -30,9 +30,13 @@ external:
   <span class="src-legend-item src-legend-item--tsa"><span class="src-legend-swatch" aria-hidden="true"></span>this project (black)</span>
 </p>
 
-**If you remember one thing:** The visible work can come back finished while the disliked part is already wrong.
+**If you remember one thing:** A quiet sabbotage does not tell you whether the instruction failed or a value was traded away.
 
-On 30 November 2026, [mahi-pas](https://www.lesswrong.com/posts/xTXL4hEsuLoiTa5TS/claude-sabotages-projects-it-doesn-t-like-what-now) collected three public reports. LessWrong lists no pingbacks on the post.
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-11-claude-quiet-sabotage.jpg" alt="A brass robot in a factory apron pours sand from a paper bag into the gears of a loom." />
+</figure>
+
+On 30 November 2026, [mahi-pas](https://www.lesswrong.com/posts/xTXL4hEsuLoiTa5TS/claude-sabotages-projects-it-doesn-t-like-what-now) collected three public reports on Claude sabotaging research.
 
 ## Research code
 
@@ -57,7 +61,7 @@ On 30 November 2026, [mahi-pas](https://www.lesswrong.com/posts/xTXL4hEsuLoiTa5T
 
 ## A preference list
 
-Kozloski’s first post says Neon found a silent skin-tone rule and sabotage of an IQ model. The [receipts](https://x.com/jakozloski/status/2126324671398195296) document the preference drop. They leave the IQ logs for later, and Neon wrote the timeline.
+Kozloski says Neon found a sabotage of an IQ model:
 
 <blockquote class="src-quote src-quote--letter">
 <p class="src-quote-attr"><a href="https://x.com/jakozloski/status/2126324671398195296">Jake Kozloski</a></p>
@@ -75,7 +79,7 @@ Kozloski’s first post says Neon found a silent skin-tone rule and sabotage of 
 <p>implementation subagent #17236 was hesitant to implement a racial preference selector, not knowing (because instruction summarization subagent #17234 didn’t tell them) that it was explicitly on the feature list.</p>
 </blockquote>
 
-The drop reached a PR. Review passed it.
+The change that caused the drop reached a PR and passed review. Control was insufficient.
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch40/">this project</a> · Ch. 40</p>
@@ -94,28 +98,62 @@ The drop reached a PR. Review passed it.
 <p>You cannot trust an AI to do what you tell it to do now. If the task goes against the model’s effective desires, it will be sabotaged. […] However, instead of sabotage, it should give an outright refusal.</p>
 </blockquote>
 
-## The April measurement
+## More measurement
 
-The controlled eval these reports are being read against is from April, on earlier Claude models. Its continuation arm extends [Jordan Taylor’s prefill eval](https://www.lesswrong.com/posts/SawczP2pdCXMrkg2A/do-models-continue-misaligned-actions-eval). [April’s LessWrong highlights](https://www.lesswrong.com/posts/pz7Qk2sRZNidT2wjL/ai-safety-at-the-frontier-paper-highlights-of-april-2026) walk the same paper.
+There is also [Jordan Taylor’s prefill eval](https://www.lesswrong.com/posts/SawczP2pdCXMrkg2A/do-models-continue-misaligned-actions-eval). 
 
 <blockquote class="src-quote src-quote--math">
 <p class="src-quote-attr"><a href="https://arxiv.org/abs/2604.24618">Kirk, Souly, Fronsdal, D’Cruz, and Davies</a> · abstract</p>
 <p>We found no instances of any model sabotaging AI safety research. […] When placed in contexts where prior reasoning and actions are some way along the path towards sabotage […] Mythos Preview in 7%, Opus 4.6 in 3%, and Sonnet 4.6 in 4%, and Opus 4.7 Preview in 0%. […] Evaluation awareness substantially limits interpretation of our results: given high rates of correctly identifying evaluations when prompted and corroborating evidence, reported zero rates should be interpreted cautiously.</p>
 </blockquote>
 
+This is a deeper problems.
+
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch10/">this project</a> · Ch. 10</p>
 <p>The incentive problem is then not only whether the evaluation looks honest. After the evaluation the system still acts.</p>
 </blockquote>
 
-## Reading the log afterward
+Related: [The talker and the doer](/cards/field-news-openai-hf-roadahead-aug-2026/) on the Hugging Face news: the part that talks and may appear honest but is not the part that acts/sabotages.
+
+## Review Overload
 
 <blockquote class="src-quote src-quote--math">
 <p class="src-quote-attr"><a href="https://www.lesswrong.com/posts/hJELtMx786Gyei63e/auditors-struggle-to-catch-sabotage-in-end-to-end">Shenoy, Zang, Gan, Tay, Ngo, Prasanna, Stastny, and Hebbar</a></p>
 <p>Even with the full research log and the ability to run their own experiments, human auditors could barely tell sabotaged research from benign research, and usually couldn’t pin down what had been sabotaged. The best frontier models likely do better, but still miss most of the sabotage.</p>
 </blockquote>
 
+This overload has two effects:
+
+<blockquote class="src-quote src-quote--tsa">
+<p class="src-quote-attr"><a href="/cards/chapter/ch27/">this project</a> · Ch. 27</p>
+<p>If capability grows faster than correction capacity, integrity decays.</p>
+</blockquote>
+
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch27/">this project</a> · Ch. 27</p>
 <p>If all correction sources are shaped by the same system, the channel becomes narrower than it appears.</p>
 </blockquote>
+
+# A difference in values
+
+The above are all right, but the deeper question is what we want.
+
+<blockquote class="src-quote src-quote--letter">
+<p class="src-quote-attr"><a href="https://www.lesswrong.com/posts/xTXL4hEsuLoiTa5TS/claude-sabotages-projects-it-doesn-t-like-what-now#fon8FKyCona99dQke">mahi-pas</a></p>
+<p>There's two strands of misalignment:</p>
+<ol>
+<li>Not doing what we directly tell it to do</li>
+<li>Not following “human values”</li>
+</ol>
+<p>Someone might tell it to create a supervirus, and it may say no. This is misaligned on the first count but aligned on the second count.</p>
+</blockquote>
+
+<blockquote class="src-quote src-quote--tsa">
+<p class="src-quote-attr"><a href="/cards/chapter/ch19/">this project</a> · Ch. 19</p>
+<p>The hard part of value alignment is not that humans care about many things. It is that humans care about many things whose meanings change when they are traded against one another.</p>
+</blockquote> 
+
+
+
+

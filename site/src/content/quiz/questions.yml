@@ -2647,6 +2647,7 @@ questions:
   - MB4
   appearOn:
   - "chapter:ch10"
+  - "chapter:ch19"
   - "chapter:ch27"
   - "chapter:ch40"
   tags:

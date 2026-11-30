@@ -53,6 +53,10 @@ const MEMES = [
   {
     src: "scripts/meme_workflow/output/christiano-plane-as-you-fly.jpg",
     dest: "field-news/memes/2026-11-christiano-plane-as-you-fly.jpg"
+  },
+  {
+    src: "scripts/meme_workflow/output/claude-quiet-sabotage.jpg",
+    dest: "field-news/memes/2026-11-claude-quiet-sabotage.jpg"
   }
 ];
 
