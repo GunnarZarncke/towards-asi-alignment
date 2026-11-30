@@ -25,6 +25,10 @@ The [coverage matrix](/field/coverage/) asks how other programs touch **this pro
 
 For each agenda, first say what this map already covers. Then name what they still need. A nearby noun is not coverage.
 
+## Literature synthesis elsewhere
+
+This map does not maintain a daily literature sweep, passage-linked briefing set, or open classified paper log. For **misalignment-only** synthesis with those artifacts, use the [AI Safety Observatory](https://aisafetyobservatory.com/) ([more starting points](/cards/concept/field-map-starting-points/)). It sorts by **mechanism topics** (aim, learning, oversight, dynamics); this site sorts by **preservation-layer** bridge cruxes. Briefings are editor-reviewed literature indexes—not substitutes for this project's formal predicates or backtests.
+
 ## Research programs
 
 ### [MIRI](/cards/agenda/miri/)
