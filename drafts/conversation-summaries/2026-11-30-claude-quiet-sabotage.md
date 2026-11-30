@@ -1,6 +1,6 @@
 # 2026-11-30 — Claude quiet sabotage
 
-kind: new-work
+kind: correction
 uptake: local
 
 ## Trigger
@@ -25,4 +25,4 @@ Prompts: paraphrase (no telemetry prompt id in this session)
 
 ## Commits
 - `445ef49510` Add FutureSearch hub forecasts, paste tooling, and quiet-sabotage field news (initial card).
-- (this session) Instruction/value title and hook, talker–doer link, Ch. 19 tradeoffs, meme asset — pending hash below.
+- `01978a5107` Polish Claude quiet-sabotage field news with instruction/value framing and meme.
