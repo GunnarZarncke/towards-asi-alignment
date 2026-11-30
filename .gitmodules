@@ -1,0 +1,4 @@
+[submodule "knowledge-import/AntoniaFi/observatory"]
+	path = knowledge-import/AntoniaFi/observatory
+	url = git@github.com:AntoniaFi/knowledge-observatory.git
+	branch = main
