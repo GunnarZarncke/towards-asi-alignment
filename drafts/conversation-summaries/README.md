@@ -15,6 +15,8 @@ Do not treat chat history as durable; **this folder is the handoff record**.
 
 At the **end of every agent conversation** that changes the repo, drafts manuscript text, or makes project decisions — even if the user does not ask explicitly.
 
+**Personal data stays out.** Do not write a log, HANDOFF line, INDEX entry, or other tracked file that contains personal data about identifiable people: biographies, affiliations, contact details, rates, or an unpublished roster. Do not paraphrase that material into git. If such a thread also changes the repo, log only the file change, with the people omitted. Raw prompts already sit in gitignored `telemetry/`; do not copy them into a log. `scripts/session_summary.py` prints prompt text to the terminal (280 characters by default, the full text with `--full-prompts`); do not redirect that output into the repo. `scripts/export_prompts.py` writes a digest of the first eight words only; leave it that way.
+
 ## Filename convention
 
 ```text

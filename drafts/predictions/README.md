@@ -12,7 +12,19 @@ Working contracts and source material for 2027 bridge markets — not manuscript
 | [`resolution-advisors.md`](resolution-advisors.md) | Proposed advisors and desk/panel protocols for other platforms. Not linked from the manuscript or the site |
 | [`metaculus-question-template.md`](metaculus-question-template.md) | Create-form fields, the limits that apply, and how to lay them out in TeX and on the site |
 | [`futuresearch-market-01-2026-11-02.md`](futuresearch-market-01-2026-11-02.md) | Third-party FutureSearch forecast snapshot for Market 1 (OTHER 72% / NO 19% / YES 9%); not resolution input |
+| [`futuresearch-market-02-2026-11-30.md`](futuresearch-market-02-2026-11-30.md) | FutureSearch Market 2 (OTHER 87% / NO 8% / YES 5%); not resolution input |
+| [`futuresearch-market-03-2026-11-30.md`](futuresearch-market-03-2026-11-30.md) | FutureSearch Market 3 (OTHER 89% / NO 8% / YES 3%); not resolution input |
+| [`futuresearch-market-06-2026-11-30.md`](futuresearch-market-06-2026-11-30.md) | FutureSearch Market 6 (OTHER 91% / NO 7% / YES 2%); not resolution input |
+| [`futuresearch-market-07-2026-11-30.md`](futuresearch-market-07-2026-11-30.md) | FutureSearch Market 7 (OTHER 90% / NO 8% / YES 2%); not resolution input |
+| [`futuresearch-market-08-2026-11-30.md`](futuresearch-market-08-2026-11-30.md) | FutureSearch Market 8 (OTHER 86% / NO 10% / YES 4%); not resolution input |
+| [`futuresearch-market-09-2026-11-30.md`](futuresearch-market-09-2026-11-30.md) | FutureSearch Market 9 (OTHER 88% / NO 9% / YES 3%); not resolution input |
 | [`futuresearch-market-04-2026-11-02.md`](futuresearch-market-04-2026-11-02.md) | Third-party FutureSearch forecast snapshot for Market 4 (OTHER 80% / NO 13% / YES 7%); not resolution input |
+| [`futuresearch-market-05-2026-11-30.md`](futuresearch-market-05-2026-11-30.md) | FutureSearch Market 5 (OTHER 89% / NO 9% / YES 2%); supersedes 2026-11-19 API draft |
+| [`futuresearch-market-16-2026-11-19.md`](futuresearch-market-16-2026-11-19.md) | Phase A (2026-11-19): Market 16 OTHER 89% / NO 8% / YES 3%; hub pending publish URL |
+| [`futuresearch-paste/`](futuresearch-paste/) | **Manual FutureSearch UI:** per-market `market-NN-paste.md`, phase batches, `context-default.txt` |
+| [`futuresearch-prompts/`](futuresearch-prompts/) | Same contract text regenerated from claims (for API runner) |
+| [`futuresearch-runs/`](futuresearch-runs/) | Raw API outputs (`scripts/futuresearch_run_phase.py`) |
+| `scripts/generate_futuresearch_paste.py` | Refresh paste sheets from live claims pages |
 | [`CIRIS_TSA_Combined_Experiment_Proposal.pdf`](CIRIS_TSA_Combined_Experiment_Proposal.pdf) | CIRIS×TSA experiment proposal (architecture only in the gap analysis) |
 | [`AI_Alignment_Prediction_Market_Resolution_Criteria.docx`](AI_Alignment_Prediction_Market_Resolution_Criteria.docx) | Source export (no tracked changes) |
 

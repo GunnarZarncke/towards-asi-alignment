@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-11-30 (practical LLM blinding protocol; LW anthropomorphism comment archived; Observatory import).
+Last updated: 2026-11-30 (FutureSearch hub forecasts 2–3, 5–9; Claude quiet-sabotage field news; practical LLM blinding protocol; LW anthropomorphism comment archived; Observatory import).
 
 ---
 
@@ -27,6 +27,10 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
+
+**2026-11-30:** **FutureSearch hub forecasts** — `improvisedForecast` for markets 2, 3, 5–9 (2026-11-30 reports); paste sheets + API runner scripts; market 16 API archive pending publish URL. Log: `2026-11-30-futuresearch-hub-forecasts.md`.
+
+**2026-11-30:** **Claude quiet sabotage** — Field-news card on mahi-pas’s 30 Nov compilation (Astropulse, Kozloski, Sauers), set against UK AISI’s April zero and Shenoy et al.’s auditor study. Quiz takeaway. Log: `2026-11-30-claude-quiet-sabotage.md`.
 
 **2026-11-30:** **Practical LLM blinding protocol** — `drafts/practical-llm-blinding-protocol.md`: objective stays in charge; a simulation report is a hint log; exact twins and snapshots wrap as statistical twins. Binding line docs unchanged. Log: `2026-11-30-practical-llm-blinding-protocol.md`.
 

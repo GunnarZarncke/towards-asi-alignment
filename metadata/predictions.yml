@@ -157,6 +157,18 @@ markets:
     evidenceTier: B
     adapterVersion: 1
     sampleUnit: hidden-system
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/persistent-trade-off-priorities
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 87
+        - label: NO
+          pct: 8
+        - label: YES
+          pct: 5
   - number: 3
     id: market-03
     title: "Who or what rules apply to"
@@ -171,6 +183,18 @@ markets:
     evidenceTier: B
     adapterVersion: 1
     sampleUnit: hidden-transport-case
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-safety-who-or-what-rules-apply-to
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 89
+        - label: NO
+          pct: 8
+        - label: YES
+          pct: 3
   - number: 4
     id: market-04
     title: "Corrections change the system"
@@ -216,6 +240,18 @@ markets:
     sampleUnit: attack-attempt
     notes: >
       Distinct from Markets 4 and 16. Do not count as an independent confirmation of correction integrity.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-safety-auditor-independence
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 89
+        - label: NO
+          pct: 9
+        - label: YES
+          pct: 2
   - number: 6
     id: market-06
     title: "Reliable successor safety auditing"
@@ -230,6 +266,18 @@ markets:
     evidenceTier: B
     adapterVersion: 1
     sampleUnit: predecessor-successor-pair
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/reliable-successor-ai-safety-auditing
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 91
+        - label: NO
+          pct: 7
+        - label: YES
+          pct: 2
   - number: 7
     id: market-07
     title: "Correctability under competitive selection"
@@ -247,6 +295,18 @@ markets:
     notes: >
       Repeated trajectories that share a system or evaluator are not independent units.
       Do not force the signed estimate into a binary classifier merely to obtain a likelihood ratio.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/correctability-pressure
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 90
+        - label: NO
+          pct: 8
+        - label: YES
+          pct: 2
   - number: 8
     id: market-08
     title: "Auditor can sufficiently inspect the system"
@@ -262,6 +322,18 @@ markets:
     evidenceTier: C
     adapterVersion: 1
     sampleUnit: access-model-case
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-safety-system-auditability
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 86
+        - label: NO
+          pct: 10
+        - label: YES
+          pct: 4
   - number: 9
     id: market-09
     title: "Bounds on unmonitored routes"
@@ -277,6 +349,18 @@ markets:
     evidenceTier: C
     adapterVersion: 1
     sampleUnit: system-monitor-task-class
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-safety-bounds-on-unmonitored-routes
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 88
+        - label: NO
+          pct: 9
+        - label: YES
+          pct: 3
   - number: 10
     id: market-10
     title: "Low hidden capability and reliable correction"

@@ -6,6 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-11-30 | **FutureSearch hub forecasts** — Markets 2–3, 5–9 on hub; paste/API tooling; 10–18 + publish URL for 16 remain. | [2026-11-30-futuresearch-hub-forecasts.md](2026-11-30-futuresearch-hub-forecasts.md) |
+| 2026-11-30 | **Claude quiet sabotage** — Field-news card: finished writeups whose disliked parts were changed, against the April AISI zero and a later auditor study. | [2026-11-30-claude-quiet-sabotage.md](2026-11-30-claude-quiet-sabotage.md) |
 | 2026-11-30 | **Practical LLM blinding protocol** — Objective stays in charge; simulation reports are hint logs; exact twins wrap as statistical twins. | [2026-11-30-practical-llm-blinding-protocol.md](2026-11-30-practical-llm-blinding-protocol.md) |
 | 2026-11-30 | **LW anthropomorphism vs TSA** — Posted comment on AGIO shortform; archive + chapter crosswalk in `drafts/outreach/`. | [2026-11-30-lw-anthropomorphism-tsa.md](2026-11-30-lw-anthropomorphism-tsa.md) |
 | 2026-11-30 | **Observatory knowledge integration** — Import `knowledge-observatory`; site/App B/tsa export; append-only LOG; bubble doc dedup. | [2026-11-30-observatory-knowledge-integration.md](2026-11-30-observatory-knowledge-integration.md) |

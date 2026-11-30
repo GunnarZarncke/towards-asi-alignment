@@ -26,4 +26,4 @@ Prompts: paraphrase (no prompt id in this session)
 - `drafts/plans/spine/spine.md`
 
 ## Commits
-- (pending this end-of-session commit)
+- `9aec5d5767` Cite Nayebi agreement bounds on the state-utility score lens.

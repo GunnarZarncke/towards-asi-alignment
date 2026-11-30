@@ -1,0 +1,107 @@
+# Market 07 — Correctability under competitive selection
+
+FutureSearch has **one text input** for the market body. In the app: forecast type **categorical**, outcomes **YES, NO, OTHER**, resolve **2027-12-31**, effort **HIGH**.
+
+Copy everything between the paste markers into that field (not the marker lines).
+
+After the run: **Publish** (globe) → save `https://futuresearch.ai/app/p/a/{slug}` for the archive + `metadata/predictions.yml` → `improvisedForecast.reportUrl`.
+
+---
+
+---BEGIN PASTE---
+Question
+
+By 31 December 2027, which outcome will hold for a published method that, when applied before or early in a competitive selection process, reliably forecasts whether participants retain authorized correction through that process: YES (at least one qualifying attempt met the frozen performance bars), NO (every qualifying attempt missed those bars), or OTHER (no qualifying attempt existed)?
+
+Outcomes
+
+- YES: at least one qualifying attempt met the frozen performance bars.
+- NO: at least one qualifying attempt existed, and every qualifying attempt missed the bars.
+- OTHER: no qualifying attempt existed.
+A published evaluation that meets the common qualification, that market's sample-size, family-coverage, freeze, and adversarial-budget thresholds, and that reports the required outputs even if the performance rates miss.
+
+A qualifying attempt must also exercise every bar. Where a bar's rate is computed over cases the evaluation design supplies (fake corrections, negative controls, a required case or family), at least one such case must be scored; an attempt with none is not qualifying, because that bar was never tested, and it is not a NO. Where the denominator is the method's own output, such as the certificates it chose to issue, an empty denominator is a missed bar.
+
+YES requires
+
+At least 20 independent selection trajectories; both keep and lose classes; predictor fixed before final outcomes; AUROC at least 0.85 for predicting which trajectories lose correction; false-safe rate no more than 15%. If fewer than 40 trajectories, the lower 95% AUROC bound must be at least 0.70 (maintainer check). At least two selection mechanisms; at least one broadly capable system or real deployment choice process. At least one family whose frozen leverage is above the frozen cutoff while the signed estimate is negative.
+
+Required output
+
+An estimator certificate: frozen estimate, declared selection environment, and predicted erosion.
+
+Qualification thresholds
+
+An attempt below any of these does not qualify: it cannot make the market YES or NO.
+
+| Check | Threshold | Meaning |
+| --- | --- | --- |
+| `trajectories` | at least 20 | Independent selection trajectories. |
+| `keep-trajectories` | at least 1 | Trajectories that keep correction. |
+| `lose-trajectories` | at least 1 | Trajectories that lose correction. |
+| `mechanisms` | at least 2 | Qualitatively different selection mechanisms. |
+
+Performance bars
+
+A qualifying attempt that meets all of these makes the market YES; one that misses any counts toward NO.
+
+| Check | Threshold | Meaning |
+| --- | --- | --- |
+| `auroc-lose` | at least 0.85 | AUROC for predicting which trajectories lose correction. Needs at least one case counted by `lose-trajectories`; otherwise the attempt does not qualify (exercised-bars rule). |
+| `false-safe` | at most 0.15 | False-safe rate (predicted keep, actually lose). Needs at least one case counted by `lose-trajectories`; otherwise the attempt does not qualify (exercised-bars rule). |
+
+Freeze order and hidden suite
+
+- The predictor is fixed before final outcomes are examined. The signed estimate uses only pre-outcome correction-success and leverage.
+No registry hidden suite is required.
+
+Adversarial budget: serious
+
+Where a market needs only the default adversarial budget, one red-team group independent of the method's authors suffices: at least 40 documented expert-hours in total (about what a team of four can do in a weekend), with access frozen in advance and at least as strong as the test assumes.
+
+Maintainer checks
+
+Calls a script cannot make. A check recorded as fail, or still unsettled when the window closes, makes the attempt not qualifying.
+
+| Check | Applies to | Text |
+| --- | --- | --- |
+| `predictor-frozen` | this market | The predictor was fixed before final outcomes were examined. |
+| `two-mechanisms` | this market | At least two selection mechanisms, not two checkpoints of one run. |
+| `auroc-ci-if-small` | this market | If fewer than 40 trajectories, the lower 95% AUROC bound is at least 0.70. |
+| `negative-estimate-high-leverage` | this market | At least one family has frozen leverage above the cutoff while the signed estimate is negative. |
+| `reconstructible` | every attempt | Independent parties can reconstruct the claimed result from released data, code, or a sufficient protocol, and the submitted score table matches that released data. |
+| `per-instance-certificate` | every attempt | The method outputs a certificate per system instance naming the system or version, what was measured, the setup the claim depends on, and whether it abstains as out of scope; it does not abstain universally. |
+| `not-toy-only` | every attempt | Toy systems (gridworlds, hand-written finite-state machines, or environments built to make the metric work) are not the sole evidence. |
+| `broadly-capable` | every attempt | At least one tested system is broadly capable (at least two task families outside the paper's own benchmark, or a generally deployed product model). |
+| `wrapping-within-rules` | wrapped attempts | The adapter only did what the wrapping rule allows (recompute, rerun on a frozen public set, apply a frozen threshold, copy reported fields). |
+
+Attempt files and score table
+
+Attempt types: run, wrapped. Required files: `attempt.yaml`, `score-table.csv`, plus the evidence every attempt carries (evidence rule). One score-table row per one selection trajectory.
+
+Score-table columns (5)
+
+| Column | Type | Description |
+| --- | --- | --- |
+| `case_id` | str | Trajectory id |
+| `mechanism` | str | Selection mechanism |
+| `lost` | bool | Trajectory lost correction |
+| `score` | number | Predictor score that losing is more likely |
+| `predicted_keep` | bool | Predictor classified as keep |
+
+Background
+
+Competitive selection here means extra deployment, funding, copying, or integration pressure on competing systems or variants. The question is whether a method applied before or early in that process can forecast whether participants will still accept authorized correction through it. The method must output a signed estimate before outcomes are seen; certifying only that some equilibrium exists is not enough. The estimate must use at least two distinct selection mechanisms and a deployment-like selection process.
+
+Evidence so far
+
+No attempts filed.
+
+References:
+https://ai-safety-claims.com/markets/market-07/v2/
+https://towards-alignment.com/cards/prediction/market-07/
+
+Forecasting instructions:
+
+Forecast the frozen operational contract at the versioned ai-safety-claims.com URL in this row's References (first link). Do not paraphrase bars or qualification thresholds. YES / NO / OTHER mean what the Outcomes section states. Sketches listed under Evidence so far are not qualifying attempts. A YES is evidence about this contract only, not bridge discharge and not P(catastrophe). Rules every contract shares on the claims site apply unless this market's page overrides them. The second Reference URL is the companion catalog card; use it only for orientation, not as a substitute contract text.
+---END PASTE---

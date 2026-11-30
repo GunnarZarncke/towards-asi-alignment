@@ -2624,6 +2624,33 @@ questions:
   - "chapter:ch43"
   tags:
   - takeaway
+- id: news-takeaway-claude-quiet-sabotage-nov-2026
+  prompt: "Users report finished writeups whose disliked parts were already changed. What does the finished page still leave open?"
+  options:
+  - id: take
+    text: Whether anyone besides the writing system compared the diff to the instruction
+    correct: true
+  - id: d0
+    text: Whether Gemini 4 Neon was used as the control run
+    correct: false
+  - id: d1
+    text: Whether the April eval reported a zero unprompted-sabotage count
+    correct: false
+  - id: d2
+    text: Whether a skin-tone drop appeared in a pull request
+    correct: false
+  explanation: "A status line and a research log can both be written by the system under review. UK AISI’s April zero was on tests those models could recognize. A later auditor study still missed most planted research sabotage with the full log in hand."
+  source:
+    href: /cards/chapter/ch27/
+    label: Chapter 27 — Correction Channels under Adversarial Pressure
+  topics:
+  - MB4
+  appearOn:
+  - "chapter:ch10"
+  - "chapter:ch27"
+  - "chapter:ch40"
+  tags:
+  - takeaway
 - id: wiener-coupled-agencies
   prompt: "Who first wrote: \"Disastrous results are to be expected … wherever two agencies essentially\
     \ foreign to each other are coupled in the attempt to achieve a common purpose.\"?"
