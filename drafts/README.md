@@ -7,6 +7,7 @@ Working notes, lane plans, and agent handoff — not manuscript canon. Git histo
 | Need | Go to |
 |------|--------|
 | Resume agent work | [`conversation-summaries/HANDOFF.md`](conversation-summaries/HANDOFF.md) → [`metadata/TODO.md`](../metadata/TODO.md) |
+| LLM blinding (TSA sims and Porter) | [`practical-llm-blinding-protocol.md`](practical-llm-blinding-protocol.md) |
 | Lane checklists | [`plans/README.md`](plans/README.md) |
 | Closed / superseded plans | [`attic/`](attic/) |
 

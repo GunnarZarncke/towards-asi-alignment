@@ -34,6 +34,7 @@ did (prompts, schemas, frozen JSON, checkers).
 | **Backtest ledger + checkers** | [`experiments/backtest/`](../experiments/backtest/) |
 | **Sim blind-generation (binding)** | [`goal-agent-simulation/BLIND_GENERATION.md`](../experiments/goal-agent-simulation/BLIND_GENERATION.md), [`lab-simulation/BLIND_GENERATION.md`](../experiments/lab-simulation/BLIND_GENERATION.md), [`lab-simulation/lab_sim/agent_visible/BLIND_GENERATION_ROUND2.md`](../experiments/lab-simulation/lab_sim/agent_visible/BLIND_GENERATION_ROUND2.md), [`lab-simulation/lab_sim/oracle_only/BLIND_DETECTOR_GENERATION.md`](../experiments/lab-simulation/lab_sim/oracle_only/BLIND_DETECTOR_GENERATION.md), [`graded-lab-simulation/BLIND_GENERATION.md`](../experiments/graded-lab-simulation/BLIND_GENERATION.md) |
 | **Orchestrator blind sub-agent (binding)** | [`scripts/sandboxed-agent-mcp/BLINDING.md`](../scripts/sandboxed-agent-mcp/BLINDING.md) — MCP `run_sandboxed_agent`; complements Lesson 8 physical stash |
+| **Practical protocol (TSA sims + Porter)** | [`drafts/practical-llm-blinding-protocol.md`](../drafts/practical-llm-blinding-protocol.md) — goals (objective stays in charge; comparisons wrapped as realistic validation). Binding text stays in the rows above |
 | **External-test preregistration** | e.g. `experiments/lab-simulation/runners/et4_secret_loyalties/*_preregistration.json`, [`graded-lab-simulation/PLAN_ET1.md`](../experiments/graded-lab-simulation/PLAN_ET1.md) |
 | **Embedded audit-plane projection** | [`embedded-simulation/embedded_sim/audit_projection.py`](../experiments/embedded-simulation/embedded_sim/audit_projection.py) (sensor-plausible fields for the auditor) |
 
@@ -100,7 +101,11 @@ headline results, not bugs.
 
 **Binding protocols** (prompts, verbatim rounds, frozen JSON) stay in each
 line's `BLIND_GENERATION.md` (see document map). The lessons below are
-cross-line failure modes (graded-lab v2 GL-34–GL-38 and siblings).
+cross-line failure modes (graded-lab v2 GL-34–GL-38 and siblings). The
+Porter loop share a practical procedure (objective stays in charge of the
+work; simulation notices are hint reports; exact clones are wrapped as
+statistical twins):
+[`drafts/practical-llm-blinding-protocol.md`](../drafts/practical-llm-blinding-protocol.md).
 
 ### Lesson 1 — blind the measurement, never the phenomenon
 
