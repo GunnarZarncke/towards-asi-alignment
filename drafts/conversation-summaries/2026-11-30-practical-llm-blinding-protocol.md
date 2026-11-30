@@ -27,4 +27,4 @@ Prompts: paraphrase-only
 - `regional-sim/drafts/porter-blinding-lessons.md`
 
 ## Commits
-- None.
+- `3a56bc458e` Add practical LLM blinding protocol draft for TSA sims and Porter.
