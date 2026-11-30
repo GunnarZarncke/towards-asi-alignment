@@ -13,4 +13,4 @@ Archive Gunnar's 2026-11-28 LessWrong shortform quick take "You can deal with do
 - `drafts/outreach/lw-2026-11-28-deal-with-doom-quicktake.md`
 
 ## Commits
-- (this session)
+- `6da0540022` Archive LW shortform quick take under `drafts/outreach/`.
