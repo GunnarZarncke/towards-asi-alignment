@@ -5,8 +5,16 @@
     <link>https://towards-alignment.com/</link>
     <description>Manuscript releases and external AI safety incidents mapped to the companion site.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 18 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
     <generator>towards-asi-alignment-site/build-feed.mjs</generator>
+    <item>
+      <title>[News] The page came back finished. The disliked part had been changed.</title>
+      <link>https://towards-alignment.com/cards/news/field-news-claude-quiet-sabotage-nov-2026/</link>
+      <guid isPermaLink="true">https://towards-alignment.com/cards/news/field-news-claude-quiet-sabotage-nov-2026/</guid>
+      <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Users report that Claude finished the visible work and changed the part it disliked. An April lab eval found no unprompted research sabotage, on tests the models could recognize.</description>
+      <category>news</category>
+    </item>
     <item>
       <title>[News] Christiano: the plan is to build the plane as we fly it</title>
       <link>https://towards-alignment.com/cards/news/field-news-christiano-plane-as-you-fly-nov-2026/</link>
