@@ -21,7 +21,7 @@ The publication repository is named `knowledge-<feed>`. Its `main` branch is the
 2. Configure `git config user.name` and `user.email`.
 3. For GitHub provisioning, either install the GitHub CLI and run `gh auth login`, or create the publication repository manually (see below). `origin` should be your fork. `kx` reads its host, owner, and URL style from `origin`.
 4. Put the material for one audience in `knowledge-export/<feed>/` and commit it. Replace the example `general` feed before the first real publication.
-5. On a fork, answer the questions in `AGENT_INSTRUCTIONS.md` and record them in `AGENT.md` before an agent publishes.
+5. On a fork, record fork decisions in `SYNTHESIS.md` and agent rules in `AGENTS.md` before an agent publishes.
 
 `kx import` and `kx refresh` commit in the private repository and do not push it.
 
