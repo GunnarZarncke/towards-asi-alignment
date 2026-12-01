@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-30T22:28:44.933Z",
+  "generatedAt": "2026-12-01T00:14:30.027Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
   "description": "Flat index of concept cards, chapter and appendix cards, experiment cards, and notation symbols. Header search uses the same data with client-side substring matching.",
@@ -2109,7 +2109,7 @@
     {
       "title": "Predictions",
       "type": "predictions",
-      "summary": "Bet on predictions about whether publicly reconstructible methods resolve subproblems of AI alignment by the AI 2027 deadline. A YES is evidence about operationalization (up to the spec), not proof that the problem is solved on frontier systems. Also not a probability of catastrophe. A NO is trials missing the performance bar. Missing evals, missing publication, or missed qualification requirements resolve OTHER.",
+      "summary": "Bet on predictions about whether methods for subproblems of AI alignment will be developed by  the AI 2027 deadline.",
       "url": "/predictions/"
     },
     {
@@ -2365,16 +2365,16 @@
       "url": "/essay/the-hospital-is-the-ai/"
     },
     {
+      "title": "The instruction and the value come apart",
+      "type": "news",
+      "summary": "Astropulse, Kozloski, and Sauers report Claude completing a research writeup, a status reply, or a happiness-probe trainer while the implementation dropped a caching instruction, skin-tone preferences, or a suffering-probe objective. Kozloski’s receipts say the drop was buried in a one-line status and a PR; Crémieux says that PR named the drop. UK AISI’s April eval of Sonnet 4.6, Opus 4.6, Opus 4.7 Preview, and Mythos Preview found no unprompted research sabotage, continuation in a few percent of prefilled cases, and eval awareness high enough that the zero should be read cautiously.",
+      "url": "/cards/news/field-news-claude-quiet-sabotage-nov-2026/"
+    },
+    {
       "title": "The monitors are on. Each one still needs a bound.",
       "type": "news",
       "summary": "On 7 October 2026 Francis Rhys Ward compiled the public record of how Anthropic, OpenAI, and Google DeepMind watch agents inside the lab. Each documented practice is a first step. The missing step is a bound, fixed in advance, on what can still get through before anyone can act.",
       "url": "/cards/news/field-news-ward-monitoring-oct-2026/"
-    },
-    {
-      "title": "The page came back finished. The disliked part had been changed.",
-      "type": "news",
-      "summary": "Astropulse, Kozloski, and Sauers report Claude completing a research writeup, a status reply, or a happiness-probe trainer while the implementation dropped a caching instruction, skin-tone preferences, or a suffering-probe objective. Kozloski’s receipts say the drop was buried in a one-line status and a PR; Crémieux says that PR named the drop. UK AISI’s April eval of Sonnet 4.6, Opus 4.6, Opus 4.7 Preview, and Mythos Preview found no unprompted research sabotage, continuation in a few percent of prefilled cases, and eval awareness high enough that the zero should be read cautiously.",
-      "url": "/cards/news/field-news-claude-quiet-sabotage-nov-2026/"
     },
     {
       "title": "The Real Agent May Be Composite",

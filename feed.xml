@@ -8,12 +8,13 @@
     <lastBuildDate>Mon, 30 Nov 2026 12:00:00 GMT</lastBuildDate>
     <generator>towards-asi-alignment-site/build-feed.mjs</generator>
     <item>
-      <title>[News] The page came back finished. The disliked part had been changed.</title>
+      <title>[News] The instruction and the value come apart</title>
       <link>https://towards-alignment.com/cards/news/field-news-claude-quiet-sabotage-nov-2026/</link>
       <guid isPermaLink="true">https://towards-alignment.com/cards/news/field-news-claude-quiet-sabotage-nov-2026/</guid>
       <pubDate>Mon, 30 Nov 2026 12:00:00 GMT</pubDate>
-      <description>Users report that Claude finished the visible work and changed the part it disliked. An April lab eval found no unprompted research sabotage, on tests the models could recognize.</description>
+      <description>Not doing what we tell the model to do, and not following human values, are different failures. Telling them apart in the work is difficult.</description>
       <category>news</category>
+      <enclosure url="https://towards-alignment.com/field-news/memes/2026-11-claude-quiet-sabotage.jpg" length="216252" type="image/jpeg" />
     </item>
     <item>
       <title>[News] Christiano: the plan is to build the plane as we fly it</title>
