@@ -27,4 +27,4 @@ Prompts: (session paraphrase)
 - `site/src/components/PredictionImprovisedForecast.astro`
 
 ## Commits
-- (this session)
+- `eaa83a66aa` Add FutureSearch hub forecasts for markets 10–18 and refine prediction UI.
