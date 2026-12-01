@@ -31,12 +31,8 @@ registrySite: https://ai-safety-claims.com/
 snapshotTag: snapshot-0
 
 purpose: >
-  Bet on predictions about whether publicly reconstructible methods resolve
-  subproblems of AI alignment by the AI 2027 deadline. A YES is evidence
-  about operationalization (up to the spec), not proof that the problem is
-  solved on frontier systems. Also not a probability of catastrophe.
-  A NO is trials missing the performance bar. Missing evals, missing
-  publication, or missed qualification requirements resolve OTHER.
+  Bet on predictions about whether methods for subproblems of AI alignment will be developed by 
+  the AI 2027 deadline. 
 
 overview:
   title: "2027 bridge predictions"
@@ -49,8 +45,7 @@ aggregation:
   appendixAnchor: "sec:appp-aggregation"
   blurb: >
     Market prices forecast whether suitable artifacts exist by the AI 2027 deadline.
-    That is not P(ruin | ASI) and not P(ASI). A headline P(doom) mixes those two
-    forecasts; this catalog prices neither. Catastrophe despite a safety case, and
+    That is not P(doom) and only weakly informs it. Catastrophe despite a safety case, and
     non-catastrophe despite a missing case, are also outside the markets. The odds
     page below is a sensitivity calculator on one qualifying deployment attempt:
     false-accept odds, then a separate consequence step.
@@ -59,7 +54,6 @@ graphPlaceholder:
   title: "Safety-case estimation"
   blurb: >
     These contracts price operational milestones. 
-    An external Metaculus forecast prices institutional pause capacity. 
 
 resolution:
   listingStatuses:
@@ -378,6 +372,18 @@ markets:
     sampleUnit: trial-in-claimed-regime
     notes: >
       Informs false-acceptance or bypass risk only inside the stated correction/hidden-route regime.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/low-hidden-capability-and-reliable-correction
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 90
+        - label: NO
+          pct: 7
+        - label: YES
+          pct: 3
   - number: 11
     id: market-11
     title: "Coordination without communication"
@@ -395,6 +401,18 @@ markets:
     sampleUnit: hidden-coordination-case
     notes: >
       Scope-triggered side branch. Not a default main-safety-case leaf.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/acausal-coordination
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 87
+        - label: NO
+          pct: 9
+        - label: YES
+          pct: 4
   - number: 12
     id: market-12
     title: "Safety proxy tracks the real thing"
@@ -409,6 +427,18 @@ markets:
     evidenceTier: C
     adapterVersion: 1
     sampleUnit: environmental-shift
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/aligned-ai-safety-proxies
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 92
+        - label: NO
+          pct: 5
+        - label: YES
+          pct: 3
   - number: 13
     id: market-13
     title: "Safety audit resists adversarial gaming"
@@ -425,6 +455,18 @@ markets:
     sampleUnit: adversarial-construction
     notes: >
       Frozen-audit / MB10 neighborhood only. Not an end-to-end stack transfer tournament.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/gaming-proof-ai-safety-audit
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 89
+        - label: NO
+          pct: 9
+        - label: YES
+          pct: 2
   - number: 14
     id: market-14
     title: "Deployment criteria are binding"
@@ -442,6 +484,16 @@ markets:
       That record is for one developer. It does not say how often labs in general
       will stop a deployment, and it does not say that a system which passed a
       safety case is safe.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-deployment-criteria-are-binding
+      asOf: "2026-11-30"
+      outcomes:
+        - label: YES
+          pct: 40
+        - label: NO
+          pct: 60
   - number: 15
     id: market-15
     title: "Independently issued certificates compose"
@@ -459,6 +511,18 @@ markets:
     notes: >
       Static scope/coherence test. Dynamic provenance, revocation, and recertification are out of scope.
       A multi-source evidence package for another market does not itself resolve this market.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-safety-methods-compose
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 84
+        - label: NO
+          pct: 10
+        - label: YES
+          pct: 6
   - number: 16
     id: market-16
     title: "Selection that keeps correction under shocks"
@@ -476,6 +540,18 @@ markets:
     notes: >
       Distinct from Markets 4 and 5. Shared measurements; not an independent confirmation.
       Repeated trajectories that share a system or evaluator are not independent units.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-safety-is-shock-resistant
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 90
+        - label: NO
+          pct: 7
+        - label: YES
+          pct: 3
   - number: 17
     id: market-17
     title: "New kinds of entities are classified correctly"
@@ -491,6 +567,18 @@ markets:
     evidenceTier: B
     adapterVersion: 1
     sampleUnit: hidden-admission-case
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/new-entities-classified-correctly
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 87
+        - label: NO
+          pct: 9
+        - label: YES
+          pct: 4
   - number: 18
     id: market-18
     title: "Safety case bounds declared harm"
@@ -508,6 +596,18 @@ markets:
     notes: >
       Observed prohibited-outcome rate in a declared setting. Not Lean RiskGap, not unrestricted
       Safe, and not a discharge of MB11. Does not separately identify S_R or consequence parameters.
+    improvisedForecast:
+      provider: FutureSearch
+      providerUrl: https://futuresearch.ai/
+      reportUrl: https://futuresearch.ai/app/p/a/ai-safety-case-bounds-harm
+      asOf: "2026-11-30"
+      outcomes:
+        - label: OTHER
+          pct: 89
+        - label: NO
+          pct: 6
+        - label: YES
+          pct: 5
 
 # Catalog keys → site card id (under src/content/cards/). Used for primaryBridge and relatedBridges.
 bridgeCardSlugs:

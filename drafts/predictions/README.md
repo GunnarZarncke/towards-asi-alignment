@@ -18,9 +18,18 @@ Working contracts and source material for 2027 bridge markets — not manuscript
 | [`futuresearch-market-07-2026-11-30.md`](futuresearch-market-07-2026-11-30.md) | FutureSearch Market 7 (OTHER 90% / NO 8% / YES 2%); not resolution input |
 | [`futuresearch-market-08-2026-11-30.md`](futuresearch-market-08-2026-11-30.md) | FutureSearch Market 8 (OTHER 86% / NO 10% / YES 4%); not resolution input |
 | [`futuresearch-market-09-2026-11-30.md`](futuresearch-market-09-2026-11-30.md) | FutureSearch Market 9 (OTHER 88% / NO 9% / YES 3%); not resolution input |
+| [`futuresearch-market-10-2026-11-30.md`](futuresearch-market-10-2026-11-30.md) | FutureSearch Market 10 (OTHER 90% / NO 7% / YES 3%); not resolution input |
+| [`futuresearch-market-11-2026-11-30.md`](futuresearch-market-11-2026-11-30.md) | FutureSearch Market 11 (OTHER 87% / NO 9% / YES 4%); not resolution input |
+| [`futuresearch-market-12-2026-11-30.md`](futuresearch-market-12-2026-11-30.md) | FutureSearch Market 12 (OTHER 92% / NO 5% / YES 3%); not resolution input |
+| [`futuresearch-market-13-2026-11-30.md`](futuresearch-market-13-2026-11-30.md) | FutureSearch Market 13 (OTHER 89% / NO 9% / YES 2%); cutoff 2027-06-30; not resolution input |
+| [`futuresearch-market-14-2026-11-30.md`](futuresearch-market-14-2026-11-30.md) | FutureSearch Market 14 binary (YES 40% / NO 60%); cutoff 2027-06-30; not resolution input |
+| [`futuresearch-market-15-2026-11-30.md`](futuresearch-market-15-2026-11-30.md) | FutureSearch Market 15 (OTHER 84% / NO 10% / YES 6%); not resolution input |
 | [`futuresearch-market-04-2026-11-02.md`](futuresearch-market-04-2026-11-02.md) | Third-party FutureSearch forecast snapshot for Market 4 (OTHER 80% / NO 13% / YES 7%); not resolution input |
 | [`futuresearch-market-05-2026-11-30.md`](futuresearch-market-05-2026-11-30.md) | FutureSearch Market 5 (OTHER 89% / NO 9% / YES 2%); supersedes 2026-11-19 API draft |
-| [`futuresearch-market-16-2026-11-19.md`](futuresearch-market-16-2026-11-19.md) | Phase A (2026-11-19): Market 16 OTHER 89% / NO 8% / YES 3%; hub pending publish URL |
+| [`futuresearch-market-16-2026-11-30.md`](futuresearch-market-16-2026-11-30.md) | FutureSearch Market 16 (OTHER 90% / NO 7% / YES 3%); supersedes 2026-11-19 API draft |
+| [`futuresearch-market-17-2026-11-30.md`](futuresearch-market-17-2026-11-30.md) | FutureSearch Market 17 (OTHER 87% / NO 9% / YES 4%); not resolution input |
+| [`futuresearch-market-18-2026-11-30.md`](futuresearch-market-18-2026-11-30.md) | FutureSearch Market 18 (OTHER 89% / NO 6% / YES 5%); not resolution input |
+| [`futuresearch-market-16-2026-11-19.md`](futuresearch-market-16-2026-11-19.md) | Phase A API run (2026-11-19); archived |
 | [`futuresearch-paste/`](futuresearch-paste/) | **Manual FutureSearch UI:** per-market `market-NN-paste.md`, phase batches, `context-default.txt` |
 | [`futuresearch-prompts/`](futuresearch-prompts/) | Same contract text regenerated from claims (for API runner) |
 | [`futuresearch-runs/`](futuresearch-runs/) | Raw API outputs (`scripts/futuresearch_run_phase.py`) |
