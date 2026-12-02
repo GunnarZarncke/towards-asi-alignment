@@ -164,7 +164,7 @@ Recorded rather than buried. A selection:
 
 ## Updates
 
-- **Latest release** of the PDF and site: see [release notes](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/RELEASE_NOTES.md). Every chapter has been drafted and reviewed at least once. Depth varies by chapter, and nothing is final.
+- **Latest release:** [v1.8.0](https://github.com/GunnarZarncke/towards-asi-alignment/releases/tag/v1.8.0) (2026-12-02). Every chapter has been drafted and reviewed at least once. Depth varies by chapter, and nothing is final.
 - **November 2026 so far:**
   - an appendix on how safety institutions are founded, kept alive, and fail, now including the dual-mandate pattern;
   - citations from a two-month scan of LessWrong posts added to several chapters;
