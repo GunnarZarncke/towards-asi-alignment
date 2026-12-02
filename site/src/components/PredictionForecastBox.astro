@@ -1,0 +1,88 @@
+---
+import MetaculusEmbed from "./MetaculusEmbed.astro";
+import PredictionImprovisedForecast, {
+  type ImprovisedForecast
+} from "./PredictionImprovisedForecast.astro";
+
+interface Props {
+  embedId?: number;
+  embedTitle?: string;
+  /** Full card pages use the taller inline embed; hub panels use the compact frame. */
+  embedLayout?: "inline" | "panel";
+  listingPreview?: string;
+  improvisedForecast?: ImprovisedForecast;
+  /** Extra vertical space when the box sits in a page column rather than a hub panel. */
+  standalone?: boolean;
+}
+
+const {
+  embedId,
+  embedTitle,
+  embedLayout = "panel",
+  listingPreview,
+  improvisedForecast,
+  standalone = false
+} = Astro.props;
+---
+
+{
+  embedId ? (
+    <MetaculusEmbed questionId={embedId} title={embedTitle || "Metaculus forecast"} layout={embedLayout} />
+  ) : (
+    <div class:list={["prediction-forecast-fill", standalone && "prediction-forecast-standalone"]}>
+      {
+        improvisedForecast ? (
+          <PredictionImprovisedForecast forecast={improvisedForecast} listingPreview={listingPreview} />
+        ) : (
+          <div class="forecast-slot" aria-hidden="true">
+            {listingPreview && <p class="forecast-listing-preview">{listingPreview}</p>}
+            <p class="forecast-placeholder">Forecast appears here when this market is listed on Metaculus.</p>
+          </div>
+        )
+      }
+    </div>
+  )
+}
+
+<style>
+  .prediction-forecast-fill {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .prediction-forecast-standalone {
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .forecast-slot {
+    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 15rem;
+    padding: 1rem;
+    border: 1px dashed color-mix(in srgb, var(--color-text) 22%, transparent);
+    border-radius: 0.4rem;
+    background: color-mix(in srgb, var(--color-surface) 92%, #e8eef4);
+  }
+
+  .forecast-listing-preview {
+    margin: 0 0 0.65rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    opacity: 0.92;
+  }
+
+  .forecast-placeholder {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    opacity: 0.75;
+    text-align: center;
+  }
+</style>

@@ -6,6 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-01 | **Market card forecast box** — Catalog market pages use the same FutureSearch snapshot as the predictions listing. | [2026-12-01-market-card-forecast-box.md](2026-12-01-market-card-forecast-box.md) |
+| 2026-12-01 | **Release notes v1.8.0** — Drafted; tag not cut. | [2026-12-01-release-notes-v180.md](2026-12-01-release-notes-v180.md) |
 | 2026-12-01 | **FutureSearch markets 10–18** — Full hub coverage 1–18; prediction panel + catalog blurb tweaks. | [2026-12-01-futuresearch-markets-10-18.md](2026-12-01-futuresearch-markets-10-18.md) |
 | 2026-11-30 | **FutureSearch hub forecasts** — Markets 2–3, 5–9 on hub; paste/API tooling. | [2026-11-30-futuresearch-hub-forecasts.md](2026-11-30-futuresearch-hub-forecasts.md) |
 | 2026-11-30 | **Claude quiet sabotage** — Instruction vs value split, AISI April zero, auditor overload; sand-in-gears meme. | [2026-11-30-claude-quiet-sabotage.md](2026-11-30-claude-quiet-sabotage.md) |

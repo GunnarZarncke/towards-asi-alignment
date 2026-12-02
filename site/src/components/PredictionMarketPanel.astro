@@ -1,8 +1,6 @@
 ---
-import MetaculusEmbed from "./MetaculusEmbed.astro";
-import PredictionImprovisedForecast, {
-  type ImprovisedForecast
-} from "./PredictionImprovisedForecast.astro";
+import PredictionForecastBox from "./PredictionForecastBox.astro";
+import type { ImprovisedForecast } from "./PredictionImprovisedForecast.astro";
 
 interface Props {
   shortTitle: string;
@@ -80,18 +78,13 @@ const {
       </p>
     )
   }
-  {
-    embedId ? (
-      <MetaculusEmbed questionId={embedId} title={embedTitle || shortTitle} layout="panel" />
-    ) : improvisedForecast ? (
-      <PredictionImprovisedForecast forecast={improvisedForecast} listingPreview={listingPreview} />
-    ) : (
-      <div class="forecast-slot" aria-hidden="true">
-        {listingPreview && <p class="forecast-listing-preview">{listingPreview}</p>}
-        <p class="forecast-placeholder">Forecast appears here when this market is listed on Metaculus.</p>
-      </div>
-    )
-  }
+  <PredictionForecastBox
+    embedId={embedId}
+    embedTitle={embedTitle || shortTitle}
+    embedLayout="panel"
+    listingPreview={listingPreview}
+    improvisedForecast={improvisedForecast}
+  />
 </article>
 
 <style>
@@ -189,32 +182,4 @@ const {
     background: color-mix(in srgb, #c2410c 7%, transparent);
   }
 
-  .forecast-slot {
-    flex: 1 1 auto;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: 15rem;
-    padding: 1rem;
-    border: 1px dashed color-mix(in srgb, var(--color-text) 22%, transparent);
-    border-radius: 0.4rem;
-    background: color-mix(in srgb, var(--color-surface) 92%, #e8eef4);
-  }
-
-  .forecast-listing-preview {
-    margin: 0 0 0.65rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.35;
-    text-align: center;
-    opacity: 0.92;
-  }
-
-  .forecast-placeholder {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    opacity: 0.75;
-    text-align: center;
-  }
 </style>

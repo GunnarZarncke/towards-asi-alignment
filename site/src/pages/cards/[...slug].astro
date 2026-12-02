@@ -22,6 +22,8 @@ import ExperimentLedgersTable from "../../components/ExperimentLedgersTable.astr
 import QuizBlock from "../../components/QuizBlock.astro";
 import FundingCardChrome from "../../components/FundingCardChrome.astro";
 import MetaculusEmbed from "../../components/MetaculusEmbed.astro";
+import PredictionForecastBox from "../../components/PredictionForecastBox.astro";
+import predictions from "../../data/predictions.json";
 import partGems from "../../data/part-gems.json";
 import { GEM_LABEL, badgeGemHref, isGemSlug } from "../../lib/gems";
 import references from "../../data/references.json";
@@ -108,6 +110,10 @@ const isExternalServiceCard = card.data.type === "external-service";
 const isPredictionCard = card.data.type === "prediction";
 const isLensCard = card.data.type === "lens";
 const isExternalPrediction = isPredictionCard && card.data.predictionExternal === true;
+const catalogMarket =
+  isPredictionCard && card.data.predictionNumber != null
+    ? predictions.markets.find((market) => market.number === card.data.predictionNumber)
+    : undefined;
 const predictionListingLabel = card.data.predictionListingStatus
   ? {
       draft: "Draft contract",
@@ -340,7 +346,22 @@ const pageOgImageAlt = resolvedPreviewImage ? card.data.title : undefined;
               </p>
             </div>
           )}
-          {isPredictionCard && card.data.metaculusEmbedId && (
+          {catalogMarket && (
+            <PredictionForecastBox
+              embedId={card.data.metaculusEmbedId}
+              embedTitle={
+                catalogMarket.metaculusShortTitle ||
+                card.data.metaculusShortTitle ||
+                card.data.predictionShortTitle ||
+                card.data.title
+              }
+              embedLayout="inline"
+              listingPreview={catalogMarket.metaculusShortTitle || undefined}
+              improvisedForecast={catalogMarket.improvisedForecast}
+              standalone
+            />
+          )}
+          {isPredictionCard && !catalogMarket && card.data.metaculusEmbedId && (
             <MetaculusEmbed
               questionId={card.data.metaculusEmbedId}
               title={
