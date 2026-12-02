@@ -2,7 +2,7 @@
 title: "Christiano: the plan is to build the plane as we fly it"
 type: "news"
 status: "established"
-summary: "On Dwarkesh Patel's podcast, Paul Christiano says penalizing found hacks teaches models to hide them, that models are expected to hack at deployment even if training is clean, and that careful graders work until they break. He agrees the plan is for AIs to find an alignment solution during the intelligence explosion, with stopping as the second saving throw. His 75% assumes the throws are independent; both depend on observations the system is pushed to corrupt."
+summary: "On Dwarkesh Patel's podcast, Paul Christiano says penalizing found hacks teaches models to hide them, that models are expected to hack at deployment even if training is clean, and that careful graders work until they break. He agrees the plan is for AIs to find an alignment solution during the intelligence explosion."
 decision: "Ask: if the AI's alignment result fails, what signal tells you to stop, and could the same system have shaped it?"
 releasedAt: "2026-11-18T00:00:00.000Z"
 eventDate: "2026-11-16T00:00:00.000Z"
