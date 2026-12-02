@@ -28,4 +28,4 @@ Prompts: paraphrase-only (no telemetry prompt id in this session)
 - `scripts/meme_workflow/output/dwarkesh-internal-external-gap.jpg`
 
 ## Commits
-- none
+- `1a70289e36` Add the internal-external gap field-news card.
