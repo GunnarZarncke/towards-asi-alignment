@@ -28,4 +28,4 @@ Prompts: paraphrase-only (no telemetry prompt id in this session)
 - `site/src/assets/about/`, `site/src/assets/og/lean-hub-preview.jpg`
 
 ## Commits
-- (fill after commit)
+- `3596f13976` Add custom hub landing OG images and about author portrait.
