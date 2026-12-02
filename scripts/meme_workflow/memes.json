@@ -104,5 +104,14 @@
     "id": "knecht-shutdown-sabotage",
     "template_description": "monkey puppet looking away meme",
     "texts": ["Do not touch the shutdown"]
+  },
+  {
+    "id": "quiz-hub-og",
+    "template_file": "quiz-game-show.jpg",
+    "layout": "game-show-bubbles",
+    "texts": [
+      "A chatbot can pass a green safety eval. What does that still fail to settle?",
+      "Whether the eval was about the loop that will actually act in deployment"
+    ]
   }
 ]

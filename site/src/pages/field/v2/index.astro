@@ -3,6 +3,7 @@ import { getEntry, render } from "astro:content";
 import SiteLayout from "../../../layouts/SiteLayout.astro";
 import FieldPreviewHub from "../../../components/FieldPreviewHub.astro";
 import ParentCrumb from "../../../components/ParentCrumb.astro";
+import { HUB_OG, hubOgImageUrl } from "../../../lib/seo";
 
 const introEntry = await getEntry("field", "intro");
 if (!introEntry) throw new Error("Missing site/src/content/field/intro.md");
@@ -10,11 +11,14 @@ const { Content: IntroContent } = await render(introEntry);
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
+const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
 ---
 
 <SiteLayout
   title="Field"
   description={introEntry.data.description ?? "AI safety and alignment: who published what, which problems depend on which, and the research programs."}
+  ogImage={hubOgImageUrl("field", siteOrigin)}
+  ogImageAlt={HUB_OG.field.alt}
 >
   <section class="hero">
     <ParentCrumb parentHref={withBase("/field/")} parentLabel="Field" />

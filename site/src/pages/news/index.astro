@@ -5,6 +5,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import LinkIndicator from "../../components/LinkIndicator.astro";
 import { selectFeaturedFieldNews } from "../../lib/field-news-featured";
 import { cardHref as buildCardHref, cardHrefForCard } from "../../lib/site-urls";
+import { HUB_OG, hubOgImageUrl } from "../../lib/seo";
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
@@ -25,11 +26,14 @@ const kindLabel: Record<string, string> = {
   policy: "Policy",
   anecdote: "Anecdote"
 };
+const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
 ---
 
 <SiteLayout
   title="News"
   description="Field incidents and manuscript releases — orientation only, not manuscript canon."
+  ogImage={hubOgImageUrl("news", siteOrigin)}
+  ogImageAlt={HUB_OG.news.alt}
 >
   <section class="hero">
     <p class="eyebrow">News</p>

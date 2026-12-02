@@ -10,7 +10,7 @@ Usage:
   python3 scripts/meme_workflow/meme_workflow.py
   python3 scripts/meme_workflow/meme_workflow.py --job huang-release-rule
 
-Local templates: set ``template_file`` under ``templates/``, optional ``title``, and six ``texts`` overlaid on photos (under-panel who-captions unchanged; see already-clean).
+Local templates: set ``template_file`` under ``templates/``, optional ``title``, and six ``texts`` overlaid on photos (under-panel who-captions unchanged; see already-clean). ``layout``: ``game-show-bubbles`` — two ``texts`` (question, answer) on ``quiz-game-show.jpg`` (quiz hub OG).
 """
 
 from __future__ import annotations
@@ -438,6 +438,45 @@ def draw_image_overlay_label(draw: ImageDraw.ImageDraw, box: TextBox, text: str)
     draw_centered_text(draw, box, text, fill="white", stroke_fill="black", stroke_width=1, max_size=17)
 
 
+# Game-show meme (quiz OG): host bubble left, contestant bubble right.
+GAME_SHOW_BUBBLE_RELS: tuple[tuple[float, float, float, float], ...] = (
+    (0.08, 0.07, 0.38, 0.22),
+    (0.54, 0.07, 0.38, 0.22),
+)
+
+
+def run_game_show_job(job: dict) -> Path:
+    job_id = job["id"]
+    template_name = job["template_file"]
+    path = TEMPLATES_DIR / template_name
+    if not path.is_file():
+        raise FileNotFoundError(f"Local template not found: {path}")
+    texts: list[str] = job["texts"]
+    if len(texts) != 2:
+        raise ValueError(f"game-show-bubbles job {job_id} needs exactly 2 texts (question, answer)")
+    print(f"\n=== {job_id} (game show: {template_name}) ===")
+    with Image.open(path) as image:
+        image = image.convert("RGB")
+        boxes = _norm_boxes(image.width, image.height, list(GAME_SHOW_BUBBLE_RELS))
+        print(f"  [2/3] detected {len(boxes)} speech bubble(s) ({image.width}x{image.height})")
+        for i, box in enumerate(boxes, start=1):
+            print(f"        box {i}: x={box.x} y={box.y} w={box.w} h={box.h}")
+        result = paste_text(
+            image,
+            boxes,
+            texts,
+            fill="black",
+            stroke_fill="white",
+            stroke_width=1,
+            max_size=22,
+        )
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = OUTPUT_DIR / f"{job_id}.jpg"
+        result.save(out_path, "JPEG", quality=92)
+        print(f"  wrote {out_path}")
+        return out_path
+
+
 def run_local_file_job(job: dict) -> Path:
     job_id = job["id"]
     template_name = job["template_file"]
@@ -527,7 +566,9 @@ def main() -> int:
 
     outputs: list[Path] = []
     for job in jobs:
-        if job.get("template_file"):
+        if job.get("layout") == "game-show-bubbles":
+            outputs.append(run_game_show_job(job))
+        elif job.get("template_file"):
             outputs.append(run_local_file_job(job))
         else:
             outputs.append(run_job(job, catalog, force_download=args.force_download))

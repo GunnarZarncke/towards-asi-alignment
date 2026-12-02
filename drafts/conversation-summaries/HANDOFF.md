@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-02 (market page titles for markets 3–6 and 9–18; v1.8.0 release notes still uncommitted on disk).
+Last updated: 2026-12-02 (hub landing OG images; v1.8.0 release notes still uncommitted on disk).
 
 ---
 
@@ -27,6 +27,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
+
+**2026-12-02:** **Hub landing OG images** — `public/og/*.png` from `build-og-images` (predictions grid, news meme overlay, book ch01, field graph, lean screenshot, quiz game-show meme, about portrait); hubs wired in `seo.ts`. Log: `2026-12-02-hub-og-images.md`.
 
 **2026-12-02:** **Market page titles** — catalog `title` for markets 3–6 and 9–18. Appendix P stays shorter. Claims: `docs/plans/catalog-titles.md` (copy onto the next version; frozen titles unchanged). Log: `2026-12-02-market-page-titles.md`.
 

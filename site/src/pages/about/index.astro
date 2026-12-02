@@ -3,15 +3,32 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import LinkIndicator from "../../components/LinkIndicator.astro";
 import profile from "../../data/author-profile.json";
 import { classifyLinkKind, firstEssayHref } from "../../lib/site-urls";
+import { HUB_OG, hubOgImageUrl } from "../../lib/seo";
+import authorPhoto from "../../assets/about/gunnar-zarncke.jpg";
 
 const aintelopeUrl = "https://www.aintelope.net/";
 const repoUrl = "https://github.com/GunnarZarncke/towards-asi-alignment";
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
+const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
 ---
 
-<SiteLayout title="About the Author" description="About Gunnar Zarncke, author of Towards Superintelligence Alignment.">
-  <section class="hero">
+<SiteLayout
+  title="About the Author"
+  description="About Gunnar Zarncke, author of Towards Superintelligence Alignment."
+  ogImage={hubOgImageUrl("about", siteOrigin)}
+  ogImageAlt={HUB_OG.about.alt}
+>
+  <section class="hero about-hero">
+    <img
+      class="about-photo"
+      src={authorPhoto.src}
+      alt={profile.name}
+      width={160}
+      height={160}
+      loading="eager"
+      decoding="async"
+    />
     <p class="eyebrow">About the author</p>
     <h1>{profile.name}</h1>
     <p class="lede">
@@ -103,6 +120,48 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 </SiteLayout>
 
 <style>
+  .about-hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1.5rem;
+    align-items: start;
+  }
+
+  .about-photo {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid color-mix(in srgb, var(--color-accent-strong) 35%, transparent);
+  }
+
+  .about-hero .eyebrow,
+  .about-hero h1,
+  .about-hero .lede {
+    grid-column: 2;
+  }
+
+  @media (max-width: 540px) {
+    .about-hero {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+
+    .about-photo {
+      grid-row: auto;
+      grid-column: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-hero .eyebrow,
+    .about-hero h1,
+    .about-hero .lede {
+      grid-column: 1;
+    }
+  }
+
   .link-list,
   .publication-list {
     padding-left: 1.2rem;

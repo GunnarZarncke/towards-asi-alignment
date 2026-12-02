@@ -7,6 +7,7 @@ import PredictionMarketPanel from "../../components/PredictionMarketPanel.astro"
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import predictions from "../../data/predictions.json";
 import { bookFullHref, cardHrefForCard } from "../../lib/site-urls";
+import { HUB_OG, hubOgImageUrl } from "../../lib/seo";
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
@@ -92,11 +93,14 @@ const appendixFullHref = bookFullHref(base, "appP");
 const aggregationHref = aggregation?.appendixAnchor
   ? `${appendixFullHref}#${aggregation.appendixAnchor}`
   : appendixFullHref;
+const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
 ---
 
 <SiteLayout
   title="Predictions"
   description={purpose || "2027 contracts on whether published methods meet frozen operational bars."}
+  ogImage={hubOgImageUrl("predictions", siteOrigin)}
+  ogImageAlt={HUB_OG.predictions.alt}
 >
   <section class="hero">
     <p class="eyebrow predictions-eyebrow">

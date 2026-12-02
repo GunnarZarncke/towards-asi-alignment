@@ -2,15 +2,19 @@
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import leanChecks from "../../data/lean-checks.json";
 import { bookHref, cardHref } from "../../lib/site-urls";
+import { HUB_OG, hubOgImageUrl } from "../../lib/seo";
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 const firstCheck = leanChecks.checks[0];
+const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
 ---
 
 <SiteLayout
   title="Lean"
   description="Field questions Lean actually checked — projections and separations on a finite domain."
+  ogImage={hubOgImageUrl("lean", siteOrigin)}
+  ogImageAlt={HUB_OG.lean.alt}
 >
   <section class="hero">
     <p class="eyebrow">Lean</p>

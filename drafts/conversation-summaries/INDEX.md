@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-02 | **Hub landing OG images** — Custom `public/og/` per hub; predictions grid, quiz meme, lean screenshot, about portrait. | [2026-12-02-hub-og-images.md](2026-12-02-hub-og-images.md) |
 | 2026-12-02 | **Market page titles** — Catalog titles for markets 3–6 and 9–18. Appendix and claims left unchanged. | [2026-12-02-market-page-titles.md](2026-12-02-market-page-titles.md) |
 | 2026-12-02 | **Field-news memes** — Dwarkesh distracted boyfriend; Knecht monkey puppet, prompt only. | [2026-12-02-dwarkesh-rsi-meme.md](2026-12-02-dwarkesh-rsi-meme.md) |
 | 2026-12-01 | **Market card forecast box** — Catalog market pages use the same FutureSearch snapshot as the predictions listing. | [2026-12-01-market-card-forecast-box.md](2026-12-01-market-card-forecast-box.md) |

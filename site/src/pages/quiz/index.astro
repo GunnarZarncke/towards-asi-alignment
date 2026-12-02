@@ -1,14 +1,18 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import QuizPlayer from "../../components/QuizPlayer.astro";
+import { HUB_OG, hubOgImageUrl } from "../../lib/seo";
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
+const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
 ---
 
 <SiteLayout
   title="Quiz"
   description="Which researcher knows most about the topics you already know? Field facts, immediate feedback."
+  ogImage={hubOgImageUrl("quiz", siteOrigin)}
+  ogImageAlt={HUB_OG.quiz.alt}
 >
   <section class="hero">
     <p class="eyebrow">Quiz</p>

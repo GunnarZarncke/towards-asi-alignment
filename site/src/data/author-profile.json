@@ -1,5 +1,6 @@
 {
   "name": "Gunnar Zarncke",
+  "photo": "/about/gunnar-zarncke.jpg",
   "links": [
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/gunnar-zarncke-952134163/" },
     { "label": "LessWrong", "url": "https://www.lesswrong.com/users/gunnar_zarncke" },
@@ -53,6 +54,12 @@
         { "label": "slides", "url": "https://docs.google.com/presentation/d/1VxuMpfIPe119YhtX6hBX5zKg9XE_C6s8q66s9nAaXQk/edit" },
         { "label": "event", "url": "https://luma.com/f9w6lghs" }
       ]
+    },
+    {
+      "title": "The Open Problems of the AI Alignment Field and their Cruxes",
+      "year": 2026,
+      "kind": "post",
+      "url": "https://www.lesswrong.com/posts/quC3LLPXCashfnKZY/the-open-problems-of-the-ai-alignment-field-and-their-cruxes"
     },
     {
       "title": "Handles Before Interventions: Access-Model UAD and the Embedded Semantics of Agency Tests",

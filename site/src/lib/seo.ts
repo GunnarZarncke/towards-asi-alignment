@@ -9,6 +9,44 @@ export const OG_IMAGE_PATH = "/og-image.png";
 export const OG_IMAGE_URL = `${SITE_ORIGIN}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_ALT =
   "Towards Superintelligence Alignment — companion site for the research project";
+
+/** Hub landing pages with custom social preview art under `site/public/og/`. */
+export const HUB_OG = {
+  predictions: {
+    path: "/og/predictions.png",
+    alt: "prediction markets on AI alignment subproblems by 2027 — YES, NO, and OTHER (FutureSearch snapshots marked *)"
+  },
+  news: {
+    path: "/og/news.png",
+    alt: "Field news — latest alignment and safety developments"
+  },
+  book: {
+    path: "/og/book.png",
+    alt: "Towards Superintelligence Alignment — Boundaries, Values, and Correction"
+  },
+  field: {
+    path: "/og/field.png",
+    alt: "Field map — bridge dependencies for AI safety and alignment"
+  },
+  lean: {
+    path: "/og/lean.png",
+    alt: "Lean — self-certifying tiling obstruction theorem with explained proof steps"
+  },
+  quiz: {
+    path: "/og/quiz.png",
+    alt: "Field knowledge quiz — game-show Q&A on alignment field facts"
+  },
+  about: {
+    path: "/og/about.png",
+    alt: "Gunnar Zarncke — author of Towards Superintelligence Alignment"
+  }
+} as const;
+
+export type HubOgKey = keyof typeof HUB_OG;
+
+export function hubOgImageUrl(key: HubOgKey, origin = SITE_ORIGIN): string {
+  return absoluteSiteUrl(HUB_OG[key].path, origin);
+}
 export const LLMS_TXT_PATH = "/llms.txt";
 export const LLMS_TXT_URL = `${SITE_ORIGIN}${LLMS_TXT_PATH}`;
 export const SEARCH_INDEX_JSON_PATH = "/search-index.json";
