@@ -27,4 +27,6 @@ Prompts: paraphrase only
 - `ai-safety-claims/market-contracts/`
 
 ## Commits
-- none
+- `8c27ffe7cd` Use self-contained catalog titles on prediction market pages.
+- `a4693e0302` Shorten Appendix P headings for markets 5, 8, and 18.
+- `2741390155` Log market page title refresh and claims-registry follow-up.
