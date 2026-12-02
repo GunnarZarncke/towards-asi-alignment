@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-02 | **Release notes v1.8.0** — Folded in Dec 2 site work; date moved to 2026-12-02. Tag uncut. | [2026-12-02-release-notes-v180.md](2026-12-02-release-notes-v180.md) |
 | 2026-12-02 | **Related repos catalog** — `metadata/related-repos.yml` + generator; TSA sibling context and registry asks. | [2026-12-02-related-repos-catalog.md](2026-12-02-related-repos-catalog.md) |
 | 2026-12-02 | **Hub landing OG images** — Custom `public/og/` per hub; predictions grid, quiz meme, lean screenshot, about portrait. | [2026-12-02-hub-og-images.md](2026-12-02-hub-og-images.md) |
 | 2026-12-02 | **Market page titles** — Catalog titles for markets 3–6 and 9–18. Appendix and claims left unchanged. | [2026-12-02-market-page-titles.md](2026-12-02-market-page-titles.md) |

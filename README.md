@@ -55,7 +55,7 @@ In the PDF: **Executive Overview** (two pages) → **Introduction** (six claims)
 
 | Item | Detail |
 |------|--------|
-| Release | **v1.7.0** (2026-10-07) — see [`RELEASE_NOTES.md`](RELEASE_NOTES.md) |
+| Release | **v1.8.0** (2026-12-02) — see [`RELEASE_NOTES.md`](RELEASE_NOTES.md) |
 | Status | Every chapter drafted and reviewed at least once; depth varies by chapter and nothing is final; four alignment questions; backtests W-1–W-17; Appendix H dated bridge predictions (not yet listed); plain-first legibility pass |
 | Structure | 10 parts, 48 chapters, 10 appendices in the PDF (A–J) |
 | Field crosswalk | agenda records, concept cards; inter-agenda glossary — [`reference/field-agendas/`](reference/field-agendas/README.md) · [Field hub](https://towards-alignment.com/field/) |

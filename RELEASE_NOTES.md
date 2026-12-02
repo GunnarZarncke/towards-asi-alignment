@@ -9,6 +9,59 @@ Most recent release first. Versions follow a simple `MAJOR.MINOR.PATCH` scheme:
 - **PATCH** — fixes, calibration, citations, and editorial passes.
 ---
 
+## v1.8.0 — 2026-12-02 — Alignment criteria and bridge forecasts
+
+Commit: *(pending)* · Tag: `v1.8.0`
+
+**Alignment criteria** are typed on the companion site and in a spin-out paper. Finite Lean models check where a combination of criteria fails. Markets 1–18 each carry a dated FutureSearch snapshot, on the predictions hub and on the market card. A snapshot is a third-party forecast. Resolution stays with the claims registry.
+
+### Alignment criteria
+
+Lens cards and a clickable relations map.
+
+*Combining Alignment Criteria: Four Kinds of Conflict and the Design Order They Force* (`papers/alignment-criteria/`, November 2026) types a criterion by standing (boundary, principals, bearers), object, assessment, quantifiers, and warrant. Conflicts sort into four classes by what a combination needs: representability (enlarge the object), a shared resource (grow or allocate the pool), choice conflict (order the criteria), and rigidity (change the object or the quantifiers). On the finite models, no fixed exchange rate represents a non-compensatory floor for every set of options. A robustly invariant safe set blocks correction unless that set is closed under legitimate correction. A constraint that does not read influence on the evaluator cannot separate a contested correction from a manipulated one. The corrigibility trade-offs in Soares and in Turner reappear as representability and rigidity. For a composite proposal the classes force part of the order: standing first, floors before any trade-off among the other criteria and together with the instruments that read them, and the warrant last. Which criteria are floors is left as a normative choice.
+
+### Predictions 
+
+Markets were already shipped in v1.7.0.
+
+- **FutureSearch** research snapshots were performed and added on all markets 1–18. The same box is on `/predictions/` and on each catalog market card. The narrative archives are in `drafts/predictions/`.
+- **Registry.** `snapshot-0` is pinned on the TSA side. Markets 1–13 and 15–18 point at versioned pages on the claims registry. Markets 19–21 stay unlisted.
+
+### Manuscript
+
+- **Chapter 1.** Clear stopping rule for the object of interest. 
+- **Chapter 26 and Appendix M.** Vector correction certificate used consistently in prose and Lean (`scalar_floor_blind_to_process`). Dual-mandate genesis in institutional histories; Chapter 26 ties the failure to `ValidRef`.
+- **Crosswalk and field.** Turner and Soares on correction integrated. Kosoy lenses in Appendix B. Outer-alignment glossary home; Observatory pointer in Appendix B; Hu and Rong on decentralized AI in Appendix C; Greenblatt control measures in Appendix B and Chapter 43.
+- **Cites.** September–November LessWrong scan (Chapters 20, 24, 27, 30, 40). Kaufman on *Good* (Ch. 14). Failure-mode anchors (Ch. 45). Knecht shutdown sabotage (Ch. 35). Group agency, measurement tampering, and law-following AI (Chapters 9, 27, 28). FLI Summer 2026 index (Chapters 34, 42, 43). Chapter 25 failure modes grounded; Chapter 4 Beyond Preferences attribution corrected.
+
+### Field news (since v1.7.0)
+
+- **Claude, 30 Nov:** The instruction and the value come apart. Reported drops of a caching instruction, a preference, or a probe objective, set against UK AISI's April finding of no unprompted research sabotage on the models it tested. That zero is read against high eval awareness.
+- **Christiano, 18 Nov:** Build the plane as you fly it. Penalizing a found hack teaches the model to hide the next one. An alignment result during the explosion, and a decision to stop, both read a grader the system is pushed to corrupt.
+- **Dwarkesh, 15 Nov:** Verifiable proxies for capability research. That account has no comparable loop for alignment. The card's preview shows labs turned toward capability RSI, with alignment RSI left beside them.
+- **Knecht, 5 Nov** (experiments in September): More named agents on one writable shutdown script, more sabotage. A written prohibition lowered the rate and left the channel in place. The card's preview is the line "Do not touch the shutdown."
+- **Cammarata, 19 Oct:** Neurons with one main job. The card grants the cleaner panel. Understanding the machine, and aligning it, stay unpaid.
+- The August Hugging Face card now includes the AI Village comparison and Yudkowsky's reading of the same incident as the wrong object inside one model.
+
+### Companion site
+
+- Improved the prediction cards
+- Width control for better viewing on different devices.
+- Misc bugfixes.
+- Better offline caching.
+
+### Game
+
+Play [**The Last Safety Review**](https://last-safety-review.replit.app/) in the browser. [Source](https://github.com/GunnarZarncke/towards-asi-alignment/tree/main/game/the-last-safety-review) (`npm start` locally): text console, 3D room, grammar, and designated endings. Outside the PDF and the companion-site build.
+
+### Bubble Connector
+
+TSA pulse on [**knowledge-tsa**](https://github.com/GunnarZarncke/knowledge-tsa); source in [`knowledge-export/tsa/`](knowledge-export/tsa/). Fork the mechanism from [**bubble-connector-template**](https://github.com/GunnarZarncke/bubble-connector-template) (`bin/kx`, [`KNOWLEDGE_EXCHANGE.md`](KNOWLEDGE_EXCHANGE.md)). The 1 December LOG records FutureSearch coverage. Sibling repos sync from `metadata/related-repos.yml` on About and in the pulse summary.
+
+
+---
+
 ## v1.7.0 — 2026-10-07 — Crux Predictions
 
 Commit: `86815d35f` · Tag: `v1.7.0`

@@ -12,13 +12,15 @@ Status, structure, bibliography, and source canon for *Towards Superintelligence
 
 | Item | Status |
 |------|--------|
-| Release | **v1.7.0** (2026-10-07) — see [`RELEASE_NOTES.md`](../RELEASE_NOTES.md) |
-| Milestone | **Seventh** — Appendix H dated bridge predictions (three-way contracts, safety-case forecast layer); all main chapters have first drafts and at least one review pass |
+| Release | **v1.8.0** (2026-12-02) — see [`RELEASE_NOTES.md`](../RELEASE_NOTES.md) |
+| Milestone | **Eighth** — alignment criteria (lens cards, spin-out paper, Lean frame relations); FutureSearch snapshots on all 18 prediction markets; all main chapters have first drafts and at least one review pass |
 | Structure | 10 parts, **48 chapters** (`ch01`–`ch48`), **10 appendices in the PDF** (A–J; institutional histories is Appendix D, source file `appM-institutional-histories.tex`; dated bridge predictions are Appendix H, source file `appP-bridge-predictions.tex`; Appendix J is the cross-line experimental-evidence index, source file `appN-experimental-evidence.tex`) |
 | Chapters | 48, each with at least one review pass ([`metadata/book.yml`](../metadata/book.yml)); *reviewed* means feedback received and logged, not final; depth varies widely by chapter |
 | Bibliography | **~500 entries** across categorized `.bib` files, each with a one-line summary (`make check` verifies) |
 | Length | ~290k body words, ~1,440 PDF pages ([`metadata/book-stats.md`](../metadata/book-stats.md)); no word targets are maintained |
-| Predictions | Appendix H: 18 catalog markets, three-way YES/NO/OTHER (7 draft, 11 funding-gated), plus draft Markets 19–21 (`metadata/predictions.yml`; site [`/predictions/`](https://towards-alignment.com/predictions/)). Not listed on a prediction platform in v1.7.0. |
+| Predictions | Appendix H: 18 catalog markets, three-way YES/NO/OTHER (7 draft, 11 funding-gated), plus draft Markets 19–21 (`metadata/predictions.yml`; site [`/predictions/`](https://towards-alignment.com/predictions/)). Dated FutureSearch snapshots on markets 1–18 in v1.8.0; not listed on a prediction platform. |
+
+**v1.8.0 themes:** alignment criteria typed on site and in `papers/alignment-criteria/`; vector CCI certificate and `scalar_floor_blind_to_process`; Ch. 1 stopping rule and App. M dual-mandate; FutureSearch on `/predictions/` and market cards; claims-registry `snapshot-0`; field news through Nov 2026; *Last Safety Review* prototype; bubble pulse [`knowledge-tsa`](https://github.com/GunnarZarncke/knowledge-tsa).
 
 **v1.7.0 themes:** Appendix H dated bridge predictions and `/predictions/` hub; prices as research-readiness forecasts (`F/R/U`, not a product of doom prices); Chapter 43 adversarial-validation procedure cited from the market fine print; LessWrong `{GZ}` blocks and wiki sentences; pool-conformance drift; backtests as the public name of the W- class.
 
