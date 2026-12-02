@@ -2652,6 +2652,34 @@ questions:
   - "chapter:ch40"
   tags:
   - takeaway
+- id: news-takeaway-dwarkesh-internal-external-gap-dec-2026
+  prompt: "A lab keeps its strongest model internal and uses it to train the next one. What does a clean eval of the public model still leave open?"
+  options:
+  - id: take
+    text: Whether the system writing the successor is the one that was tested
+    correct: true
+  - id: d0
+    text: Whether the lab already waits 14 days before internal research use
+    correct: false
+  - id: d1
+    text: Whether the public model refuses frontier ML research
+    correct: false
+  - id: d2
+    text: Whether perplexity over time was published
+    correct: false
+  explanation: "The public model and the model writing the next one are different systems. A clean eval of the first leaves the second untested."
+  source:
+    href: /cards/chapter/ch30/
+    label: Chapter 30 — Successor Creation as the Central Alignment Test
+  topics:
+  - MB10
+  appearOn:
+  - "chapter:ch30"
+  - "chapter:ch27"
+  - "chapter:ch39"
+  - "chapter:ch42"
+  tags:
+  - takeaway
 - id: wiener-coupled-agencies
   prompt: "Who first wrote: \"Disastrous results are to be expected … wherever two agencies essentially\
     \ foreign to each other are coupled in the attempt to achieve a common purpose.\"?"

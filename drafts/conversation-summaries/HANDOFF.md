@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-02 (v1.8.0 tagged on `d0240e3130`; not pushed).
+Last updated: 2026-12-02 (internal–external gap card; v1.8.0 tagged on `d0240e3130`, not pushed).
 
 ---
 
@@ -27,6 +27,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
+
+**2026-12-02:** **Dwarkesh internal–external gap** — Minimal field-news card: the pacing wait starts when that same model is public. Monkey puppet: “safe for RSI development / but not for users.” Ch. 30 successor-channel quote. Log: `2026-12-02-dwarkesh-internal-external-gap.md`.
 
 **2026-12-02:** **Related repos catalog** — `metadata/related-repos.yml`, `scripts/generate_related_repos.py`, `docs/RELATED_REPOS.md`; TSA SUMMARY sibling/registry asks; thin entry-point pointers. Log: `2026-12-02-related-repos-catalog.md`.
 

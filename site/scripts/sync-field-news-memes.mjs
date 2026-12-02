@@ -65,6 +65,10 @@ const MEMES = [
   {
     src: "scripts/meme_workflow/output/knecht-shutdown-sabotage.jpg",
     dest: "field-news/memes/2026-09-knecht-shutdown-sabotage.jpg"
+  },
+  {
+    src: "scripts/meme_workflow/output/dwarkesh-internal-external-gap.jpg",
+    dest: "field-news/memes/2026-12-dwarkesh-internal-external-gap.jpg"
   }
 ];
 

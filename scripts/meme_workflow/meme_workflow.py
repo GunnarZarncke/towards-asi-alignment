@@ -309,19 +309,20 @@ def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 
 
 def wrap_text(text: str, font: ImageFont.ImageFont, max_width: int, draw: ImageDraw.ImageDraw) -> list[str]:
-    words = text.split()
-    if not words:
-        return []
     lines: list[str] = []
-    current = words[0]
-    for word in words[1:]:
-        trial = f"{current} {word}"
-        if draw.textlength(trial, font=font) <= max_width:
-            current = trial
-        else:
-            lines.append(current)
-            current = word
-    lines.append(current)
+    for paragraph in text.split("\n"):
+        words = paragraph.split()
+        if not words:
+            continue
+        current = words[0]
+        for word in words[1:]:
+            trial = f"{current} {word}"
+            if draw.textlength(trial, font=font) <= max_width:
+                current = trial
+            else:
+                lines.append(current)
+                current = word
+        lines.append(current)
     return lines
 
 
@@ -332,11 +333,15 @@ def fit_font(
     max_size: int = 48,
     min_size: int = 12,
 ) -> tuple[ImageFont.ImageFont, list[str]]:
+    honor_breaks = "\n" in text
+    hard_count = sum(1 for part in text.split("\n") if part.strip())
     for size in range(max_size, min_size - 1, -2):
         font = load_font(size)
         lines = wrap_text(text, font, box.w - 8, draw)
         if not lines:
             return font, []
+        if honor_breaks and len(lines) > hard_count and size != min_size:
+            continue
         line_heights = [font.getbbox(line)[3] - font.getbbox(line)[1] for line in lines]
         total_h = sum(line_heights) + max(0, len(lines) - 1) * 2
         max_line_w = max(draw.textlength(line, font=font) for line in lines)

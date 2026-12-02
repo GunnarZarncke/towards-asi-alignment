@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-02 | **Dwarkesh internal–external gap** — Minimal field-news card. Monkey puppet plus Ch. 30 successor-channel quote. | [2026-12-02-dwarkesh-internal-external-gap.md](2026-12-02-dwarkesh-internal-external-gap.md) |
 | 2026-12-02 | **Release notes v1.8.0** — Folded in Dec 2 site work; date moved to 2026-12-02. Tag uncut. | [2026-12-02-release-notes-v180.md](2026-12-02-release-notes-v180.md) |
 | 2026-12-02 | **Related repos catalog** — `metadata/related-repos.yml` + generator; TSA sibling context and registry asks. | [2026-12-02-related-repos-catalog.md](2026-12-02-related-repos-catalog.md) |
 | 2026-12-02 | **Hub landing OG images** — Custom `public/og/` per hub; predictions grid, quiz meme, lean screenshot, about portrait. | [2026-12-02-hub-og-images.md](2026-12-02-hub-og-images.md) |

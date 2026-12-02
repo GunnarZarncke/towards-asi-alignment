@@ -5,6 +5,25 @@
 # Optional previewImage: site-root path; else auto from public/field-news/memes/{body-basename}.{jpg,png}
 
 fieldNews:
+  - slug: field-news-dwarkesh-internal-external-gap-dec-2026
+    date: 2026-12-02
+    eventDate: 2026-12-02
+    kind: research
+    title: "The wait starts when that model is public"
+    hook: "Patel: do not use a model to build its successor until outside users have had that same model."
+    summary: "Dwarkesh Patel amends a pacing wait. The clock starts at public release. Until then the model the public can check and the model writing the next one are different systems."
+    decision: "Ask: is the model in the next training run the same one outside users can already use?"
+    bookChapters:
+      - ch30
+      - ch27
+      - ch39
+      - ch42
+    bridges:
+      - MB7
+      - MB10
+      - MB11
+    body: bodies/2026-12-dwarkesh-internal-external-gap.md
+    order: 0
   - slug: field-news-claude-quiet-sabotage-nov-2026
     date: 2026-11-30
     eventDate: 2026-11-30

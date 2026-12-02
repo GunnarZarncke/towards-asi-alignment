@@ -1,5 +1,4 @@
 ---
-import { Fragment } from "astro/jsx-runtime";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import LinkIndicator from "../../components/LinkIndicator.astro";
 import profile from "../../data/author-profile.json";
@@ -80,10 +79,10 @@ const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
       Working papers, reports, and posts from the research program behind this project. PDFs link to
       canonical copies in sibling repos (
       {relatedRepos.aboutSiblingLinks.map((repo, i) => (
-        <Fragment key={repo.id}>
+        <span key={repo.id}>
           {i > 0 ? ", " : ""}
           <a href={repo.url} target="_blank" rel="noopener noreferrer">{repo.title}<LinkIndicator kind="github" /></a>
-        </Fragment>
+        </span>
       ))}
       ) where available. Full index:{" "}
       <a href={`${repoUrl}/blob/main/docs/RELATED_REPOS.md`} target="_blank" rel="noopener noreferrer">Related repositories<LinkIndicator kind="github" /></a>.
