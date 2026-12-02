@@ -31,4 +31,4 @@ Expand TSA knowledge-export with sibling repo context and registry asks; consoli
 
 ## Commits
 
-- (this session)
+- `02f90455c1` Centralize sibling repo listings in metadata/related-repos.yml with a generator.
