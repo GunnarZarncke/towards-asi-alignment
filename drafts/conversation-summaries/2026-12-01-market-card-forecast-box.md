@@ -24,4 +24,4 @@ Prompts: paraphrase only
 - `site/src/components/PredictionMarketPanel.astro`
 
 ## Commits
-- none
+- `0b5b55f54a` Show the same FutureSearch forecast box on market cards as on the hub.
