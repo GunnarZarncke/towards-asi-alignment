@@ -249,8 +249,9 @@ function resolveRepoPython() {
   return existsSync(venvPy) ? venvPy : "python3";
 }
 
-/** Quiz OG: meme workflow (`quiz-hub-og`) from takeaway-chatbot-eval-not-actor, then 1200×630 crop. */
+/** Quiz OG: meme workflow (`quiz-hub-og`) when Pillow is available; else committed JPEG (Site CI). */
 async function buildQuiz() {
+  const src = path.join(repoRoot, "scripts/meme_workflow/output/quiz-hub-og.jpg");
   const memeScript = path.join(repoRoot, "scripts/meme_workflow/meme_workflow.py");
   const py = resolveRepoPython();
   const run = spawnSync(py, [memeScript, "--job", "quiz-hub-og"], {
@@ -259,11 +260,15 @@ async function buildQuiz() {
     stdio: ["ignore", "pipe", "pipe"]
   });
   if (run.status !== 0) {
-    throw new Error(
-      `build-og-images: quiz meme failed:\n${run.stderr || run.stdout || "(no output)"}`
-    );
+    if (existsSync(src)) {
+      const detail = (run.stderr || run.stdout || "meme workflow failed").trim().split("\n")[0];
+      console.warn(`build-og-images: quiz meme skipped (${detail}); using ${src}`);
+    } else {
+      throw new Error(
+        `build-og-images: quiz meme failed and no fallback at ${src}:\n${run.stderr || run.stdout || "(no output)"}`
+      );
+    }
   }
-  const src = path.join(repoRoot, "scripts/meme_workflow/output/quiz-hub-og.jpg");
   const dest = path.join(outDir, "quiz.png");
   await sharp(src)
     .resize(W, H, { fit: "cover", position: "centre" })
