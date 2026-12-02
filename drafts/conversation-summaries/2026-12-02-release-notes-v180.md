@@ -22,4 +22,5 @@ Prompts: paraphrase only
 - `RELEASE_NOTES.md`
 
 ## Commits
-- none
+- `d0240e3130` Release v1.8.0: alignment criteria, FutureSearch forecasts, and pulse feed.
+- (follow-up) Record v1.8.0 commit hash in RELEASE_NOTES.

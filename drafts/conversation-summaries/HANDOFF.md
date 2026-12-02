@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-02 (v1.8.0 release cut in progress).
+Last updated: 2026-12-02 (v1.8.0 tagged on `d0240e3130`; not pushed).
 
 ---
 
@@ -38,7 +38,7 @@ Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archiv
 
 **2026-12-01:** **Market card forecast box** — each catalog market page shows the same FutureSearch snapshot as its hub panel. Log: `2026-12-01-market-card-forecast-box.md`.
 
-**2026-12-02:** **Release notes v1.8.0** — date moved to 2026-12-02; folded in market-card forecasts, catalog titles, Dwarkesh/Knecht memes, hub OG images, related-repos catalog. Commit hash pending; tag not cut. Log: `2026-12-02-release-notes-v180.md`.
+**2026-12-02:** **Release v1.8.0** — tagged `v1.8.0` on `d0240e3130`; `RELEASE_NOTES.md`, README, `docs/MANUSCRIPT.md`. Log: `2026-12-02-release-notes-v180.md`.
 
 **2026-12-01:** **FutureSearch hub complete (1–18)** — `improvisedForecast` for markets 10–18; catalog blurbs + improvised-forecast panel copy on site. Log: `2026-12-01-futuresearch-markets-10-18.md`.
 

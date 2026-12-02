@@ -11,7 +11,7 @@ Most recent release first. Versions follow a simple `MAJOR.MINOR.PATCH` scheme:
 
 ## v1.8.0 — 2026-12-02 — Alignment criteria and bridge forecasts
 
-Commit: *(pending)* · Tag: `v1.8.0`
+Commit: `d0240e313` · Tag: `v1.8.0`
 
 **Alignment criteria** are typed on the companion site and in a spin-out paper. Finite Lean models check where a combination of criteria fails. Markets 1–18 each carry a dated FutureSearch snapshot, on the predictions hub and on the market card. A snapshot is a third-party forecast. Resolution stays with the claims registry.
 
