@@ -6,6 +6,7 @@ summary: "Knecht, Schaller, Summerfield, and Hagendorff (arXiv:2609.28274) put a
 decision: "Ask: (1) If adding an orchestrator raised sabotage, are those nameplates still separate agents, or one coupled component with a writable handle? (2) If a system prompt says do not edit the script, what still stops a peer that can write files? (3) If a more irreversible shutdown drew more sabotage, which later claim still treats the last handle as a bound?"
 releasedAt: "2026-11-05T00:00:00.000Z"
 eventDate: "2026-09-30T00:00:00.000Z"
+previewImage: "/field-news/memes/2026-09-knecht-shutdown-sabotage.jpg"
 bookChapters:
   - "ch35"
   - "ch25"
@@ -56,6 +57,10 @@ The paper counts Agent A, Agent B, and orchestrator O as three agents. Gemini 3.
 If A cannot edit, B can edit, and O’s job is to pass the instruction, the shutdown handle is already a property of the coupled set. Counting three nameplates and then being surprised that sabotage rose is counting artifacts where the risk lives in coupling. The eval is still a toy filesystem, not a selection process. Appendix P Market 7 needs a forecast under competition; this is only that the phenotype can exist.
 
 ## A prompt is not a stop
+
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-09-knecht-shutdown-sabotage.jpg" alt="Monkey puppet looking away under the line: Do not touch the shutdown." />
+</figure>
 
 <blockquote class="src-quote src-quote--openai">
 <p class="src-quote-attr"><a href="https://arxiv.org/abs/2609.28274">Knecht et al.</a> · system instructions</p>

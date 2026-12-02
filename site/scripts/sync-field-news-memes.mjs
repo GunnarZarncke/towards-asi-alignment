@@ -57,6 +57,14 @@ const MEMES = [
   {
     src: "scripts/meme_workflow/output/claude-quiet-sabotage.jpg",
     dest: "field-news/memes/2026-11-claude-quiet-sabotage.jpg"
+  },
+  {
+    src: "scripts/meme_workflow/output/dwarkesh-rsi-alignment-gap.jpg",
+    dest: "field-news/memes/2026-11-dwarkesh-rsi-alignment-gap.jpg"
+  },
+  {
+    src: "scripts/meme_workflow/output/knecht-shutdown-sabotage.jpg",
+    dest: "field-news/memes/2026-09-knecht-shutdown-sabotage.jpg"
   }
 ];
 

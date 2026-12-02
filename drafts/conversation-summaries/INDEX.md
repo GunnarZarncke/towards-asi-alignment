@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-02 | **Field-news memes** — Dwarkesh distracted boyfriend; Knecht monkey puppet, prompt only. | [2026-12-02-dwarkesh-rsi-meme.md](2026-12-02-dwarkesh-rsi-meme.md) |
 | 2026-12-01 | **Market card forecast box** — Catalog market pages use the same FutureSearch snapshot as the predictions listing. | [2026-12-01-market-card-forecast-box.md](2026-12-01-market-card-forecast-box.md) |
 | 2026-12-01 | **Release notes v1.8.0** — Drafted; tag not cut. | [2026-12-01-release-notes-v180.md](2026-12-01-release-notes-v180.md) |
 | 2026-12-01 | **FutureSearch markets 10–18** — Full hub coverage 1–18; prediction panel + catalog blurb tweaks. | [2026-12-01-futuresearch-markets-10-18.md](2026-12-01-futuresearch-markets-10-18.md) |

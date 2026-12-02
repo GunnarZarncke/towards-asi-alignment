@@ -90,5 +90,19 @@
       "90% of neurons have one job",
       ""
     ]
+  },
+  {
+    "id": "dwarkesh-rsi-alignment-gap",
+    "template_description": "distracted boyfriend meme",
+    "texts": [
+      "labs",
+      "capability RSI",
+      "alignment RSI"
+    ]
+  },
+  {
+    "id": "knecht-shutdown-sabotage",
+    "template_description": "monkey puppet looking away meme",
+    "texts": ["Do not touch the shutdown"]
   }
 ]

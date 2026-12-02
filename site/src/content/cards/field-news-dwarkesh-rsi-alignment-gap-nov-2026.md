@@ -6,6 +6,7 @@ summary: "Patel treats verifiable proxies and swarm merge checks as enough to au
 decision: "Ask: does the proxy that speeds R&D also show alignment is improving?"
 releasedAt: "2026-11-15T00:00:00.000Z"
 eventDate: "2026-11-13T00:00:00.000Z"
+previewImage: "/field-news/memes/2026-11-dwarkesh-rsi-alignment-gap.jpg"
 bookChapters:
   - "ch11"
   - "ch12"
@@ -31,6 +32,10 @@ Dwarkesh Patel makes a strong case that verifiable proxies will accelerate AI R&
 </p>
 
 **If you remember one thing:** Capability hill climbs faster. Alignment has no such clear path.
+
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-11-dwarkesh-rsi-alignment-gap.jpg" alt="Distracted boyfriend meme: labs turning toward capability RSI, leaving alignment RSI." />
+</figure>
 
 ## Capability has a path to recursively improve
 

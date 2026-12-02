@@ -14,6 +14,10 @@ external:
 
 **If you remember one thing:** Capability hill climbs faster. Alignment has no such clear path.
 
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-11-dwarkesh-rsi-alignment-gap.jpg" alt="Distracted boyfriend meme: labs turning toward capability RSI, leaving alignment RSI." />
+</figure>
+
 ## Capability has a path to recursively improve
 
 Dwarkesh Patel argues that AI research has enough proxies for capability that the research of faster and more genrally capable AI can be fully automated.

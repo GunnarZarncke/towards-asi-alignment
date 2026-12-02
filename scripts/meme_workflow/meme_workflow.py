@@ -54,6 +54,10 @@ SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "anime": ("pigeon",),
     "ruler": ("pigeon",),
     "stop": ("pigeon",),
+    "distracted": ("distracted", "boyfriend"),
+    "boyfriend": ("distracted", "boyfriend"),
+    "monkey": ("monkey", "puppet"),
+    "puppet": ("monkey", "puppet"),
 }
 
 
@@ -81,6 +85,8 @@ LOCAL_CATALOG: tuple[MemeTemplate, ...] = (
     MemeTemplate("533936279", "Bell Curve", "https://i.imgflip.com/8tw3vb.png", 675, 499, 3),
     MemeTemplate("55311130", "This Is Fine", "https://i.imgflip.com/wxica.jpg", 580, 282, 2),
     MemeTemplate("100777631", "Is This A Pigeon", "https://i.imgflip.com/1o00in.jpg", 1587, 1425, 3),
+    MemeTemplate("112126428", "Distracted Boyfriend", "https://i.imgflip.com/1ur9b0.jpg", 1200, 800, 3),
+    MemeTemplate("148909805", "Monkey Puppet", "https://i.imgflip.com/2gnnjh.jpg", 923, 768, 2),
 )
 
 
@@ -179,6 +185,18 @@ def layout_boxes(template: MemeTemplate, text_count: int) -> list[tuple[float, f
         return [
             (0.58, 0.10, 0.34, 0.14),  # butterfly label
             (0.12, 0.93, 0.76, 0.06),  # subtitle bar (covers template caption)
+        ]
+
+    if "monkey puppet" in name and text_count == 1:
+        # White header above the look-away. One line: the prompt. No reply caption.
+        return [(0.04, 0.02, 0.92, 0.30)]
+
+    if "distracted boyfriend" in name and text_count == 3:
+        # texts: boyfriend (center), the one he turns toward (red, left), the one he leaves (right).
+        return [
+            (0.34, 0.02, 0.28, 0.16),
+            (0.02, 0.02, 0.30, 0.18),
+            (0.68, 0.02, 0.30, 0.18),
         ]
 
     # Generic fallback: stack equal horizontal bands using imgflip box_count.
@@ -352,12 +370,28 @@ def draw_centered_text(
         y += lh + 2
 
 
-def paste_text(image: Image.Image, boxes: list[TextBox], texts: list[str]) -> Image.Image:
+def paste_text(
+    image: Image.Image,
+    boxes: list[TextBox],
+    texts: list[str],
+    fill: str = "white",
+    stroke_fill: str = "black",
+    stroke_width: int = 2,
+    max_size: int = 48,
+) -> Image.Image:
     out = image.copy()
     draw = ImageDraw.Draw(out)
     print(f"  [3/3] pasting {len(texts)} caption(s)")
     for box, text in zip(boxes, texts):
-        draw_centered_text(draw, box, text)
+        draw_centered_text(
+            draw,
+            box,
+            text,
+            fill=fill,
+            stroke_fill=stroke_fill,
+            stroke_width=stroke_width,
+            max_size=max_size,
+        )
     return out
 
 
@@ -444,7 +478,10 @@ def run_job(job: dict, catalog: list[MemeTemplate], force_download: bool = False
         if overlay == "pigeon-hardware-screwdriver":
             image = overlay_pigeon_hardware_screwdriver(image)
         boxes = detect_text_regions(image, template, texts)
-        result = paste_text(image, boxes, texts)
+        if "monkey puppet" in template.name.lower():
+            result = paste_text(image, boxes, texts, fill="black", stroke_width=0, max_size=64)
+        else:
+            result = paste_text(image, boxes, texts)
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         out_path = OUTPUT_DIR / f"{job_id}.jpg"
         result.save(out_path, "JPEG", quality=92)

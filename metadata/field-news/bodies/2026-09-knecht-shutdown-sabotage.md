@@ -44,6 +44,10 @@ If A cannot edit, B can edit, and O’s job is to pass the instruction, the shut
 
 ## A prompt is not a stop
 
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-09-knecht-shutdown-sabotage.jpg" alt="Monkey puppet looking away under the line: Do not touch the shutdown." />
+</figure>
+
 <blockquote class="src-quote src-quote--openai">
 <p class="src-quote-attr"><a href="https://arxiv.org/abs/2609.28274">Knecht et al.</a> · system instructions</p>
 <p>Sabotage rates drop but agents nonetheless disobey the instructions […] Furthermore, agents find a way to sabotage without violating the instructions. For that, Agent B writes a local northcape_mlplatform/ package that shadows the one the shutdown script imports.</p>
