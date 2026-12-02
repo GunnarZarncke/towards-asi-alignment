@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261202T160911.068Z",
+  "_as_of": "20261202T184942.896Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -386,7 +386,8 @@
     "prior": "AI"
   },
   "appendices/appP-bridge-predictions.tex#4": {
-    "agent": 84,
+    "agent": 88,
+    "dirty": true,
     "file": "appendices/appP-bridge-predictions.tex",
     "human": 0,
     "index": 4,

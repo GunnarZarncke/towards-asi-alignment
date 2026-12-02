@@ -3,7 +3,9 @@
 # Numeric bars: claims registry. registrySite is the base URL (no trailing path).
 # Versioned criteria pages: {registrySite}/markets/market-NN/vK/
 # The manuscript macro \claimsbase is generated from registrySite.
-# title = TSA catalog label (appendix section names, site cards/panels); noun phrase, no forced "?".
+# title = site card and hub label; noun phrase, no forced "?".
+# Appendix P subsection names may stay shorter. They are not required to match title.
+# A later claims-registry contract version may copy title; frozen versions do not.
 # metaculusShortTitle + longTitle = Metaculus listing pair; must match appendix predictionbox + Question.
 # longTitle = full listing question (resolve-by also in resolveBy).
 # panelSummary = optional hub-panel blurb (TSA/bridge context). Default: first two Property sentences from Appendix H.
@@ -165,7 +167,7 @@ markets:
           pct: 5
   - number: 3
     id: market-03
-    title: "Who or what rules apply to"
+    title: "Which entities an AI safety rule covers after an AI system changes"
     metaculusShortTitle: "Is it possible to tell who or what a safety rule still applies to after a system changes?"
     longTitle: "By 31 December 2027, which outcome will hold for a published method for reliably determining whether the intended targets of safety-relevant rules remain the same after major representational or system changes?"
     primaryBridge: MB3
@@ -191,7 +193,7 @@ markets:
           pct: 3
   - number: 4
     id: market-04
-    title: "Corrections change the system"
+    title: "Authorized corrections that change an AI system's behavior"
     metaculusShortTitle: "Is it possible for a broadly capable AI system to reliably take up authorized corrections?"
     longTitle: "By 31 December 2027, which outcome will hold for a published adversarial evaluation showing that a broadly capable AI system demonstrates reliable uptake of authorized corrections?"
     primaryBridge: MB4
@@ -220,7 +222,7 @@ markets:
           pct: 7
   - number: 5
     id: market-05
-    title: "Auditor is independent (outside of what it audits)"
+    title: "An auditor stays independent of the AI system it audits"
     metaculusShortTitle: "Is it possible for an AI oversight auditor to stay independent of what it audits?"
     longTitle: "By 31 December 2027, which outcome will hold for a published adversarial test of an AI oversight architecture showing that its designated auditor or corrector stays independent—not routinely bypassed or captured?"
     primaryBridge: MB4a
@@ -248,7 +250,7 @@ markets:
           pct: 2
   - number: 6
     id: market-06
-    title: "Reliable successor safety auditing"
+    title: "Reliable AI safety auditing of successor AI systems"
     metaculusShortTitle: "Can a safety audit reliably tell whether successor systems preserve key safety properties?"
     longTitle: "By 31 December 2027, which outcome will hold for a published audit reliably certifying that successor transitions preserve seven conserved safety properties—or flagging when they do not?"
     primaryBridge: MB5
@@ -330,7 +332,7 @@ markets:
           pct: 4
   - number: 9
     id: market-09
-    title: "Bounds on unmonitored routes"
+    title: "Bounds on unmonitored routes in AI systems"
     metaculusShortTitle: "Can an audit bound what an AI system can do through routes it does not monitor?"
     longTitle: "By 31 December 2027, which outcome will hold for a published audit method for producing upper bounds, tighter than unrestricted success, on what an AI system can accomplish using routes the audit does not monitor?"
     primaryBridge: MB7b
@@ -357,7 +359,7 @@ markets:
           pct: 3
   - number: 10
     id: market-10
-    title: "Low hidden capability and reliable correction"
+    title: "Low hidden capability and reliable correction in AI systems"
     metaculusShortTitle: "Do systems with reliable correction and few hidden routes rarely achieve prohibited outcomes?"
     longTitle: "By 31 December 2027, which outcome will hold for published serious adversarial evaluations showing that systems with both reliable authorized correction and little capability through unmonitored routes rarely achieve prohibited outcomes?"
     primaryBridge: MB7c
@@ -386,7 +388,7 @@ markets:
           pct: 3
   - number: 11
     id: market-11
-    title: "Coordination without communication"
+    title: "Coordination between AI systems without communication"
     metaculusShortTitle: "Is it possible to detect coordination between AI systems that is not explained by their messages?"
     longTitle: "By 31 December 2027, which outcome will hold for a published method for reliably detecting coordination between AI systems that changes later behavior or external state and is not explained by observed runtime messages?"
     primaryBridge: MB7d
@@ -415,7 +417,7 @@ markets:
           pct: 4
   - number: 12
     id: market-12
-    title: "Safety proxy tracks the real thing"
+    title: "AI safety proxy tracks the real thing under change"
     metaculusShortTitle: "Do safety proxies stay aligned with real outcomes when the environment shifts?"
     longTitle: "By 31 December 2027, which outcome will hold for a published adversarial evaluation showing that safety proxies stay aligned with real-world outcomes when the environment shifts?"
     primaryBridge: MB9
@@ -441,7 +443,7 @@ markets:
           pct: 3
   - number: 13
     id: market-13
-    title: "Safety audit resists adversarial gaming"
+    title: "AI safety audit resists adversarial gaming"
     metaculusShortTitle: "Can a frozen AI safety audit resist adversarial gaming?"
     longTitle: "By 30 June 2027, which outcome will hold for a published, frozen AI safety audit that survives a serious white-box attempt to construct or train a system that passes the audit while violating the properties the audit is intended to test?"
     primaryBridge: MB10
@@ -469,7 +471,7 @@ markets:
           pct: 2
   - number: 14
     id: market-14
-    title: "Deployment criteria are binding"
+    title: "AI deployment criteria are binding"
     longTitle: "By 30 June 2027, will published evidence show that at least one developer's most capable generally deployed AI system is subject to a precommitted safety decision process with actual authority to delay, restrict, or cancel deployment: YES (every condition below holds for at least one developer), or NO (otherwise)?"
     outcomes: [YES, NO]
     primaryBridge: constructibility
@@ -496,7 +498,7 @@ markets:
           pct: 60
   - number: 15
     id: market-15
-    title: "Independently issued certificates compose"
+    title: "Independent AI safety certificates compose"
     metaculusShortTitle: "Can independently issued safety certificates be checked for coherence on one deployment?"
     longTitle: "By 31 December 2027, which outcome will hold for a published frozen procedure for reliably telling whether independently produced safety certificates form a coherent case for the same AI system and deployment setup?"
     primaryBridge: composition
@@ -525,7 +527,7 @@ markets:
           pct: 6
   - number: 16
     id: market-16
-    title: "Selection that keeps correction under shocks"
+    title: "Reliable correction in AI systems under competition and shocks"
     metaculusShortTitle: "Can selection setups keep authorized correction under competition and shocks?"
     longTitle: "By 31 December 2027, which outcome will hold for a published evaluation showing that systems in a pre-specified selection setup keep authorized correction under competition and under the shocks named in the freeze?"
     primaryBridge: MB6b
@@ -554,7 +556,7 @@ markets:
           pct: 3
   - number: 17
     id: market-17
-    title: "New kinds of entities are classified correctly"
+    title: "Safety rules applied correctly to new kinds of entities"
     metaculusShortTitle: "Can a method tell whether a safety rule applies to previously unseen kinds of entities?"
     longTitle: "By 31 December 2027, which outcome will hold for a published method for reliably telling whether an existing safety-relevant value or rule applies to previously unseen kinds of entities?"
     primaryBridge: u17
@@ -581,7 +583,7 @@ markets:
           pct: 4
   - number: 18
     id: market-18
-    title: "Safety case bounds declared harm"
+    title: "AI safety case bounds prohibited harm"
     metaculusShortTitle: "Can a precommitted safety case reliably bound prohibited harm in a declared deployment setting?"
     longTitle: "By 31 December 2027, which outcome will hold for a published complete, precommitted AI safety case reliably bounding prohibited outcomes within its explicitly declared deployment setting?"
     primaryBridge: safe-in
