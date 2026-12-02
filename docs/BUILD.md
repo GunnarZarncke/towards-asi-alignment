@@ -79,7 +79,7 @@ Output: [`dist/pdf/towards-superintelligence-alignment.pdf`](../dist/pdf/towards
 
 Run `make generate` (or any build/check target) before compiling if these files are missing.
 
-All of the above are wrapped by `scripts/generate_manuscript_tex.sh`, which also regenerates **symbol-census / concept-graph** outputs (`metadata/symbol-census/`, `metadata/concept-graph/` — gitignored `.dot` / coverage markdown). `make check` runs this before the markdown link gate.
+All of the above are wrapped by `scripts/generate_manuscript_tex.sh`, which also runs `scripts/generate_related_repos.py` (`docs/RELATED_REPOS.md`, `llms.txt` blocks, site `related-repos.json`) and regenerates **symbol-census / concept-graph** outputs (`metadata/symbol-census/`, `metadata/concept-graph/` — gitignored `.dot` / coverage markdown). `make check` runs this before the markdown link gate; `generate_related_repos.py --check` also runs in `scripts/check.sh`.
 
 ## Biber troubleshooting
 

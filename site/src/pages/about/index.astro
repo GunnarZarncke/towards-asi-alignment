@@ -1,7 +1,9 @@
 ---
+import { Fragment } from "astro/jsx-runtime";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import LinkIndicator from "../../components/LinkIndicator.astro";
 import profile from "../../data/author-profile.json";
+import relatedRepos from "../../data/related-repos.json";
 import { classifyLinkKind, firstEssayHref } from "../../lib/site-urls";
 import { HUB_OG, hubOgImageUrl } from "../../lib/seo";
 import authorPhoto from "../../assets/about/gunnar-zarncke.jpg";
@@ -77,11 +79,14 @@ const siteOrigin = Astro.site?.origin ?? "https://towards-alignment.com";
     <p class="side-panel-meta">
       Working papers, reports, and posts from the research program behind this project. PDFs link to
       canonical copies in sibling repos (
-      <a href="https://github.com/GunnarZarncke/agency-detect" target="_blank" rel="noopener noreferrer">agency-detect<LinkIndicator kind="github" /></a>,
-      <a href="https://github.com/GunnarZarncke/brain-to-values" target="_blank" rel="noopener noreferrer">brain-to-values<LinkIndicator kind="github" /></a>,
-      <a href="https://github.com/GunnarZarncke/ai-safety-interventions" target="_blank" rel="noopener noreferrer">ai-safety-interventions<LinkIndicator kind="github" /></a>,
-      <a href="https://github.com/GunnarZarncke/alignment-attractor" target="_blank" rel="noopener noreferrer">alignment-attractor<LinkIndicator kind="github" /></a>
-      ) where available.
+      {relatedRepos.aboutSiblingLinks.map((repo, i) => (
+        <Fragment key={repo.id}>
+          {i > 0 ? ", " : ""}
+          <a href={repo.url} target="_blank" rel="noopener noreferrer">{repo.title}<LinkIndicator kind="github" /></a>
+        </Fragment>
+      ))}
+      ) where available. Full index:{" "}
+      <a href={`${repoUrl}/blob/main/docs/RELATED_REPOS.md`} target="_blank" rel="noopener noreferrer">Related repositories<LinkIndicator kind="github" /></a>.
     </p>
     <ul class="publication-list">
       {profile.publications.map((pub) => (

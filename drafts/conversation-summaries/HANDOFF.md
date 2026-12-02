@@ -28,6 +28,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
 
+**2026-12-02:** **Related repos catalog** — `metadata/related-repos.yml`, `scripts/generate_related_repos.py`, `docs/RELATED_REPOS.md`; TSA SUMMARY sibling/registry asks; thin entry-point pointers. Log: `2026-12-02-related-repos-catalog.md`.
+
 **2026-12-02:** **Hub landing OG images** — `public/og/*.png` from `build-og-images` (predictions grid, news meme overlay, book ch01, field graph, lean screenshot, quiz game-show meme, about portrait); hubs wired in `seo.ts`. Log: `2026-12-02-hub-og-images.md`.
 
 **2026-12-02:** **Market page titles** — catalog `title` for markets 3–6 and 9–18. Appendix P stays shorter. Claims: `docs/plans/catalog-titles.md` (copy onto the next version; frozen titles unchanged). Log: `2026-12-02-market-page-titles.md`.
@@ -120,7 +122,7 @@ Theme rollup only — per-session detail stays in `archive/` and recent logs in 
 
 - **Manuscript arc:** scaffold (Jun 17) → integrated ch01–ch48 drafts → chapter splits/renumber → epistemic-status pass → bridge crosswalk (App. B) + institutional histories (App. M/C) → field-news surgical cites (Jul 2026).
 - **Lean spine:** proof skeleton → Mathlib adoption → field-agenda finite rederivations (ELK, debate, off-switch, Bellman) → hostile-critique fixes (MB4a, MB11, S10) → MB10 forgeability counterexample → Chokepoint.lean (shared steerability) → credibility plan P1–P4 (tiling contrast).
-- **Experiments:** toy → embedded → goal-agent → lab-sim → graded-lab v4; external-transfer lines ET-1 (stopped), ET-2 (null), ET-3 (closed), ET-4 (hackathon); negatives honored in `NEGATIVE_RESULTS.md` / FINDINGS; sibling precursors **agency-detect** + **deployment-pipeline-simulator** and related **value-detect** (SJ Beard) indexed in `docs/EXPERIMENTS.md`.
+- **Experiments:** toy → embedded → goal-agent → lab-sim → graded-lab v4; external-transfer lines ET-1 (stopped), ET-2 (null), ET-3 (closed), ET-4 (hackathon); negatives honored in `NEGATIVE_RESULTS.md` / FINDINGS; sibling and related repos catalogued in `docs/RELATED_REPOS.md` (`metadata/related-repos.yml`); narratives in `docs/EXPERIMENTS.md`.
 - **Companion site:** Astro thin slice → concept cards + Lean playground → experiments/findings UX → field-news `/news/` layer + RSS + offline PWA.
 - **Notation / voice:** canonical symbol pass (Jun 23) → update-operator envelope refactor → CCI vectorization → v1.1 terminology demotion (plain-first) → two-register narrative voice policy.
 

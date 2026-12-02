@@ -174,8 +174,13 @@ Canonical LaTeX sources and built PDFs live in sibling repositories (paths relat
 this repo). The `context/*.pdf` copies are book-local snapshots; rebuild from TeX when
 formulas or claims must be verified exactly.
 
+**Full repository index:** [`docs/RELATED_REPOS.md`](../docs/RELATED_REPOS.md) (from [`metadata/related-repos.yml`](related-repos.yml)).
+
+Local checkout paths (when siblings are cloned next to this repo):
+
+- `../agency-detect/` — [agency-detect](https://github.com/GunnarZarncke/agency-detect); papers under `docs/papers/` (UAD, capability, intentional stance, attractor basins, maintained boundaries, construction/successor work)
+- `../deployment-pipeline-simulator/` — [deployment-pipeline-simulator](https://github.com/GunnarZarncke/deployment-pipeline-simulator); pipeline secret-loyalty audit (no paper map in this host repo; see sibling README)
 - `../brain-to-values/papers/` — value bundles, free-energy loops, unit-of-caring, viability-constrained value formation, consciousness/agency backbone
-- `../agency-detect/docs/papers/` — UAD, capability, intentional stance, attractor basins, maintained boundaries, construction/successor work
 
 ## Source map
 

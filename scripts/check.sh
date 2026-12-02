@@ -61,6 +61,7 @@ add_check() {
 }
 
 add_check "generate" ./scripts/generate_manuscript_tex.sh
+add_check "related repos" "$PYTHON" scripts/generate_related_repos.py --check
 add_check "structure" "$PYTHON" scripts/check_structure.py
 add_check "markdown links" "$PYTHON" scripts/check_markdown_links.py
 add_check "citations" "$PYTHON" scripts/check_citations.py

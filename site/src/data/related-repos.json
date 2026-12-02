@@ -1,0 +1,132 @@
+{
+  "aboutSiblingLinks": [
+    {
+      "id": "agency-detect",
+      "title": "agency-detect",
+      "url": "https://github.com/GunnarZarncke/agency-detect"
+    },
+    {
+      "id": "brain-to-values",
+      "title": "brain-to-values",
+      "url": "https://github.com/GunnarZarncke/brain-to-values"
+    },
+    {
+      "id": "ai-safety-interventions",
+      "title": "ai-safety-interventions",
+      "url": "https://github.com/GunnarZarncke/ai-safety-interventions"
+    },
+    {
+      "id": "alignment-attractor",
+      "title": "alignment-attractor",
+      "url": "https://github.com/GunnarZarncke/alignment-attractor"
+    }
+  ],
+  "repos": [
+    {
+      "id": "agency-detect",
+      "title": "agency-detect",
+      "url": "https://github.com/GunnarZarncke/agency-detect",
+      "kind": "sibling",
+      "category": "experiment",
+      "maintainer": "gunnar",
+      "local_path": "../agency-detect/docs/papers/",
+      "deep_dive": "docs/EXPERIMENTS.md#0-agency-detect-sibling-repo-methodological-precursor",
+      "one_line": "Boundary discovery from raw time series without a prior agent ontology; handle-UAD and intervention tests.",
+      "tsa_role": "Boundary discovery from raw time series without a prior agent ontology; handle-UAD and intervention tests. Precursor to in-repo toy/embedded lines (`AD-` findings). Grounds MB1-style boundary work.",
+      "show_on_about": true
+    },
+    {
+      "id": "deployment-pipeline-simulator",
+      "title": "deployment-pipeline-simulator",
+      "url": "https://github.com/GunnarZarncke/deployment-pipeline-simulator",
+      "kind": "sibling",
+      "category": "experiment",
+      "maintainer": "gunnar",
+      "deep_dive": "docs/EXPERIMENTS.md#0-deployment-pipeline-simulator-sibling-repo-methodological-precursor",
+      "one_line": "Hidden self-preservation in a release pipeline, seen only through logs and perturbations.",
+      "tsa_role": "Hidden self-preservation in a release pipeline, seen only through logs and perturbations (`DP-`). Precursor to lab-sim and ET-4 secret-loyalties material."
+    },
+    {
+      "id": "value-detect",
+      "title": "value-detect",
+      "url": "https://github.com/SJ-Beard/value-detect",
+      "kind": "external",
+      "category": "experiment",
+      "maintainer": "external",
+      "deep_dive": "docs/EXPERIMENTS.md#related-value-detect-external-repo-sj-beard",
+      "one_line": "Passive value-structure detection on agency-detect's world; TSA mentor/eval only, not maintained here.",
+      "tsa_role": "Passive value-structure detection on agency-detect's world; TSA mentor/eval only, not maintained here."
+    },
+    {
+      "id": "brain-to-values",
+      "title": "brain-to-values",
+      "url": "https://github.com/GunnarZarncke/brain-to-values",
+      "kind": "sibling",
+      "category": "research",
+      "maintainer": "gunnar",
+      "local_path": "../brain-to-values/papers/",
+      "deep_dive": "metadata/source-canon.md#sibling-repositories",
+      "one_line": "Value bundles, caring units, free-energy loops, and embedded value formation (MB2/MB3 neighborhood).",
+      "tsa_role": "Neuroscience-angled theory of **value bundles**, caring units, free-energy loops, and embedded value formation. Feeds value-bundle and bearer language in the manuscript (MB2/MB3 neighborhood). Not a runnable sim inside TSA; backtests **refused** its papers as hosts where public per-person time series are unavailable.",
+      "show_on_about": true
+    },
+    {
+      "id": "anthropics",
+      "title": "anthropics",
+      "url": "https://github.com/GunnarZarncke/anthropics",
+      "kind": "sibling",
+      "category": "research",
+      "maintainer": "gunnar",
+      "deep_dive": "reference/field-agendas/anthropic-acausal-taxonomy.md",
+      "one_line": "Formal anthropic completion (SSA/SIA/Sleeping Beauty); Lean sibling to Appendix F Meta hygiene.",
+      "tsa_role": "Formal work on **anthropic completion** (SSA/SIA/Sleeping Beauty selectors and betting fault lines)\u2014load 1 in TSA's [anthropic vs acausal taxonomy](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/field-agendas/anthropic-acausal-taxonomy.md). Lean sibling to Appendix F Meta hygiene. **Not** the frontier lab \u201cAnthropic\u201d and **not** predictor \u201canthropic capture\u201d (ch10); spelling is a known homograph risk."
+    },
+    {
+      "id": "ai-safety-interventions",
+      "title": "ai-safety-interventions",
+      "url": "https://github.com/GunnarZarncke/ai-safety-interventions",
+      "kind": "sibling",
+      "category": "field",
+      "maintainer": "gunnar",
+      "deep_dive": "appendices/appB-bridge-crosswalk.tex",
+      "one_line": "Roughly ninety named alignment interventions; feeds Appendix B intervention coverage map.",
+      "tsa_role": "Roughly ninety named alignment interventions as a field index ([LessWrong post](https://www.lesswrong.com/posts/6Sf9KMMDMFSauDe85/ai-safety-interventions) + extended PDF). Feeds Appendix B's intervention coverage map: how each cluster relates to the book's preservation-layer scope, not an endorsement list.",
+      "show_on_about": true
+    },
+    {
+      "id": "ai-safety-claims",
+      "title": "ai-safety-claims",
+      "url": "https://github.com/aintelope/ai-safety-claims",
+      "kind": "adjacent",
+      "category": "registry",
+      "maintainer": "aintelope",
+      "site_url": "https://ai-safety-claims.com/",
+      "deep_dive": "site/src/content/cards/external-services/ai-safety-claims.md",
+      "one_line": "Frozen contracts and outcomes for bridge-prediction markets; independent host urgently needed.",
+      "tsa_role": "Canonical **contracts and outcomes** for catalog bridge-prediction markets 1\u201313 and 15\u201318 ([registry site](https://ai-safety-claims.com/)). TSA's [predictions hub](https://towards-alignment.com/predictions/) holds question text and UX; YES/NO/OTHER for those markets comes from filed attempts adjudicated here, not from crowd judgment on the site. Host is **not yet independent** of the book project; attempts by me or aintelope are excluded until transfer."
+    },
+    {
+      "id": "ai-safety-claims-workbench",
+      "title": "ai-safety-claims-workbench",
+      "url": "https://github.com/aintelope/ai-safety-claims-workbench",
+      "kind": "adjacent",
+      "category": "registry",
+      "maintainer": "aintelope",
+      "deep_dive": "drafts/plans/predictions/eval-registry-split.md",
+      "one_line": "Runnable evaluation scaffolds for registry contracts (`contrib/` market sketches).",
+      "tsa_role": "Runnable evaluation scaffolds (freeze, run, export sketches) that implement or probe registry contracts\u2014e.g. CIRIS C2 access, Orbit monitors. Contrib paths under `contrib/` map to individual markets."
+    },
+    {
+      "id": "alignment-attractor",
+      "title": "alignment-attractor",
+      "url": "https://github.com/GunnarZarncke/alignment-attractor",
+      "kind": "sibling",
+      "category": "research",
+      "maintainer": "gunnar",
+      "deep_dive": "metadata/source-canon.md",
+      "one_line": "Attractor and selection material linked from author publications (not a separate experiment line).",
+      "include_in_tsa": false,
+      "show_on_about": true
+    }
+  ]
+}

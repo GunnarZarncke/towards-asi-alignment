@@ -8,6 +8,9 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 PYTHON="$("$ROOT/scripts/resolve_python.sh")"
 
+echo "[generate] related repositories..."
+"$PYTHON" scripts/generate_related_repos.py
+
 echo "[generate] manuscript .tex fragments..."
 "$PYTHON" scripts/generate_claims_base_tex.py
 "$PYTHON" scripts/generate_tables.py

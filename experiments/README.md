@@ -20,9 +20,7 @@ Open tasks: [`TODO.md`](TODO.md).
 | 4 | [`lab-simulation/`](lab-simulation/) | Pipeline lab + subprocess isolates | [`CHANGELOG.md`](lab-simulation/CHANGELOG.md) |
 | 5 | [`graded-lab-simulation/`](graded-lab-simulation/) | Graded substrate, BIQ/EAI, v4 rigs (**active**) | [`CHANGELOG.md`](graded-lab-simulation/CHANGELOG.md) |
 
-Sibling precursors (maintained by this project): [agency-detect](https://github.com/GunnarZarncke/agency-detect), [deployment-pipeline-simulator](https://github.com/GunnarZarncke/deployment-pipeline-simulator).
-
-**Related source (external, not in-repo):** [value-detect](https://github.com/SJ-Beard/value-detect) — SJ Beard's directional UAD / unsupervised value-discovery line (PIBBSS). Narrative and TSA evaluation notes: [`docs/EXPERIMENTS.md`](../docs/EXPERIMENTS.md) § Related: value-detect. Do not copy bundles into this tree.
+Sibling, adjacent, and external experiment repos: [`docs/RELATED_REPOS.md`](../docs/RELATED_REPOS.md) (experiment category). Narratives: [`docs/EXPERIMENTS.md`](../docs/EXPERIMENTS.md). Do not copy external bundles (e.g. value-detect) into this tree.
 
 **Backtests** (not line 6): [`backtest/`](backtest/) — frozen host protocols and `W-` findings. Do not treat as a new simulation substrate.
 

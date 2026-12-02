@@ -223,6 +223,21 @@ Open work boards live in [`metadata/TODO.md`](../metadata/TODO.md) — not dupli
 
 ---
 
+## Related repository (new sibling or adjacent repo)
+
+| Step | Action |
+|------|--------|
+| 1 | Add a row to [`metadata/related-repos.yml`](../metadata/related-repos.yml) (`id`, `url`, `kind`, `category`, `one_line`, `tsa_role`, `deep_dive`, optional `local_path`, `show_on_about`) |
+| 2 | Run `.venv/bin/python scripts/generate_related_repos.py` (or `make generate`) — updates `docs/RELATED_REPOS.md`, `llms.txt`, `REVIEWING_FOR_AGENTS.md`, `site/src/data/related-repos.json`, TSA SUMMARY marked block |
+| 3 | If it is an **experiment line**: add narrative in [`docs/EXPERIMENTS.md`](../docs/EXPERIMENTS.md) and, if site-visible, [`metadata/experiments.yml`](../metadata/experiments.yml) + `npm run sync:experiments` |
+| 4 | If it contributes **papers** mirrored in `context/`: extend [`metadata/source-canon.md`](../metadata/source-canon.md) source map |
+| 5 | Before publishing TSA pulse: confirm registry asks unchanged; run generator if YAML changed |
+| 6 | Verify: `python3 scripts/generate_related_repos.py --check`; `node site/scripts/sync-bot-orientation.mjs` after `llms.txt` changes |
+
+Do not hand-edit generated `docs/RELATED_REPOS.md` or the `<!-- related-repos:* -->` / `<!-- tsa-related-repos:* -->` blocks.
+
+---
+
 ## Bubble connector (`tsa` feed)
 
 Pulse extract for collaborators; canonical work map stays HANDOFF + TODO.

@@ -92,7 +92,7 @@ Full editorial reference: [`docs/MANUSCRIPT.md`](docs/MANUSCRIPT.md).
 
 ## Related repos
 
-[`agency-detect`](https://github.com/GunnarZarncke/agency-detect) (boundary discovery) · [`deployment-pipeline-simulator`](https://github.com/GunnarZarncke/deployment-pipeline-simulator) (pipeline secret-loyalty audit) · [`brain-to-values`](https://github.com/GunnarZarncke/brain-to-values) (value bundles)
+Sibling and related GitHub repositories (experiments, research papers, prediction registry): [`docs/RELATED_REPOS.md`](docs/RELATED_REPOS.md) — generated from [`metadata/related-repos.yml`](metadata/related-repos.yml).
 
 ---
 

@@ -59,15 +59,9 @@ The part-roadmap table in `tables/part-roadmap.tex` is auto-generated for the PD
 
 ## Source canon
 
-Prior work lives in sibling repositories and is mirrored under [`context/`](../context/):
+Prior work lives in sibling and related repositories and is mirrored under [`context/`](../context/). **Repository index:** [`docs/RELATED_REPOS.md`](RELATED_REPOS.md) (from [`metadata/related-repos.yml`](../metadata/related-repos.yml)). **Paper-level paths and PDF map:** [`metadata/source-canon.md`](../metadata/source-canon.md).
 
-| Repo | Topics |
-|------|--------|
-| [`agency-detect`](../../agency-detect/docs/papers/) | Unsupervised agent discovery, capability, intentional stance, attractor basins, maintained boundaries, successors |
-| [`deployment-pipeline-simulator`](https://github.com/GunnarZarncke/deployment-pipeline-simulator) | Hidden self-preservation in a simulated release pipeline; perturbation-based secret-loyalty audit |
-| [`brain-to-values`](../../brain-to-values/papers/) | Value bundles, free-energy loops, unit-of-caring, consciousness/agency backbone |
-
-Each PDF under `context/` has a markdown extract in [`context/extracts/`](../context/extracts/) (`python3 scripts/extract_pdf_to_md.py`). Full map: [`metadata/source-canon.md`](../metadata/source-canon.md).
+Each PDF under `context/` has a markdown extract in [`context/extracts/`](../context/extracts/) (`python3 scripts/extract_pdf_to_md.py`).
 
 ---
 
