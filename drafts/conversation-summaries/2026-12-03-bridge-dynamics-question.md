@@ -16,11 +16,11 @@ Prompts: paraphrase-only (no telemetry id on this turn)
 - No experiment, no threshold chosen in advance.
 
 ## Open / next
-- Uncommitted, with the lens Model commits already on `main`.
+- Lens Model commits on `main`: `4ca845114b`, `6f10b9d31a`.
 - Still unstaged from earlier: `SYNTHESIS.md`, last-safety and v1.8.0 session logs, `card-redirects.json`, `chapter-reading-graph.json`, lw-scan json, `reports/`, `research_notes/`.
 
 ## Key paths
 - `drafts/plans/construct/embedded-v2.md`
 
 ## Commits
-- none
+- `b6363e7694` Record Rasmus Herlo feedback on lenses and bridge dynamics.
