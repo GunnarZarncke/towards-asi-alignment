@@ -75,6 +75,7 @@ add_check "field-v2 sync" npm --prefix site run sync:field-v2 -- --check
 add_check "quiz bank" "$PYTHON" scripts/check_quiz_bank.py
 add_check "quiz length" "$PYTHON" scripts/check_quiz_length_tell.py
 add_check "field matrix tests" node --test reference/field-agendas/scripts/matrix-cell.test.mjs
+add_check "chapter demo publish" node --test site/scripts/lib/publish-demo-analytics.test.mjs
 add_check "site lib tests" node --test --experimental-strip-types \
   site/src/lib/field-matrix-cell.test.ts \
   site/src/lib/field-news-featured.test.ts \

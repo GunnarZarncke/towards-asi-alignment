@@ -25,7 +25,10 @@ test("static demos include shared analytics and use portable script paths", asyn
     for (const [, src] of html.matchAll(/src="([^"]+)"/g)) {
       assert.ok((await stat(path.resolve(demo, src))).isFile());
     }
-    assert.match(await readFile(path.join(root, "posthog.js"), "utf8"), /export function trackDemo/);
+    const posthogJs = await readFile(path.join(root, "posthog.js"), "utf8");
+    assert.match(posthogJs, /export function trackDemo/);
+    assert.match(posthogJs, /import\("\.\/vendor\/posthog\/module\.js"\)/);
+    assert.doesNotMatch(posthogJs, /import\("\/vendor\/posthog\/module\.js"\)/);
     await rewriteDemoAnalytics(index);
     assert.equal(await readFile(index, "utf8"), html, "rewrite is idempotent");
   } finally {

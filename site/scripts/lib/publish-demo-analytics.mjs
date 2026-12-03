@@ -1,6 +1,11 @@
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+
+const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(scriptDir, "../../..");
+const demosRoot = path.join(repoRoot, "demos");
 
 // Static chapter demos cannot use Replit's runtime config and vendor routes.
 // Publish their shared analytics dependencies alongside the demos instead.
@@ -19,44 +24,13 @@ export async function publishDemoAnalytics(outputDir, env = process.env) {
     path.join(outputDir, "posthog-config.js"),
     `window.__POSTHOG_CONFIG__=${JSON.stringify(config)};\n`,
   );
-  await writeFile(path.join(outputDir, "posthog.js"), `
-const config = window.__POSTHOG_CONFIG__ ?? {};
-let demoSlug = "";
-let clientPromise;
-const disabled = { capture() {}, register() {} };
-function ensureClient() {
-  if (!config.token || !config.host) return Promise.resolve(disabled);
-  return clientPromise ??= import("./vendor/posthog/module.js").then(({ default: client }) => {
-    client.init(config.token, {
-      api_host: config.host,
-      person_profiles: "identified_only",
-      capture_pageview: false,
-      autocapture: false,
-      disable_session_recording: true,
-    });
-    return client;
-  }).catch(error => {
-    console.warn("[posthog] Demo analytics unavailable:", error);
-    return disabled;
-  });
-}
-export async function initDemo(slug) {
-  demoSlug = slug;
-  const client = await ensureClient();
-  client.register({ app: "chapter_demo", demo_slug: slug });
-  client.capture("demo_loaded");
-}
-export function trackDemo(event, properties = {}) {
-  void ensureClient().then(client => client.capture(event, { demo_slug: demoSlug, ...properties }));
-}
-export default disabled;
-`);
-  await writeFile(path.join(outputDir, "demo-boot.mjs"), `
-import { initDemo } from "./posthog.js";
-const slug = location.pathname.split("/").filter(Boolean)
-  .find(part => /^(ch\\d+|app[A-Za-z])/.test(part)) ?? "demos_index";
-await initDemo(slug);
-`);
+  let posthogJs = await readFile(path.join(demosRoot, "posthog.js"), "utf8");
+  posthogJs = posthogJs.replace(
+    'import("/vendor/posthog/module.js")',
+    'import("./vendor/posthog/module.js")',
+  );
+  await writeFile(path.join(outputDir, "posthog.js"), posthogJs);
+  await cp(path.join(demosRoot, "demo-boot.mjs"), path.join(outputDir, "demo-boot.mjs"));
 }
 
 export async function rewriteDemoAnalytics(htmlPath) {
