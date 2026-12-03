@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-03 (Last Safety Review card on the companion site; v1.8.0 noted on the TSA pulse).
+Last updated: 2026-12-03 (published chapter-demo PostHog; Last Safety Review card; v1.8.0 on TSA pulse).
 
 ---
 
@@ -27,6 +27,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
+
+**2026-12-03:** **Chapter demo publish PostHog** — Merged fix for missing `/chapter-demos/` analytics bundle (crux map and other static demos); publish reuses `demos/posthog.js`; gated in `make check`. Log: `2026-12-03-publish-crux-map-analytics.md`.
 
 **2026-12-03:** **Last Safety Review card** — `/cards/game/last-safety-review/`; spoiler-free summary; search index and `llms.txt`. Play link stays `https://towards-asi-alignment.replit.app/game/`. Log: `2026-12-03-last-safety-review-card.md`.
 
