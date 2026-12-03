@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { publishDemoAnalytics, rewriteDemoAnalytics } from "./publish-demo-analytics.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(scriptDir, "../..");
@@ -73,6 +74,7 @@ async function copyStaticDemoDir(srcDir, outDir) {
 
 async function copyStaticDemo(demoId, demoDir) {
   await copyStaticDemoDir(demoDir, path.join(demosPublic, demoId));
+  await rewriteDemoAnalytics(path.join(demosPublic, demoId, "index.html"));
 }
 
 async function writeBackendFallback(demoId, title, backendPort) {
@@ -103,6 +105,7 @@ export async function publishChapterDemos() {
   await runBuildDemos();
   await rm(demosPublic, { recursive: true, force: true });
   await mkdir(demosPublic, { recursive: true });
+  await publishDemoAnalytics(demosPublic);
 
   const folders = (await readdir(demosSrc, { withFileTypes: true }))
     .filter((e) => e.isDirectory() && /^(ch\d+|app[A-Za-z])/.test(e.name))
