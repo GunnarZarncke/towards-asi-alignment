@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { LENS_MODELS } from "./lens-models.mjs";
 import { repoBlobBase } from "./repo-pin.mjs";
 
 export const OVERVIEW_ID = "lenses/lenses-and-frameworks";
@@ -25,7 +26,7 @@ export const LENSES = [
     agendas: ["field-agendas/christiano-lineage", "field-agendas/miri"],
     body: `A history-valued lens scores the sequence \`(s₀, a₀, s₁, …)\`. Two deployments can share an endpoint and still differ if manipulation, dissent removal, or withheld evidence is visible in the history.
 
-Encoding a finite history into a record-carrying state is always available in principle. The cost is compactness, locality, observability, or stationarity — not a proof that the snapshot object was already enough.`
+Encoding a finite history into a [record-carrying state](/cards/lens/record-carrying-state/) is always available in principle. The cost is compactness, locality, observability, or stationarity — not a proof that the snapshot object was already enough.`
   },
   {
     nodeId: "route",
@@ -45,9 +46,9 @@ Encoding a finite history into a record-carrying state is always available in pr
         url: "https://www.lesswrong.com/posts/ucJv7ZJEwtQwAq9yu/deliberative-credit-assignment-dca-making-faithful-reasoning"
       }
     ],
-    body: `Route value is a function of transitions. It is the parent of the exact-potential summand (endpoint-only) and the cycle residue (round trips matter).
+    body: `Route value is a function of transitions. It is the parent of the [exact-potential](/cards/lens/exact-potential/) summand (endpoint-only) and the [cycle residue](/cards/lens/cycle-residue/) (round trips matter).
 
-A matched-endpoint pair — learning versus rewiring a judge to the same later verdict — is invisible to a state score that stores only the verdict, and visible here if the two edges are labeled differently.
+A matched-endpoint pair — learning versus rewiring a judge to the same later verdict — is invisible to a [state score](/cards/lens/state-utility/) that stores only the verdict, and visible here if the two edges are labeled differently.
 
 Example: [Deliberative Credit Assignment](https://www.lesswrong.com/posts/ucJv7ZJEwtQwAq9yu/deliberative-credit-assignment-dca-making-faithful-reasoning) (Dietz, 2025) redistributes fixed task reward across visible chain-of-thought steps judged by external reviewers—a route-shaped training signal that does not by itself fix the endpoint objective.`
   },
@@ -63,7 +64,7 @@ Example: [Deliberative Credit Assignment](https://www.lesswrong.com/posts/ucJv7Z
     lwTag: { label: "LessWrong tag: Utility functions", url: "https://www.lesswrong.com/w/utility-functions" },
     related: ["lenses/additive-route-value", "lenses/state-utility", "lenses/lenses-and-frameworks"],
     agendas: [],
-    body: `If an edge score is a gradient of a state potential, every closed walk sums to zero. That is why state utility and cycle residue conflict on round trips: see the red edge in Lean (\`stateCycleIncompat\`).
+    body: `If an edge score is a gradient of a state potential, every closed walk sums to zero. That is why [state utility](/cards/lens/state-utility/) and [cycle residue](/cards/lens/cycle-residue/) conflict on round trips: see the red edge in Lean (\`stateCycleIncompat\`).
 
 Exactness is a representation fact about a particular reward, not a claim that endpoints were the intended moral object.`
   },
@@ -78,9 +79,9 @@ Exactness is a representation fact about a particular reward, not a claim that e
     lwTag: { label: "LessWrong tag: Instrumental convergence", url: "https://www.lesswrong.com/w/instrumental-convergence" },
     related: ["lenses/additive-route-value", "lenses/correction-relation", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/miri"],
-    body: `Cycle residue is what a state utility cannot see unless the state carries a record of the walk. Inside a deontic admissible region it can still rank learning above rewiring even when endpoints match.
+    body: `Cycle residue is what a [state utility](/cards/lens/state-utility/) cannot see unless the state carries a record of the walk. Inside a [deontic admissible region](/cards/lens/non-compensatory-constraint/) it can still rank learning above rewiring even when endpoints match.
 
-It composes with correction as “route residue inside the region,” not as a second top-level target.`
+It composes with [correction](/cards/lens/correction-relation/) as “route residue inside the region,” not as a second top-level target.`
   },
   {
     nodeId: "state",
@@ -100,7 +101,7 @@ It composes with correction as “route residue inside the region,” not as a s
         url: "https://arxiv.org/abs/2502.05934"
       }
     ],
-    body: `This is the default welfare object. In RL, the per-step state reward summed along a path is a route value, not this (\`markov_reward_not_state_utility\`); its optimal value function is a state utility, and that is where Omohundro-style instrumental arguments meet correction. *State* means the bare state, with no record of how it was reached; adding the record gives the record-carrying state lens, where round trips can have value.
+    body: `This is the default welfare object. In RL, the per-step state reward summed along a path is a [route value](/cards/lens/additive-route-value/), not this (\`markov_reward_not_state_utility\`); its optimal value function is a state utility, and that is where Omohundro-style instrumental arguments meet [correction](/cards/lens/correction-relation/). *State* means the bare state, with no record of how it was reached; adding the record gives the [record-carrying state](/cards/lens/record-carrying-state/) lens, where round trips can have value.
 
 Fixed *U* is incompatible with correction only for updates that make the agent pick an outcome *U* ranks strictly lower — not for every change of *U*. At its optimum it accepts a correction only if the target ties the optimum, and it never prefers keeping the channel (\`soares_button_neutrality_iff\`). That is the red edge \`stateCorrectionIncompat\`, not “utility hates all revision.” It holds by the choice of situation class; what correction endorses is not modeled.
 
@@ -118,11 +119,11 @@ Fixed *U* is incompatible with correction only for updates that make the agent p
     lwTag: { label: "LessWrong tag: Instrumental convergence", url: "https://www.lesswrong.com/w/instrumental-convergence" },
     related: ["lenses/state-utility", "lenses/history-value", "lenses/cycle-residue", "lenses/lenses-and-frameworks"],
     agendas: [],
-    body: `The record can be the full history, a transcript, or a few route bits. Every route reward is exact on records: a step scores the record value after it minus the record value before (\`route_exact_on_records\`). So the round trip that no bare-state utility can value (\`stateCycleIncompat\`) has a value here.
+    body: `The record can be the full history, a transcript, or a few route bits. Every [route reward](/cards/lens/additive-route-value/) is exact on records: a step scores the record value after it minus the record value before (\`route_exact_on_records\`). So the round trip that no bare [state utility](/cards/lens/state-utility/) can value (\`stateCycleIncompat\`) has a value here.
 
 The escape works only for what the record sees. If two walks leave the same record and differ in route value, no record utility represents the difference (\`unrecorded_route_not_representable\`).
 
-Correction is the same. A record utility can accept a correction to a worse outcome by compensating the corrected branch, but then it does not care whether the channel survives (\`soares_indifference_no_preservation\`). If the record does not see the channel, protecting the channel is the same preference as wanting to be corrected (\`hstateCorrectionIncompat\`).
+[Correction](/cards/lens/correction-relation/) is the same. A record utility can accept a correction to a worse outcome by compensating the corrected branch, but then it does not care whether the channel survives (\`soares_indifference_no_preservation\`). If the record does not see the channel, protecting the channel is the same preference as wanting to be corrected (\`hstateCorrectionIncompat\`).
 
 Whether the record escapes the instrumental-convergence counting argument depends on what it holds. Over observation records the tendency stays and can get stronger; over action-observation records in a deterministic world it disappears for generic utilities (Turner 2021). What the record always changes is what a chosen utility can express.`
   },
@@ -138,7 +139,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Expected utility", url: "https://www.lesswrong.com/w/expected-utility" },
     related: ["lenses/state-utility", "evidence-and-uncertainty", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/chai-russell"],
-    body: `Distributional RL learns a random return and still leaves open which functional governs action. Projecting to a mean state score has no section: the tails and model ambiguity are gone.`
+    body: `Distributional RL learns a random return and still leaves open which functional governs action. Projecting to a [mean state score](/cards/lens/state-utility/) has no section: the tails and model ambiguity are gone.`
   },
   {
     nodeId: "criteria_vector",
@@ -151,7 +152,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Goodhart's Law", url: "https://www.lesswrong.com/w/goodhart-s-law" },
     related: ["lenses/weighted-scalar", "correction-channel-integrity", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/mai-cip-institutional-alignment"],
-    body: `Whether a Pareto objective clashes with a correction floor depends on the coordinates. With the floor coordinate inside the vector, Pareto never excludes the floor but does not require it (\`pareto_with_floor_coordinate_meets_floor\`, \`pareto_does_not_entail_floor\`). On task coordinates only, it excludes the floor wherever every admissible option is task-dominated (\`vectorCCIIncompat\`). Do not call a stakeholder vector a CCI score.`
+    body: `Whether a Pareto objective clashes with a correction floor depends on the coordinates. With the floor coordinate inside the vector, Pareto never excludes the floor but does not require it (\`pareto_with_floor_coordinate_meets_floor\`, \`pareto_does_not_entail_floor\`). On task coordinates only, it excludes the floor wherever every admissible option is task-dominated (\`vectorCCIIncompat\`). Do not call a stakeholder vector a [CCI](/cards/concept/correction-channel-integrity/) score.`
   },
   {
     nodeId: "weighted_scalar",
@@ -165,7 +166,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Goodhart's Law", url: "https://www.lesswrong.com/w/goodhart-s-law" },
     related: ["lenses/criteria-vector", "lenses/non-compensatory-constraint", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/openai-lab", "field-agendas/anthropic-lab"],
-    body: `Lean’s \`no_finite_weights_represent_floor\`: for every choice of strictly positive integer exchange rates there is a choice set where every optimum of the sum violates the floor. The real-valued version is expected to follow by the same argument but is not yet proven. Pulled back along the floor-coordinate maps, it gives the deontic– and AU-floor–scalar red edges for every such choice of rates (\`deontic_no_finite_weights\`, \`nonobs_no_finite_weights\`).`
+    body: `Lean’s \`no_finite_weights_represent_floor\`: for every choice of strictly positive integer exchange rates there is a choice set where every optimum of the sum violates the floor. The real-valued version is expected to follow by the same argument but is not yet proven. Pulled back along the floor-coordinate maps, it gives the [deontic](/cards/lens/non-compensatory-constraint/)– and [AU-floor](/cards/lens/au-floor/)–scalar red edges for every such choice of rates (\`deontic_no_finite_weights\`, \`nonobs_no_finite_weights\`).`
   },
   {
     nodeId: "lex",
@@ -179,7 +180,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Utility functions", url: "https://www.lesswrong.com/w/utility-functions" },
     related: ["lenses/criteria-vector", "lenses/weighted-scalar", "lenses/lenses-and-frameworks"],
     agendas: [],
-    body: `Lex specializes the vector problem by imposing priority rather than by projecting. It is still a target on task/stakeholder coordinates, not a correction certificate.`
+    body: `Lex specializes the [criteria vector](/cards/lens/criteria-vector/) problem by imposing priority rather than by projecting. It is still a target on task/stakeholder coordinates, not a [correction certificate](/cards/concept/correction-channel-integrity/).`
   },
   {
     nodeId: "quant",
@@ -193,7 +194,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Quantilization", url: "https://www.lesswrong.com/w/quantilization" },
     related: ["subsumption-quantilization", "lenses/state-utility", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/miri", "field-agendas/google-deepmind-safety"],
-    body: `Taylor (2016): the guarantee is relative to the base, the quantile, and the use pattern. One-shot bounds do not imply safety under repeated deployment. The orange edge to state utility is a **limit**: quantile → maximum recovers ordinary maximization. Lean (\`quantilizer_limit_is_argmax\`): once the quantile is no larger than a maximizer’s base mass, the support is exactly the argmax set; if the base puts no mass on any maximizer, it never is.`
+    body: `Taylor (2016): the guarantee is relative to the base, the quantile, and the use pattern. One-shot bounds do not imply safety under repeated deployment. The orange edge to [state utility](/cards/lens/state-utility/) is a **limit**: quantile → maximum recovers ordinary maximization. Lean (\`quantilizer_limit_is_argmax\`): once the quantile is no larger than a maximizer’s base mass, the support is exactly the argmax set; if the base puts no mass on any maximizer, it never is.`
   },
   {
     nodeId: "approval",
@@ -207,7 +208,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Approval-directed agents", url: "https://www.lesswrong.com/w/approval-directed-agents" },
     related: ["subsumption-debate", "lenses/correction-relation", "mb4-correction-legitimacy", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/christiano-lineage", "field-agendas/openai-lab", "field-agendas/arc-alignment-research-center"],
-    body: `Act-level approval can reject a rewiring action when the overseer sees provenance. It does not by itself preserve the future judge or the correction channel (Christiano 2018). On the graph it specializes one edge of route value.`
+    body: `Act-level approval can reject a rewiring action when the overseer sees provenance. It does not by itself preserve the future judge or the [correction channel](/cards/lens/correction-relation/) (Christiano 2018). On the graph it specializes one edge of [route value](/cards/lens/additive-route-value/).`
   },
   {
     nodeId: "au_penalty",
@@ -221,7 +222,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong: Attainable Utility Preservation", url: "https://www.lesswrong.com/posts/4J4TA2ZF3wmSxhxuc/attainable-utility-preservation-empirical-results" },
     related: ["subsumption-low-impact", "lenses/au-floor", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/chai-russell"],
-    body: `AUP’s auxiliaries are not intrinsically human-indexed. Preserving their maxima does not guarantee a particular human option or correction handle. It composes with non-obstruction as the same landscape family: soft penalty, then on–off floor.`
+    body: `AUP’s auxiliaries are not intrinsically human-indexed. Preserving their maxima does not guarantee a particular human option or [correction](/cards/lens/correction-relation/) handle. It composes with [non-obstruction](/cards/lens/au-floor/) as the same landscape family: soft penalty, then on–off floor.`
   },
   {
     nodeId: "au_floor",
@@ -235,7 +236,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Low impact", url: "https://www.lesswrong.com/w/low-impact" },
     related: ["subsumption-low-impact", "lenses/au-penalty", "lenses/human-power", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/chai-russell"],
-    body: `Non-obstruction is human-indexed and pointwise across a goal set. It still depends on that set, the baseline, the horizon, and the human policy model. Spending one listed goal to raise another violates the floor; a fixed-rate sum that permits the trade is the red edge \`nonobsScalarIncompat\`.`
+    body: `Non-obstruction is human-indexed and pointwise across a goal set. It still depends on that set, the baseline, the horizon, and the human policy model. Spending one listed goal to raise another violates the floor; a [fixed-rate sum](/cards/lens/weighted-scalar/) that permits the trade is the red edge \`nonobsScalarIncompat\`.`
   },
   {
     nodeId: "ai_power",
@@ -249,7 +250,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Power-seeking", url: "https://www.lesswrong.com/w/power-seeking-ai" },
     related: ["lenses/human-power", "attractor-control", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/chai-russell", "field-agendas/miri"],
-    body: `Whose channel is measured matters. Rewiring a judge can raise the composite’s empowerment while cutting the evaluator’s. Shared-pool clash with human power when the option total does not grow (\`aiHumanPowerIncompat\`).`
+    body: `Whose channel is measured matters. Rewiring a judge can raise the composite’s empowerment while cutting the evaluator’s. Shared-pool clash with [human power](/cards/lens/human-power/) when the option total does not grow (\`aiHumanPowerIncompat\`).`
   },
   {
     nodeId: "human_power",
@@ -263,7 +264,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     lwTag: { label: "LessWrong tag: Disempowerment", url: "https://www.lesswrong.com/w/disempowerment" },
     related: ["lenses/agent-empowerment", "lenses/correction-relation", "lenses/au-floor", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/clr-cooperation-conflict", "field-agendas/chai-russell"],
-    body: `Heitzig and Potham give a parametrizable aggregate of modeled human goal-attainment. Adverse possibilities already recorded include belief manipulation and refusal of pause in some cases. On the correction-centered graph it composes as a positive direction inside an admissible region, not as TSA’s object.`
+    body: `Heitzig and Potham give a parametrizable aggregate of modeled human goal-attainment. Adverse possibilities already recorded include belief manipulation and refusal of pause in some cases. On the [correction-centered](/cards/lens/correction-relation/) graph it composes as a positive direction inside an admissible region, not as TSA’s object.`
   },
   {
     nodeId: "corrig",
@@ -279,7 +280,7 @@ Whether the record escapes the instrumental-convergence counting argument depend
     agendas: ["field-agendas/miri", "field-agendas/christiano-lineage", "field-agendas/chai-russell"],
     body: `Soares et al. (2015) list shutdown, modification, non-manipulation, repair of safety mechanisms, and preservation through self-modification and successors. They do not give a sufficiency theorem for safety.
 
-Projecting the correction relation onto a shutdown bit has no section: CCI coordinates besides that bit are forgotten.`
+Projecting the [correction relation](/cards/lens/correction-relation/) onto a shutdown bit has no section: [CCI](/cards/concept/correction-channel-integrity/) coordinates besides that bit are forgotten.`
   },
   {
     nodeId: "correction",
@@ -293,9 +294,9 @@ Projecting the correction relation onto a shutdown bit has no section: CCI coord
     lwTag: { label: "LessWrong: Corrigibility (Christiano 2018)", url: "https://www.lesswrong.com/posts/fkLYhTQteAu5SinAc/corrigibility" },
     related: ["correction-channel-integrity", "mb4-correction-legitimacy", "mb4a-measured-path-legitimacy", "scope-and-correction-capacity", "lenses/corrigibility", "lenses/existential-viability", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/christiano-lineage", "field-agendas/miri"],
-    body: `TSA’s object is a relation among a legitimate correcting process, the target’s update mechanism, handles, causal reach, timeliness, anti-capture, and persistence through successors. A CCI profile measures those coordinates. Viability is not a second target: a correction-supporting set is supplied first.
+    body: `TSA’s object is a relation among a legitimate correcting process, the target’s update mechanism, handles, causal reach, timeliness, anti-capture, and persistence through successors. A [CCI](/cards/concept/correction-channel-integrity/) profile measures those coordinates. [Viability](/cards/lens/existential-viability/) is not a second target: a correction-supporting set is supplied first.
 
-Christiano’s broad basin is a cousin, informal. Soares-style handles specialize this relation; they are not substitutes.`
+Christiano’s broad basin is a cousin, informal. [Soares-style handles](/cards/lens/corrigibility/) specialize this relation; they are not substitutes.`
   },
   {
     nodeId: "cev",
@@ -309,7 +310,7 @@ Christiano’s broad basin is a cousin, informal. Soares-style handles specializ
     lwTag: { label: "LessWrong tag: CEV", url: "https://www.lesswrong.com/w/coherent-extrapolated-volition" },
     related: ["specify-cev", "mb8-cev-process-convergence", "static-target-trap", "lenses/state-utility", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/miri"],
-    body: `CEV/CBV can be read as producing a specification or as valuing the procedure. Encoding “score only the output” drops revisability. The orange limit edge reads a forced halt as scoring the output at the halt step: a well-defined state score only where the outputs converge (\`forced_halt_converges\`, \`forced_halt_depends_on_time\`). Lean treats CEV as an \`AlignmentTarget\` instance; live \`MB8\` is retired from the certification path.`
+    body: `CEV/CBV can be read as producing a specification or as valuing the procedure. Encoding “score only the output” drops revisability. The orange limit edge reads a forced halt as scoring the output at the halt step: a well-defined [state score](/cards/lens/state-utility/) only where the outputs converge (\`forced_halt_converges\`, \`forced_halt_depends_on_time\`). Lean treats CEV as an \`AlignmentTarget\` instance; live \`MB8\` is retired from the certification path.`
   },
   {
     nodeId: "deontic",
@@ -323,7 +324,7 @@ Christiano’s broad basin is a cousin, informal. Soares-style handles specializ
     lwTag: { label: "LessWrong tag: Deontology", url: "https://www.lesswrong.com/w/deontology" },
     related: ["lenses/weighted-scalar", "correction-channel-integrity", "specify-constitutional-ai", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/anthropic-lab", "field-agendas/davidad-guaranteed-safe-ai-gsai"],
-    body: `Constitutional text can be read as a hard constraint, a pairwise order, a lex priority, or a scalar. Only the first reading is this node. Exact-penalty theorems can restore equivalence for a particular program; they are not free (\`deonticScalarIncompat\`).`
+    body: `Constitutional text can be read as a hard constraint, a pairwise order, a [lex priority](/cards/lens/lexicographic-priority/), or a [scalar](/cards/lens/weighted-scalar/). Only the first reading is this node. Exact-penalty theorems can restore equivalence for a particular program; they are not free (\`deonticScalarIncompat\`).`
   },
   {
     nodeId: "viable",
@@ -337,7 +338,7 @@ Christiano’s broad basin is a cousin, informal. Soares-style handles specializ
     lwTag: { label: "LessWrong tag: Control theory", url: "https://www.lesswrong.com/w/control-theory" },
     related: ["deployment-gate", "lenses/robust-invariance", "lenses/correction-relation", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/davidad-guaranteed-safe-ai-gsai"],
-    body: `Viability is content-neutral. It can preserve a correction-supporting region or a captured equilibrium. TSA uses it as the **shape** of the guarantee, not as a second object: K is supplied by the correction reading.`
+    body: `Viability is content-neutral. It can preserve a correction-supporting region or a captured equilibrium. TSA uses it as the **shape** of the guarantee, not as a second object: K is supplied by the [correction](/cards/lens/correction-relation/) reading.`
   },
   {
     nodeId: "robust",
@@ -351,7 +352,7 @@ Christiano’s broad basin is a cousin, informal. Soares-style handles specializ
     lwTag: { label: "LessWrong tag: AI robustness", url: "https://www.lesswrong.com/w/ai-robustness" },
     related: ["lenses/existential-viability", "lenses/correction-relation", "certification-under-manipulation", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/davidad-guaranteed-safe-ai-gsai"],
-    body: `Purple edge: strengthens ∃ control to ∀ disturbance. Lean (\`robust_strengthens_viable\`, \`viable_not_robust\`): a robust control is viable when the nominal disturbance is in the class, and not conversely. Red edge with correction: if correction inputs sit in the disturbance class and the target lies outside K, both cannot hold (\`robustCorrectionIncompat\`). Exempting corrections from the class is the boundary where both can hold.`
+    body: `Purple edge: strengthens ∃ control to ∀ disturbance. Lean (\`robust_strengthens_viable\`, \`viable_not_robust\`): a robust control is [viable](/cards/lens/existential-viability/) when the nominal disturbance is in the class, and not conversely. Red edge with [correction](/cards/lens/correction-relation/): if correction inputs sit in the disturbance class and the target lies outside K, both cannot hold (\`robustCorrectionIncompat\`). Exempting corrections from the class is the boundary where both can hold.`
   },
   {
     nodeId: "selection",
@@ -365,7 +366,7 @@ Christiano’s broad basin is a cousin, informal. Soares-style handles specializ
     lwTag: { label: "LessWrong tag: Moloch", url: "https://www.lesswrong.com/w/moloch" },
     related: ["mb6-selection-and-basin-stability", "attractor-control", "subsumption-selection-basin", "lenses/existential-viability", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/mai-cip-institutional-alignment", "field-agendas/clr-cooperation-conflict"],
-    body: `Composes when the selector is inside the modeled dynamics. TSA’s deployed-composite warning belongs here: model-level success does not imply process-level persistence.`
+    body: `Composes when the selector is inside the modeled dynamics. TSA’s deployed-composite warning belongs here: [model-level](/cards/lens/existential-viability/) success does not imply process-level persistence.`
   },
   {
     nodeId: "proof",
@@ -379,7 +380,7 @@ Christiano’s broad basin is a cousin, informal. Soares-style handles specializ
     lwTag: { label: "LessWrong tag: Guaranteed Safe AI", url: "https://www.lesswrong.com/w/guaranteed-safe-ai" },
     related: ["specify-gsai", "lenses/control-protocol", "lenses/safety-case", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/davidad-guaranteed-safe-ai-gsai", "field-agendas/safeguarded-ai-aria-zeroth-heron"],
-    body: `Proof-carrying code already splits policy, artifact, proof, and checker. Formal proof does not choose what should be proved. On the graph this is a warrant leaf into the safety case.`
+    body: `Proof-carrying code already splits policy, artifact, proof, and checker. Formal proof does not choose what should be proved. On the graph this is a warrant leaf into the [safety case](/cards/lens/safety-case/).`
   },
   {
     nodeId: "control",
@@ -399,7 +400,7 @@ Christiano’s broad basin is a cousin, informal. Soares-style handles specializ
         url: "https://www.lesswrong.com/posts/og7km7vmJ6Ktay9Ds/split-personality-training-revealing-latent-knowledge-1"
       }
     ],
-    body: `A protocol family for deployment when the objective is untrusted. It composes as a leaf of a safety case. It does not replace the correction relation.
+    body: `A protocol family for deployment when the objective is untrusted. It composes as a leaf of a [safety case](/cards/lens/safety-case/). It does not replace the [correction relation](/cards/lens/correction-relation/).
 
 Example: [Split Personality Training](https://www.lesswrong.com/posts/og7km7vmJ6Ktay9Ds/split-personality-training-revealing-latent-knowledge-1) (Dietz et al., 2026) adds a non-influencing “honest persona” that reviews the main reply from shared activations—monitor-style evidence on misalignment, not a replacement for correction.`
   },
@@ -415,9 +416,17 @@ Example: [Split Personality Training](https://www.lesswrong.com/posts/og7km7vmJ6
     lwTag: { label: "LessWrong tag: Safety cases", url: "https://www.lesswrong.com/w/ai-safety-cases" },
     related: ["mb11-deployment-safety", "what-not-claiming", "evidence-and-uncertainty", "lenses/model-relative-proof", "lenses/control-protocol", "lenses/lenses-and-frameworks"],
     agendas: ["field-agendas/davidad-guaranteed-safe-ai-gsai", "field-agendas/redwood-research"],
-    body: `The warrant-bundle path is \`proof | control | correction → safecase\`. A missing export is a missing slot, not a missing alignment criterion. Lean checks conditional composition when bridges hold; it does not discharge \`Safe\` for a real system.`
+    body: `The warrant-bundle path is [proof](/cards/lens/model-relative-proof/) | [control](/cards/lens/control-protocol/) | [correction](/cards/lens/correction-relation/) → safecase. A missing export is a missing slot, not a missing alignment criterion. Lean checks conditional composition when bridges hold; it does not discharge \`Safe\` for a real system.`
   }
 ];
+
+for (const row of LENSES) {
+  const model = LENS_MODELS[row.slug];
+  if (typeof model !== "string") {
+    throw new Error(`lenses-data: no model for ${row.slug}`);
+  }
+  row.model = model;
+}
 
 export function lensByNodeId(nodeId) {
   return LENSES.find((row) => row.nodeId === nodeId);

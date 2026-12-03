@@ -35,6 +35,15 @@ function validateLensRow(row) {
   if (typeof row.body !== "string") {
     throw new Error(`sync-lenses: lens ${JSON.stringify(id)} missing body`);
   }
+  if (typeof row.model !== "string" || !row.model.includes("**Given.**")) {
+    throw new Error(`sync-lenses: lens ${JSON.stringify(id)} model missing **Given.**`);
+  }
+  if (!row.model.includes("**Rule.**") || !row.model.includes("**Leaves open.**")) {
+    throw new Error(`sync-lenses: lens ${JSON.stringify(id)} model missing **Rule.** or **Leaves open.**`);
+  }
+  if (!/\[[^\]]+\]\([^)]+\)/.test(row.model)) {
+    throw new Error(`sync-lenses: lens ${JSON.stringify(id)} model has no markdown link`);
+  }
   if (Boolean(row.quote) !== Boolean(row.quoteSource)) {
     throw new Error(`sync-lenses: lens ${JSON.stringify(id)} needs both quote and quoteSource`);
   }
@@ -85,6 +94,10 @@ function renderLensCard(row) {
     "---",
     "",
     `**Role.** ${row.role}. Graph node \`${row.nodeId}\`.`,
+    "",
+    "### Model",
+    "",
+    row.model.trim(),
     "",
     body.trimEnd(),
     ""
