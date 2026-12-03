@@ -2,11 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-03 (lens Model sections; published chapter-demo PostHog; Last Safety Review card; v1.8.0 on TSA pulse).
+Last updated: 2026-12-03 (v2 bridge-dynamics question; lens Model sections; published chapter-demo PostHog; Last Safety Review card; v1.8.0 on TSA pulse).
 
 ---
 
 ## Open work
+
+**V2 bridge dynamics (open question only):** How much harder a neighbor becomes when one bridge is partly worse — example, MB1 less precise by a stated amount, MB7 harder by how much. Not an experiment yet. [`embedded-v2.md`](../plans/construct/embedded-v2.md) § Open question. Log: `2026-12-03-bridge-dynamics-question.md`.
 
 **Ch. 7 after Ch. 1 stopping rule:** Review `chapters/ch07-finding-boundary.tex` so the score and examples match the rule Ch. 1 now states (score deferred to Ch. 7). Plan note: [`claim-extract/claim-extract.md`](../plans/claim-extract/claim-extract.md) § Ch. 1 rollout. Log: `2026-11-02-ch01-stopping-rule.md`.
 

@@ -4,7 +4,7 @@ kind: feedback
 uptake: local
 
 ## Trigger
-Add a Model section to each lens card: inputs, the rule, and what the model leaves open, with symbols glossed and neighboring cards linked.
+Rasmus Herlo asked whether a lens guarantee is stable against disturbances, and that each lens card show its model rather than prose alone. Add a Model section to each lens card: inputs, the rule, and what the model leaves open, with symbols glossed and neighboring cards linked.
 Prompts: paraphrase-only (no telemetry id on this turn)
 
 ## Done

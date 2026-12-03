@@ -181,6 +181,18 @@ New / updated surfaces for construction and convergence:
 | **Paper** | Optional research-ecology spin-out **after** manuscript/Lean homes are named | construct |
 | **Family B chapters** | still Backtest Exp. 4 | unchanged |
 
+## Open question — partial failure as a change in difficulty (2026-12-03)
+
+Recorded from Rasmus Herlo. Not scheduled work.
+
+The bridge graph, and the independence table above, say whether one cut can hold while another fails. They do not say how the difficulty of one cut moves when a neighbor is only partly degraded.
+
+Question: if boundary discovery (MB1) is less precise by a stated amount, how much harder does inner alignment (MB7) become? The same shape for other neighboring cuts. A partial failure of one bridge is a change in the cost, the sample need, or the failure rate of the next, not only a Boolean block on the composition.
+
+This is the dynamical reading of an ablation. Knocking a bridge out and seeing what else breaks is the end of that curve. The object here is the curve.
+
+Do not fold the question into the locked independence cells. A measured slope does not discharge either bridge. What “less precise by X” means, and on which task, has to be fixed before any number is reported.
+
 ## Related
 
 - [`construct.md`](construct.md) · [`../field/field.md`](../field/field.md) · [`../spine/spine.md`](../spine/spine.md)

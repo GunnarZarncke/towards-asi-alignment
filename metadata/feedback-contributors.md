@@ -21,7 +21,7 @@ People who have shaped the manuscript, formal spine, or field map. Sorted alphab
 | [Jonas Hallgren](https://www.lesswrong.com/users/jonas-hallgren) | Foundational conversations | Agent foundations; unsupervised agent discovery (EAG Bay Area 2025); agency taxonomies; crystal analogies; dynamical systems. |
 | [Vanessa Kosoy](https://www.lesswrong.com/users/vanessa-kosoy) | Field map; LW | Corrected the LTA / Physicalist Superimitation agenda summary (Aug 2025). Oct 2026 lenses post; reply archived at [`drafts/outreach/kosoy-alignment-problem-lw-comment.md`](../drafts/outreach/kosoy-alignment-problem-lw-comment.md). |
 | [Peter Kuhn](https://www.lesswrong.com/users/peter-kuhn) | Manuscript review | Readability, claims, and research agenda; agent-discovery collaboration with Chris Pang. |
-| Rasmus Herlo | Informal pressure-testing | Aintelope co-founder. |
+| Rasmus Herlo | Informal pressure-testing | Aintelope co-founder. Also named in the book acknowledgements. 2026-12-03: lens cards should show the model, not only the prose, and whether a guarantee is stable against disturbances (Model sections on the lens cards). Same day: partial bridge failure as a change in a neighbor’s difficulty (MB1 precision → MB7), recorded in [`drafts/plans/construct/embedded-v2.md`](../drafts/plans/construct/embedded-v2.md). |
 | Roland Pihlakas | Informal pressure-testing | Aintelope co-founder. |
 | Ruslan | Informal pressure-testing | Effective-altruism meetup group, Hamburg. |
 | SJ Beard | Philosophical grounding | Parameters of agency; shared project discussions; inspiration on boundaries and bearers. |
