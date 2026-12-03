@@ -26,4 +26,4 @@ Prompts: paraphrase-only (no telemetry id on this turn)
 - `site/scripts/sync-lenses.mjs`
 
 ## Commits
-- none
+- `4ca845114b` Add a Model section to each lens card.
