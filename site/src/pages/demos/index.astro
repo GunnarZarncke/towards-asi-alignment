@@ -3,9 +3,11 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import LinkIndicator from "../../components/LinkIndicator.astro";
 import demos from "../../data/demos.json";
 import { demoOpenHref } from "../../lib/demo-urls";
+import { cardHref as buildCardHref } from "../../lib/site-urls";
 
 const base = import.meta.env.BASE_URL;
 const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
+const gameCardHref = buildCardHref(base, "last-safety-review", "game");
 const demoHref = (sitePath: string) => withBase(sitePath);
 const repoUrl = "https://github.com/GunnarZarncke/towards-asi-alignment";
 
@@ -42,6 +44,7 @@ const blurbs: Record<string, string> = {
       Small interactive toys tied to book chapters and appendices. They help you
       build intuition for an idea — they are not proof, and they are not a test of
       frontier systems.
+      <a href={gameCardHref}>The Last Safety Review</a> is a separate story you can play in the browser.
     </p>
     <div class="button-row">
       <a

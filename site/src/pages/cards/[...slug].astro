@@ -107,6 +107,7 @@ const isNewsCard = card.data.type === "news";
 const isAgendaCard = card.data.type === "agenda";
 const isFundingCard = card.data.type === "funding";
 const isExternalServiceCard = card.data.type === "external-service";
+const isGameCard = card.data.type === "game";
 const isPredictionCard = card.data.type === "prediction";
 const isLensCard = card.data.type === "lens";
 const isExternalPrediction = isPredictionCard && card.data.predictionExternal === true;
@@ -250,6 +251,12 @@ const externalServicePrimaryLink = isExternalServiceCard
 const externalServiceSecondaryLinks = isExternalServiceCard
   ? card.data.external.filter((link) => link !== externalServicePrimaryLink)
   : [];
+const gamePlayLink = isGameCard
+  ? (card.data.external.find((link) => !link.url.includes("github.com")) ?? null)
+  : null;
+const gameSourceLinks = isGameCard
+  ? card.data.external.filter((link) => link !== gamePlayLink)
+  : [];
 function externalServiceButtonLabel(url: string, fallback: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -325,6 +332,29 @@ const pageOgImageAlt = resolvedPreviewImage ? card.data.title : undefined;
                 <LinkIndicator kind="external" />
               </a>
               {externalServiceSecondaryLinks.map((link) => (
+                <a
+                  class="button"
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                  <LinkIndicator kind={link.url.includes("github.com") ? "github" : "external"} />
+                </a>
+              ))}
+            </p>
+          )}
+          {isGameCard && gamePlayLink && (
+            <p class="button-row external-service-cta">
+              <a
+                class="button primary"
+                href={gamePlayLink.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Play<LinkIndicator kind="external" />
+              </a>
+              {gameSourceLinks.map((link) => (
                 <a
                   class="button"
                   href={link.url}

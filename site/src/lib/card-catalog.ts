@@ -123,6 +123,7 @@ export function cardCatalogSections(
     { title: "Predictions", id: "predictions", cards: byType("prediction") },
     { title: "Objections & caveats", id: "objections", cards: byType("objection") },
     { title: "Tools and checklists", id: "artifacts", cards: byType("artifact") },
+    { title: "Game", id: "game", cards: byType("game") },
     { title: "Appendices & front matter", id: "appendices", cards: appendices },
     { title: "Releases & updates", id: "releases", cards: releaseVersions },
     { title: "Reference cards", id: "references", cards: referencesSection }

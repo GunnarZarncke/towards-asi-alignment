@@ -236,7 +236,7 @@ Experimental interactive toys—one mini app per chapter under `demos/chNN-slug/
 
 ### Last Safety Review (`game/`)
 
-Browser narrative investigation prototype (*The Last Safety Review*): semantic autocomplete, deterministic world state, optional LLM parse/reply on the server. Lives under [`game/the-last-safety-review/`](game/the-last-safety-review/). **Not** part of the manuscript PDF or the companion site build yet.
+Browser narrative investigation prototype (*The Last Safety Review*): semantic autocomplete, deterministic world state, optional LLM parse/reply on the server. Lives under [`game/the-last-safety-review/`](game/the-last-safety-review/). **Not** part of the manuscript PDF. The companion site lists it at [`site/src/content/cards/last-safety-review.md`](site/src/content/cards/last-safety-review.md); the playable build stays on its own host.
 
 - **Plan and lanes:** [`PLAN.md`](game/the-last-safety-review/PLAN.md) (grammar, graphics/UI, terminal, engine, composition). Design detail: [`spec/`](game/the-last-safety-review/spec/README.md). The 9 October file [`last-safety-review-game.md`](game/the-last-safety-review/last-safety-review-game.md) is frozen.
 - **Run:** Node 22.10+; `cd game/the-last-safety-review && npm start` → http://127.0.0.1:3000. Repo-root `.env` supplies `OPENAI_API_KEY` (loaded by `server.mjs`). Lane work edits the matching spec.

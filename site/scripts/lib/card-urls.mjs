@@ -22,7 +22,8 @@ export const TYPE_URL_SEGMENT = {
   funding: "funding",
   prediction: "prediction",
   "external-service": "external-services",
-  lens: "lens"
+  lens: "lens",
+  game: "game"
 };
 
 /**

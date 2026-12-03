@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-03 (v1.8.0 noted on the TSA pulse; tag `v1.8.0` is on origin).
+Last updated: 2026-12-03 (Last Safety Review card on the companion site; v1.8.0 noted on the TSA pulse).
 
 ---
 
@@ -28,7 +28,9 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archive/](archive/README.md). Below: load-bearing themes only.
 
-**2026-12-03:** **TSA pulse v1.8.0** — LOG plus SUMMARY line: tag link only, no release-note body. Not published. Log: `2026-12-03-tsa-v180-note.md`.
+**2026-12-03:** **Last Safety Review card** — `/cards/game/last-safety-review/`; spoiler-free summary; search index and `llms.txt`. Play link stays `https://towards-asi-alignment.replit.app/game/`. Log: `2026-12-03-last-safety-review-card.md`.
+
+**2026-12-03:** **TSA pulse v1.8.0** — Published to knowledge-tsa (`3c1fed1c87`; host `92a9993c23`). Tag link only. Log: `2026-12-03-tsa-v180-note.md`.
 
 **2026-12-02:** **Dwarkesh internal–external gap** — Minimal field-news card: the pacing wait starts when that same model is public. Monkey puppet: “safe for RSI development / but not for users.” Ch. 30 successor-channel quote. Log: `2026-12-02-dwarkesh-internal-external-gap.md`.
 

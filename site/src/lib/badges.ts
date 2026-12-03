@@ -18,7 +18,8 @@ export const CARD_TYPES = [
   "funding",
   "prediction",
   "external-service",
-  "lens"
+  "lens",
+  "game"
 ] as const;
 
 export type CardType = (typeof CARD_TYPES)[number];
@@ -124,6 +125,11 @@ export const TYPE_META: Record<
     title: "Lens",
     description:
       "A typed alignment frame: what object is valued or secured, how it is assessed, and under which warrant — not a rival scalar objective."
+  },
+  game: {
+    title: "Game",
+    description:
+      "A playable browser prototype that accompanies the book. A session is not evidence, and it is not part of the PDF."
   }
 };
 

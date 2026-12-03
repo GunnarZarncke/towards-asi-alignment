@@ -58,7 +58,8 @@ const CARD_KIND_LABELS: Record<string, string> = {
   funding: "Funding",
   prediction: "Prediction",
   "external-service": "External service",
-  lens: "Lens"
+  lens: "Lens",
+  game: "Game"
 };
 
 const NAV_LANDING_PATHS = new Set([

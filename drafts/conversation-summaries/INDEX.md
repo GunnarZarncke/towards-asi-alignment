@@ -6,7 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
-| 2026-12-03 | **TSA pulse v1.8.0** — One-line release note with the tag link. Not published. | [2026-12-03-tsa-v180-note.md](2026-12-03-tsa-v180-note.md) |
+| 2026-12-03 | **Last Safety Review card** — Spoiler-free game card, search index, and llms.txt. | [2026-12-03-last-safety-review-card.md](2026-12-03-last-safety-review-card.md) |
+| 2026-12-03 | **TSA pulse v1.8.0** — Published to knowledge-tsa. Tag link only. | [2026-12-03-tsa-v180-note.md](2026-12-03-tsa-v180-note.md) |
 | 2026-12-02 | **Dwarkesh internal–external gap** — Minimal field-news card. Monkey puppet plus Ch. 30 successor-channel quote. | [2026-12-02-dwarkesh-internal-external-gap.md](2026-12-02-dwarkesh-internal-external-gap.md) |
 | 2026-12-02 | **Release notes v1.8.0** — Folded in Dec 2 site work; date moved to 2026-12-02. Tag uncut. | [2026-12-02-release-notes-v180.md](2026-12-02-release-notes-v180.md) |
 | 2026-12-02 | **Related repos catalog** — `metadata/related-repos.yml` + generator; TSA sibling context and registry asks. | [2026-12-02-related-repos-catalog.md](2026-12-02-related-repos-catalog.md) |
