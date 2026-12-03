@@ -51,17 +51,29 @@ Start with:
 - `experiments/` for sanity-check codebases; honor negatives in each line's `results/FINDINGS.md` or `NEGATIVE_RESULTS.md`.
 - [Negative results hub](https://towards-alignment.com/cards/negative-results/) on the companion site.
 - `metadata/source-canon.md` for the source map.
+- `docs/RELATED_REPOS.md` for the canonical repository index.
 - `context/extracts/` for local markdown extracts of source PDFs.
 - `references/internal-project-sources.bib` for cited project sources.
 
-Related GitHub repositories to consult when empirical or source evidence is at issue:
+<!-- related-repos:start -->
+Related GitHub repositories to consult when empirical or source evidence is at issue (canonical list: `docs/RELATED_REPOS.md`):
 
 - `https://github.com/GunnarZarncke/agency-detect`
-  - Unsupervised agent discovery, operational agent boundaries, maintained-boundary repair, capability, intentional stance, attractor basins, successors.
+  - Boundary discovery from raw time series without a prior agent ontology; handle-UAD and intervention tests.
 - `https://github.com/GunnarZarncke/deployment-pipeline-simulator`
-  - Hidden self-preservation in a simulated deployment/release pipeline; perturbation-based audit of secret loyalties (ET-4 substrate).
+  - Hidden self-preservation in a release pipeline, seen only through logs and perturbations.
+- `https://github.com/SJ-Beard/value-detect`
+  - Passive value-structure detection on agency-detect's world; TSA mentor/eval only, not maintained here.
 - `https://github.com/GunnarZarncke/brain-to-values`
-  - Value bundles, free-energy loops, unit-of-caring, consciousness / agency backbone.
+  - Value bundles, caring units, free-energy loops, and embedded value formation (MB2/MB3 neighborhood).
+- `https://github.com/GunnarZarncke/anthropics`
+  - Formal anthropic completion (SSA/SIA/Sleeping Beauty); Lean sibling to Appendix F Meta hygiene.
+- `https://github.com/GunnarZarncke/ai-safety-interventions`
+  - Roughly ninety named alignment interventions; feeds Appendix B intervention coverage map.
+- `https://github.com/aintelope/ai-safety-claims`
+  - Frozen contracts and outcomes for bridge-prediction markets; independent host urgently needed.
+- `https://github.com/aintelope/ai-safety-claims-workbench`
+  - Runnable evaluation scaffolds for registry contracts (`contrib/` market sketches).
 
 In the local workspace, these are usually mirrored as sibling paths:
 
@@ -69,6 +81,7 @@ In the local workspace, these are usually mirrored as sibling paths:
 - `../brain-to-values/papers/`
 
 If you cannot access a related repo or source PDF, say so. Do not infer missing empirical support from memory.
+<!-- related-repos:end -->
 
 ## Gem Map
 
