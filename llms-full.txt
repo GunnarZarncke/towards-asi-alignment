@@ -25,6 +25,7 @@ Orientation layer for humans and bots at https://towards-alignment.com/ — the 
 - [Lean](https://towards-alignment.com/lean/): questions Lean checked; graphs and modules at [/lean/spine/](https://towards-alignment.com/lean/spine/).
 - [Experiments](https://towards-alignment.com/experiments/): in-repo lines and negatives; coverage matrix at [/experiments/coverage/](https://towards-alignment.com/experiments/coverage/).
 - [Demos](https://towards-alignment.com/demos/): all chapter and appendix toys, one landing list.
+- [The Last Safety Review](https://towards-alignment.com/cards/game/last-safety-review/): browser prototype; one day as an external evaluator at an automated lab. Playable at https://towards-asi-alignment.replit.app/game/. Outside the PDF.
 - [Negative results](https://towards-alignment.com/cards/negative-results/): curated failures and ledger links.
 - [What we are not claiming](https://towards-alignment.com/cards/what-not-claiming/): scope limits.
 - [Reviewing for agents](https://towards-alignment.com/reviewing-for-agents.md): read-only review guide for LLMs (repo source: `REVIEWING_FOR_AGENTS.md`).
