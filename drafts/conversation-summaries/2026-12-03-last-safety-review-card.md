@@ -38,4 +38,4 @@ Prompts: (paraphrase-only)
 
 ## Commits
 
-- `ebbdb420e8` Add a companion-site card for The Last Safety Review.
+- `130c683af2` Add a companion-site card for The Last Safety Review.

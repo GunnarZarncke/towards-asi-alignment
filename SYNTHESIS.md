@@ -31,7 +31,7 @@ Relates the `tsa` export feed to imported bubble feeds and to the rest of this r
 
 **Withholds:** Manuscript drafts as the primary artifact (link to site instead), session logs in bulk, `SYNTHESIS.md`, imports, and anything in the withhold row above.
 
-**Status:** Published 2026-11-27 to [GunnarZarncke/knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) (initial publication `dedc31a6`; host `Source-Commit` `79ae37fe15`).
+**Status:** Published 2026-12-03 to [GunnarZarncke/knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) (`3c1fed1c87`; host `Source-Commit` `92a9993c238cd869ea6f6456113599b64bb059ef`). First publication was 2026-11-27 (`dedc31a6`; host `79ae37fe15`).
 
 ---
 
