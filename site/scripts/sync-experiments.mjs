@@ -228,9 +228,19 @@ function labeledSection(label, text) {
   return ["", `**${label}.**`, "", text.trim()];
 }
 
+function experimentTimelineSentence(line) {
+  const span = line.experimentTimeline;
+  if (!span?.earliest || !span?.latest) return "";
+  const range =
+    span.earliest === span.latest ? span.earliest : `${span.earliest} to ${span.latest}`;
+  return `Experiment timeline: ${range}.`;
+}
+
 function experimentCardMarkdown(line, howToReadEntry) {
   const summary = (line.summary ?? firstSentence(line.role)).trim().replace(/\s+/g, " ");
+  const workLine = experimentTimelineSentence(line);
   const bodyParts = [
+    ...(workLine ? [workLine, ""] : []),
     bodyWithoutDuplicateSummary(line.role, summary),
     ...labeledSection("Bridge hooks", line.bridgeHooks),
     ...labeledSection("Host", line.host),

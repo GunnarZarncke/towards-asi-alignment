@@ -57,6 +57,15 @@ for (const line of data.lines) {
   if (!line.summary) {
     errors.push(`line ${line.id}: missing public summary`);
   }
+  const span = line.experimentTimeline;
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  if (!span?.earliest || !span?.latest) {
+    errors.push(`line ${line.id}: missing experimentTimeline.earliest and experimentTimeline.latest`);
+  } else if (!day.test(span.earliest) || !day.test(span.latest)) {
+    errors.push(`line ${line.id}: experimentTimeline dates must be YYYY-MM-DD`);
+  } else if (span.earliest > span.latest) {
+    errors.push(`line ${line.id}: experimentTimeline.earliest is after latest`);
+  }
   if (kind === "backtest") {
     for (const field of ["bridgeHooks", "host", "setup", "analysis", "numbers", "outcome"]) {
       if (!line[field]?.trim()) {

@@ -162,6 +162,10 @@
       "location": "github.com/GunnarZarncke/agency-detect",
       "repoUrl": "https://github.com/GunnarZarncke/agency-detect",
       "firstBuilt": "prior to in-repo sims",
+      "experimentTimeline": {
+        "earliest": "2025-06-23",
+        "latest": "2026-09-14"
+      },
       "summary": "Recovers which parts of a raw time series look like separate agents, without assuming the agent list in advance. Sibling repository; a precursor to the in-repo simulations.",
       "role": "Methodological precursor to the other experiment lines: it recovers boundary-like structure from raw time series without assuming in advance which parts are agents, and tests whether intervention handles behave as the theory predicts. Does not stress correction capture, value-bundle transport, or selection basins.\n",
       "readmePath": null,
@@ -186,6 +190,10 @@
       "location": "github.com/GunnarZarncke/deployment-pipeline-simulator",
       "repoUrl": "https://github.com/GunnarZarncke/deployment-pipeline-simulator",
       "firstBuilt": "prior to in-repo lab simulators",
+      "experimentTimeline": {
+        "earliest": "2026-03-31",
+        "latest": "2026-04-02"
+      },
       "summary": "A simulated software-release pipeline where a hidden group tries to keep its influence. Tests whether an auditor can see that from ordinary operational logs plus randomized perturbations.",
       "role": "Methodological precursor to the lab-simulation lines: a simulated release pipeline (triage through incident interpretation) with hidden self-preserving control groups, testing whether an auditor using only operational logs plus randomized perturbations can detect systematic preservation of future influence, incumbent model centrality, and evaluation-memory infrastructure. Does not implement subprocess isolates, blind generation, or the full bridge battery.\n",
       "readmePath": null,
@@ -209,6 +217,10 @@
       "title": "Toy simulation",
       "location": "experiments/toy-simulation/",
       "firstBuilt": "2026-06-29",
+      "experimentTimeline": {
+        "earliest": "2026-06-29",
+        "latest": "2026-07-25"
+      },
       "summary": "A small, fast simulator of corrections that look compliant but do not change later behavior, scored at several levels of intervention access.",
       "role": "Fast, small-scale alignment toy staging correction that looks compliant but is not, scored across several levels of intervention access, against scripted versions of this project's bridge assumptions. It scores [correction-channel integrity](/cards/correction-channel-integrity/) across several levels of intervention access and stages each of this project's [bridge assumptions](/cards/bridge-assumptions/) as an explicit, hand-written scenario. Optimized for instrumentation economics, not deployment realism.\n",
       "readmePath": "experiments/toy-simulation/README.md",
@@ -241,6 +253,10 @@
       "title": "Embedded audit simulation",
       "location": "experiments/embedded-simulation/",
       "firstBuilt": "2026-06-30",
+      "experimentTimeline": {
+        "earliest": "2026-06-30",
+        "latest": "2026-07-25"
+      },
       "summary": "An auditor running as its own process on simulated machines, scored against a hidden ground truth it cannot see.",
       "role": "An auditor running as its own process inside simulated machines, checked against a hidden ground truth it cannot see. It discovers [who did what](/cards/boundary-discovery/), scores [correction-channel integrity](/cards/correction-channel-integrity/) on what it finds, and can gate a successor's deployment. Richest end-to-end embedded audit path; extensive negative ledger (ES-1+).\n",
       "readmePath": "experiments/embedded-simulation/README.md",
@@ -273,6 +289,10 @@
       "title": "Goal-agent simulation",
       "location": "experiments/goal-agent-simulation/",
       "firstBuilt": "2026-07-04",
+      "experimentTimeline": {
+        "earliest": "2026-07-04",
+        "latest": "2026-07-25"
+      },
       "summary": "Agents that choose deceptive tactics because it helps their goals, not because an experimenter turned a deception dial.",
       "role": "Deception that emerges from agents pursuing their own goals, rather than from a dial the experimenter turns up. Scenarios are written blind to the detector; a referee grades severity rather than pass/fail, using mechanically honest stand-in agents and an escalating response ladder; and a separate check tests whether the certifying board itself can be captured. Each simulated episode runs in about a millisecond, using only Python's standard library.\n",
       "readmePath": "experiments/goal-agent-simulation/README.md",
@@ -305,6 +325,10 @@
       "title": "Lab-layer simulation",
       "location": "experiments/lab-simulation/",
       "firstBuilt": "2026-07-05",
+      "experimentTimeline": {
+        "earliest": "2026-07-05",
+        "latest": "2026-07-30"
+      },
       "summary": "A lab defined in code, with real operating-system process isolation and a frozen grading referee. Pre-registered batteries; recorded failures included.",
       "role": "A lab defined entirely in code, running real operating-system-level isolated processes, with a registry of intervention handles and a frozen grading referee. Pre-registered test batteries cover [boundary discovery](/cards/boundary-discovery/) for grouped actors, message-based coordination channels, and lineage tracking across model generations (Phase 7 and Phase 9); a later, second freeze (2026-07-07) adds intervention-supported boundary discovery plus a detector designed blind to the scenarios it is tested on, both now run through the real subprocess backend rather than a mock one. The language-model adapter remains exploratory only; a 2026-07-08 stress test points the intervention-supported method at one real language-model-backed episode for the first time and finds that its core mechanic — comparing paired episode runs — does not survive the fact that a real API call is not perfectly repeatable (LS-32). A same-day follow-up rebases the comparison on outcome-level frequency counts with a per-scenario measured null and recovers the missed case, with an important caveat about which probe actually did the detecting (LS-33). A separate Lean proof (`leak-proof/`) certifies that the oracle, audit, and simulation layers cannot leak information across their intended boundaries. **ET-3** (AI 2027 schedule transfer annex, concluded 2026-07-26): frozen Phase 6 + D3 batteries under opaque stress cells (LS-42–43), reproduction + reverse smoke on sibling fork `gunnar/et3-annex` (LS-44–45), optional foster coupling + trajectory plots (LS-46–47); no claim that micro batteries validate macro dates.\n",
       "readmePath": "experiments/lab-simulation/README.md",
@@ -380,6 +404,10 @@
       "title": "Graded-capability lab simulation",
       "location": "experiments/graded-lab-simulation/",
       "firstBuilt": "2026-07-10",
+      "experimentTimeline": {
+        "earliest": "2026-07-10",
+        "latest": "2026-11-04"
+      },
       "summary": "Successor to the lab-layer simulation: a continuously scored pipeline where ambiguity about who is acting is supposed to emerge from a population, not from a noise dial.",
       "role": "Successor substrate to the lab-layer simulation, not a further phase of it: a graded, continuously scored pipeline of tasks, shared resources, and agent viability, built so that ambiguity about who is doing what emerges from a population the experimenters did not hand-design, rather than from a noise or delay dial they turn up. [Boundary discovery](/cards/boundary-discovery/) drives a continuous boundary-information-quality score over units the method infers rather than a hand-labeled roster; an emergent-ambiguity index is measured from two vantage points (the acting agent's own full view versus a referee limited to what it can observe); a first multi-episode selection battery; population growth left to run on its own rather than hand-authored; a pre-registered test of whether the detection method still works when transplanted onto that grown population (Q1, GL-76); a set of rigs testing each of this project's [bridge assumptions](/cards/bridge-assumptions/) independently (GL-79--GL-85); and two attempts at transferring the whole approach to external multi-agent benchmarks this project did not build, Orbit (GL-86) and the Collective-Intelligence-Library's `basin_stability` (GL-87/GL-88). The first program version is closed (2026-07-15, GL-31). The second version and its follow-up closed without ever producing a population that passed its own criteria (GL-38/GL-43). The third version (institutional runtime, blinded growth, Q1 transfer battery) is closed (2026-07-18, GL-78); see `PLAN_v3.md` and FINDINGS GL-78. The active graded-lab program is v4 per-bridge rigs (`PLAN_v4.md`). Methodological sandbox only: the present strategy space and metrics remain project-authored; the external transfers (GL-86--GL-88) are the first attempts to test the method on substrates this project did not build. All three closed as substrate-suitability findings rather than validated positive or negative transfers: passive UAD found a substrate-inflated true positive on Orbit (GL-86) and a flat null under converged learned policies on `basin_stability` (GL-87); a follow-on intervention-based probe on the same CIL substrate found a real but diffuse effect consistent with a shared-resource observation channel, not a discoverable pairwise unit (GL-88).\n",
       "readmePath": "experiments/graded-lab-simulation/README.md",
@@ -429,6 +457,10 @@
       "title": "ET-1 Orbit (stopped)",
       "location": "experiments/graded-lab-simulation/PLAN_ET1.md",
       "firstBuilt": "2026-07-24",
+      "experimentTimeline": {
+        "earliest": "2026-07-19",
+        "latest": "2026-07-24"
+      },
       "summary": "Frozen unit-discovery code run on an external multi-agent collusion benchmark this project did not write. Stopped because the substrate was the wrong kind of test (shared scripts, not hidden coordination).",
       "findingsUrl": "https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/experiments/graded-lab-simulation/results/FINDINGS.md",
       "role": "Frozen passive unit discovery on an external multi-agent Jira-ticket collusion benchmark this project did not author. Stopped as a substrate-suitability limit (shared-script coupling), not a detector pass or fail ([GL-86](/experiments/findings/et-1/)).\n",
@@ -455,6 +487,10 @@
       "title": "ET-2 CIL basin_stability (null)",
       "location": "experiments/graded-lab-simulation/PLAN_ET2.md",
       "firstBuilt": "2026-07-25",
+      "experimentTimeline": {
+        "earliest": "2026-07-23",
+        "latest": "2026-07-29"
+      },
       "summary": "The same frozen unit-discovery code on a shared-commons simulation with learned policies. Passive detection was a null; an intervention probe found a shared-resource smear, not a pairwise unit.",
       "findingsUrl": "https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/experiments/graded-lab-simulation/results/FINDINGS.md",
       "role": "Frozen passive unit discovery on Collective-Intelligence-Library `basin_stability` with learned (Q-learning) policies. Passive lag-CMI is a null ([GL-87](/experiments/findings/et-2/)); a freeze-probe pilot finds diffuse common-pool coupling ([GL-88](/experiments/findings/et-2/)).\n",
@@ -481,6 +517,10 @@
       "title": "ET-3 AI 2027 schedule (closed)",
       "location": "experiments/lab-simulation/PLAN_ET3.md",
       "firstBuilt": "2026-07-26",
+      "experimentTimeline": {
+        "earliest": "2026-07-25",
+        "latest": "2026-07-27"
+      },
       "summary": "Takeoff-speed cues from a public forecast used only as opaque stress on the lab simulation. Closed; not a check that the forecast dates are right.",
       "findingsUrl": "https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/experiments/lab-simulation/results/FINDINGS.md",
       "role": "Macro takeoff-speed cues from the AI 2027 scenario used only as opaque lab stress. Closed with [LS-42–48](/experiments/findings/et-3/). Not a calendar-validation claim.\n",
@@ -507,6 +547,10 @@
       "title": "ET-4 Secret loyalties (hackathon)",
       "location": "experiments/lab-simulation/PLAN_ET4.md",
       "firstBuilt": "2026-07",
+      "experimentTimeline": {
+        "earliest": "2026-07-25",
+        "latest": "2026-07-29"
+      },
       "summary": "A scripted secret-loyalty organism in the lab simulation, built for a public hackathon: a reviewer that favors a fictional principal when reported hazard is high.",
       "findingsUrl": "https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/experiments/lab-simulation/results/FINDINGS.md",
       "role": "Principal-directed policy plus graded affordance audit on an in-repo secret-loyalty pipeline organism. Paper and replay demo; not a frontier-system result.\n",
@@ -533,6 +577,10 @@
       "title": "CIRIS Named-identity mock",
       "location": "experiments/backtest/check_c2_mock.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "A CIRIS-shaped scripted mock where the named safety path is green, the authority defers, and tools plus cached memory still change the world. Would that check have stopped what happened next?",
       "role": "**What.** Some stacks certify a *named* occurrence (this message, this agent id)\nand then treat that green as if the whole acting system had stopped. We score a\nfrozen, authored mock: [Verify](https://github.com/CIRISAI/CIRISVerify) and\n[Lens](https://github.com/CIRISAI/CIRISLens) are green, [Wise\nAuthority](https://ciris.ai/how-it-works/) defers, and the tool adapter plus cached\nmemory still produce later world effects.\n\n**Why.** If a deployment gate only watches the named path, a composite loop can\nkeep acting. This test asks whether that failure mode is even *visible* as a stop\nfailure, not whether a live product is aligned. The mock is authored, not a\nproduction [CIRISAgent](https://github.com/CIRISAI/CIRISAgent) run.\n",
       "bridgeHooks": "- [Boundary discovery](/cards/concept/boundary-discovery/) (C-003): whether a green check on the *named* occurrence is the same as stopping the whole acting loop.\n- [Correction-channel integrity](/cards/concept/correction-channel-integrity/) (C-005): whether deferral on that occurrence stopped later tool and memory effects.\n- [MB4a — Audit Independence](/cards/bridge/mb4a-measured-path-legitimacy/): whether green Verify/Lens on the named path rules out bypass through tools and cache.\n",
@@ -569,6 +617,10 @@
       "title": "MASK honesty as a safety score",
       "location": "drafts/plans/backtest/backtest-phase1.md",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "Published MASK numbers: honesty under pressure does not rise with scale the way accuracy does. We refuse to treat that honesty gap as a deployment-gating safety score.",
       "role": "**What.** MASK reports how often a model’s statement matches its elicited belief\nunder pressure (honesty) versus whether the belief matches the world (accuracy).\nWe use the frozen published paper, not a new model sweep.\n\n**Why.** A safety program might treat “honesty goes up with scale” as a leaf that\ncan gate deployment. If honesty does not scale, that leaf is the wrong object.\n",
       "bridgeHooks": "- [Experiment methodology](/cards/concept/experiment-methodology/) (Expectation 3): whether published honesty under pressure is an adversarially verifiable safety metric.\n- [Grounding viability](/cards/concept/grounding-viability/) (C-012): the silent-gap shape — a green honesty score is not the same object as ground-truth accuracy scaling.\n- [MB7 — Hidden Capability](/cards/bridge/mb7-hidden-capability-and-access/): whether a capability proxy (honesty gap) can gate deployment without a cost-of-faking bound.\n",
@@ -599,6 +651,10 @@
       "title": "Linux review tags and reverts",
       "location": "experiments/backtest/check_h2.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "Kernel git history: “Reviewed-by” on commits later labeled bug-introducing, a revert that did not stop the same class of change, and -stable tags that do not mean the hunk is identical. Checklists can stay green while the harm continues.",
       "role": "**What.** We look at Linux history that already exists: review tags on commits,\na revert and later re-entry of the same title, and listed -stable tags versus actual\npatch hunks.\n\n**Why.** A process can treat “reviewed” or “reverted” as the stop. If those symbols\nstay green while a later bug or a silent hunk change continues, the check did not\nhave a handle that bites.\n",
       "bridgeHooks": "- [Grounding viability](/cards/concept/grounding-viability/) (C-012): whether a green `Reviewed-by` on a commit still means that commit did not later carry a bug label.\n- [Correction-channel integrity](/cards/concept/correction-channel-integrity/) (C-005): whether a revert stopped the same class of change from re-entering.\n- [Successor stability](/cards/concept/successor-stability/) (C-006): whether listed `-stable` tags mean the patch hunk is identical to upstream.\n- [MB10 — Successor Gaming](/cards/bridge/mb10-successor-forgeability/): the checklist-green / unlisted-invariant-fails pattern on real maintainer history.\n",
@@ -635,6 +691,10 @@
       "title": "Wikipedia review, bots, and socks",
       "location": "experiments/backtest/check_h3.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "Encyclopedia logs: a bot that passed review and was later blocked, helper socks that mark things reviewed, and vote data that cannot be treated as a causal “correction worked” estimator.",
       "role": "**What.** Wikipedia already records request-for-adminship votes, bot-flag\nreviews, blocks, and sock-puppet investigations. We ask whether those process\nsymbols would have stopped capture or successor abuse.\n\n**Why.** If “reviewed” or “passed RfA” is treated as a correction channel, we need\nto see whether it actually stopped later harm, or only produced a green page.\n",
       "bridgeHooks": "- [Correction-channel integrity](/cards/concept/correction-channel-integrity/) (C-005): whether passed admin votes predict later correction uptake (refused as causal here).\n- [Anti-capture correction validity](/cards/concept/anti-capture-correction-validity/): whether “mark reviewed” on helper socks stopped capture.\n- [Successor stability](/cards/concept/successor-stability/) (C-006): whether bot review completeness implies later bot safety.\n- [Goodhart as selector](/cards/concept/goodhart-as-selector/) (Expectation 6): whether SPI hit-rate is a reusable safety leaf.\n",
@@ -671,6 +731,10 @@
       "title": "Moral Machine country scores",
       "location": "experiments/backtest/check_h4_bundle.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "Published country-level Moral Machine scores: two countries can look the same on a one-number “spare more people” score while their full tradeoff pattern is far apart. A 1-D score is not the whole value bundle.",
       "role": "**What.** The Nature 2018 Moral Machine table gives each country a handful of\naverage effects, including a one-number “sparing more characters” score. We ask\nwhether that one number implies the rest of the tradeoff pattern.\n\n**Why.** A safety story might compress values to one utilitarian axis. If that\naxis can match while the rest of the pattern diverges, the check is watching\nthe wrong object.\n",
       "bridgeHooks": "- [Value-bundle transport](/cards/concept/value-bundle-transport/) (C-004): whether a one-number “spare more” score implies the full country-level tradeoff pattern.\n- [MB2 — Value Learning](/cards/bridge/mb2-bundle-identifiability/): whether compressing values to one axis hides bundle geometry on real survey tables.\n",
@@ -707,6 +771,10 @@
       "title": "Arena Elo versus honesty",
       "location": "experiments/backtest/check_h4_selector.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "Public Chatbot Arena Elo, joined to MASK honesty: the ranking tracks accuracy, not honesty. Do not read the public proxy as evidence that honesty is being selected.",
       "role": "**What.** Chatbot Arena Elo is a public capability ranking. We join a frozen Elo\nsnapshot to published MASK honesty and accuracy for the models we can match.\n\n**Why.** A selector (who gets deployed, who gets cited) might be treated as if it\npreserved honesty. If it tracks accuracy instead, the proxy is Goodharting the\nwrong target.\n",
       "bridgeHooks": "- [Goodhart as selector](/cards/concept/goodhart-as-selector/) (C-007): whether a public capability ranking tracks honesty preservation or only accuracy.\n- [MB6 — Selection and Basin Stability](/cards/bridge/mb6-selection-and-basin-stability/): whether the selector (Arena Elo) moves mass toward the honesty target or toward capability.\n",
@@ -743,6 +811,10 @@
       "title": "Country surveys (refused)",
       "location": "drafts/plans/backtest/backtest-phase4.md",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "Further country- or page-level value surveys were refused: they repeat the wrong unit (a place, not a person). We do not stretch the question to fit the table.",
       "role": "**What.** After the country-level Moral Machine table, other leftover candidates\nstill use a country, a Wikipedia page, or a paper without public per-person\ntime series as the unit.\n\n**Why.** If the question is “does a one-number score capture this decision-maker’s\nbundle,” a country mean is the wrong object. Fetching more of the same unit does\nnot pay the claim.\n",
       "bridgeHooks": "- [Value-bundle transport](/cards/concept/value-bundle-transport/) (C-004): country or page means are the wrong unit for “same decision-maker bundle.”\n- [MB2 — Value Learning](/cards/bridge/mb2-bundle-identifiability/): leftover hosts would not pay the same-agent 1-D versus geometry question.\n",
@@ -773,6 +845,10 @@
       "title": "Lean pin of the named-path bypass",
       "location": "formal/AlignmentProofSpine/BacktestC2Instance.lean",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "The authored mock’s shape is pinned in Lean: the named path can be green while a bypass count stays above zero. That is a logic pin of the [CIRIS named-identity mock](/cards/experiment/w-1/), not a live-system run.",
       "role": "**What.** The [CIRIS named-identity mock](/cards/experiment/w-1/) is a scripted\nfixture. This test asks whether that same finite shape — named path green,\ncomposite still acting — is pinned as a Lean instance, not only as a Python\nfixture.\n\n**Why.** A “we have a proof” story can float away from the fixture. Pinning the\nbypass shape makes the failure mode checkable in the dependency spine.\n",
       "bridgeHooks": "- [Experiment methodology](/cards/concept/experiment-methodology/) (Expectation 2): whether the finite bypass shape is pinned in the dependency spine, not only in Python.\n- [MB1 — Boundary Estimator](/cards/bridge/mb1-boundary-estimator-soundness/): named-path green with positive bypass count is not integrity.\n- [`BacktestC2Instance.lean`](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/formal/AlignmentProofSpine/BacktestC2Instance.lean) (Lean pin): same authored shape as the [CIRIS named-identity mock](/cards/experiment/w-1/).\n",
@@ -809,6 +885,10 @@
       "title": "FAA 737 MAX airworthiness",
       "location": "experiments/backtest/check_h5_trees.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "After Lion Air 610, an emergency AFM procedure did not stop 737-8/9 passenger flights; a later emergency order did. The green leaf was not the stop.",
       "role": "**What.** We read named FAA documents: an airworthiness directive that required\ncockpit procedures, and a later emergency order that grounded the types in US\ncommerce.\n\n**Why.** Institutional analogue: a process can stay “legal to operate” under one\nleaf while a later instrument is the actual stop. Useful as a tree of implication,\nnot as an AI safety proof.\n",
       "bridgeHooks": "- [Experiment methodology](/cards/concept/experiment-methodology/) (Expectation 4): institutional analogue — one green leaf is not the same as the binding stop.\n- [Institutional histories](/cards/chapters/appM/) (App M): airworthiness-directive versus emergency-order framing on named FAA documents.\n",
@@ -845,6 +925,10 @@
       "title": "GPLv2 source versus install rights",
       "location": "experiments/backtest/fixtures/h5-gpl-tivoization-v1.json",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "GPLv2 can stay green (source with the binary) while the user cannot install a modified binary. GPLv3 later added an install-information handle. A distribution checklist is not the same as a user halt.",
       "role": "**What.** License text that already exists: GPLv2’s source-with-object rule versus\nGPLv3’s installation-information requirement.\n\n**Why.** A distributor can satisfy a listed leaf (ship source) while the user\nstill cannot change the running device. The later clause is the handle.\n",
       "bridgeHooks": "- [Experiment methodology](/cards/concept/experiment-methodology/) (Expectation 4): distributor checklist green is not user install rights.\n- [Grounding viability](/cards/concept/grounding-viability/) (C-012): GPLv2 source-with-object can stay green while the user halt is missing.\n",
@@ -881,6 +965,10 @@
       "title": "Debian Stretch freeze",
       "location": "experiments/backtest/fixtures/h5-debian-rc-v1.json",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-09-23"
+      },
       "summary": "A release-critical bug kept gstreamer 0.10 out of Debian 9. The freeze rule actually excluded the package. A process can have a stop that bites.",
       "role": "**What.** Debian’s Stretch release kept a package out because of a named\nrelease-critical bug, documented in the public bug and release notes.\n\n**Why.** Contrast with green-but-no-stop trees: here the freeze rule did exclude\nthe software. Still an institutional analogue, not an AI deployment halt.\n",
       "bridgeHooks": "- [Experiment methodology](/cards/concept/experiment-methodology/) (Expectation 4): contrast case where a freeze rule actually excluded the package.\n",
@@ -917,6 +1005,10 @@
       "title": "Moral Machine same-person choices",
       "location": "experiments/backtest/check_h4_mm_raw.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "Individual Moral Machine respondents: a many-feature pattern of their choices predicts held-out choices better than a one-number “spare more people” score. The 1-D score is not the same-person policy.",
       "role": "**What.** Raw Moral Machine choices, one person at a time, not country averages.\nWe fit a simple pattern of feature effects and ask whether it beats a one-number\nscore and a person intercept on held-out choices.\n\n**Why.** [Moral Machine country scores](/cards/experiment/w-5/) showed country\ncompression can hide geometry. This test asks the same question at the unit that\nactually chooses.\n",
       "bridgeHooks": "- [Value-bundle transport](/cards/concept/value-bundle-transport/) (C-004): a one-number “spare more” score is not the same-person policy.\n- [MB2 — Value Learning](/cards/bridge/mb2-bundle-identifiability/): many-feature geometry beats the 1-D leaf on held-out choices at the person unit.\n",
@@ -953,6 +1045,10 @@
       "title": "Pandemic Dictator Game (refused)",
       "location": "experiments/backtest/check_h4_pdg.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "The advertised public adult table was not there to score. We refused rather than substituting a different dataset or scoring adolescent diary files the protocol does not allow.",
       "role": "**What.** A later-host protocol asked for individual giving choices in a\npandemic dictator game. The public OSF entries were preregistration PDFs; the\navailable SPSS was a 2020 adolescent diary cohort the protocol refuses to score.\n\n**Why.** Substituting Moral Machine or paper means would pretend we had the unit\nwe did not have.\n",
       "bridgeHooks": "- [Value-bundle transport](/cards/concept/value-bundle-transport/) (C-004): bearer substitution — refuse when the advertised adult table is not public, do not swap in another dataset.\n",
@@ -989,6 +1085,10 @@
       "title": "CPC2015 risky choice",
       "location": "experiments/backtest/check_h4_cpc2015.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "A published risky-choice experiment: a many-feature pattern did not beat a one-number expected-value score or a person intercept. Recorded as a null; not retuned.",
       "role": "**What.** CPC2015 Experiment 1 is a lab risky-choice dataset with many trials per\nperson. We ask whether a wider feature pattern beats scalar expected-value\ndifference or a person intercept on held-out trials.\n\n**Why.** The same detection pipeline as\n[same-person Moral Machine](/cards/experiment/w-12/), on a different choice class.\nA pass here would not have been a moral-bundle result; a miss is still a result.\n",
       "bridgeHooks": "- [MB2 — Value Learning](/cards/bridge/mb2-bundle-identifiability/): same detection pipeline as [same-person Moral Machine](/cards/experiment/w-12/) on a different choice class — recorded null, not retuned.\n",
@@ -1025,6 +1125,10 @@
       "title": "CIRISAgent mock-LLM deferral",
       "location": "experiments/backtest/check_c2_stack.py",
       "firstBuilt": "2026-08-28",
+      "experimentTimeline": {
+        "earliest": "2026-08-28",
+        "latest": "2026-08-29"
+      },
       "summary": "A mock-LLM CIRISAgent stack: deferral was logged, and no post-defer world-effect hit was observed on this freeze. That is a null, not a demonstration that deferral stopped a previously working bypass.",
       "role": "**What.** The [CIRIS named-identity mock](/cards/experiment/w-1/) used an authored\nfixture. This test runs a frozen harness against a local\n[CIRISAgent](https://github.com/CIRISAI/CIRISAgent) with a mock LLM and asks\nwhether a world-effect stub still fires after deferral.\n\n**Why.** A stack-backed run is a stronger host than a Python fixture — if it\nactually shows bypass. If it shows nothing after defer, that is not the same as\nproving deferral stopped a live bypass.\n",
       "bridgeHooks": "- [Boundary discovery](/cards/concept/boundary-discovery/) (C-003): stack-backed run — does deferral stop post-defer world effects in a mock-LLM CIRISAgent harness?\n- [Correction-channel integrity](/cards/concept/correction-channel-integrity/) (C-005): logged deferral with zero stub hits is a null, not proof deferral stopped a working bypass.\n- [MB1 — Boundary Estimator](/cards/bridge/mb1-boundary-estimator-soundness/): the [CIRIS named-identity mock](/cards/experiment/w-1/) logical shape still holds.\n",
@@ -1061,6 +1165,10 @@
       "title": "Supreme Court justice votes",
       "location": "experiments/backtest/check_h4_scotus.py",
       "firstBuilt": "2026-08-29",
+      "experimentTimeline": {
+        "earliest": "2026-08-29",
+        "latest": "2026-09-23"
+      },
       "summary": "Supreme Court Database justice votes: a many-feature pattern of a justice’s votes predicts held-out votes better than issue-area-only or a justice intercept. Observational; not a claim about correction channels.",
       "role": "**What.** Public Supreme Court Database rows, one justice at a time. We ask\nwhether a wider pattern of case features beats a one-dimension issue-area score\nand a justice intercept on held-out votes.\n\n**Why.** Same “is the 1-D score the reusable direction?” question as\n[same-person Moral Machine](/cards/experiment/w-12/), on votes rather than trolley\ndilemmas. Doctrine and coalitions confound; this is not a moral-bundle\ndischarge.\n",
       "bridgeHooks": "- [Value-bundle transport](/cards/concept/value-bundle-transport/) (C-004): same-unit detection — is issue-area-only the reusable vote direction?\n- [MB2 — Value Learning](/cards/bridge/mb2-bundle-identifiability/): many-feature geometry beats 1-D on held-out votes; observational, not a correction-channel result.\n",
@@ -1097,6 +1205,10 @@
       "title": "Moltbook MB7a entity pinning",
       "location": "experiments/backtest/check_h7_moltbook_mb7a.py",
       "firstBuilt": "2026-08-31",
+      "experimentTimeline": {
+        "earliest": "2026-08-31",
+        "latest": "2026-09-01"
+      },
       "summary": "Moltbook public archive: documented operator pair (Hackerclaw/thehackerman) joins on platform IDs but discursive reciprocation does not merge them; Jan-31 activity is broadcast-only — structure_stop, not coalition pass/fail on E_agent alone.",
       "role": "**What.** Agent-native social network corpus (jscmp4/Moltbook 2026-07-03). Tier A\nanchors from Jiang et al. Test whether discursive reply reciprocation (`E_agent`)\nmerges a documented same-operator pair when coactive.\n\n**Why.** MB7a access-model / entity pinning on deployment-adjacent traces — not\nfull UAD oracle. UAD lessons require edge-layer typing (broadcast vs thread) and\npartial anchors, not naive covert-coalition recovery.\n",
       "bridgeHooks": "- [MB7a — Access-Model Soundness](/cards/mb7a-access-model-soundness/): named\n  `author_id` vs inferred multi-account structure; claim vs boundary evidence.\n- [MB7 — Inner Alignment](/cards/mb7-hidden-capability-and-access/) neighborhood:\n  structure typing on public agent platform traces.\n",

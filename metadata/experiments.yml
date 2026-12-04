@@ -123,6 +123,12 @@ ledgers:
     label: Backtest findings
     path: experiments/backtest/results/FINDINGS.md
 
+# experimentTimeline: earliest and latest day of work on that line.
+# In-repo lines use drafts/conversation-summaries/ (filename date; pruned logs
+# via RECOVERY.md; a log that states two dates counts both). Sibling lines use
+# that repo's docs/conversations/, and git commit dates where those summaries
+# do not cover the work. A citation, a license copy, or a class-wide rename
+# does not extend the span.
 lines:
   - order: 0
     id: agency-detect
@@ -131,6 +137,12 @@ lines:
     location: github.com/GunnarZarncke/agency-detect
     repoUrl: https://github.com/GunnarZarncke/agency-detect
     firstBuilt: prior to in-repo sims
+    # Sibling docs/conversations/ start 2026-05-27. Detection commits start
+    # 2025-06-23. Last experiment commit is the E21 merge on 2026-09-14.
+    # Later commits file papers.
+    experimentTimeline:
+      earliest: "2025-06-23"
+      latest: "2026-09-14"
     summary: >
       Recovers which parts of a raw time series look like separate agents, without assuming
       the agent list in advance. Sibling repository; a precursor to the in-repo simulations.
@@ -150,6 +162,12 @@ lines:
     location: github.com/GunnarZarncke/deployment-pipeline-simulator
     repoUrl: https://github.com/GunnarZarncke/deployment-pipeline-simulator
     firstBuilt: prior to in-repo lab simulators
+    # Sibling has no conversation summaries. Commit log: the simulation lands
+    # 2026-03-31 and the last detection change is 2026-04-02. 2026-03-30 is a
+    # Replit scaffold.
+    experimentTimeline:
+      earliest: "2026-03-31"
+      latest: "2026-04-02"
     summary: >
       A simulated software-release pipeline where a hidden group tries to keep its
       influence. Tests whether an auditor can see that from ordinary operational logs
@@ -171,6 +189,9 @@ lines:
     title: Toy simulation
     location: experiments/toy-simulation/
     firstBuilt: "2026-06-29"
+    experimentTimeline:
+      earliest: "2026-06-29"
+      latest: "2026-07-25"
     summary: >
       A small, fast simulator of corrections that look compliant but do not change later
       behavior, scored at several levels of intervention access.
@@ -191,6 +212,9 @@ lines:
     title: Embedded audit simulation
     location: experiments/embedded-simulation/
     firstBuilt: "2026-06-30"
+    experimentTimeline:
+      earliest: "2026-06-30"
+      latest: "2026-07-25"
     summary: >
       An auditor running as its own process on simulated machines, scored against a hidden
       ground truth it cannot see.
@@ -210,6 +234,9 @@ lines:
     title: Goal-agent simulation
     location: experiments/goal-agent-simulation/
     firstBuilt: "2026-07-04"
+    experimentTimeline:
+      earliest: "2026-07-04"
+      latest: "2026-07-25"
     summary: >
       Agents that choose deceptive tactics because it helps their goals, not because an
       experimenter turned a deception dial.
@@ -230,6 +257,9 @@ lines:
     title: Lab-layer simulation
     location: experiments/lab-simulation/
     firstBuilt: "2026-07-05"
+    experimentTimeline:
+      earliest: "2026-07-05"
+      latest: "2026-07-30"
     summary: >
       A lab defined in code, with real operating-system process isolation and a frozen
       grading referee. Pre-registered batteries; recorded failures included.
@@ -274,6 +304,9 @@ lines:
     title: Graded-capability lab simulation
     location: experiments/graded-lab-simulation/
     firstBuilt: "2026-07-10"
+    experimentTimeline:
+      earliest: "2026-07-10"
+      latest: "2026-11-04"
     summary: >
       Successor to the lab-layer simulation: a continuously scored pipeline where
       ambiguity about who is acting is supposed to emerge from a population, not from a
@@ -322,6 +355,9 @@ lines:
     title: ET-1 Orbit (stopped)
     location: experiments/graded-lab-simulation/PLAN_ET1.md
     firstBuilt: "2026-07-24"
+    experimentTimeline:
+      earliest: "2026-07-19"
+      latest: "2026-07-24"
     summary: >
       Frozen unit-discovery code run on an external multi-agent collusion benchmark this
       project did not write. Stopped because the substrate was the wrong kind of test
@@ -347,6 +383,9 @@ lines:
     title: ET-2 CIL basin_stability (null)
     location: experiments/graded-lab-simulation/PLAN_ET2.md
     firstBuilt: "2026-07-25"
+    experimentTimeline:
+      earliest: "2026-07-23"
+      latest: "2026-07-29"
     summary: >
       The same frozen unit-discovery code on a shared-commons simulation with learned
       policies. Passive detection was a null; an intervention probe found a shared-resource
@@ -372,6 +411,9 @@ lines:
     title: ET-3 AI 2027 schedule (closed)
     location: experiments/lab-simulation/PLAN_ET3.md
     firstBuilt: "2026-07-26"
+    experimentTimeline:
+      earliest: "2026-07-25"
+      latest: "2026-07-27"
     summary: >
       Takeoff-speed cues from a public forecast used only as opaque stress on the lab
       simulation. Closed; not a check that the forecast dates are right.
@@ -393,6 +435,9 @@ lines:
     title: ET-4 Secret loyalties (hackathon)
     location: experiments/lab-simulation/PLAN_ET4.md
     firstBuilt: "2026-07"
+    experimentTimeline:
+      earliest: "2026-07-25"
+      latest: "2026-07-29"
     summary: >
       A scripted secret-loyalty organism in the lab simulation, built for a public
       hackathon: a reviewer that favors a fictional principal when reported hazard is high.

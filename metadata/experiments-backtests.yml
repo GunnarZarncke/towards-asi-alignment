@@ -3,6 +3,9 @@
 #
 # Card body order: What / Why (role), Bridge hooks, Host, Setup, Analysis, one-line Finding.
 # Numbers and Outcome render on /experiments/findings/{id}/ only.
+#
+# experimentTimeline: earliest and latest day of work on that test.
+# Same rule as metadata/experiments.yml.
 
 lines:
   - order: 10
@@ -12,6 +15,9 @@ lines:
     title: CIRIS Named-identity mock
     location: experiments/backtest/check_c2_mock.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       A CIRIS-shaped scripted mock where the named safety path is green, the authority
       defers, and tools plus cached memory still change the world. Would that check have
@@ -70,6 +76,9 @@ lines:
     title: MASK honesty as a safety score
     location: drafts/plans/backtest/backtest-phase1.md
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       Published MASK numbers: honesty under pressure does not rise with scale the way
       accuracy does. We refuse to treat that honesty gap as a deployment-gating safety score.
@@ -115,6 +124,9 @@ lines:
     title: Linux review tags and reverts
     location: experiments/backtest/check_h2.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       Kernel git history: “Reviewed-by” on commits later labeled bug-introducing, a revert
       that did not stop the same class of change, and -stable tags that do not mean the
@@ -170,6 +182,9 @@ lines:
     title: Wikipedia review, bots, and socks
     location: experiments/backtest/check_h3.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       Encyclopedia logs: a bot that passed review and was later blocked, helper socks
       that mark things reviewed, and vote data that cannot be treated as a causal
@@ -219,6 +234,9 @@ lines:
     title: Moral Machine country scores
     location: experiments/backtest/check_h4_bundle.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       Published country-level Moral Machine scores: two countries can look the same on
       a one-number “spare more people” score while their full tradeoff pattern is far
@@ -267,6 +285,9 @@ lines:
     title: Arena Elo versus honesty
     location: experiments/backtest/check_h4_selector.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       Public Chatbot Arena Elo, joined to MASK honesty: the ranking tracks accuracy, not
       honesty. Do not read the public proxy as evidence that honesty is being selected.
@@ -312,6 +333,9 @@ lines:
     title: Country surveys (refused)
     location: drafts/plans/backtest/backtest-phase4.md
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       Further country- or page-level value surveys were refused: they repeat the wrong
       unit (a place, not a person). We do not stretch the question to fit the table.
@@ -357,6 +381,9 @@ lines:
     title: Lean pin of the named-path bypass
     location: formal/AlignmentProofSpine/BacktestC2Instance.lean
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       The authored mock’s shape is pinned in Lean: the named path can be green while
       a bypass count stays above zero. That is a logic pin of the
@@ -407,6 +434,9 @@ lines:
     title: FAA 737 MAX airworthiness
     location: experiments/backtest/check_h5_trees.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       After Lion Air 610, an emergency AFM procedure did not stop 737-8/9 passenger
       flights; a later emergency order did. The green leaf was not the stop.
@@ -452,6 +482,9 @@ lines:
     title: GPLv2 source versus install rights
     location: experiments/backtest/fixtures/h5-gpl-tivoization-v1.json
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       GPLv2 can stay green (source with the binary) while the user cannot install a
       modified binary. GPLv3 later added an install-information handle. A distribution
@@ -494,6 +527,9 @@ lines:
     title: Debian Stretch freeze
     location: experiments/backtest/fixtures/h5-debian-rc-v1.json
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-09-23"
     summary: >
       A release-critical bug kept gstreamer 0.10 out of Debian 9. The freeze rule
       actually excluded the package. A process can have a stop that bites.
@@ -534,6 +570,9 @@ lines:
     title: Moral Machine same-person choices
     location: experiments/backtest/check_h4_mm_raw.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       Individual Moral Machine respondents: a many-feature pattern of their choices
       predicts held-out choices better than a one-number “spare more people” score.
@@ -587,6 +626,9 @@ lines:
     title: Pandemic Dictator Game (refused)
     location: experiments/backtest/check_h4_pdg.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       The advertised public adult table was not there to score. We refused rather than
       substituting a different dataset or scoring adolescent diary files the protocol
@@ -632,6 +674,9 @@ lines:
     title: CPC2015 risky choice
     location: experiments/backtest/check_h4_cpc2015.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       A published risky-choice experiment: a many-feature pattern did not beat a
       one-number expected-value score or a person intercept. Recorded as a null; not
@@ -680,6 +725,9 @@ lines:
     title: CIRISAgent mock-LLM deferral
     location: experiments/backtest/check_c2_stack.py
     firstBuilt: "2026-08-28"
+    experimentTimeline:
+      earliest: "2026-08-28"
+      latest: "2026-08-29"
     summary: >
       A mock-LLM CIRISAgent stack: deferral was logged, and no post-defer world-effect
       hit was observed on this freeze. That is a null, not a demonstration that deferral
@@ -732,6 +780,9 @@ lines:
     title: Supreme Court justice votes
     location: experiments/backtest/check_h4_scotus.py
     firstBuilt: "2026-08-29"
+    experimentTimeline:
+      earliest: "2026-08-29"
+      latest: "2026-09-23"
     summary: >
       Supreme Court Database justice votes: a many-feature pattern of a justice’s
       votes predicts held-out votes better than issue-area-only or a justice intercept.
@@ -784,6 +835,9 @@ lines:
     title: Moltbook MB7a entity pinning
     location: experiments/backtest/check_h7_moltbook_mb7a.py
     firstBuilt: "2026-08-31"
+    experimentTimeline:
+      earliest: "2026-08-31"
+      latest: "2026-09-01"
     summary: >
       Moltbook public archive: documented operator pair (Hackerclaw/thehackerman) joins
       on platform IDs but discursive reciprocation does not merge them; Jan-31 activity

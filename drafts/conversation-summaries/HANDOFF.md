@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-04 (bubble connector upgraded to template `main`; republish `knowledge-tsa` when ready).
+Last updated: 2026-12-04 (experiment timelines on cards; bubble connector upgraded to template `main`).
 
 ---
 
@@ -27,6 +27,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-04:** **Experiment timelines** — `experimentTimeline` on each simulation, external test, and backtest. Cards open with `Experiment timeline: …`. Sibling lines use that repo's conversations, then commit dates. Log: `2026-12-04-experiment-session-spans.md`.
 
 **2026-12-04:** **Bubble connector upgrade** — Vendored `bubble-connector-template` `main` (`feed.yaml`, `BUBBLE.md`, `kx restore`, publish reconcile). `tests/kx_test.sh` passes. Log: `2026-12-04-bubble-connector-upgrade.md`. **Next:** `bin/kx publish tsa` after commit.
 
