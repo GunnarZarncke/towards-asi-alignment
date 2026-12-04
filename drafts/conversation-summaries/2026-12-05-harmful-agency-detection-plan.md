@@ -25,4 +25,4 @@ Prompts: paraphrase-only
 - `drafts/plans/backtest/audit-telemetry.md`
 
 ## Commits
-- (this session)
+- `66e9f3b16e` Add harmful agentic activity detection plan and EU tender notes.
