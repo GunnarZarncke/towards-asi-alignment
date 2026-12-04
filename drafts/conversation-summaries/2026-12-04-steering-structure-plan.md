@@ -23,4 +23,4 @@ Prompts: `0f5c5c7a-664c-4445-8266-ab974086417e`, `bb3214f9-db4f-4680-9374-696ad2
 - `drafts/plans/steering-structure.md`
 
 ## Commits
-- none
+- `4a1c9d29dd` Add steering-structure detection plan for agent attribution.
