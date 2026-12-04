@@ -2,11 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-04 (experiment timelines on cards; bubble connector upgraded to template `main`).
+Last updated: 2026-12-04 (steering-structure detection plan; experiment timelines; bubble connector upgrade).
 
 ---
 
 ## Open work
+
+**Steering-structure detection (sketch, not scheduled):** Who steers an agent in an incident — observational fingerprints, interventions, sim/backtest, deferred. [`steering-structure.md`](../plans/steering-structure.md). First step named there: frozen GH Archive fingerprint backtest. Log: `2026-12-04-steering-structure-plan.md`.
 
 **V2 bridge dynamics (open question only):** How much harder a neighbor becomes when one bridge is partly worse — example, MB1 less precise by a stated amount, MB7 harder by how much. Not an experiment yet. [`embedded-v2.md`](../plans/construct/embedded-v2.md) § Open question. Log: `2026-12-03-bridge-dynamics-question.md`.
 

@@ -18,5 +18,6 @@ Checklists for cross-cutting work lanes. **`metadata/TODO.md`** is the canonical
 ## Root-level (cross-cutting, not a lane)
 
 - [`tsa-on-itself.md`](tsa-on-itself.md) — apply the book's layers and instruments to this repo's process; findings in [`../project/uad-on-tsa-findings-2026-09-24.md`](../project/uad-on-tsa-findings-2026-09-24.md)
+- [`steering-structure.md`](steering-structure.md) — detecting who steers an agent in an incident (observational, interventional, sim/backtest, deferred); sketch, not scheduled
 
 Closed plans (Voice, problem-axis, field spring-map, spec sheet, construct lit-review inputs) live in [`../attic/`](../attic/).

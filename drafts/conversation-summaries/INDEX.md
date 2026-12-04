@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-04 | **Steering-structure plan** — Who steers an agent in an incident: observational, interventional, sim/backtest, deferred. | [2026-12-04-steering-structure-plan.md](2026-12-04-steering-structure-plan.md) |
 | 2026-12-04 | **Experiment timelines** — Earliest and latest work day on each experiment card. Sibling lines use that repo, then commits. | [2026-12-04-experiment-session-spans.md](2026-12-04-experiment-session-spans.md) |
 | 2026-12-04 | **Bubble connector upgrade** — Template `main`: `feed.yaml`, `BUBBLE.md`, `kx restore`, tests green. | [2026-12-04-bubble-connector-upgrade.md](2026-12-04-bubble-connector-upgrade.md) |
 | 2026-12-03 | **Bridge dynamics question** — Partial failure of one bridge as a change in a neighbor’s difficulty. Recorded on the v2 plan; no experiment. | [2026-12-03-bridge-dynamics-question.md](2026-12-03-bridge-dynamics-question.md) |
