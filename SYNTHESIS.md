@@ -18,6 +18,7 @@ Relates the `tsa` export feed to imported bubble feeds and to the rest of this r
 | Withhold | Phone numbers, secrets, personal data (session-log bar), unverified agent-drafted feed text, full grant-application bodies. |
 | `import` / `refresh` | Commit locally; do not push this repo unless asked. |
 | Checks | `make check` and `./build.sh` must not require submodules to be initialized. |
+| Connector mechanism | Vendored from [bubble-connector-template](https://github.com/GunnarZarncke/bubble-connector-template) `main` (`bin/kx`, `KNOWLEDGE_EXCHANGE.md`, `tests/kx_test.sh`). Export protocol: `feed.yaml`, **Usage** / **Forwarding**, publish injects `BUBBLE.md`. Republish `knowledge-tsa` after the next host commit that includes `feed.yaml`. |
 
 ---
 

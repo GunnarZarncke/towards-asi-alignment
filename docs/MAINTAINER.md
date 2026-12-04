@@ -244,8 +244,8 @@ Pulse extract for collaborators; canonical work map stays HANDOFF + TODO.
 
 | Action | When | Check |
 |--------|------|--------|
-| Draft or refresh SUMMARY/LOG | User asks to share or refresh the feed | Follow [`knowledge-export/tsa/index.md`](../knowledge-export/tsa/index.md); update `SYNTHESIS.md` if imports or connections change; withhold per `SYNTHESIS.md` fork table |
-| Publish | Explicit request after review | `bin/kx publish tsa --message "…"` from repo root; first time without `gh`: `bin/kx create tsa --visibility public` prints manual steps, then remote + `publish` (see [`KNOWLEDGE_EXCHANGE.md`](../KNOWLEDGE_EXCHANGE.md)) |
+| Draft or refresh SUMMARY/LOG | User asks to share or refresh the feed | Keep `feed.yaml`, **Usage**, and **Forwarding** in [`knowledge-export/tsa/index.md`](../knowledge-export/tsa/index.md) and the current SUMMARY; follow index conventions; update `SYNTHESIS.md` if imports or connections change; withhold per fork table |
+| Publish | Explicit request after review | Commit export tree (includes `feed.yaml`); `bin/kx publish tsa --message "…"` from repo root — publication adds `BUBBLE.md` and stamps `feed.yaml` `version` (see [`KNOWLEDGE_EXCHANGE.md`](../KNOWLEDGE_EXCHANGE.md)) |
 | Import another feed | Explicit request | `bin/kx import …`; digest in `SYNTHESIS.md`; no republish without decision |
 | Tests | After changing `bin/kx` or feed layout | `bash tests/kx_test.sh` |
 

@@ -4,6 +4,14 @@ This is the first summary in this feed, so it is written to stand on its own. Ev
 
 **Epistemic status:** a status report. Items marked `[assumed]` are about plans that may have moved since.
 
+## Usage
+
+Read this summary before the LOG. The feed is a curated pulse for collaborators and funders; it links to the public host repo and site and is not a second task list or database.
+
+## Forwarding
+
+**None.** Imported bubble feeds and other `knowledge-import/` material stay in the host repository and are not repeated here.
+
 ---
 
 ## What the project is

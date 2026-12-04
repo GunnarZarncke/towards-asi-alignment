@@ -8,6 +8,10 @@ unset CDPATH
 export GIT_TERMINAL_PROMPT=0
 
 ZERO_OID="0000000000000000000000000000000000000000"
+BUBBLE_NOTE="BUBBLE.md"
+FEED_META="feed.yaml"
+PROTOCOL_ID="bubble-connector"
+TEMPLATE_URL="https://github.com/GunnarZarncke/bubble-connector-template"
 
 die() {
   echo "kx: $*" >&2
@@ -23,11 +27,9 @@ Usage:
   kx refresh --all
   kx refresh <publisher> [feed]
   kx add-reader <feed> <user>
+  kx restore <feed>
 
 kx import and kx refresh commit in the private repository and do not push it.
-
-On GitHub.com, kx create can provision a repository with the GitHub CLI (gh).
-Without gh, kx create prints manual setup steps; bin/kx publish only needs git push access.
 EOF
 }
 
@@ -138,14 +140,13 @@ gh_available() {
   command -v gh >/dev/null 2>&1
 }
 
-# True only when gh is installed and may call the GitHub API for this host.
-gh_can_automate() {
+# GitHub.com, or a host the installed gh is already authenticated for.
+host_uses_gh() {
   local host=$1
-  gh_available || return 1
   if [[ "$host" == "github.com" ]]; then
     return 0
   fi
-  if GH_PROMPT_DISABLED=1 GH_HOST="$host" gh auth status --hostname "$host" >/dev/null 2>&1; then
+  if gh_available && GH_PROMPT_DISABLED=1 GH_HOST="$host" gh auth status --hostname "$host" >/dev/null 2>&1; then
     return 0
   fi
   return 1
@@ -154,82 +155,19 @@ gh_can_automate() {
 gh_cmd() {
   local host=$1
   shift
-  gh_available || die "The GitHub CLI (gh) is not available. Use the manual steps printed by 'kx create', or pass --url to an existing empty repository."
+  gh_available || die "The GitHub CLI (gh) is not available. Install gh and run 'gh auth login', or create an empty repository yourself and pass --url."
   GH_PROMPT_DISABLED=1 GH_HOST="$host" gh "$@"
 }
 
 manual_provision_help() {
   local feed=$1
   cat >&2 <<EOF
-kx: This host has no automated repository provisioning (gh not available).
+kx: This host has no automated repository provisioning.
 Create an empty repository named knowledge-${feed} with no README, license, or initial commit.
 Then run:
   git remote add kx-export-${feed} <git-url>
-  bin/kx publish ${feed} --message "Initial publication"
+  kx publish ${feed}
 Grant readers access on that host. Adding a reader exposes the repository's existing history.
-EOF
-}
-
-manual_github_provision_help() {
-  local feed=$1 owner=$2 visibility=$3
-  local repo_name remote_name example_url style host
-  repo_name="knowledge-${feed}"
-  remote_name=$(remote_name_for "$feed")
-  host=github.com
-  style=${PARSED_STYLE:-https}
-  if ! example_url=$(publication_url_for "$style" "$host" "$owner" "$repo_name"); then
-    example_url="git@${host}:${owner}/${repo_name}.git"
-    example_url_alt="https://${host}/${owner}/${repo_name}.git"
-  else
-    if [[ "$style" == ssh ]]; then
-      example_url_alt=$(publication_url_for https "$host" "$owner" "$repo_name")
-    else
-      example_url_alt=$(publication_url_for ssh "$host" "$owner" "$repo_name")
-    fi
-  fi
-  cat >&2 <<EOF
-kx: The GitHub CLI (gh) is not installed on this machine.
-
-Manual first-time setup for feed "${feed}" (repository ${owner}/${repo_name}, ${visibility}):
-
-1. In a browser, open https://${host}/new and create an empty repository:
-   - Name: ${repo_name}
-   - Visibility: ${visibility}
-   - Do not add a README, .gitignore, or license (the first publish must start from an empty repo).
-
-2. From the root of this repository, point the publication remote at it (use the URL that matches your git auth):
-
-   git remote add ${remote_name} ${example_url}
-
-   (Alternative: ${example_url_alt})
-
-3. Publish the committed export tree (git push uses your normal SSH key or HTTPS token):
-
-   bin/kx publish ${feed} --message "Initial publication"
-
-You do not need gh for later updates: edit knowledge-export/${feed}/, commit, then run bin/kx publish ${feed} again.
-
-Optional: after step 1, you can skip step 2 and instead run:
-
-   bin/kx create ${feed} --visibility ${visibility} --url ${example_url}
-
-That adds the remote and publishes in one step (still no gh).
-
-To grant a named reader without gh, use GitHub Settings → Collaborators on ${owner}/${repo_name}.
-For a public repository, readers can clone without an invite.
-EOF
-}
-
-manual_add_reader_help() {
-  local user=$1 nwo=$2 host=$3
-  cat >&2 <<EOF
-kx: add-reader needs the GitHub CLI on this machine.
-
-Grant access manually on ${host}:
-  https://${host}/${nwo}/settings/access
-Add "${user}" as a collaborator.
-
-Adding a reader exposes the repository's existing history, not only future publications.
 EOF
 }
 
@@ -275,6 +213,9 @@ validate_export_tree() {
       die "Export contains an unexpected ${type} (${path})."
     fi
     base=${path##*/}
+    if [[ "$path" == "$BUBBLE_NOTE" ]]; then
+      die "Export contains ${BUBBLE_NOTE}. Leave that name out; publish adds the bubble connector note."
+    fi
     case "$base" in
       .env|.env.*|credentials.json|credentials.*|id_rsa|id_dsa|id_ed25519|id_ecdsa|*.pem|*.p12|*.pfx)
         die "Export contains a disallowed file (${path})."
@@ -290,6 +231,118 @@ validate_export_tree() {
         ;;
     esac
   done < <(git ls-tree -r -z "$tree")
+}
+
+bubble_note() {
+  cat <<EOF
+# Bubble Connector Knowledge Feed
+
+This repository is a knowledge feed. It contains a history of selected information shared by its author. 
+
+The Bubble Connector repository explains the format and how to publish or subscribe:
+
+${TEMPLATE_URL}
+EOF
+}
+
+# Git describe or commit of the repository that contains bin/kx (not the host project).
+kx_version() {
+  local script_dir repo git_dir
+  if [[ -n "${KX_VERSION:-}" ]]; then
+    printf '%s\n' "$KX_VERSION"
+    return 0
+  fi
+  script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+  repo=$script_dir
+  while [[ "$repo" != "/" ]]; do
+    if git_dir=$(git -C "$repo" rev-parse --git-dir 2>/dev/null); then
+      if [[ "$git_dir" != /* ]]; then
+        git_dir="$repo/$git_dir"
+      fi
+      if [[ -f "$git_dir/HEAD" ]]; then
+        local v
+        v=$(git -C "$repo" describe --tags --always --dirty 2>/dev/null) \
+          || v=$(git -C "$repo" rev-parse HEAD 2>/dev/null) \
+          || v=""
+        if [[ -n "$v" ]]; then
+          printf '%s\n' "$v"
+          return 0
+        fi
+      fi
+    fi
+    repo=$(dirname "$repo")
+  done
+  printf 'unspecified\n'
+}
+
+feed_meta_scalar() {
+  local key=$1
+  awk -v k="$key" '
+    $0 ~ "^[[:space:]]*" k "[[:space:]]*:" {
+      sub(/^[[:space:]]*[^:]*:[[:space:]]*/, "")
+      sub(/[[:space:]]+#.*/, "")
+      gsub(/^"|"$/, "")
+      print
+      exit
+    }
+  '
+}
+
+validate_feed_meta_blob() {
+  local sha=$1
+  local body author ftype protocol
+  body=$(git cat-file blob "$sha" 2>/dev/null) || die "Could not read ${FEED_META}."
+  author=$(printf '%s\n' "$body" | feed_meta_scalar author)
+  ftype=$(printf '%s\n' "$body" | feed_meta_scalar type)
+  protocol=$(printf '%s\n' "$body" | feed_meta_scalar protocol)
+  [[ -n "$author" ]] || die "${FEED_META} needs author (a person or organization name)."
+  case "$ftype" in
+    person|agent|org) ;;
+    *)
+      die "${FEED_META} type must be person, agent, or org."
+      ;;
+  esac
+  [[ "$protocol" == "$PROTOCOL_ID" ]] || die "${FEED_META} protocol must be ${PROTOCOL_ID}."
+}
+
+validate_feed_metadata() {
+  local tree=$1 sha
+  if ! git ls-tree --name-only "$tree" | grep -qx "$FEED_META"; then
+    die "Export is missing ${FEED_META}. Add feed metadata before publishing."
+  fi
+  sha=$(git rev-parse "${tree}:${FEED_META}")
+  validate_feed_meta_blob "$sha"
+}
+
+published_feed_yaml() {
+  local source_sha=$1 version=$2
+  git cat-file blob "$source_sha" | awk -v ver="$version" '
+    /^[[:space:]]*version:[[:space:]]*/ { next }
+    { print }
+    END { printf "version: %s\n", ver }
+  '
+}
+
+# The publication tree is the export directory plus BUBBLE.md.
+# The note is written here so every exported repository points at the template.
+# feed.yaml gains a version line for the bubble connector build used at publish time.
+publication_tree() {
+  local source_tree=$1 index blob tree feed_sha meta_blob version
+  if git ls-tree --name-only "$source_tree" | grep -qx "$BUBBLE_NOTE"; then
+    die "Export contains ${BUBBLE_NOTE}. Leave that name out; publish adds the bubble connector note."
+  fi
+  validate_feed_metadata "$source_tree"
+  index=$(mktemp)
+  blob=$(bubble_note | git hash-object -w --stdin) || { rm -f "$index"; exit 1; }
+  feed_sha=$(git rev-parse "${source_tree}:${FEED_META}")
+  version=$(kx_version)
+  meta_blob=$(published_feed_yaml "$feed_sha" "$version" | git hash-object -w --stdin) || { rm -f "$index"; exit 1; }
+  GIT_INDEX_FILE=$index git read-tree "$source_tree" || { rm -f "$index"; exit 1; }
+  GIT_INDEX_FILE=$index git update-index --add --cacheinfo "100644,${blob},${BUBBLE_NOTE}" || { rm -f "$index"; exit 1; }
+  GIT_INDEX_FILE=$index git update-index --add --cacheinfo "100644,${meta_blob},${FEED_META}" || { rm -f "$index"; exit 1; }
+  tree=$(GIT_INDEX_FILE=$index git write-tree) || { rm -f "$index"; exit 1; }
+  rm -f "$index"
+  printf '%s\n' "$tree"
 }
 
 read_remote_main() {
@@ -347,19 +400,199 @@ record_confirmed_publication() {
   echo "Recorded publication ref ${confirm}."
 }
 
-abort_diverged() {
+local_author_email() {
+  local ident email
+  require_identity
+  ident=$(git var GIT_AUTHOR_IDENT)
+  email=$(printf '%s\n' "$ident" | sed -n 's/.*<\([^>]*\)>.*/\1/p')
+  [[ -n "$email" ]] || die "Git user.email must be configured before reconciling a publication."
+  printf '%s\n' "$email"
+}
+
+# ours, foreign, or missing. CLASS_DETAIL is the absent Source-Commit on "missing".
+classify_publication_commit() {
+  local sha=$1 email mine body source nparents
+  CLASS_DETAIL=""
+  nparents=$(git rev-list --parents -n 1 "$sha" | awk '{ print NF - 1 }')
+  if [[ "$nparents" -gt 1 ]]; then
+    echo foreign
+    return 0
+  fi
+  email=$(git log -1 --format='%ae' "$sha")
+  mine=$(local_author_email)
+  body=$(git log -1 --format='%B' "$sha")
+  source=$(printf '%s\n' "$body" | awk '/^Source-Commit: / { print $2; exit }')
+  if [[ -z "$source" || "$email" != "$mine" ]]; then
+    echo foreign
+    return 0
+  fi
+  if ! git cat-file -e "${source}^{commit}" 2>/dev/null; then
+    echo "missing ${source}"
+    return 0
+  fi
+  echo ours
+}
+
+die_missing_source() {
+  die "Source-Commit ${CLASS_DETAIL} is not in this repository. Push the private repository from the clone that published, pull it here, and run kx publish again. Do not restore from this clone."
+}
+
+die_other_line() {
+  local trusted=$1
+  die "Remote main is a publication by your git identity but it is not based on this clone's trusted ref ${trusted}. Do not restore from this clone. On the clone that last published, run kx publish."
+}
+
+die_no_trusted_foreign() {
+  die "Remote main is not a publication from this git identity, and this clone has no trusted ref. Do not adopt it. The clone that published must run kx publish or kx restore."
+}
+
+# Walk remote back to stop (or to the root when stop is empty).
+# Returns 0 when every commit verifies as this git identity.
+chain_verifies() {
+  local remote=$1 stop=$2
+  local cur=$remote guard=0 parent cls
+  while [[ "$cur" != "$stop" ]]; do
+    guard=$((guard + 1))
+    [[ "$guard" -le 1000 ]] || die "Publication history is too deep to reconcile."
+    cls=$(classify_publication_commit "$cur")
+    case "$cls" in
+      ours) ;;
+      missing\ *)
+        CLASS_DETAIL=${cls#missing }
+        return 2
+        ;;
+      *) return 1 ;;
+    esac
+    if ! parent=$(git rev-parse --verify "${cur}^" 2>/dev/null); then
+      if [[ -n "$stop" ]]; then
+        return 1
+      fi
+      break
+    fi
+    cur=$parent
+  done
+  return 0
+}
+
+fetch_publication_tip() {
+  local remote=$1 feed=$2
+  local seen tip tip_after
+  seen=$(printf 'refs/kx/seen/%s' "$feed")
+  tip=$(read_remote_main "$remote")
+  if [[ -z "$tip" ]]; then
+    git update-ref -d "$seen" >/dev/null 2>&1 || true
+    printf '\n'
+    return 0
+  fi
+  git fetch --no-tags "$remote" "+refs/heads/main:${seen}" >/dev/null || die "Could not fetch ${remote}."
+  tip_after=$(read_remote_main "$remote")
+  if [[ "$(git rev-parse "$seen")" != "$tip_after" ]]; then
+    git fetch --no-tags "$remote" "+refs/heads/main:${seen}" >/dev/null || die "Could not fetch ${remote}."
+  fi
+  if [[ "$(git rev-parse "$seen")" != "$(read_remote_main "$remote")" ]]; then
+    die "Remote main moved while fetching. Run kx publish again."
+  fi
+  git rev-parse "$seen"
+}
+
+# Make refs/kx/published/<feed> match remote main, or restore remote main to that ref.
+# Stops with instructions when another clone must push the private repository or publish.
+reconcile_feed() {
   local feed=$1
-  echo "Publication aborted:" >&2
-  echo "Remote history differs from the trusted local history." >&2
-  echo "If the push succeeded and only the local ref update failed, confirm that SHA and run:" >&2
-  echo "  kx publish ${feed} --confirm-remote <full-sha>" >&2
-  echo "kx does not fetch or adopt any other remote commit." >&2
-  exit 1
+  local remote ref trusted remote_head cls
+  remote=$(remote_name_for "$feed")
+  ref=$(ref_for "$feed")
+  remote_head=$(fetch_publication_tip "$remote" "$feed")
+  trusted=$(git rev-parse -q --verify "$ref" 2>/dev/null || true)
+  if [[ -z "$remote_head" && -z "$trusted" ]]; then
+    return 0
+  fi
+  if [[ -z "$remote_head" ]]; then
+    echo "Publication remote is empty. This clone is ahead. Restoring remote main to ${trusted}."
+    restore_feed "$feed"
+    return 0
+  fi
+  if [[ -z "$trusted" ]]; then
+    chain_verifies "$remote_head" "" && cls=0 || cls=$?
+    case "$cls" in
+      0)
+        git update-ref "$ref" "$remote_head" "$ZERO_OID" || die "Could not record ${ref}."
+        echo "Recorded publication ref ${remote_head} from the remote."
+        ;;
+      2) die_missing_source ;;
+      *) die_no_trusted_foreign ;;
+    esac
+    return 0
+  fi
+  if [[ "$trusted" == "$remote_head" ]]; then
+    echo "Publication ref matches remote main."
+    return 0
+  fi
+  if git merge-base --is-ancestor "$trusted" "$remote_head"; then
+    chain_verifies "$remote_head" "$trusted" && cls=0 || cls=$?
+    case "$cls" in
+      0)
+        git update-ref "$ref" "$remote_head" "$trusted" || die "Could not update ${ref}."
+        echo "Caught up ${ref} to ${remote_head}."
+        ;;
+      2) die_missing_source ;;
+      *)
+        echo "Remote main adds commits that are not publications from this git identity. Restoring ${trusted}."
+        restore_feed "$feed"
+        ;;
+    esac
+    return 0
+  fi
+  if git merge-base --is-ancestor "$remote_head" "$trusted"; then
+    echo "This clone is ahead of the publication remote. Restoring remote main to ${trusted}."
+    restore_feed "$feed"
+    return 0
+  fi
+  cls=$(classify_publication_commit "$remote_head")
+  case "$cls" in
+    ours) die_other_line "$trusted" ;;
+    missing\ *)
+      CLASS_DETAIL=${cls#missing }
+      die_missing_source
+      ;;
+    *)
+      echo "Remote main is not a publication from this git identity. Restoring ${trusted}."
+      restore_feed "$feed"
+      ;;
+  esac
+}
+
+# Reset publication remote main to refs/kx/published/<feed> (undo external writes).
+restore_feed() {
+  local feed=$1
+  local remote ref trusted remote_head
+  validate_component "$feed" "feed"
+  require_git_repo
+  remote=$(remote_name_for "$feed")
+  ref=$(ref_for "$feed")
+  git config --get "remote.${remote}.url" >/dev/null 2>&1 || die "No remote ${remote}. Run 'kx create ${feed}' or add that remote."
+  case "$remote" in
+    kx-export-*) ;;
+    *) die "Refusing to push to unexpected remote ${remote}." ;;
+  esac
+  trusted=$(git rev-parse -q --verify "$ref" 2>/dev/null || true)
+  [[ -n "$trusted" ]] || die "No trusted publication at ${ref}. Publish once before restore."
+  git cat-file -e "${trusted}^{commit}" 2>/dev/null || die "Trusted commit ${trusted} is not in the local repository."
+  remote_head=$(read_remote_main "$remote")
+  if [[ "$trusted" == "$remote_head" ]]; then
+    echo "Remote main already matches ${ref} (${trusted})."
+    return 0
+  fi
+  require_identity
+  if ! git push --force "$remote" "${trusted}:refs/heads/main"; then
+    die "Could not restore ${remote} main to ${trusted}. Check permissions and network."
+  fi
+  echo "Restored ${remote} main to ${trusted}."
 }
 
 publish_feed() {
   local feed=$1 message=$2 confirm=$3
-  local export remote ref source tree previous remote_head old_tree parents new subject old
+  local export remote ref source export_tree tree previous remote_head old_tree parents new subject old
   validate_component "$feed" "feed"
   require_git_repo
   export=$(export_path_for "$feed")
@@ -367,13 +600,16 @@ publish_feed() {
   ref=$(ref_for "$feed")
   ensure_export_committed "$feed"
   source=$(git rev-parse HEAD)
-  tree=$(git rev-parse "${source}:${export}")
-  validate_export_tree "$tree"
+  export_tree=$(git rev-parse "${source}:${export}")
+  validate_export_tree "$export_tree"
   git config --get "remote.${remote}.url" >/dev/null 2>&1 || die "No remote ${remote}. Run 'kx create ${feed}' or add that remote."
   case "$remote" in
     kx-export-*) ;;
     *) die "Refusing to push to unexpected remote ${remote}." ;;
   esac
+  if [[ -z "$confirm" ]]; then
+    reconcile_feed "$feed"
+  fi
   previous=$(git rev-parse -q --verify "$ref" 2>/dev/null || true)
   remote_head=$(read_remote_main "$remote")
   if [[ "$previous" != "$remote_head" ]]; then
@@ -381,7 +617,7 @@ publish_feed() {
       record_confirmed_publication "$feed" "$confirm" "$previous" "$remote_head"
       return 0
     fi
-    abort_diverged "$feed"
+    die "Remote main changed during publish. Run kx publish again."
   fi
   if [[ -n "$confirm" ]]; then
     if [[ "$confirm" == "$remote_head" ]]; then
@@ -390,6 +626,7 @@ publish_feed() {
     fi
     die "Remote already matches the trusted ref (${previous:-<absent>}), not ${confirm}."
   fi
+  tree=$(publication_tree "$export_tree")
   if [[ -n "$previous" ]]; then
     old_tree=$(git rev-parse "${previous}^{tree}")
     if [[ "$tree" == "$old_tree" ]]; then
@@ -413,7 +650,7 @@ publish_feed() {
     new=$(git commit-tree "$tree" -m "$subject" -m "Source-Commit: ${source}")
   fi
   if ! git push --force-with-lease="refs/heads/main:${previous}" "$remote" "${new}:refs/heads/main"; then
-    echo "kx: Conditional push rejected. The local publication ref was not updated." >&2
+    echo "kx: Conditional push rejected. The local publication ref was not updated. Run kx publish again." >&2
     exit 1
   fi
   if [[ -z "$previous" ]]; then
@@ -424,7 +661,7 @@ publish_feed() {
   if ! git update-ref "$ref" "$new" "$old"; then
     echo "kx: Push succeeded but the local publication ref was not updated." >&2
     echo "Remote main is ${new}." >&2
-    echo "After you confirm that is the commit just pushed, run:" >&2
+    echo "The next kx publish records that commit when it verifies as yours. Or run:" >&2
     echo "  kx publish ${feed} --confirm-remote ${new}" >&2
     exit 1
   fi
@@ -487,11 +724,8 @@ invite_reader() {
   host=$PARSED_HOST
   owner=$PARSED_OWNER
   repo=$PARSED_REPO
+  host_uses_gh "$host" || die "Cannot manage readers on ${host} from here. Grant access on that host. Adding a reader exposes the repository's existing history."
   nwo="${owner}/${repo}"
-  if ! gh_can_automate "$host"; then
-    manual_add_reader_help "$user" "$nwo" "$host"
-    exit 1
-  fi
   if gh_cmd "$host" api "repos/${nwo}/collaborators/${user}" >/dev/null 2>&1; then
     perm=$(gh_cmd "$host" api "repos/${nwo}/collaborators/${user}/permission" --jq .permission 2>/dev/null || echo "unknown")
     echo "Reader ${user}: already has access to ${nwo} (permission: ${perm}). Access was left unchanged."
@@ -568,7 +802,7 @@ cmd_create() {
     if parse_git_url "$explicit_url"; then
       host=$PARSED_HOST
       owner=${owner_override:-$PARSED_OWNER}
-      if gh_can_automate "$host"; then
+      if host_uses_gh "$host"; then
         use_gh=1
       fi
     fi
@@ -577,12 +811,9 @@ cmd_create() {
     host=$PARSED_HOST
     owner=${owner_override:-$PARSED_OWNER}
     validate_component "$owner" "owner"
-    if gh_can_automate "$host"; then
+    if host_uses_gh "$host"; then
       use_gh=1
       create_github_repo "$host" "$owner" "$repo_name" "$visibility"
-    elif [[ "$host" == "github.com" ]]; then
-      manual_github_provision_help "$feed" "$owner" "$visibility"
-      exit 1
     else
       manual_provision_help "$feed"
       exit 1
@@ -844,6 +1075,24 @@ cmd_add_reader() {
   history_warning
 }
 
+cmd_restore() {
+  local feed=""
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --*) die "Unknown option $1." ;;
+      *)
+        if [[ -n "$feed" ]]; then
+          die "Unexpected argument $1."
+        fi
+        feed=$1
+        shift
+        ;;
+    esac
+  done
+  [[ -n "$feed" ]] || die "Usage: kx restore <feed>"
+  restore_feed "$feed"
+}
+
 main() {
   local cmd=${1:-}
   if [[ -z "$cmd" || "$cmd" == "-h" || "$cmd" == "--help" || "$cmd" == "help" ]]; then
@@ -857,6 +1106,7 @@ main() {
     import) cmd_import "$@" ;;
     refresh) cmd_refresh "$@" ;;
     add-reader) cmd_add_reader "$@" ;;
+    restore) cmd_restore "$@" ;;
     *)
       usage >&2
       exit 2

@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-04 | **Bubble connector upgrade** — Template `main`: `feed.yaml`, `BUBBLE.md`, `kx restore`, tests green. | [2026-12-04-bubble-connector-upgrade.md](2026-12-04-bubble-connector-upgrade.md) |
 | 2026-12-03 | **Bridge dynamics question** — Partial failure of one bridge as a change in a neighbor’s difficulty. Recorded on the v2 plan; no experiment. | [2026-12-03-bridge-dynamics-question.md](2026-12-03-bridge-dynamics-question.md) |
 | 2026-12-03 | **Lens Model sections** — Given / rule / leaves open on every lens card; neighboring cards linked. | [2026-12-03-lens-model-sections.md](2026-12-03-lens-model-sections.md) |
 | 2026-12-03 | **Chapter demo publish PostHog** — Shared analytics bundle on publish; crux map fix; `make check` test. | [2026-12-03-publish-crux-map-analytics.md](2026-12-03-publish-crux-map-analytics.md) |
