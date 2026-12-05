@@ -28,7 +28,7 @@ Relates the `tsa` export feed to imported bubble feeds and to the rest of this r
 
 **Audience:** Collaborators, funders, and field contacts who want a short project pulse without browsing the full repo.
 
-**Discloses:** Working threads, blockers, funding posture (public-only), new ideas at sketch level, recorded errors/negatives, insights, and milestone updates — distilled from canonical internal files.
+**Discloses:** Working threads, blockers, funding posture (public-only), new ideas at sketch level, recorded errors/negatives, insights, and milestone updates — distilled from canonical internal files. **Shape:** one `YYYY-MM-DD_tsa_LOG.md` + `YYYY-MM-DD_tsa_SUMMARY.md` per `kx publish` (see `knowledge-export/tsa/index.md`); draft in the open pair only.
 
 **Withholds:** Manuscript drafts as the primary artifact (link to site instead), session logs in bulk, `SYNTHESIS.md`, imports, and anything in the withhold row above.
 

@@ -1,16 +1,10 @@
 # TSA pulse: SUMMARY
 
+**Publication pair:** 2026-11-26 (frozen after `kx publish` 2026-11-27; host `Source-Commit` `79ae37fe15`).
+
 This is the first summary in this feed, so it is written to stand on its own. Everything here has more detail in the public repository [towards-asi-alignment](https://github.com/GunnarZarncke/towards-asi-alignment) and on the companion site [towards-alignment.com](https://towards-alignment.com/).
 
 **Epistemic status:** a status report. Items marked `[assumed]` are about plans that may have moved since.
-
-## Usage
-
-Read this summary before the LOG. The feed is a curated pulse for collaborators and funders; it links to the public host repo and site and is not a second task list or database.
-
-## Forwarding
-
-**None.** Imported bubble feeds and other `knowledge-import/` material stay in the host repository and are not repeated here.
 
 ---
 
@@ -37,47 +31,6 @@ Around the book sit:
 
 Most manuscript text is drafted by AI under my direction and revised by me. The site marks which sections are mine, AI-drafted, or mixed.
 
-### Sibling and related repositories
-
-<!-- tsa-related-repos:start -->
-TSA is the host repository for the book, Lean spine, in-repo sims, and companion site. Much of the intellectual lineage lives in **sibling repos** (separate git histories, same research program) or in **adjacent repos** (registry, external collaborators). PDFs and extracts are often mirrored under `context/` in the host tree; the host does not vendor full sibling trees.
-
-Canonical catalog: [`docs/RELATED_REPOS.md`](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/docs/RELATED_REPOS.md).
-
-**Experiment and testbed lines** (detail in [experiments narrative](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/docs/EXPERIMENTS.md)):
-
-| Repository | Role relative to TSA |
-|------------|----------------------|
-| **[agency-detect](https://github.com/GunnarZarncke/agency-detect)** | Boundary discovery from raw time series without a prior agent ontology; handle-UAD and intervention tests. Precursor to in-repo toy/embedded lines (`AD-` findings). Grounds MB1-style boundary work. |
-| **[deployment-pipeline-simulator](https://github.com/GunnarZarncke/deployment-pipeline-simulator)** | Hidden self-preservation in a release pipeline, seen only through logs and perturbations (`DP-`). Precursor to lab-sim and ET-4 secret-loyalties material. |
-| **[value-detect](https://github.com/SJ-Beard/value-detect)** (external) | Passive value-structure detection on agency-detect's world; TSA mentor/eval only, not maintained here. |
-
-In-repo build order after those precursors: toy → embedded → goal-agent → lab → graded-lab, plus external-transfer annexes and **backtests** on histories TSA did not write.
-
-**Research and field-map siblings** (source canon; cited from the book and [field hub](https://towards-alignment.com/field/)):
-
-| Repository | Role relative to TSA |
-|------------|----------------------|
-| **[brain-to-values](https://github.com/GunnarZarncke/brain-to-values)** | Neuroscience-angled theory of **value bundles**, caring units, free-energy loops, and embedded value formation. Feeds value-bundle and bearer language in the manuscript (MB2/MB3 neighborhood). Not a runnable sim inside TSA; backtests **refused** its papers as hosts where public per-person time series are unavailable. |
-| **[anthropics](https://github.com/GunnarZarncke/anthropics)** | Formal work on **anthropic completion** (SSA/SIA/Sleeping Beauty selectors and betting fault lines)—load 1 in TSA's [anthropic vs acausal taxonomy](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/field-agendas/anthropic-acausal-taxonomy.md). Lean sibling to Appendix F Meta hygiene. **Not** the frontier lab “Anthropic” and **not** predictor “anthropic capture” (ch10); spelling is a known homograph risk. |
-| **[ai-safety-interventions](https://github.com/GunnarZarncke/ai-safety-interventions)** | Roughly ninety named alignment interventions as a field index ([LessWrong post](https://www.lesswrong.com/posts/6Sf9KMMDMFSauDe85/ai-safety-interventions) + extended PDF). Feeds Appendix B's intervention coverage map: how each cluster relates to the book's preservation-layer scope, not an endorsement list. |
-
-**Prediction registry** (split from the book repo so resolution can be audited at a git tag):
-
-| Repository | Role relative to TSA |
-|------------|----------------------|
-| **[ai-safety-claims](https://github.com/aintelope/ai-safety-claims)** | Canonical **contracts and outcomes** for catalog bridge-prediction markets 1–13 and 15–18 ([registry site](https://ai-safety-claims.com/)). TSA's [predictions hub](https://towards-alignment.com/predictions/) holds question text and UX; YES/NO/OTHER for those markets comes from filed attempts adjudicated here, not from crowd judgment on the site. Host is **not yet independent** of the book project; attempts by me or aintelope are excluded until transfer. |
-| **[ai-safety-claims-workbench](https://github.com/aintelope/ai-safety-claims-workbench)** | Runnable evaluation scaffolds (freeze, run, export sketches) that implement or probe registry contracts—e.g. CIRIS C2 access, Orbit monitors. Contrib paths under `contrib/` map to individual markets. |
-<!-- tsa-related-repos:end -->
-
-**Registry asks (urgent).** The contracts are written; what is missing is **independent custody** and **people who can run them**. I am looking for:
-
-- **Contributors** to [ai-safety-claims](https://github.com/aintelope/ai-safety-claims) and [ai-safety-claims-workbench](https://github.com/aintelope/ai-safety-claims-workbench): new market sketches, adjudication tooling, documentation, and qualifying evaluation attempts filed under the frozen rules.
-- An **independent host** for the registry (maintainer + infrastructure separate from me, TSA, and aintelope). This is blocking fair resolution: until transfer, self-attempts stay excluded and the markets cannot mean what they say.
-- **Introductions to frontier labs and eval organizations** (safety, red-team, or benchmark groups) that might host, co-adjudicate, or run blind attempts against named public bars.
-
-If you can help with any of the above, open an issue on the registry repo or contact me through [aintelope](https://www.aintelope.net/) or the [TSA GitHub](https://github.com/GunnarZarncke/towards-asi-alignment) (lab intros especially welcome).
-
 ## Words used below
 
 - **Correction channel.** The path by which people, through controls they actually hold, change what a system does later. The book's central worry is that this channel can look intact while no longer working.
@@ -100,8 +53,8 @@ If you can help with any of the above, open an issue on the registry repo or con
 - **Checking chapters against the formal spine.** Each chapter's load-bearing sentences are turned into records and compared with what the Lean check actually establishes, so that the prose does not claim more than the logic supports.
   - Chapter 1 now ends with a stopping rule for how big "the system" under study should be: enlarge it only as far as that changes the failure you predict.
   - **Next:** bring Chapter 7, which picks up that question, in line with Chapter 1.
-- **Prediction questions.** The question texts, scoring rules, and a safety-case calculator are done ([predictions hub](https://towards-alignment.com/predictions/)). Frozen test protocols live on a separate claims registry ([ai-safety-claims](https://github.com/aintelope/ai-safety-claims)) for independent hosting and resolution. All **18** catalog markets carry dated third-party [FutureSearch](https://futuresearch.ai/) snapshots on the hub until public listing; see LOG 2026-12-01.
-  - **Next:** Metaculus (or similar) listing, transfer to an independent host, and an archival copy (Zenodo).
+- **Prediction questions.** The question texts, scoring rules, and a safety-case calculator are done ([predictions hub](https://towards-alignment.com/predictions/)). Frozen test protocols are moving to a separate claims registry ([ai-safety-claims](https://github.com/aintelope/ai-safety-claims)), so that someone other than me can host and resolve them.
+  - **Next:** listing on a forecasting platform, transfer to an independent host, and an archival copy.
 - **Version 2.0 planning** `[assumed]`. Version 2.0 is the planned next version of the book: it moves from "how do we tell a system is still aligned" toward "how do we build one". It also asks whether people will actually build the kind of system that would pass the checks, rather than describe their system in alignment language. I call that **constructibility**. This is plan-stage only and not in the current book ([plan](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/drafts/plans/construct/construct.md)).
 - **Ongoing:** field map upkeep, short "field news" cards on the site relating new papers and posts to the book, and the companion site itself.
 
@@ -109,7 +62,6 @@ If you can help with any of the above, open an issue on the registry repo or con
 
 - **No construction chapters until a backtest makes a real check fail.** Chapters on *building* aligned systems wait until a backtest makes a proposed check fail on a real history in a way that would matter for deployment. Without that, construction chapters would be untested advice.
 - **Independent evaluation for most prediction questions.** Most 2027 questions can only resolve fairly if someone funds a hidden benchmark, an independent reproduction, or an adversarial test. Listing them before that would mostly price the missing evaluation, not the research. See Funding.
-- **Independent host for [ai-safety-claims](https://github.com/aintelope/ai-safety-claims) (urgent).** Registry governance still sits too close to the book author and aintelope. Without a transferred host, accepted attempts stay narrow and OTHER stays the default. Contributors and lab contacts are wanted now; see *Registry asks* above.
 - **Field-map update from an outside contributor.** A [pull request](https://github.com/GunnarZarncke/towards-asi-alignment/pull/3) updates the entry for CIRIS, an open-source accountability stack for AI agents. I sent back an editorial counter-proposal and am waiting for a reply before merging.
 - **One chapter needs a human pass.** A monthly self-check (see Errors) flagged Chapter 15. By the project's own rule, that pass comes before new feature work.
 
@@ -124,14 +76,12 @@ The proposals are public on the [funding page](https://towards-alignment.com/fun
   - Pays for freezing protocols and running hidden and adversarial tests, so that the prediction questions can resolve fairly.
   - Funding does not buy a YES. Failed bars and nulls get published too.
 
-Non-funding paths matter too: volunteer contrib on the claims registry and workbench, or an institution willing to **host** [ai-safety-claims](https://github.com/aintelope/ai-safety-claims) as neutral infrastructure. Lab introductions are welcome even when no grant is in play.
-
 Other open proposals cover detecting agents inside complex systems without assuming where they are, shared tooling for recording and analyzing multi-agent traces, testbeds for labs competing under selection pressure, and measuring corrigibility in real deployment pipelines.
 
 ## Ideas
 
 - **Target composition for 2.0** `[assumed]`. Tentative: keep "can people still correct it" as the running reference, but stop forcing every target into that shape. Separate three things: where we want to end up, what constraints the path must respect, and an independently specified way to recover if the path goes wrong. A system that keeps itself viable can still be heading the wrong way. Viability does not settle direction.
-- **Interest matching between researchers**, using feeds like this one. First cross-subscription: the host repo imports the [AI Safety Observatory](https://aisafetyobservatory.com/) bubble pulse ([knowledge-observatory](https://github.com/AntoniaFi/knowledge-observatory)) for private orientation; the companion site links to their public literature layer without republishing it.
+- **Interest matching between researchers**, using feeds like this one. Details open.
 - **Proxy forecasting questions.** I submitted four questions to the ACX 2027 prediction contest. They track nearby, easier-to-resolve signals:
   - how many of five frontier labs will publicly blame a delay or access limit on a behavior-related condition in their own safety framework;
   - whether METR or the UK AI Security Institute withdraws an evaluation because the model broke the evaluation rules;
@@ -172,13 +122,12 @@ Recorded rather than buried. A selection:
 
 ## Updates
 
-- **Latest release:** [v1.8.0](https://github.com/GunnarZarncke/towards-asi-alignment/releases/tag/v1.8.0) (2026-12-02). Every chapter has been drafted and reviewed at least once. Depth varies by chapter, and nothing is final.
+- **Latest release** of the PDF and site: see [release notes](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/RELEASE_NOTES.md). Every chapter has been drafted and reviewed at least once. Depth varies by chapter, and nothing is final.
 - **November 2026 so far:**
   - an appendix on how safety institutions are founded, kept alive, and fail, now including the dual-mandate pattern;
   - citations from a two-month scan of LessWrong posts added to several chapters;
   - field-news cards on recursive self-improvement and on Paul Christiano's "building the plane as you fly it";
   - the agreement-bounds citation;
-  - this feed;
-  - bubble import of the Observatory knowledge feed and outbound pointers on the site plus Appendix B (30 Nov).
+  - this feed.
 - **Process:** project session logs no longer record personal data about identifiable people.
 - **Where to follow:** the [site updates page](https://towards-alignment.com/updates/), [field news](https://towards-alignment.com/news/), and this feed.

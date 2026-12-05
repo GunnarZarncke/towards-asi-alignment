@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-05 (harmful agentic activity detection plan; EU tender mapping notes; conversation log archive roll).
+Last updated: 2026-12-05 (knowledge-export SUMMARY/LOG refresh; harmful agentic activity detection plan; EU tender mapping notes; conversation log archive roll).
 
 ---
 
@@ -31,6 +31,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-05:** **Knowledge export — one pair per publication** — Frozen `2026-11-26` and `2026-12-03` LOG/SUMMARY pairs; draft `2026-12-05` pair; `index.md` convention. Publish draft: `bin/kx publish tsa`. Logs: `2026-12-05-knowledge-export-pulse.md`, `2026-12-05-export-pair-convention.md`.
 
 **2026-12-04:** **Experiment timelines** — `experimentTimeline` on each simulation, external test, and backtest. Cards open with `Experiment timeline: …`. Sibling lines use that repo's conversations, then commit dates. Log: `2026-12-04-experiment-session-spans.md`.
 

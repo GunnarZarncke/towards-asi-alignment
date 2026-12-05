@@ -6,6 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-05 | **Export pair-per-publication** — One LOG+SUMMARY per `kx publish`; frozen 11-26 and 12-03 pairs; draft 12-05. | [2026-12-05-export-pair-convention.md](2026-12-05-export-pair-convention.md) |
+| 2026-12-05 | **Knowledge export pulse refresh** — superseded by pair convention + `2026-12-05_tsa_*` draft. | [2026-12-05-knowledge-export-pulse.md](2026-12-05-knowledge-export-pulse.md) |
 | 2026-12-05 | **Harmful agentic activity detection plan** — Production detection of agent units and harm indicators from operator logs; tender gap; funding card drafted, not added. | [2026-12-05-harmful-agency-detection-plan.md](2026-12-05-harmful-agency-detection-plan.md) |
 | 2026-12-05 | **EU AI Safety tender ↔ TSA** — Map EC-CNECT/2025/OP-0032 lots to TSA wedges; product plan in sibling log. | [2026-12-05-eu-ai-safety-tender-tsa-mapping.md](2026-12-05-eu-ai-safety-tender-tsa-mapping.md) |
 | 2026-12-04 | **Steering-structure plan** — Plan for telling who steers an agent during an incident: recover the agency structure, use the hu... | [2026-12-04-steering-structure-plan.md](2026-12-04-steering-structure-plan.md) |
