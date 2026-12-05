@@ -19,16 +19,19 @@ Prompts: paraphrase-only
 ## Decisions
 
 - Filename date = day the **pair was opened**, not last edit.
-- Draft pair is `2026-12-05` until next `kx publish tsa`.
+- Draft pair was `2026-12-05` until publish; next pulse needs a new date prefix.
 
 ## Open / next
 
-- `bin/kx publish tsa` when owner asks (discloses `feed.yaml`, draft pair, frozen pairs, index).
+- Next publication: new `YYYY-MM-DD_tsa_*` pair only.
+- Optional: vendor updated `KNOWLEDGE_EXCHANGE.md` / `AGENT_INSTRUCTIONS` from template after template push.
 
 ## Key paths
 
 - `knowledge-export/tsa/`
+- `/Users/GunnarZarncke/repos/bubble_connector_template/`
 
 ## Commits
 
-- (this session)
+- `c487da4c4e` Adopt one LOG+SUMMARY pair per TSA knowledge publication.
+- `bin/kx publish tsa` → `3bbb19e666` on knowledge-tsa (`Source-Commit` `c487da4c4e`).

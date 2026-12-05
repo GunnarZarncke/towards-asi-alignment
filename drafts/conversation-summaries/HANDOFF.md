@@ -32,7 +32,7 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 ## Recently shipped
 
-**2026-12-05:** **Knowledge export — one pair per publication** — Frozen `2026-11-26` and `2026-12-03` LOG/SUMMARY pairs; draft `2026-12-05` pair; `index.md` convention. Publish draft: `bin/kx publish tsa`. Logs: `2026-12-05-knowledge-export-pulse.md`, `2026-12-05-export-pair-convention.md`.
+**2026-12-05:** **Knowledge export — one pair per publication** — Pairs `2026-11-26`, `2026-12-03`, `2026-12-05` frozen; published to [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) (`3bbb19e666`; host `c487da4c4e`). Same convention pushed to [bubble-connector-template](https://github.com/GunnarZarncke/bubble-connector-template). Log: `2026-12-05-export-pair-convention.md`.
 
 **2026-12-04:** **Experiment timelines** — `experimentTimeline` on each simulation, external test, and backtest. Cards open with `Experiment timeline: …`. Sibling lines use that repo's conversations, then commit dates. Log: `2026-12-04-experiment-session-spans.md`.
 
