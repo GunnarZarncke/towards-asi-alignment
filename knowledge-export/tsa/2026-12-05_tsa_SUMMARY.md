@@ -1,6 +1,6 @@
 # TSA pulse: SUMMARY
 
-**Last updated:** 2026-12-05 (frozen after `kx publish` 2026-12-05; host `Source-Commit` `c487da4c4e`).
+**Last updated:** 2026-12-05 (frozen after `kx publish` 2026-12-05; host `Source-Commit` `8f53dfcfb9`).
 
 Read `2026-12-03_tsa_SUMMARY.md` for the prior disclosed pulse and the long glossary. This file is the rollup for the **next** publication only.
 

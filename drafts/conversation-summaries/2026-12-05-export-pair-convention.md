@@ -34,4 +34,5 @@ Prompts: paraphrase-only
 ## Commits
 
 - `c487da4c4e` Adopt one LOG+SUMMARY pair per TSA knowledge publication.
-- `bin/kx publish tsa` → `3bbb19e666` on knowledge-tsa (`Source-Commit` `c487da4c4e`).
+- `bin/kx publish tsa` → `3bbb19e666` then `31ecd0216d` on knowledge-tsa (`Source-Commit` `8f53dfcfb9` on second publish).
+- housekeeping: bubble-connector-template committed locally; push `origin main` from `/Users/GunnarZarncke/repos/bubble_connector_template` (not pushed this session).

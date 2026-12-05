@@ -34,7 +34,7 @@ Convention follows [EpistemicMemory](https://github.com/FlorianDietz/EpistemicMe
 |------|-----------|
 | `2026-11-26_tsa_*` | 2026-11-27 (`Source-Commit` `79ae37fe15`) |
 | `2026-12-03_tsa_*` | 2026-12-03 (`Source-Commit` `92a9993c23`) |
-| `2026-12-05_tsa_*` | 2026-12-05 (`Source-Commit` `c487da4c4e`; publication `3bbb19e666`) |
+| `2026-12-05_tsa_*` | 2026-12-05 (`Source-Commit` `8f53dfcfb9`; publication `31ecd0216d`) |
 
 **Next publication:** open a new `YYYY-MM-DD_tsa_*` pair; do not edit rows above.
 
