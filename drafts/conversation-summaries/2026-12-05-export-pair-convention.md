@@ -35,4 +35,5 @@ Prompts: paraphrase-only
 
 - `c487da4c4e` Adopt one LOG+SUMMARY pair per TSA knowledge publication.
 - `bin/kx publish tsa` → `3bbb19e666`, `31ecd0216d`, `c9c45c691a` on knowledge-tsa (`Source-Commit` `9bee551d08` on third publish).
+- content: Template `AGENT_INSTRUCTIONS.md` § LOG/SUMMARY convention rewritten shorter: pair definition, filename date, one pair per publish, markers as a short list (`dd1e407`).
 - housekeeping: bubble-connector-template committed locally; push `origin main` from `/Users/GunnarZarncke/repos/bubble_connector_template` (not pushed this session).
