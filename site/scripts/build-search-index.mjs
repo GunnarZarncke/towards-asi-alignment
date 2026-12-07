@@ -1,8 +1,9 @@
-// Builds public/search-index.json: a documented, client-fetchable index over concept
-// cards (glossary/gem/bridge/projection/objection/institutional/standalone/
-// release), chapter + appendix cards, experiment cards, and notation symbols.
-// Reference cards (site/src/content/cards/references/, ~380 bibliography
-// entries) are intentionally excluded — see the content sync plumbing plan.
+// Builds public/search-index.json: a documented, client-fetchable index over
+// every card under src/content/cards except bibliography references, plus
+// notation symbols and a few hub pages.
+// Reference cards (site/src/content/cards/references/) are intentionally
+// excluded — see the content sync plumbing plan.
+// Cards with status "draft" are omitted (direct URL only).
 //
 // Output is a versioned JSON object with metadata plus an `entries` array.
 // SiteSearch and /search-index/ consume the same file.
@@ -31,7 +32,9 @@ function parseFrontmatter(text) {
   return match ? yaml.load(match[1]) || {} : {};
 }
 
-async function loadCards(dir) {
+const SKIP_CARD_DIRS = new Set(["references"]);
+
+async function loadCards(dir, prefix = "") {
   let entries;
   try {
     entries = await readdir(dir, { withFileTypes: true });
@@ -40,9 +43,16 @@ async function loadCards(dir) {
   }
   const cards = [];
   for (const entry of entries) {
+    if (entry.isDirectory()) {
+      if (!prefix && SKIP_CARD_DIRS.has(entry.name)) continue;
+      const nextPrefix = prefix ? `${prefix}/${entry.name}` : entry.name;
+      cards.push(...(await loadCards(path.join(dir, entry.name), nextPrefix)));
+      continue;
+    }
     if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
     const text = await readFile(path.join(dir, entry.name), "utf8");
-    cards.push({ id: entry.name.replace(/\.md$/, ""), fm: parseFrontmatter(text) });
+    const id = prefix ? `${prefix}/${entry.name.replace(/\.md$/, "")}` : entry.name.replace(/\.md$/, "");
+    cards.push({ id, fm: parseFrontmatter(text) });
   }
   return cards;
 }
@@ -50,44 +60,15 @@ async function loadCards(dir) {
 async function buildEntries() {
   const entries = [];
 
-  const rootCards = await loadCards(cardsDir);
-  for (const { id, fm } of rootCards) {
+  const cards = await loadCards(cardsDir);
+  for (const { id, fm } of cards) {
+    if (fm.status === "draft") continue;
     const url = fm.type === "essay" ? `/essay/${id}/` : cardHref(id, fm.type);
     entries.push({
       title: fm.title,
       type: fm.type,
       summary: fm.summary ?? "",
       url
-    });
-  }
-
-  const chapterCards = await loadCards(path.join(cardsDir, "chapters"));
-  for (const { id, fm } of chapterCards) {
-    entries.push({
-      title: fm.title,
-      type: fm.type,
-      summary: fm.summary ?? "",
-      url: cardHref(`chapters/${id}`, fm.type)
-    });
-  }
-
-  const experimentCards = await loadCards(path.join(cardsDir, "experiments"));
-  for (const { id, fm } of experimentCards) {
-    entries.push({
-      title: fm.title,
-      type: fm.type,
-      summary: fm.summary ?? "",
-      url: cardHref(`experiments/${id}`, "experiment")
-    });
-  }
-
-  const predictionCards = await loadCards(path.join(cardsDir, "predictions"));
-  for (const { id, fm } of predictionCards) {
-    entries.push({
-      title: fm.title,
-      type: fm.type,
-      summary: fm.summary ?? "",
-      url: cardHref(`predictions/${id}`, "prediction")
     });
   }
 
@@ -105,26 +86,6 @@ async function buildEntries() {
     summary: predictionsHub.purpose ?? "2027 bridge prediction contracts.",
     url: "/predictions/"
   });
-
-  const lensCards = await loadCards(path.join(cardsDir, "lenses"));
-  for (const { id, fm } of lensCards) {
-    entries.push({
-      title: fm.title,
-      type: fm.type,
-      summary: fm.summary ?? "",
-      url: cardHref(`lenses/${id}`, "lens")
-    });
-  }
-
-  const fieldAgendaCards = await loadCards(path.join(cardsDir, "field-agendas"));
-  for (const { id, fm } of fieldAgendaCards) {
-    entries.push({
-      title: fm.title,
-      type: fm.type,
-      summary: fm.summary ?? "",
-      url: cardHref(`field-agendas/${id}`, "agenda")
-    });
-  }
 
   entries.push({
     title: "Field — AI safety and alignment",
@@ -197,7 +158,7 @@ async function main() {
     site: "https://towards-alignment.com",
     documentation: "https://towards-alignment.com/search-index/",
     description:
-      "Flat index of concept cards, chapter and appendix cards, experiment cards, and notation symbols. Header search uses the same data with client-side substring matching.",
+      "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
     entryCount: entries.length,
     entries
   };

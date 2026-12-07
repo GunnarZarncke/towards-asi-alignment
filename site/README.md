@@ -87,7 +87,7 @@ Output: `site/dist/`
 | `scripts/sync-field-news.mjs` | Generates related-news cards from `field-news.yml` plus `src/data/field-news.json`; `--check` diffs without writing |
 | `scripts/sync-notation.mjs` | Generates `src/data/notation.json` for `/notation/` from `metadata/notation.md` (no per-symbol cards) |
 | `scripts/sync-releases.mjs` | Generates release cards + the `/updates/` hub card from `RELEASE_NOTES.md` |
-| `scripts/build-search-index.mjs` | Generates `public/search-index.json` from concepts, chapter/appendix/experiment cards, and notation (excludes the ~480 reference cards) |
+| `scripts/build-search-index.mjs` | Generates `public/search-index.json` from site cards and notation (excludes bibliography reference cards and `status: draft`) |
 | `scripts/sync-chapter-cards.mjs` | Generates chapter/appendix cards; `overviewOnly` appendices (e.g. `appM`) render as case-study hubs at `/cards/appendix/{id}/` with full synced text at `/cards/appendix/{id}/full/` |
 | `scripts/sync-chapters.mjs` | Syncs chapter/appendix LaTeX to `src/content/book/` via `scripts/lib/tex-convert.mjs`; `\authbar{…}` keys become optional section/subsection heading chips (Notes panel toggle) |
 | `scripts/sync-book-yml.mjs` | Generates `src/data/book.json` from `metadata/book.yml` |
