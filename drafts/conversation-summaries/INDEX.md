@@ -6,6 +6,10 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-07 | **Hanson enforced blind** — Per-category sandboxed scoring; Claude complete; GPT/Gemini partial. | [2026-12-07-hanson-enforced-blind.md](2026-12-07-hanson-enforced-blind.md) |
+| 2026-12-07 | **Draft card visibility** — Draft Hanson card at direct URL; no inbound links from live cards. | [2026-12-07-draft-card-status.md](2026-12-07-draft-card-status.md) |
+| 2026-12-07 | **Growth integration v2** — Regime variant plan for construct lane (no locked decisions changed). | [2026-12-07-growth-integration-v2.md](2026-12-07-growth-integration-v2.md) |
+| 2026-12-06 | **Hanson abstractions coverage** — Context table + TSA crosswalk scores (five-agent instrument). | [2026-12-06-hanson-abstractions-coverage.md](2026-12-06-hanson-abstractions-coverage.md) |
 | 2026-12-07 | **Funding award scope** — Field mapping umbrella and corrigibility protocol award. | [2026-12-07-funding-award-scope.md](2026-12-07-funding-award-scope.md) |
 | 2026-12-07 | **Prediction tournament series** — Funding card for spine-ordered public rounds; search index includes funding cards. | [2026-12-07-prediction-tournament-series.md](2026-12-07-prediction-tournament-series.md) |
 | 2026-12-07 | **Claims host and evaluation campaigns** — Separate registry-host grant; evaluation depends on it; campaigns 1, 4, 15. | [2026-12-07-prediction-eval-host-grant.md](2026-12-07-prediction-eval-host-grant.md) |

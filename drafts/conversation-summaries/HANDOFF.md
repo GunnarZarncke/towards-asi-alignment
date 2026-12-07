@@ -2,11 +2,15 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-07 (sandbox MCP `provider` per call).
+Last updated: 2026-12-07 (Hanson enforced blind + site sortable tables).
 
 ---
 
 ## Open work
+
+**Hanson enforced blind scoring (partial):** Claude 59/59 merged; GPT stopped on OpenAI billing (~Weapon); Gemini resume with `--max-turns 120`. Then `merge` and `cd site && npm run sync:hanson-abstractions`. Runner: `scripts/hanson_abstractions_blind_score.py`. Log: `2026-12-07-hanson-enforced-blind.md`.
+
+**Growth / integration regimes (v2 variant, author decisions):** Classify construction parts by regime before Families B/E; optional organic family and integration backtests. [`growth-integration-v2.md`](../plans/construct/growth-integration-v2.md). Log: `2026-12-07-growth-integration-v2.md`.
 
 **Harmful agentic activity detection (plan, author decisions open):** Production detection of agent units and harm indicators from operator logs, for regulators who do not take the provider's roster. EU AI Safety Tools tender as the adjacent purchase that is not yet this shape. Funding card drafted in the plan, not added. Next: author answers plan §10. [`harmful-agency-detection.md`](../plans/harmful-agency-detection.md). Log: `2026-12-05-harmful-agency-detection-plan.md`.
 
@@ -31,6 +35,10 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-07:** **Site sortable tables** — Opt-in `sortable-tables.js` on bridge crosswalk, projections, experiment ledgers, and related easy tables (commit `a5443bc4da`).
+
+**2026-12-07:** **Sandboxed MCP caching** — Prompt-cache metadata, Claude/OpenRouter resume, OpenAI Responses tool loop for `gpt-6.*`; Hanson blind runner + `reference/blind-packets/`; coverage reference and partial enforced reruns; draft **Hanson abstractions evaluation** card with synced score table. Logs: `2026-12-06-hanson-abstractions-coverage.md`, `2026-12-07-draft-card-status.md`, `2026-12-07-hanson-enforced-blind.md`.
 
 **2026-12-07:** **Funding award scope** — Field mapping is the umbrella and the Crux Map is one component; the corrigibility award covers the protocol freeze only. Log: `2026-12-07-funding-award-scope.md`.
 
