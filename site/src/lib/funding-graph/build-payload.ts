@@ -29,7 +29,8 @@ const SHORT_LABEL: Record<string, string> = {
   "multi-principal-testbed": "Multi-principal testbed",
   "competitive-lab-selection": "Competitive labs",
   "alignment-crux-map": "Crux Map",
-  "prediction-evaluation-program": "Prediction evaluations"
+  "prediction-evaluation-program": "Prediction evaluations",
+  "claims-registry-host": "Claims host"
 };
 
 export function fundingNodeLabel(slug: string) {

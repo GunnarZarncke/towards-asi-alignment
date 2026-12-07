@@ -7,6 +7,7 @@ related:
   - chapters/appP
   - predictions/overview
   - funding/prediction-evaluation-program
+  - funding/claims-registry-host
 external:
   - label: Registry site
     url: https://ai-safety-claims.com/
