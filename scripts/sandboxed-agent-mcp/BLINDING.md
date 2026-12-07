@@ -27,8 +27,9 @@ generators. This protocol is for **orchestrator → blind reader/generator** wor
 1. `.venv/bin/pip install -r scripts/sandboxed-agent-mcp/requirements.txt`
 2. Register stdio MCP per [`README.md`](README.md) (`mcp.example.json`) in
    `.cursor/mcp.json` and/or Claude Code `.mcp.json`.
-3. `sandbox_auth_status` before blind runs if subscription billing matters (no
-   shadowing `ANTHROPIC_API_KEY`).
+3. `sandbox_auth_status(provider=claude)` before blind runs. With Claude Code login
+   or `CLAUDE_CODE_OAUTH_TOKEN`, the child env omits `ANTHROPIC_API_KEY` unless
+   `FORCE_ANTHROPIC_API_KEY=1`.
 
 ---
 

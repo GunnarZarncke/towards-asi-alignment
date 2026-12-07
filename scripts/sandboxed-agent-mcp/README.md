@@ -84,11 +84,16 @@ run_sandboxed_agent(..., provider="openrouter", model="anthropic/claude-sonnet-4
 
 Call `sandbox_auth_status` with the same `provider` you will use on the run.
 
-For `provider=claude`, if `ANTHROPIC_API_KEY` is set in the environment that
-launches the MCP server, the sub-agent may bill the **API console** instead of a
-Claude Code subscription (API key wins). To prefer subscription auth, avoid
-exporting `ANTHROPIC_API_KEY` globally; OpenRouter/OpenAI keys are only read when
-their `provider` is selected (subprocess env is isolated per call).
+For `provider=claude`, the child subprocess **drops `ANTHROPIC_API_KEY`** when any
+subscription path is present: `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`),
+`~/.claude/.credentials.json`, or **`claude auth status` reports `loggedIn`** (typical
+after `claude` / claude.ai login — auth may live in Keychain, not `.env`). That lets
+subscription billing win over a stale console key in repo `.env`. Set
+`FORCE_ANTHROPIC_API_KEY=1` on the host to keep billing the Anthropic API.
+
+`sandbox_auth_status` exposes `claude_code_oauth_token_set` (env var only) and
+`claude_cli_logged_in` (CLI session). OpenRouter and OpenAI keys apply only when their
+`provider` is selected (subprocess env is isolated per call).
 
 ## Tier 1 limits
 

@@ -1,5 +1,6 @@
 import os
 import unittest
+from unittest.mock import patch
 
 from sandboxed_agent_mcp.provider_env import child_environ, validate_provider
 
@@ -26,11 +27,43 @@ class ProviderEnvTests(unittest.TestCase):
             "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
             "ANTHROPIC_AUTH_TOKEN": "x",
             "ANTHROPIC_API_KEY": "ak",
+            "HOME": os.path.expanduser("~"),
         }
-        env = child_environ(parent, "claude")
+        with patch(
+            "sandboxed_agent_mcp.provider_env.claude_cli_logged_in",
+            return_value=False,
+        ):
+            env = child_environ(parent, "claude")
         self.assertNotIn("ANTHROPIC_BASE_URL", env)
         self.assertNotIn("ANTHROPIC_AUTH_TOKEN", env)
         self.assertEqual(env["ANTHROPIC_API_KEY"], "ak")
+
+    def test_claude_prefers_oauth_token_over_api_key(self):
+        parent = {
+            "ANTHROPIC_API_KEY": "ak",
+            "CLAUDE_CODE_OAUTH_TOKEN": "oauth-test",
+        }
+        env = child_environ(parent, "claude")
+        self.assertNotIn("ANTHROPIC_API_KEY", env)
+        self.assertEqual(env["CLAUDE_CODE_OAUTH_TOKEN"], "oauth-test")
+
+    def test_claude_force_api_key(self):
+        parent = {
+            "ANTHROPIC_API_KEY": "ak",
+            "CLAUDE_CODE_OAUTH_TOKEN": "oauth-test",
+            "FORCE_ANTHROPIC_API_KEY": "1",
+        }
+        env = child_environ(parent, "claude")
+        self.assertEqual(env["ANTHROPIC_API_KEY"], "ak")
+
+    def test_claude_prefers_cli_login_over_api_key(self):
+        parent = {"ANTHROPIC_API_KEY": "ak"}
+        with patch(
+            "sandboxed_agent_mcp.provider_env.claude_cli_logged_in",
+            return_value=True,
+        ):
+            env = child_environ(parent, "claude")
+        self.assertNotIn("ANTHROPIC_API_KEY", env)
 
     def test_openai_requires_key(self):
         with self.assertRaises(ValueError):
