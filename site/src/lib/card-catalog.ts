@@ -1,4 +1,5 @@
 import { ALL_GEM_SLUGS } from "./gems";
+import { isDraftCard, isLinkableCard } from "./card-visibility";
 
 export type CatalogCard = {
   id: string;
@@ -7,6 +8,7 @@ export type CatalogCard = {
     summary: string;
     type: string;
     status: string;
+    fundingState?: string;
     bookPageId?: string;
     experimentLineId?: string;
     experimentOverview?: boolean;
@@ -40,7 +42,7 @@ const appendixRank = (card: CatalogCard) => {
 export function highlightEntries(cards: CatalogCard[]): CatalogEntry[] {
   const byId = new Map(cards.map((card) => [card.id, card]));
   return ALL_GEM_SLUGS.map((slug) => byId.get(slug))
-    .filter((card): card is CatalogCard => Boolean(card))
+    .filter((card): card is CatalogCard => Boolean(card) && isLinkableCard(card))
     .map(toEntry);
 }
 
@@ -49,25 +51,28 @@ export function cardCatalogSections(
   fieldProjectionGems: string[],
   experimentsData: { lines: { id: string; order: number }[] }
 ): { title: string; id: string; cards: CatalogEntry[] }[] {
+  const published = cards.filter((card) => !isDraftCard(card));
+  const fundingIds = new Set(published.filter((card) => card.data.fundingState).map((card) => card.id));
+
   const byType = (type: string) =>
-    cards
+    published
       .filter((card) => card.data.type === type)
       .sort((a, b) => a.data.title.localeCompare(b.data.title))
       .map(toEntry);
 
-  const chapters = cards
+  const chapters = published
     .filter((card) => card.data.type === "chapter")
     .sort((a, b) => chapterRank(a) - chapterRank(b))
     .map(toEntry);
 
-  const appendices = cards
+  const appendices = published
     .filter((card) => ["appendix", "frontmatter"].includes(card.data.type))
     .sort((a, b) => appendixRank(a) - appendixRank(b))
     .map(toEntry);
 
   const concepts = byType("concept").filter((card) => !fieldProjectionGems.includes(card.id));
-  const referenceIndexCard = cards.find((card) => card.id === "reference-index");
-  const referenceCards = cards
+  const referenceIndexCard = published.find((card) => card.id === "reference-index");
+  const referenceCards = published
     .filter((card) => card.data.type === "reference")
     .sort((a, b) => a.data.title.localeCompare(b.data.title))
     .map(toEntry);
@@ -76,7 +81,7 @@ export function cardCatalogSections(
     ...referenceCards
   ];
   const experimentOrder = new Map(experimentsData.lines.map((line) => [line.id, line.order]));
-  const experiments = cards
+  const experiments = published
     .filter((card) => card.data.type === "experiment")
     .sort((a, b) => {
       const aOverview = a.data.experimentOverview === true;
@@ -88,11 +93,11 @@ export function cardCatalogSections(
       return a.data.title.localeCompare(b.data.title);
     })
     .map(toEntry);
-  const fieldProjections = cards
+  const fieldProjections = published
     .filter((card) => fieldProjectionGems.includes(card.id))
     .sort((a, b) => fieldProjectionGems.indexOf(a.id) - fieldProjectionGems.indexOf(b.id))
     .map(toEntry);
-  const releaseVersions = cards
+  const releaseVersions = published
     .filter((card) => card.data.type === "release" && card.id !== "releases-updates")
     .sort((a, b) => (b.data.releasedAt ?? "").localeCompare(a.data.releasedAt ?? ""))
     .map(toEntry);
@@ -107,7 +112,7 @@ export function cardCatalogSections(
     {
       title: "Lenses and frameworks",
       id: "lenses",
-      cards: cards
+      cards: published
         .filter((card) => card.data.type === "lens")
         .sort((a, b) => {
           const aOverview = a.id === "lenses/lenses-and-frameworks";
@@ -117,7 +122,7 @@ export function cardCatalogSections(
         })
         .map(toEntry)
     },
-    { title: "Funding opportunities", id: "funding", cards: byType("funding") },
+    { title: "Funding opportunities", id: "funding", cards: byType("funding").filter(({ id }) => fundingIds.has(id)) },
     { title: "External services", id: "external-services", cards: byType("external-service") },
     { title: "Experiments", id: "experiments", cards: experiments },
     { title: "Predictions", id: "predictions", cards: byType("prediction") },

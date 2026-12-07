@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-07 | **Funding award scope** — Field mapping umbrella and corrigibility protocol award. | [2026-12-07-funding-award-scope.md](2026-12-07-funding-award-scope.md) |
 | 2026-12-07 | **Prediction tournament series** — Funding card for spine-ordered public rounds; search index includes funding cards. | [2026-12-07-prediction-tournament-series.md](2026-12-07-prediction-tournament-series.md) |
 | 2026-12-07 | **Claims host and evaluation campaigns** — Separate registry-host grant; evaluation depends on it; campaigns 1, 4, 15. | [2026-12-07-prediction-eval-host-grant.md](2026-12-07-prediction-eval-host-grant.md) |
 | 2026-12-07 | **Sandboxed MCP multi-provider** — Per-call `provider` (Claude, OpenRouter, OpenAI); subprocess env; binding blinding instrument. | [2026-12-07-sandbox-mcp-multi-provider.md](2026-12-07-sandbox-mcp-multi-provider.md) |

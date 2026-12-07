@@ -28,7 +28,7 @@ const SHORT_LABEL: Record<string, string> = {
   "corrigibility-measurement": "Corrigibility",
   "multi-principal-testbed": "Multi-principal testbed",
   "competitive-lab-selection": "Competitive labs",
-  "alignment-crux-map": "Crux Map",
+  "ai-safety-field-mapping": "Field mapping",
   "prediction-evaluation-program": "Prediction evaluations",
   "prediction-tournament-series": "Prediction tournaments",
   "claims-registry-host": "Claims host"

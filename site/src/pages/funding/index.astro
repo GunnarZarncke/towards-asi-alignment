@@ -19,7 +19,7 @@ const scheduleCallUrl = "https://calendly.com/g-zarncke";
 
 const allCards = await getCollection("cards");
 const fundingCards = allCards
-  .filter((c) => c.data.type === "funding")
+  .filter((c) => c.data.type === "funding" && c.data.fundingState)
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const bySlug = new Map(

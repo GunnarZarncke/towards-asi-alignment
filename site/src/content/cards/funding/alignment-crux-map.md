@@ -3,24 +3,17 @@ title: "Alignment Crux Map"
 type: funding
 status: framework
 summary: "A public map of the objects of AI safety research that lets funders fund and researchers work on the problems they intend to and not just something that shares that name."
-fundingState: open
-doneState: not_started
-costUsd: 16000
-costUsdMax: 50000
-durationMonths: 9
-fte: 1
-dependsOn:
-  - funding/tsa-writing
 bookChapters: ["ch05", "appB"]
-roles:
-  - Lead investigator
 related:
+  - funding/ai-safety-field-mapping
   - bridge-assumptions
   - evidence-and-uncertainty
 external:
   - label: "Field hub"
     url: "https://towards-alignment.com/field/"
 ---
+
+The Alignment Crux Map is one component of [AI Safety Field Mapping](/cards/funding/ai-safety-field-mapping/). It is not a separate funding ask.
 
 ## Problem
 
@@ -42,33 +35,25 @@ This extends the existing AI safety field mapping into decision-making material,
 
 This project shows how to identify the underfunded and understudied problems of AI safety. It is verifying the correctness and usefulness of the materials with researchers working on the underlying problems.
 
-The money is spent on (ideal ask):
+Spend is mostly lead time, LLM-assisted drafting under human review, and short outside contracts. The illustration lab runs on a laptop. Work is remote. No travel, GPU cluster, or model training.
 
-Most of it is the lead's time, LLM assistants used to draft under human review, and short outside contracts. The lab runs on a laptop. Work is remote. No travel, no GPU cluster, no model training.
+## Original proposal
 
-## Milestones
+**USD 16,000: minimum.** Simulated lab for corrigibility, shutdown, deception, and evals, plus decision material and one independent external evaluation (deception and evals).
 
-### Minimum ($16,000)
+**USD 50,000: ideal (prior cap).** Minimum package plus use tests with external labs, extended lab scenarios (tiling, inner alignment), further independent evaluation on shutdown and corrigibility, and one year of publish-and-maintain upkeep.
 
-- Simulated AI lab for corrigibility, shutdown, deception, and evals, plus associated decision material
-- Independent evaluation by external lab (deception and evals)
+### Proposed work
 
-### Ideal ($50,000)
-
-Also includes the minimum package, plus:
-
-- **Use tests** — External research labs run the material on real abstracts or cohort use
-- **Extended lab** — tiling and inner alignment disambiguations in the simulation
-- **Further independent evaluation** — shutdown and corrigibility (CHAI or equivalent external group); additional table and lab checks on inner alignment, tiling, and related agendas
-- **Publish and maintain** — address feedback and republish; one year of upkeep (~one day a month, incorporating new research and feedback)
-
-| | Minimum | Ideal |
-|---|---------|-------|
-| **Ask** | **$16,000** | **$50,000** |
+- Simulated AI lab and decision prompts for overlapping terms (corrigibility, shutdown, deception, evals).
+- Independent external evaluation on at least one agenda cluster.
+- Field-facing material synced to the public hub and bridge crosswalk.
+- Use tests and extended lab modules as budget allows.
+- Publish, incorporate feedback, and maintain for twelve months at low duty cycle.
 
 <figure class="book-figure">
-<img src="/funding/alignment-crux-map-s-process-curve.png" alt="S-process curve of cumulative estimated usefulness versus spend, with the minimum package marked at $15,500 and the cap at $50,000" />
-<figcaption>How estimated usefulness grows with spend. Orange is the minimum package (lab plus one outsider evaluation). Green is the $50,000 cap. 1 U is one avoided year of a capable person, or one funding decision, aimed at the wrong job under a crowded word.</figcaption>
+<img src="/funding/alignment-crux-map-s-process-curve.png" alt="S-process curve of cumulative estimated usefulness versus spend, with the minimum package near $16,000 and the prior ideal cap at $50,000" />
+<figcaption>Estimated usefulness versus spend for the original component proposal. Orange marks the minimum package and green marks the original cap. One unit is one avoided year of a capable person, or one funding decision aimed at the wrong job under a crowded word.</figcaption>
 </figure>
 
 ## If it works

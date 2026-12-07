@@ -1,6 +1,6 @@
 # Alignment Crux Map — field lane / grant plan
 
-Status: **draft listing + S-process ready** (2026-09-04). Awaiting funder submission / first contract send. Not funded yet.
+Status: **component of [AI Safety Field Mapping](../../../site/src/content/cards/funding/ai-safety-field-mapping.md)**. The budgets and checklist below describe the original component proposal, not a separate ask or an allocation of the umbrella award.
 
 **Lane:** Field hub + [`experiments/lab-simulation/`](../../../experiments/lab-simulation/) packaging. Sibling: [`field.md`](field.md) (MB homograph divergence in Lean + App B); this plan is the **funder-facing job map + outsider tests**, not spine work.
 
@@ -76,7 +76,7 @@ Homograph work (same English, different formal objects) continues in [`field.md`
 
 ## Execution order
 
-1. **Submit / iterate listing** — grantmaking.ai paste fields; keep S-process and listing in sync.
+1. **Select component work** against the umbrella scope before commissioning any outside tests.
 2. **Step 1** — freeze correctable-AI lab + tables draft; ship honor-hold built-in ruleset.
 3. **Step 2** — Redwood packet (deception/evals); publish outsider row or “slot didn’t fit” finding.
 4. **If funded past minimum** — MATS → BlueDot → CHAI/Christiano (parallel contractor waits at low lead allocation).
