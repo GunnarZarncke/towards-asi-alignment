@@ -10,7 +10,8 @@ costUsdMax: 250000
 durationMonths: 12
 fte: 1
 fteMax: 3
-dependsOn: []
+dependsOn:
+  - funding/claims-registry-host
 bookChapters: ["appP"]
 roles:
   - Evaluation program lead
@@ -41,14 +42,18 @@ The program will:
 - contract evaluators who are independent of the method builders;
 - construct hidden or adversarial cases after method freeze where the contract requires them;
 - release raw class-conditional counts, dependence information, code or a sufficient protocol, and uncertainty intervals;
-- obtain a review memo from someone who did not run the evaluation; the host platform adjudicates;
+- obtain a review memo from someone who did not run the evaluation; the independent host adjudicates;
 - preserve negative results and assign a separate resolution reason code when a contract resolves YES, NO, or OTHER.
 
-The first candidates are Markets 4, 8, and 15 because CIRIS-like signed-authority, trace, and attestation systems provide concrete substrates while leaving the scientific questions open:
+The host can adjudicate only after the claims-registry host grant. Until that transfer, a finished evaluation is not a qualifying attempt.
 
+The first campaigns, in order, are Markets 1, 4, and 15. Markets 1 and 4 test a method on a system. Market 15 tests a checker on planted certificate bundles. The contract does not require Markets 1 or 4 to pass first. The checker is still third: it is more useful once there are certificates worth reading together.
+
+- Can a discovery method name the effective control units on a hidden suite of previously unseen systems?
 - Does an authorized correction change policy under pressure rather than merely block one action?
-- Does an access-sufficiency method refuse when one consequential route is omitted?
 - Can independently issued certificates be rejected when their versions, authorities, monitors, or ontology scopes conflict?
+
+At the USD 120,000 tier the full campaign is Market 1, and Markets 4 and 15 receive pilots. The USD 250,000 tier runs all three in that order.
 
 Final selection occurs before results and may change if an independent protocol review finds that another gap is more informative or tractable.
 
