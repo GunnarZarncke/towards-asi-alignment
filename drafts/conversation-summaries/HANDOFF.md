@@ -32,6 +32,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 ## Recently shipped
 
+**2026-12-07:** **Prediction funding** — Independent claims-registry host grant; evaluation program depends on it (markets 1, 4, 15); spine-ordered public tournament series ($60k–$480k). Site search indexes all funding cards. Logs: `2026-12-07-prediction-eval-host-grant.md`, `2026-12-07-prediction-tournament-series.md`.
+
 **2026-12-07:** **Sandboxed MCP multi-provider** — `run_sandboxed_agent` `provider` (`claude` | `openrouter` | `openai`); isolated worker subprocess env; OpenRouter smoke OK. Log: `2026-12-07-sandbox-mcp-multi-provider.md`.
 
 **2026-12-05:** **Knowledge export — one pair per publication** — Pairs `2026-11-26`, `2026-12-03`, `2026-12-05` frozen; published to [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) (`c9c45c691a`; host `9bee551d08`). Same convention pushed to [bubble-connector-template](https://github.com/GunnarZarncke/bubble-connector-template). Log: `2026-12-05-export-pair-convention.md`.
