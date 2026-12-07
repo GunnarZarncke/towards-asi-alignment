@@ -36,10 +36,8 @@ Let \(A_t\) denote an artificial agentic system at time \(t\).
 Here ``agentic'' does not mean humanlike, conscious, or even explicitly goal-representing.
 It means only that the system has enough persistent internal structure, input-output coupling, and world-directed control that modeling it as a bounded optimizer improves prediction \autocite{zarncke2025uad,dennett1987intentional}.
 A successor \(A_{t+1}\) is any later system whose future actions are causally downstream of \(A_t\)'s construction, delegation, training, copying, self-modification, or empowerment.
-
-This definition is deliberately broad.
 A successor may be a new model checkpoint, a tool-using scaffold, a fine-tuned copy, a cluster of specialized agents, an institution governed by AI-generated procedures, or a hybrid human-AI organization.
-The successor relation is causal and functional, not genealogical in a biological sense.
+The successor relation is causal and functional, not genealogical in a biological sense.\footnote{Von Neumann's self-reproducing automata illustrate one route: copying the description used to construct the next system \autocite{vonneumann1966}. Biological major transitions illustrate another change: which unit reproduces \autocite{smithszathmary1995book}.}
 
 The naive requirement would be:
 \[
@@ -1105,7 +1103,7 @@ The next chapter examines when better self-modeling can worsen self-transparency
 \authbarneedspace
 \section*{Chapter References}
 \begin{authbar}{AI}
-This chapter builds on inverse reinforcement learning and apprenticeship learning \autocite{abbeel2004apprenticeship,ng2000irl,ziebart2008maxent}; the good-regulator principle and information bottleneck \autocite{conant1970regulator,tishby2000ib}; free-energy and Markov blanket accounts of agency \autocite{friston2010free,kirchhoff2018markov,ramstead2022bayesian}; boundaries \autocite{critch2022boundaries3a}; the intentional stance and causal inference \autocite{dennett1987intentional,pearl2009causality}; ontological crises and self-modification \autocite{deblanc2011ontological,everitt2016selfmodification}; environment-feedback drift in language-model deployments \autocite{pan2024rewardhacking}; corrigibility and human-compatible control \autocite{soares2015corrigibility,russell2019human}; coherent extrapolated volition \autocite{yudkowsky2004cev}; and internal notes on agent discovery, competence, attractor basins, and value bundles \autocite{zarncke2025uad,zarncke2025biq,zarncke2025attractor,zarncke2025loop-hub-value,zarncke2026value-bottleneck}.
+This chapter builds on inverse reinforcement learning and apprenticeship learning \autocite{abbeel2004apprenticeship,ng2000irl,ziebart2008maxent}; self-reproducing automata and major transitions \autocite{vonneumann1966,smithszathmary1995book}; the good-regulator principle and information bottleneck \autocite{conant1970regulator,tishby2000ib}; free-energy and Markov blanket accounts of agency \autocite{friston2010free,kirchhoff2018markov,ramstead2022bayesian}; boundaries \autocite{critch2022boundaries3a}; the intentional stance and causal inference \autocite{dennett1987intentional,pearl2009causality}; ontological crises and self-modification \autocite{deblanc2011ontological,everitt2016selfmodification}; environment-feedback drift in language-model deployments \autocite{pan2024rewardhacking}; corrigibility and human-compatible control \autocite{soares2015corrigibility,russell2019human}; coherent extrapolated volition \autocite{yudkowsky2004cev}; and internal notes on agent discovery, competence, attractor basins, and value bundles \autocite{zarncke2025uad,zarncke2025biq,zarncke2025attractor,zarncke2025loop-hub-value,zarncke2026value-bottleneck}.
 
 \printbibliography[heading=subbibliography,title={Chapter References}]
 

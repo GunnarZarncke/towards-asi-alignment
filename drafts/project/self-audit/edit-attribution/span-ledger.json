@@ -747,7 +747,6 @@
   },
   "chapters/ch02-artificial-civilization.tex#24": {
     "agent": 2,
-    "dirty": true,
     "file": "chapters/ch02-artificial-civilization.tex",
     "human": 0,
     "index": 24,
@@ -764,7 +763,6 @@
   },
   "chapters/ch02-artificial-civilization.tex#5": {
     "agent": 6,
-    "dirty": true,
     "file": "chapters/ch02-artificial-civilization.tex",
     "human": 0,
     "index": 5,
@@ -989,11 +987,10 @@
   },
   "chapters/ch08-grow-split-merge.tex#14": {
     "agent": 5,
-    "dirty": true,
     "file": "chapters/ch08-grow-split-merge.tex",
     "human": 2,
     "index": 14,
-    "key": "AI",
+    "key": "GZ+AI",
     "prior": "AI"
   },
   "chapters/ch08-grow-split-merge.tex#2": {
@@ -1038,7 +1035,6 @@
   },
   "chapters/ch08-grow-split-merge.tex#45": {
     "agent": 2,
-    "dirty": true,
     "file": "chapters/ch08-grow-split-merge.tex",
     "human": 0,
     "index": 45,
@@ -1279,7 +1275,6 @@
   },
   "chapters/ch13-coordination-bottleneck.tex#1": {
     "agent": 2,
-    "dirty": true,
     "file": "chapters/ch13-coordination-bottleneck.tex",
     "human": 0,
     "index": 1,
@@ -1304,7 +1299,6 @@
   },
   "chapters/ch13-coordination-bottleneck.tex#49": {
     "agent": 2,
-    "dirty": true,
     "file": "chapters/ch13-coordination-bottleneck.tex",
     "human": 0,
     "index": 49,
@@ -1313,11 +1307,10 @@
   },
   "chapters/ch13-coordination-bottleneck.tex#9": {
     "agent": 2,
-    "dirty": true,
     "file": "chapters/ch13-coordination-bottleneck.tex",
     "human": 1,
     "index": 9,
-    "key": "AI",
+    "key": "GZ+AI",
     "prior": "AI"
   },
   "chapters/ch14-intelligence-deepens-misalignment.tex#10": {
@@ -1618,7 +1611,6 @@
   },
   "chapters/ch19-tradeoffs-bundle-geometry.tex#25": {
     "agent": 2,
-    "dirty": true,
     "file": "chapters/ch19-tradeoffs-bundle-geometry.tex",
     "human": 0,
     "index": 25,
@@ -2187,7 +2179,6 @@
   },
   "chapters/ch31-conserved-properties.tex#2": {
     "agent": 5,
-    "dirty": true,
     "file": "chapters/ch31-conserved-properties.tex",
     "human": 0,
     "index": 2,
@@ -2220,7 +2211,6 @@
   },
   "chapters/ch31-conserved-properties.tex#41": {
     "agent": 2,
-    "dirty": true,
     "file": "chapters/ch31-conserved-properties.tex",
     "human": 0,
     "index": 41,

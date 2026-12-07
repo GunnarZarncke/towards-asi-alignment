@@ -102,3 +102,5 @@
 {"ts": "2026-11-19T07:50:07Z", "file": "chapters/ch40-goal-laundering.tex", "span": "chapters/ch40-goal-laundering.tex#33", "from": "AI", "to": "GZ+AI", "human_lines": 2, "agent_lines": 3}
 {"ts": "2026-11-19T12:36:48Z", "file": "chapters/ch34-selection-environment.tex", "span": "chapters/ch34-selection-environment.tex#14", "from": "AI", "to": "GZ+AI", "human_lines": 1, "agent_lines": 48}
 {"ts": "2026-11-19T12:36:48Z", "file": "appendices/appM-institutional-histories.tex", "span": "appendices/appM-institutional-histories.tex#12", "from": "AI+GZ", "to": "GZ+AI", "human_lines": 3, "agent_lines": 8}
+{"ts": "2026-12-07T21:54:04Z", "file": "chapters/ch08-grow-split-merge.tex", "span": "chapters/ch08-grow-split-merge.tex#14", "from": "AI", "to": "GZ+AI", "human_lines": 2, "agent_lines": 5}
+{"ts": "2026-12-07T21:54:04Z", "file": "chapters/ch13-coordination-bottleneck.tex", "span": "chapters/ch13-coordination-bottleneck.tex#9", "from": "AI", "to": "GZ+AI", "human_lines": 1, "agent_lines": 2}
