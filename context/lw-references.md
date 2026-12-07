@@ -10,6 +10,15 @@ BibTeX keys for cited posts live in `references/external-alignment.bib`.
 | [AI Safety Interventions (LessWrong)](https://www.lesswrong.com/posts/6Sf9KMMDMFSauDe85/ai-safety-interventions) | `context/ai-safety-interventions.pdf`, `context/extracts/ai-safety-interventions.md` | `zarncke2025interventions`; Appendix B §Intervention coverage map (`sec:intervention-coverage-map`) |
 | Extended PDF | `https://github.com/GunnarZarncke/ai-safety-interventions` (master branch) | Same index; not duplicated in manuscript |
 
+### Egregore (coordination / memeplex; not manuscript-canon)
+
+| Resource | Hook |
+|---|---|
+| [An ontology for AI cults and cyborg egregores](https://www.lesswrong.com/posts/fXBW3BZhMMkJM7bLD/an-ontology-for-ai-cults-and-cyber-egregores) (Jan\_Kulveit, 2025-11-10) | Memeplex phenotype; cyborg egregore on LLM substrate (term is wider on LW; this post is the alignment-adjacent definition) — [`growth-integration-v2.md`](../drafts/plans/construct/growth-integration-v2.md) § Out of scope |
+| [A Snippet on Egregores, Instincts and Institutions](https://www.lesswrong.com/posts/AcqXXkNYb9GWq46CZ/a-snippet-on-egregores-instincts-and-institutions) (JenniferRM, 2025-09-06) | Folk activism vs institutional shaping |
+| [Society is a social construct, pace Arrow](https://www.lesswrong.com/posts/xoeeCG4vckeHLLMJW/society-is-a-social-construct-pace-arrow) (jchan, 2026-04-17) | Voluntary association / guild as egregore |
+| [On marrying the egregore](https://www.lesswrong.com/posts/AmyoCMhSzNA6svsMp/on-marrying-the-egregore) (jimmy, 2026-11-05) | Kegan stage 3; aggregate belief vs individual |
+
 ### Author LW comments (context extracts)
 
 | Resource | Location | Use |

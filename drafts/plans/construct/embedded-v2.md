@@ -196,6 +196,7 @@ Do not fold the question into the locked independence cells. A measured slope do
 ## Related
 
 - [`construct.md`](construct.md) · [`../field/field.md`](../field/field.md) · [`../spine/spine.md`](../spine/spine.md)
+- [`growth-integration-v2.md`](growth-integration-v2.md) — variant proposal: construction as one regime of growth and integration (not needed, natural, automatic, organic, managed); no decisions
 - [`papers/alignment-under-selection/`](../../../papers/alignment-under-selection/)
 - [`papers/constructing-alignment-attractors/`](../../../papers/constructing-alignment-attractors/)
 - [`papers/path-construction/`](../../../papers/path-construction/)
