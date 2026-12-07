@@ -553,8 +553,14 @@ a.badge:hover {
 
 .badge.bridge,
 .badge.open,
-.badge.plausible {
+.badge.plausible,
+.badge.draft {
   background: var(--color-open-bg);
+}
+
+.badge.draft {
+  color: var(--color-text-muted);
+  border-style: dashed;
 }
 
 .badge.negative {

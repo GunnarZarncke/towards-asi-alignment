@@ -1,0 +1,1245 @@
+{
+  "generatedFrom": "reference/hanson-abstractions-tsa-reruns.json",
+  "pool": "mean of claude, gpt blind reruns; ± is sample stdev (n = 2)",
+  "rows": [
+    {
+      "name": "Software",
+      "doom": false,
+      "hanson": [
+        95,
+        85,
+        81
+      ],
+      "a": {
+        "mean": 39.5,
+        "stdev": 24.7
+      },
+      "b": {
+        "mean": 55,
+        "stdev": 14.1
+      },
+      "ab": {
+        "mean": 23.5,
+        "stdev": 19.1
+      }
+    },
+    {
+      "name": "Information technology",
+      "doom": false,
+      "hanson": [
+        90,
+        85,
+        77
+      ],
+      "a": {
+        "mean": 15.5,
+        "stdev": 3.5
+      },
+      "b": {
+        "mean": 39.5,
+        "stdev": 7.8
+      },
+      "ab": {
+        "mean": 6,
+        "stdev": 2.8
+      }
+    },
+    {
+      "name": "Computer",
+      "doom": false,
+      "hanson": [
+        90,
+        80,
+        72
+      ],
+      "a": {
+        "mean": 7.5,
+        "stdev": 10.6
+      },
+      "b": {
+        "mean": 12.5,
+        "stdev": 17.7
+      },
+      "ab": {
+        "mean": 2,
+        "stdev": 2.8
+      }
+    },
+    {
+      "name": "General-purpose technology",
+      "doom": false,
+      "hanson": [
+        85,
+        85,
+        72
+      ],
+      "a": {
+        "mean": 26.5,
+        "stdev": 16.3
+      },
+      "b": {
+        "mean": 24.5,
+        "stdev": 13.4
+      },
+      "ab": {
+        "mean": 7.5,
+        "stdev": 7.8
+      }
+    },
+    {
+      "name": "Statistical learner or predictor",
+      "doom": false,
+      "hanson": [
+        90,
+        80,
+        72
+      ],
+      "a": {
+        "mean": 58.5,
+        "stdev": 14.8
+      },
+      "b": {
+        "mean": 74.5,
+        "stdev": 6.4
+      },
+      "ab": {
+        "mean": 44.5,
+        "stdev": 14.8
+      }
+    },
+    {
+      "name": "Technology",
+      "doom": false,
+      "hanson": [
+        95,
+        75,
+        71
+      ],
+      "a": {
+        "mean": 44.5,
+        "stdev": 20.5
+      },
+      "b": {
+        "mean": 47.5,
+        "stdev": 13.4
+      },
+      "ab": {
+        "mean": 22.5,
+        "stdev": 16.3
+      }
+    },
+    {
+      "name": "Worker",
+      "doom": false,
+      "hanson": [
+        80,
+        88,
+        70
+      ],
+      "a": {
+        "mean": 31,
+        "stdev": 12.7
+      },
+      "b": {
+        "mean": 51,
+        "stdev": 8.5
+      },
+      "ab": {
+        "mean": 16.5,
+        "stdev": 9.2
+      }
+    },
+    {
+      "name": "Automation",
+      "doom": false,
+      "hanson": [
+        85,
+        80,
+        68
+      ],
+      "a": {
+        "mean": 26,
+        "stdev": 22.6
+      },
+      "b": {
+        "mean": 33.5,
+        "stdev": 26.2
+      },
+      "ab": {
+        "mean": 12,
+        "stdev": 14.1
+      }
+    },
+    {
+      "name": "Economic capital",
+      "doom": false,
+      "hanson": [
+        80,
+        85,
+        68
+      ],
+      "a": {
+        "mean": 19,
+        "stdev": 19.8
+      },
+      "b": {
+        "mean": 19,
+        "stdev": 19.8
+      },
+      "ab": {
+        "mean": 5.5,
+        "stdev": 7.8
+      }
+    },
+    {
+      "name": "Agent (versus principal)",
+      "doom": true,
+      "hanson": [
+        80,
+        80,
+        64
+      ],
+      "a": {
+        "mean": 30,
+        "stdev": 14.1
+      },
+      "b": {
+        "mean": 52,
+        "stdev": 24
+      },
+      "ab": {
+        "mean": 17.5,
+        "stdev": 14.8
+      }
+    },
+    {
+      "name": "Economic agent",
+      "doom": false,
+      "hanson": [
+        75,
+        85,
+        64
+      ],
+      "a": {
+        "mean": 28.5,
+        "stdev": 4.9
+      },
+      "b": {
+        "mean": 42,
+        "stdev": 2.8
+      },
+      "ab": {
+        "mean": 12,
+        "stdev": 2.8
+      }
+    },
+    {
+      "name": "Prediction technology",
+      "doom": false,
+      "hanson": [
+        80,
+        80,
+        64
+      ],
+      "a": {
+        "mean": 35,
+        "stdev": 28.3
+      },
+      "b": {
+        "mean": 44.5,
+        "stdev": 23.3
+      },
+      "ab": {
+        "mean": 19,
+        "stdev": 21.2
+      }
+    },
+    {
+      "name": "Dual-use technology",
+      "doom": false,
+      "hanson": [
+        80,
+        75,
+        60
+      ],
+      "a": {
+        "mean": 12.5,
+        "stdev": 6.4
+      },
+      "b": {
+        "mean": 24,
+        "stdev": 19.8
+      },
+      "ab": {
+        "mean": 3.5,
+        "stdev": 3.5
+      }
+    },
+    {
+      "name": "Human cognitive extension",
+      "doom": false,
+      "hanson": [
+        80,
+        75,
+        60
+      ],
+      "a": {
+        "mean": 23,
+        "stdev": 15.6
+      },
+      "b": {
+        "mean": 39.5,
+        "stdev": 24.7
+      },
+      "ab": {
+        "mean": 11,
+        "stdev": 11.3
+      }
+    },
+    {
+      "name": "Optimization process",
+      "doom": true,
+      "hanson": [
+        85,
+        70,
+        60
+      ],
+      "a": {
+        "mean": 64,
+        "stdev": 17
+      },
+      "b": {
+        "mean": 74.5,
+        "stdev": 3.5
+      },
+      "ab": {
+        "mean": 48,
+        "stdev": 15.6
+      }
+    },
+    {
+      "name": "Employee",
+      "doom": false,
+      "hanson": [
+        75,
+        75,
+        56
+      ],
+      "a": {
+        "mean": 12.5,
+        "stdev": 3.5
+      },
+      "b": {
+        "mean": 35,
+        "stdev": 28.3
+      },
+      "ab": {
+        "mean": 5,
+        "stdev": 4.2
+      }
+    },
+    {
+      "name": "Infrastructure",
+      "doom": false,
+      "hanson": [
+        75,
+        75,
+        56
+      ],
+      "a": {
+        "mean": 19.5,
+        "stdev": 19.1
+      },
+      "b": {
+        "mean": 33.5,
+        "stdev": 30.4
+      },
+      "ab": {
+        "mean": 9.5,
+        "stdev": 12
+      }
+    },
+    {
+      "name": "Advisor",
+      "doom": false,
+      "hanson": [
+        75,
+        70,
+        53
+      ],
+      "a": {
+        "mean": 23.5,
+        "stdev": 12
+      },
+      "b": {
+        "mean": 30,
+        "stdev": 7.1
+      },
+      "ab": {
+        "mean": 7.5,
+        "stdev": 4.9
+      }
+    },
+    {
+      "name": "Rational agent",
+      "doom": true,
+      "hanson": [
+        65,
+        80,
+        52
+      ],
+      "a": {
+        "mean": 58,
+        "stdev": 8.5
+      },
+      "b": {
+        "mean": 77,
+        "stdev": 2.8
+      },
+      "ab": {
+        "mean": 45,
+        "stdev": 8.5
+      }
+    },
+    {
+      "name": "Consumer service",
+      "doom": false,
+      "hanson": [
+        75,
+        65,
+        49
+      ],
+      "a": {
+        "mean": 10.5,
+        "stdev": 7.8
+      },
+      "b": {
+        "mean": 23,
+        "stdev": 18.4
+      },
+      "ab": {
+        "mean": 3.5,
+        "stdev": 3.5
+      }
+    },
+    {
+      "name": "Investment boom",
+      "doom": false,
+      "hanson": [
+        75,
+        65,
+        49
+      ],
+      "a": {
+        "mean": 8.5,
+        "stdev": 4.9
+      },
+      "b": {
+        "mean": 12,
+        "stdev": 5.7
+      },
+      "ab": {
+        "mean": 1,
+        "stdev": 1.4
+      }
+    },
+    {
+      "name": "Servant",
+      "doom": false,
+      "hanson": [
+        65,
+        75,
+        49
+      ],
+      "a": {
+        "mean": 40.5,
+        "stdev": 2.1
+      },
+      "b": {
+        "mean": 61.5,
+        "stdev": 6.4
+      },
+      "ab": {
+        "mean": 25,
+        "stdev": 4.2
+      }
+    },
+    {
+      "name": "Commodity",
+      "doom": false,
+      "hanson": [
+        60,
+        80,
+        48
+      ],
+      "a": {
+        "mean": 2.5,
+        "stdev": 3.5
+      },
+      "b": {
+        "mean": 5,
+        "stdev": 7.1
+      },
+      "ab": {
+        "mean": 0.5,
+        "stdev": 0.7
+      }
+    },
+    {
+      "name": "Student",
+      "doom": false,
+      "hanson": [
+        60,
+        80,
+        48
+      ],
+      "a": {
+        "mean": 37.5,
+        "stdev": 24.7
+      },
+      "b": {
+        "mean": 48,
+        "stdev": 28.3
+      },
+      "ab": {
+        "mean": 21.5,
+        "stdev": 21.9
+      }
+    },
+    {
+      "name": "Knowledge repository",
+      "doom": false,
+      "hanson": [
+        75,
+        60,
+        45
+      ],
+      "a": {
+        "mean": 12.5,
+        "stdev": 9.2
+      },
+      "b": {
+        "mean": 28.5,
+        "stdev": 29
+      },
+      "ab": {
+        "mean": 4.5,
+        "stdev": 6.4
+      }
+    },
+    {
+      "name": "Communication media",
+      "doom": false,
+      "hanson": [
+        60,
+        70,
+        42
+      ],
+      "a": {
+        "mean": 11.5,
+        "stdev": 9.2
+      },
+      "b": {
+        "mean": 26.5,
+        "stdev": 23.3
+      },
+      "ab": {
+        "mean": 4.5,
+        "stdev": 4.9
+      }
+    },
+    {
+      "name": "Companion",
+      "doom": false,
+      "hanson": [
+        65,
+        65,
+        42
+      ],
+      "a": {
+        "mean": 14,
+        "stdev": 12.7
+      },
+      "b": {
+        "mean": 30.5,
+        "stdev": 36.1
+      },
+      "ab": {
+        "mean": 6.5,
+        "stdev": 9.2
+      }
+    },
+    {
+      "name": "Cultural artifact",
+      "doom": false,
+      "hanson": [
+        60,
+        70,
+        42
+      ],
+      "a": {
+        "mean": 5,
+        "stdev": 7.1
+      },
+      "b": {
+        "mean": 7.5,
+        "stdev": 10.6
+      },
+      "ab": {
+        "mean": 1,
+        "stdev": 1.4
+      }
+    },
+    {
+      "name": "Weapon",
+      "doom": false,
+      "hanson": [
+        60,
+        70,
+        42
+      ],
+      "a": {
+        "mean": 33.5,
+        "stdev": 30.4
+      },
+      "b": {
+        "mean": 32.5,
+        "stdev": 29
+      },
+      "ab": {
+        "mean": 15,
+        "stdev": 19.8
+      }
+    },
+    {
+      "name": "Natural monopoly",
+      "doom": false,
+      "hanson": [
+        55,
+        75,
+        41
+      ],
+      "a": {
+        "mean": 4,
+        "stdev": 5.7
+      },
+      "b": {
+        "mean": 4,
+        "stdev": 5.7
+      },
+      "ab": {
+        "mean": 0.5,
+        "stdev": 0.7
+      }
+    },
+    {
+      "name": "Public good or commons",
+      "doom": false,
+      "hanson": [
+        50,
+        75,
+        38
+      ],
+      "a": {
+        "mean": 15.5,
+        "stdev": 13.4
+      },
+      "b": {
+        "mean": 38.5,
+        "stdev": 37.5
+      },
+      "ab": {
+        "mean": 8.5,
+        "stdev": 10.6
+      }
+    },
+    {
+      "name": "Evolutionary lineage",
+      "doom": false,
+      "hanson": [
+        55,
+        65,
+        36
+      ],
+      "a": {
+        "mean": 45,
+        "stdev": 28.3
+      },
+      "b": {
+        "mean": 64,
+        "stdev": 19.8
+      },
+      "ab": {
+        "mean": 32,
+        "stdev": 26.9
+      }
+    },
+    {
+      "name": "Oracle",
+      "doom": false,
+      "hanson": [
+        55,
+        65,
+        36
+      ],
+      "a": {
+        "mean": 34.5,
+        "stdev": 9.2
+      },
+      "b": {
+        "mean": 47.5,
+        "stdev": 10.6
+      },
+      "ab": {
+        "mean": 17,
+        "stdev": 8.5
+      }
+    },
+    {
+      "name": "Compressor or distiller",
+      "doom": false,
+      "hanson": [
+        70,
+        50,
+        35
+      ],
+      "a": {
+        "mean": 51,
+        "stdev": 15.6
+      },
+      "b": {
+        "mean": 67.5,
+        "stdev": 7.8
+      },
+      "ab": {
+        "mean": 35,
+        "stdev": 14.1
+      }
+    },
+    {
+      "name": "Adversary",
+      "doom": true,
+      "hanson": [
+        55,
+        60,
+        33
+      ],
+      "a": {
+        "mean": 52.5,
+        "stdev": 31.8
+      },
+      "b": {
+        "mean": 72,
+        "stdev": 9.9
+      },
+      "ab": {
+        "mean": 39.5,
+        "stdev": 27.6
+      }
+    },
+    {
+      "name": "Cultural participant",
+      "doom": false,
+      "hanson": [
+        65,
+        50,
+        33
+      ],
+      "a": {
+        "mean": 23.5,
+        "stdev": 21.9
+      },
+      "b": {
+        "mean": 29.5,
+        "stdev": 27.6
+      },
+      "ab": {
+        "mean": 10,
+        "stdev": 12.7
+      }
+    },
+    {
+      "name": "Bureaucrat",
+      "doom": false,
+      "hanson": [
+        50,
+        60,
+        30
+      ],
+      "a": {
+        "mean": 22.5,
+        "stdev": 17.7
+      },
+      "b": {
+        "mean": 26,
+        "stdev": 15.6
+      },
+      "ab": {
+        "mean": 7.5,
+        "stdev": 7.8
+      }
+    },
+    {
+      "name": "Intellectual property",
+      "doom": false,
+      "hanson": [
+        50,
+        60,
+        30
+      ],
+      "a": {
+        "mean": 29.5,
+        "stdev": 38.9
+      },
+      "b": {
+        "mean": 33.5,
+        "stdev": 44.5
+      },
+      "ab": {
+        "mean": 18.5,
+        "stdev": 26.2
+      }
+    },
+    {
+      "name": "Simulator",
+      "doom": false,
+      "hanson": [
+        75,
+        40,
+        30
+      ],
+      "a": {
+        "mean": 25.5,
+        "stdev": 19.1
+      },
+      "b": {
+        "mean": 44.5,
+        "stdev": 37.5
+      },
+      "ab": {
+        "mean": 15,
+        "stdev": 18.4
+      }
+    },
+    {
+      "name": "New civilization growth mode",
+      "doom": false,
+      "hanson": [
+        65,
+        45,
+        29
+      ],
+      "a": {
+        "mean": 21,
+        "stdev": 12.7
+      },
+      "b": {
+        "mean": 20.5,
+        "stdev": 3.5
+      },
+      "ab": {
+        "mean": 4.5,
+        "stdev": 3.5
+      }
+    },
+    {
+      "name": "Descendants",
+      "doom": false,
+      "hanson": [
+        50,
+        55,
+        28
+      ],
+      "a": {
+        "mean": 24,
+        "stdev": 1.4
+      },
+      "b": {
+        "mean": 47.5,
+        "stdev": 17.7
+      },
+      "ab": {
+        "mean": 11.5,
+        "stdev": 4.9
+      }
+    },
+    {
+      "name": "Fiduciary",
+      "doom": false,
+      "hanson": [
+        50,
+        55,
+        28
+      ],
+      "a": {
+        "mean": 13.5,
+        "stdev": 2.1
+      },
+      "b": {
+        "mean": 22,
+        "stdev": 2.8
+      },
+      "ab": {
+        "mean": 3,
+        "stdev": 1.4
+      }
+    },
+    {
+      "name": "Governance mechanism",
+      "doom": false,
+      "hanson": [
+        50,
+        55,
+        28
+      ],
+      "a": {
+        "mean": 66,
+        "stdev": 15.6
+      },
+      "b": {
+        "mean": 69.5,
+        "stdev": 3.5
+      },
+      "ab": {
+        "mean": 46,
+        "stdev": 8.5
+      }
+    },
+    {
+      "name": "Mind",
+      "doom": true,
+      "hanson": [
+        70,
+        40,
+        28
+      ],
+      "a": {
+        "mean": 54.5,
+        "stdev": 17.7
+      },
+      "b": {
+        "mean": 58.5,
+        "stdev": 9.2
+      },
+      "ab": {
+        "mean": 33,
+        "stdev": 15.6
+      }
+    },
+    {
+      "name": "Digital mind",
+      "doom": true,
+      "hanson": [
+        75,
+        35,
+        26
+      ],
+      "a": {
+        "mean": 30.5,
+        "stdev": 29
+      },
+      "b": {
+        "mean": 32,
+        "stdev": 31.1
+      },
+      "ab": {
+        "mean": 14.5,
+        "stdev": 19.1
+      }
+    },
+    {
+      "name": "Immigrant population",
+      "doom": false,
+      "hanson": [
+        40,
+        65,
+        26
+      ],
+      "a": {
+        "mean": 1,
+        "stdev": 1.4
+      },
+      "b": {
+        "mean": 1,
+        "stdev": 1.4
+      },
+      "ab": {
+        "mean": 0,
+        "stdev": 0
+      }
+    },
+    {
+      "name": "Domesticated species",
+      "doom": false,
+      "hanson": [
+        45,
+        55,
+        25
+      ],
+      "a": {
+        "mean": 10.5,
+        "stdev": 3.5
+      },
+      "b": {
+        "mean": 18.5,
+        "stdev": 12
+      },
+      "ab": {
+        "mean": 2.5,
+        "stdev": 2.1
+      }
+    },
+    {
+      "name": "Mirror",
+      "doom": false,
+      "hanson": [
+        60,
+        40,
+        24
+      ],
+      "a": {
+        "mean": 12.5,
+        "stdev": 3.5
+      },
+      "b": {
+        "mean": 26,
+        "stdev": 5.7
+      },
+      "ab": {
+        "mean": 3.5,
+        "stdev": 2.1
+      }
+    },
+    {
+      "name": "Commitment device",
+      "doom": false,
+      "hanson": [
+        35,
+        60,
+        21
+      ],
+      "a": {
+        "mean": 37,
+        "stdev": 2.8
+      },
+      "b": {
+        "mean": 59.5,
+        "stdev": 0.7
+      },
+      "ab": {
+        "mean": 22,
+        "stdev": 1.4
+      }
+    },
+    {
+      "name": "Invasive species",
+      "doom": false,
+      "hanson": [
+        40,
+        50,
+        20
+      ],
+      "a": {
+        "mean": 28,
+        "stdev": 31.1
+      },
+      "b": {
+        "mean": 45,
+        "stdev": 38.2
+      },
+      "ab": {
+        "mean": 18.5,
+        "stdev": 24.7
+      }
+    },
+    {
+      "name": "Legal person",
+      "doom": false,
+      "hanson": [
+        35,
+        55,
+        19
+      ],
+      "a": {
+        "mean": 15.5,
+        "stdev": 4.9
+      },
+      "b": {
+        "mean": 19.5,
+        "stdev": 6.4
+      },
+      "ab": {
+        "mean": 3.5,
+        "stdev": 2.1
+      }
+    },
+    {
+      "name": "Sovereign power",
+      "doom": true,
+      "hanson": [
+        45,
+        40,
+        18
+      ],
+      "a": {
+        "mean": 34.5,
+        "stdev": 20.5
+      },
+      "b": {
+        "mean": 46.5,
+        "stdev": 12
+      },
+      "ab": {
+        "mean": 17.5,
+        "stdev": 13.4
+      }
+    },
+    {
+      "name": "Technology that recursively self-improves",
+      "doom": true,
+      "hanson": [
+        65,
+        28,
+        18
+      ],
+      "a": {
+        "mean": 58,
+        "stdev": 4.2
+      },
+      "b": {
+        "mean": 65,
+        "stdev": 4.2
+      },
+      "ab": {
+        "mean": 37.5,
+        "stdev": 0.7
+      }
+    },
+    {
+      "name": "Major evolutionary transition",
+      "doom": false,
+      "hanson": [
+        45,
+        35,
+        16
+      ],
+      "a": {
+        "mean": 31,
+        "stdev": 33.9
+      },
+      "b": {
+        "mean": 32.5,
+        "stdev": 29
+      },
+      "ab": {
+        "mean": 15,
+        "stdev": 19.8
+      }
+    },
+    {
+      "name": "Moral patient",
+      "doom": false,
+      "hanson": [
+        50,
+        30,
+        15
+      ],
+      "a": {
+        "mean": 46.5,
+        "stdev": 26.2
+      },
+      "b": {
+        "mean": 59,
+        "stdev": 19.8
+      },
+      "ab": {
+        "mean": 30,
+        "stdev": 24
+      }
+    },
+    {
+      "name": "Alien",
+      "doom": true,
+      "hanson": [
+        45,
+        30,
+        14
+      ],
+      "a": {
+        "mean": 23,
+        "stdev": 11.3
+      },
+      "b": {
+        "mean": 21,
+        "stdev": 5.7
+      },
+      "ab": {
+        "mean": 4.5,
+        "stdev": 0.7
+      }
+    },
+    {
+      "name": "Successor civilization",
+      "doom": false,
+      "hanson": [
+        40,
+        28,
+        11
+      ],
+      "a": {
+        "mean": 51.5,
+        "stdev": 4.9
+      },
+      "b": {
+        "mean": 64,
+        "stdev": 8.5
+      },
+      "ab": {
+        "mean": 33.5,
+        "stdev": 7.8
+      }
+    },
+    {
+      "name": "God",
+      "doom": false,
+      "hanson": [
+        25,
+        10,
+        3
+      ],
+      "a": {
+        "mean": 2.5,
+        "stdev": 3.5
+      },
+      "b": {
+        "mean": 2.5,
+        "stdev": 3.5
+      },
+      "ab": {
+        "mean": 0,
+        "stdev": 0
+      }
+    },
+    {
+      "name": "Demon",
+      "doom": false,
+      "hanson": [
+        15,
+        10,
+        2
+      ],
+      "a": {
+        "mean": 4,
+        "stdev": 5.7
+      },
+      "b": {
+        "mean": 4,
+        "stdev": 5.7
+      },
+      "ab": {
+        "mean": 0.5,
+        "stdev": 0.7
+      }
+    }
+  ]
+}

@@ -19,6 +19,11 @@ import FieldAdjacentWork from "../../components/FieldAdjacentWork.astro";
 import FieldBridgeGraphSection from "../../components/FieldBridgeGraphSection.astro";
 import FieldLensGraph from "../../components/FieldLensGraph.astro";
 import ExperimentLedgersTable from "../../components/ExperimentLedgersTable.astro";
+import HansonAbstractionsScoreTable from "../../components/HansonAbstractionsScoreTable.astro";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import rehypeConceptLinkLogos from "../../../scripts/lib/rehype-concept-link-logos.mjs";
 import QuizBlock from "../../components/QuizBlock.astro";
 import FundingCardChrome from "../../components/FundingCardChrome.astro";
 import MetaculusEmbed from "../../components/MetaculusEmbed.astro";
@@ -34,11 +39,13 @@ import fieldNewsIndex from "../../data/field-news.json";
 import fieldAgendasData from "../../data/field-agendas.json";
 import leanSpine from "../../data/lean-spine.json";
 import experiments from "../../data/experiments.json";
-import { bookFullHref, bookHref, cardHref as buildCardHref, cardHrefForCard, cardRouteSlug, pdfHref, resolveCard, routeSlug } from "../../lib/site-urls";
+import { isDraftCard } from "../../lib/card-visibility";
+import { bookFullHref, bookHref, cardHref as buildCardHref, cardHrefForCard, cardRouteSlug, pdfHref, resolveCard, resolveLinkableCard, routeSlug } from "../../lib/site-urls";
 import { absoluteSiteUrl } from "../../lib/seo";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveCardPreviewImage } from "../../../scripts/lib/preview-image.mjs";
+import { loadCardMarkdownBody } from "../../lib/load-card-markdown.mjs";
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 import { badgeStatusHref, badgeTypeHref } from "../../lib/badges";
@@ -149,8 +156,50 @@ const bookUnitDemos = (() => {
 const partGemSlugs = isBookUnit && card.data.part ? partGems[card.data.part as keyof typeof partGems] || [] : [];
 const relatedSlugs = [...new Set([...partGemSlugs, ...card.data.related])];
 const related = relatedSlugs
-  .map((slug: string) => resolveCard(allCards, slug))
+  .map((slug: string) => resolveLinkableCard(allCards, slug))
   .filter(Boolean);
+const isDraftCardPage = isDraftCard(card);
+const isHansonEvalCard = card.id === "hanson-abstractions-evaluation";
+
+function splitHansonCardMarkdown(body: string) {
+  const dataIdx = body.search(/^## Data table\s*$/m);
+  const footIdx = body.search(/^## Footnotes\s*$/m);
+  if (dataIdx < 0 || footIdx <= dataIdx) return null;
+  return {
+    lead: body.slice(0, dataIdx).trim(),
+    dataIntro: body.slice(dataIdx, footIdx).trim(),
+    foot: body.slice(footIdx).trim()
+  };
+}
+
+let hansonParts: ReturnType<typeof splitHansonCardMarkdown> = null;
+let hansonLeadHtml = "";
+let hansonDataHtml = "";
+let hansonFootnotesHtml = "";
+if (isHansonEvalCard) {
+  const hansonMarkdown = await loadCardMarkdownBody(siteRoot, card.id);
+  hansonParts = splitHansonCardMarkdown(hansonMarkdown);
+  if (hansonParts) {
+    const md = await createMarkdownProcessor({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [
+        [
+          rehypeKatex,
+          {
+            strict: (errorCode: string) => (errorCode === "unknownSymbol" ? "ignore" : "warn")
+          }
+        ],
+        rehypeConceptLinkLogos
+      ]
+    });
+    hansonLeadHtml = (await md.render(hansonParts.lead)).code;
+    hansonDataHtml = (await md.render(hansonParts.dataIntro)).code;
+    const footMarkdown = hansonParts.foot.replace(/^## Footnotes\s*\n?/i, "").trim();
+    if (footMarkdown) {
+      hansonFootnotesHtml = (await md.render(footMarkdown)).code;
+    }
+  }
+}
 
 const chapterCardFor = (chapterId: string) =>
   allCards.find(
@@ -188,7 +237,7 @@ const hasFieldEmbed = fieldEmbedCardIds.has(card.id);
 const cardUrlForTermLinks = cardHrefForCard(base, card);
 const gemHref = badgeGemHref(base);
 const cardHref = (id: string) => {
-  const target = resolveCard(allCards, id) ?? allCards.find((entry) => entry.id === id);
+  const target = resolveLinkableCard(allCards, id) ?? allCards.find((entry) => entry.id === id && !isDraftCard(entry));
   return target ? cardHrefForCard(base, target) : buildCardHref(base, id);
 };
 const refCardHref = (key: string) => buildCardHref(base, `references/${key.toLowerCase()}`, "reference");
@@ -306,6 +355,11 @@ const pageOgImageAlt = resolvedPreviewImage ? card.data.title : undefined;
         {isExternalPrediction && <Badge label="External factor" variant="framework" />}
         {predictionListingLabel && <Badge label={predictionListingLabel} variant="framework" />}
       </div>
+      {isDraftCardPage && (
+        <p class="side-panel-meta draft-card-notice">
+          Draft card — reachable only by direct URL. It is omitted from browse lists, search, and links on other cards.
+        </p>
+      )}
       {!bookEntry ? (
         <>
           {card.data.type === "concept" && hasConceptLogo(card.id) ? (
@@ -542,9 +596,18 @@ const pageOgImageAlt = resolvedPreviewImage ? card.data.title : undefined;
         </section>
       )}
 
-      <div class:list={[{ "card-body": hasFieldEmbed }]}>
-        <Content />
-      </div>
+      {isHansonEvalCard && hansonParts ? (
+        <div class="card-body hanson-eval-body">
+          <div set:html={hansonLeadHtml} />
+          <div set:html={hansonDataHtml} />
+          <HansonAbstractionsScoreTable footnotesHtml={hansonFootnotesHtml} />
+        </div>
+      ) : (
+        <div class:list={[{ "card-body": hasFieldEmbed }]}>
+          <Content />
+          {isHansonEvalCard && !hansonParts && <HansonAbstractionsScoreTable />}
+        </div>
+      )}
 
       {card.id === "alignment-lifecycle" && <FieldLifecycleAxis base={base} />}
       {card.id === "bridge-assumptions" && <FieldBridgeGraphSection base={base} />}
@@ -698,7 +761,7 @@ const pageOgImageAlt = resolvedPreviewImage ? card.data.title : undefined;
           <h3>Depends on</h3>
           <ul>
             {card.data.dependsOn.map((depId) => {
-              const dep = resolveCard(allCards, depId) ?? allCards.find((entry) => entry.id === depId);
+              const dep = resolveLinkableCard(allCards, depId) ?? allCards.find((entry) => entry.id === depId && !isDraftCard(entry));
               return (
                 <li>
                   {dep ? <a href={cardHrefForCard(base, dep)}>{dep.data.title}</a> : depId}

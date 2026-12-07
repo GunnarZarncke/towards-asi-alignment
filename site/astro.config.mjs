@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypeConceptLinkLogos from "./scripts/lib/rehype-concept-link-logos.mjs";
 import cardRedirects from "./src/data/card-redirects.json";
+import draftCardUrls from "./src/data/draft-card-urls.json" assert { type: "json" };
 
 const site = "https://towards-alignment.com";
 
@@ -37,6 +38,8 @@ export default defineConfig({
         if (/\/cards\/(chapter|appendix)\/[^/]+\/full\/?$/i.test(page) && !/\/cards\/appendix\/appm\/full\/?$/i.test(page)) {
           return false;
         }
+        const pathOnly = page.replace(/^https?:\/\/[^/]+/i, "").replace(/\/$/, "") + "/";
+        if (draftCardUrls.some((draftPath) => pathOnly === draftPath)) return false;
         return true;
       },
       customPages: [`${site}/towards-superintelligence-alignment.pdf`, ...botOrientationPages]

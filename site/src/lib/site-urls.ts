@@ -1,6 +1,7 @@
 /** Astro static routes lower-case path segments; canonical ids may use mixed case (e.g. appD). */
 
 import type { CardType } from "./badges";
+import { isDraftCard } from "./card-visibility";
 import {
   bookFullPublicHref,
   bookPublicHref,
@@ -66,6 +67,16 @@ export function normalizeCardId(id: string) {
 export function resolveCard<T extends { id: string }>(cards: T[], slug: string) {
   const normalized = normalizeCardId(slug);
   return cards.find((card) => normalizeCardId(card.id) === normalized);
+}
+
+/** Resolve a card for inbound site links; draft cards are omitted. */
+export function resolveLinkableCard<T extends { id: string; data: { status: string } }>(
+  cards: T[],
+  slug: string
+): T | undefined {
+  const card = resolveCard(cards, slug);
+  if (!card || isDraftCard(card)) return undefined;
+  return card;
 }
 
 export function chapterCardFor<T extends { id: string; data: { bookPageId?: string; type: string } }>(

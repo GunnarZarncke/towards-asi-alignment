@@ -5,7 +5,7 @@ import {
   cardHref,
   chapterCardFor,
   essayHref,
-  resolveCard
+  resolveLinkableCard
 } from "./site-urls";
 import type { ReadingPathStep } from "./reading-paths";
 import demosIndex from "../data/demos.json";
@@ -53,7 +53,7 @@ export function resolveReadingPathStep(
 
   switch (step.kind) {
     case "card": {
-      const card = resolveCard(cards, step.ref) ?? cardById.get(step.ref);
+      const card = resolveLinkableCard(cards, step.ref);
       if (!card) return null;
       return {
         kind: step.kind,

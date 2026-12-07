@@ -1,0 +1,92 @@
+---
+import scoreData from "../data/hanson-abstractions-scores.json";
+import SortableTables from "./SortableTables.astro";
+
+interface Props {
+  footnotesHtml?: string;
+}
+
+const { footnotesHtml = "" } = Astro.props;
+const { rows } = scoreData;
+
+function pmInt(metric: { mean: number; stdev: number }) {
+  const mean = Math.round(metric.mean);
+  const stdev = Math.round(metric.stdev);
+  if (!stdev) return `${mean}`;
+  return `${mean} \u00b1 ${stdev}`;
+}
+
+function sortMean(metric: { mean: number }) {
+  return Math.round(metric.mean);
+}
+---
+
+<div class="table-wrap hanson-scores-scroll">
+  <table
+    class="book-table hanson-scores-table"
+    data-sortable-table
+    data-sort-default-col="3"
+    data-sort-default-dir="desc"
+  >
+    <thead>
+      <tr>
+        <th scope="col" data-sortable data-sort-type="text" data-col-index="0">Abstraction</th>
+        <th scope="col" data-sortable data-sort-type="number" data-col-index="1" title="Hanson Match">Match</th>
+        <th scope="col" data-sortable data-sort-type="number" data-col-index="2" title="Hanson Power">Power</th>
+        <th scope="col" data-sortable data-sort-type="number" data-col-index="3" title="Hanson Ma×Po">Ma×Po</th>
+        <th scope="col" data-sortable data-sort-type="number" data-col-index="4" title="High P(doom) lens in Hanson's figure">Doom</th>
+        <th scope="col" data-sortable data-sort-type="number" data-col-index="5" title="Field coverage (pooled blind reruns)">Coverage</th>
+        <th scope="col" data-sortable data-sort-type="number" data-col-index="6" title="Model use (pooled blind reruns)">Models</th>
+        <th scope="col" data-sortable data-sort-type="number" data-col-index="7" title="round(coverage × models / 100)">C×M</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class:list={[{ "doom-lens": row.doom }]}>
+          <th scope="row">{row.name}</th>
+          <td data-sort-value={row.hanson[0]}>{row.hanson[0]}</td>
+          <td data-sort-value={row.hanson[1]}>{row.hanson[1]}</td>
+          <td data-sort-value={row.hanson[2]}>{row.hanson[2]}</td>
+          <td data-sort-value={row.doom ? 1 : 0}>{row.doom ? "yes" : ""}</td>
+          <td data-sort-value={sortMean(row.a)}>{pmInt(row.a)}</td>
+          <td data-sort-value={sortMean(row.b)}>{pmInt(row.b)}</td>
+          <td data-sort-value={sortMean(row.ab)}>{pmInt(row.ab)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{footnotesHtml ? <aside class="hanson-score-notes" set:html={footnotesHtml} /> : null}
+<SortableTables />
+
+<style>
+  .hanson-scores-scroll {
+    overflow-x: auto;
+    margin: 1rem 0 0.75rem;
+  }
+
+  .hanson-scores-table {
+    font-size: 0.88rem;
+  }
+
+  .hanson-scores-table tr.doom-lens th[scope="row"] {
+    font-weight: 600;
+  }
+
+  .hanson-score-notes {
+    margin: 0 0 2rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--color-border, #e5e5e5);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  .hanson-score-notes :global(p) {
+    margin: 0.35rem 0;
+  }
+
+  .hanson-score-notes :global(a) {
+    color: inherit;
+  }
+</style>

@@ -4,12 +4,13 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { buildCardRedirects } from "./lib/card-urls.mjs";
+import { buildCardRedirects, cardPublicPath } from "./lib/card-urls.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(scriptDir, "..");
 const cardsDir = path.join(siteRoot, "src", "content", "cards");
 const outPath = path.join(siteRoot, "src", "data", "card-redirects.json");
+const draftUrlsPath = path.join(siteRoot, "src", "data", "draft-card-urls.json");
 
 function parseFrontmatter(text) {
   const match = text.match(/^---\n([\s\S]*?)\n---/);
@@ -47,7 +48,12 @@ async function main() {
   redirects["/full/appB/"] = "/cards/appendix/appb/";
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(redirects, null, 2)}\n`, "utf8");
+  const draftUrls = cards
+    .filter((card) => card.data?.status === "draft")
+    .map((card) => cardPublicPath({ id: card.id, type: card.data?.type ?? card.type }));
+  await writeFile(draftUrlsPath, `${JSON.stringify(draftUrls, null, 2)}\n`, "utf8");
   console.log(`Wrote ${Object.keys(redirects).length} card redirects → ${outPath}`);
+  console.log(`Wrote ${draftUrls.length} draft card URLs → ${draftUrlsPath}`);
 }
 
 main().catch((err) => {

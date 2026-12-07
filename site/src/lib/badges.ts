@@ -28,6 +28,7 @@ export const CARD_STATUSES = [
   "established",
   "plausible",
   "framework",
+  "draft",
   "bridge",
   "open",
   "negative",
@@ -151,6 +152,11 @@ export const STATUS_META: Record<
     title: "Framework",
     description:
       "Organizing structure, definition, or decomposition — correctness depends on bridges and empirical follow-through."
+  },
+  draft: {
+    title: "Draft",
+    description:
+      "Work in progress — loads at a direct URL but is not linked from other cards, browse lists, or site search until status changes."
   },
   bridge: {
     title: "Bridge (status)",

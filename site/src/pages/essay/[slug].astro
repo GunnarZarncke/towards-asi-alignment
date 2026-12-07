@@ -4,7 +4,7 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import ParentCrumb from "../../components/ParentCrumb.astro";
 import ConceptCardLink from "../../components/ConceptCardLink.astro";
 import QuizBlock from "../../components/QuizBlock.astro";
-import { bookHref, cardHref, essayHref, resolveCard } from "../../lib/site-urls";
+import { bookHref, cardHref, essayHref, resolveLinkableCard } from "../../lib/site-urls";
 import { findEssay } from "../../lib/essays";
 import demosIndex from "../../data/demos.json";
 import { demoOpenHref } from "../../lib/demo-urls";
@@ -34,7 +34,7 @@ const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
 const nextEssay = essay.data.essayNext ? findEssay(cards, essay.data.essayNext) : undefined;
 const parentEssay = essay.data.essayParent ? findEssay(cards, essay.data.essayParent) : undefined;
 const relatedCards = (essay.data.related ?? [])
-  .map((id) => resolveCard(cards, id))
+  .map((id) => resolveLinkableCard(cards, id))
   .filter((card): card is NonNullable<typeof card> => Boolean(card) && card.data.type !== "essay");
 
 const bookLinks = (essay.data.bookChapters ?? []).map((chapterId) => {
