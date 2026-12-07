@@ -21,4 +21,4 @@ User asked for Option 3: single MCP, per-invocation provider routing, no MCP env
 - bookkeeping: `run_escape_probe.py` now accepts `[provider]`; escape probe + `openrouter` denied reads outside `/tmp/sandbox-probe-*`.
 
 ## Commits
-- (this session commit — sandbox MCP multi-provider)
+- `d35fba9ee9` — Add per-call provider routing to sandboxed sub-agent MCP.
