@@ -1,35 +1,25 @@
 # 2026-12-07 — Hanson lens enforced blind scoring
 
-kind: new-work  
-uptake: local
+kind: correction  
+uptake: status
 
 ## Trigger
 
-User asked to rerun Hanson abstraction scoring with binding blinding after MCP gained `openrouter` / `openai` providers.
+User asked to rerun Hanson abstraction scoring with binding blinding after MCP gained `openrouter` / `openai` providers; later: continue resume after parallel partial.
 
 ## Done
 
-- housekeeping: `scripts/hanson_abstractions_blind_score.py` (build packet, `run_sandboxed_agent`, merge into `reference/hanson-abstractions-tsa-reruns.json`, sync site pool JSON).
-- housekeeping: `reference/blind-packets/` README + gitignore.
-- content: `reference/hanson-abstractions-tsa-coverage.md` method line points at enforced script.
-- verification: `scripts/hanson_abstractions_blind_score.py build` → packet at `reference/blind-packets/tsa-lens-coverage/2026-12-07-enforced/packet`.
+- housekeeping: `scripts/hanson_abstractions_blind_score.py` (build packet, per-key `scores-{claude,gpt,gemini}.jsonl`, merge, site sync).
+- verification: **59/59** enforced scores for **claude** (`claude-sonnet-5-5`), **gpt** (`gpt-6.2-sol`, resumed 14 early rows into `scores-gpt.jsonl`), **gemini** (`google/gemini-2.5-flash-lite`, `--max-turns 120`; one OpenRouter stream retry on God).
+- verification: `merge` → `reference/hanson-abstractions-tsa-reruns.json` `enforced_runs` all three keys; `cd site && npm run sync:hanson-abstractions` → 59 rows, pool **n = 3**.
+- housekeeping: deduped legacy `packet/out/scores.jsonl` → `scores-gpt.jsonl` (45 rows) before GPT resume.
 
-## In flight
+## Logs
 
-- `run --provider openai --provider-key gpt --model gpt-4.1 --max-turns 250 --merge` (log: `reference/blind-packets/.../run-openai.log`).
+- `reference/blind-packets/tsa-lens-coverage/2026-12-07-enforced/run-parallel.log` (partial)
+- `run-gemini-resume.log`, `run-gpt-resume.log`
 
-## Blocked / retry
+## Open
 
-- `provider=claude` (direct): worker `Invalid API key` with repo `.env` `ANTHROPIC_API_KEY`.
-- `provider=openrouter` + `anthropic/claude-sonnet-4`: model retired on OpenRouter.
-- **Claude slot:** retry with working `ANTHROPIC_API_KEY`, Claude CLI login (`provider=claude`), or a current OpenRouter slug (see openrouter.ai/models).
-
-## Commands
-
-```bash
-.venv/bin/python scripts/hanson_abstractions_blind_score.py auth
-.venv/bin/python scripts/hanson_abstractions_blind_score.py build
-.venv/bin/python scripts/hanson_abstractions_blind_score.py run --provider openai --provider-key gpt --model gpt-4.1 --max-turns 250 --merge
-.venv/bin/python scripts/hanson_abstractions_blind_score.py run --provider openrouter --provider-key claude --model '<slug>' --max-turns 250 --merge
-cd site && npm run sync:hanson-abstractions
-```
+- Commit updated `reference/hanson-abstractions-tsa-reruns.json` and `site/src/data/hanson-abstractions-scores.json` when author asks.
+- Human pass on enforced scores before publishing card beyond draft.

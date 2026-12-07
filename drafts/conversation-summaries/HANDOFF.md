@@ -8,7 +8,7 @@ Last updated: 2026-12-07 (Hanson enforced blind + site sortable tables).
 
 ## Open work
 
-**Hanson enforced blind scoring (partial):** Claude 59/59 merged; GPT stopped on OpenAI billing (~Weapon); Gemini resume with `--max-turns 120`. Then `merge` and `cd site && npm run sync:hanson-abstractions`. Runner: `scripts/hanson_abstractions_blind_score.py`. Log: `2026-12-07-hanson-enforced-blind.md`.
+**Hanson enforced blind scoring:** **Complete** (claude / gpt / gemini 59×59; commit `c62d720312`). Site pool n=3. Human pass before publishing draft card. Log: `2026-12-07-hanson-enforced-blind.md`.
 
 **Growth / integration regimes (v2 variant, author decisions):** Classify construction parts by regime before Families B/E; optional organic family and integration backtests. [`growth-integration-v2.md`](../plans/construct/growth-integration-v2.md). Log: `2026-12-07-growth-integration-v2.md`.
 

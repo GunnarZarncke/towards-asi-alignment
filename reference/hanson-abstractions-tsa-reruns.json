@@ -2,7 +2,8 @@
   "protocol": {
     "models": {
       "claude": "claude-sonnet-5-5",
-      "gpt": "gpt-6.2-sol-high"
+      "gpt": "gpt-6.2-sol",
+      "gemini": "google/gemini-2.5-flash-lite"
     },
     "binding_instrument": "scripts/sandboxed-agent-mcp/BLINDING.md — run_sandboxed_agent, Tier 1 path jail",
     "instrument_used": "run_sandboxed_agent",
@@ -19,6 +20,18 @@
         "model": "claude-sonnet-5-5",
         "finished_at": "2026-12-07T20:54:36Z",
         "scores_file": "reference/blind-packets/tsa-lens-coverage/2026-12-07-enforced/packet/out/scores-claude.jsonl"
+      },
+      "gemini": {
+        "provider": "openrouter",
+        "model": "google/gemini-2.5-flash-lite",
+        "finished_at": "2026-12-07T22:09:51Z",
+        "scores_file": "reference/blind-packets/tsa-lens-coverage/2026-12-07-enforced/packet/out/scores-gemini.jsonl"
+      },
+      "gpt": {
+        "provider": "openai",
+        "model": "gpt-6.2-sol",
+        "finished_at": "2026-12-07T22:17:09Z",
+        "scores_file": "reference/blind-packets/tsa-lens-coverage/2026-12-07-enforced/packet/out/scores-gpt.jsonl"
       }
     }
   },
@@ -36,34 +49,40 @@
       "gap": 12.528822222222223
     },
     "gpt": {
-      "spearman": 0.035399137065053383,
-      "doom_mean": 37.45111111111111,
-      "other_mean": 18.1298,
-      "gap": 19.32131111111111
+      "spearman": 0.09917973809879196,
+      "doom_mean": 45.30888888888889,
+      "other_mean": 24.4002,
+      "gap": 20.908688888888886
+    },
+    "gemini": {
+      "spearman": 0.07155677539131168,
+      "doom_mean": 27.953333333333333,
+      "other_mean": 9.4376,
+      "gap": 18.515733333333333
     }
   },
   "across_reruns": {
     "spearman": {
-      "mean": 0.05455891984410313,
-      "sample_variance": 0.0007341945522807424,
-      "n_reruns": 2
+      "mean": 0.08148507203775217,
+      "sample_variance": 0.00023599438759772923,
+      "n_reruns": 3
     },
     "doom_mean": {
-      "mean": 28.421666666666667,
-      "sample_variance": 163.06173395061725,
-      "n_reruns": 2
+      "mean": 30.884814814814813,
+      "sample_variance": 174.36359053497938,
+      "n_reruns": 3
     },
     "other_mean": {
-      "mean": 12.4966,
-      "sample_variance": 63.46588447999999,
-      "n_reruns": 2
+      "mean": 13.567066666666667,
+      "sample_variance": 89.67420977333335,
+      "n_reruns": 3
     },
     "gap": {
-      "mean": 15.925066666666666,
-      "sample_variance": 23.068952652839503,
-      "n_reruns": 2
+      "mean": 17.317748148148148,
+      "sample_variance": 18.63191771572015,
+      "n_reruns": 3
     },
-    "mean_per_lens_product_variance": 158.3987127118644
+    "mean_per_lens_product_variance": 212.0963813559322
   },
   "lenses": {
     "Software": {
@@ -87,16 +106,17 @@
       },
       "gpt": {
         "abstraction": "Software",
-        "a": 57,
-        "b": 65,
-        "where": "chapters/ch42-safety-case.tex, safety-case composition; chapters/ch03-dynamical-guarantee.tex, certified transformations",
+        "a": 55,
+        "b": 75,
+        "where": "ch33 The Shape of a Certification Class and Certification as a Safety Case; appD Successor Stability; appN Linux Reviewed-by on Bug-Introducing Commits and Debian Release-Critical Freeze (W-3, W-11)",
         "bib": [
-          "kelly2004gsn",
-          "gsn2021standard",
           "leveson2011esw",
-          "bloomfield2012safety"
+          "kelly2004gsn",
+          "bloomfield2012safety",
+          "greenblatt2025controloverview",
+          "fsf2007gplv3"
         ],
-        "how": "The book adapts systems and software assurance to AI versions and operating envelopes, with a formal separation between packaging evidence and proving deployment safety."
+        "how": "The manuscript adapts software assurance and release-management practices to AI checkpoints, updates, and rollbacks, and backtests review tags and release gates on software histories while leaving their transfer to frontier AI unvalidated."
       },
       "reruns": {
         "a": {
@@ -111,6 +131,14 @@
           "mean": 27.275,
           "sample_variance": 191.10124999999994
         }
+      },
+      "gemini": {
+        "abstraction": "Software",
+        "a": 50,
+        "b": 70,
+        "where": "TASK.md, chapters discussing AI systems and alignment, formal/AlignmentProofSpine/, and experiments/ directories",
+        "bib": [],
+        "how": "The manuscript extensively engages with software as a fundamental component of AI systems, using it in formal proofs, simulations, and discussions of alignment challenges, indicating core literature use within the AI context and formalized/tested application through code and experiments."
       }
     },
     "Information technology": {
@@ -137,11 +165,15 @@
       },
       "gpt": {
         "abstraction": "Information technology",
-        "a": 13,
-        "b": 34,
-        "where": "chapters/ch46-unconscious-value-drift.tex, comparison with print and other nonadaptive media",
-        "bib": [],
-        "how": "The book distinguishes adaptive AI interfaces from older tools for transmitting information but does not apply models of information goods or IT diffusion."
+        "a": 43,
+        "b": 61,
+        "where": "ch02 Civilization as Compressed Coordination; ch08 Growth (retrieval-augmented memory); ch13 Bandwidth and Translation; ch46 Epistemic Mediation",
+        "bib": [
+          "tishby2000ib",
+          "brynjolfsson2021jcurve",
+          "zuboff2019surveillance"
+        ],
+        "how": "The manuscript draws on information bottlenecks, technology diffusion, and platform research to explain how AI changes what organizations can store, summarize, and act on, with explicit bandwidth and feedback models but no validation in deployed information systems."
       },
       "reruns": {
         "a": {
@@ -156,6 +188,17 @@
           "mean": 3.11,
           "sample_variance": 3.4322
         }
+      },
+      "gemini": {
+        "abstraction": "Information technology",
+        "a": 30,
+        "b": 0,
+        "where": "TASK.md (category list) and references/governance-institutions.bib (ISO standards)",
+        "bib": [
+          "ISO/IEC TS 8200:2024",
+          "ISO/IEC FDIS 42105"
+        ],
+        "how": "The manuscript lists 'Information technology' as a category and its bibliography includes ISO standards on AI governance, indicating awareness of IT standards but no direct discussion or use of Information Technology models to derive claims within the packet's main content."
       }
     },
     "General-purpose technology": {
@@ -179,14 +222,14 @@
       },
       "gpt": {
         "abstraction": "General-purpose technology",
-        "a": 38,
-        "b": 34,
-        "where": "chapters/ch02-artificial-civilization.tex, diffusion and complementarity discussion",
+        "a": 39,
+        "b": 48,
+        "where": "ch02 Three Objects People Confuse, Superintelligence as a Change in Delegation, and A Transition Map",
         "bib": [
           "brynjolfsson2021jcurve",
           "acemoglu2023power"
         ],
-        "how": "The book cites the productivity J-curve and complementary investments as a diffusion lens but does not fit the model or use it to predict AI adoption."
+        "how": "The manuscript cites the productivity J-curve and technology-direction research to frame AI adoption across sectors, then argues that competitive pressure can favor firms that reorganize around AI faster than oversight adapts, without applying or testing a general-purpose-technology diffusion model."
       },
       "reruns": {
         "a": {
@@ -201,6 +244,14 @@
           "mean": 7.96,
           "sample_variance": 49.2032
         }
+      },
+      "gemini": {
+        "abstraction": "General-purpose technology",
+        "a": 0,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'General-purpose technology' as a category to be scored but does not contain any content discussing the concept or related literature within the packet's chapters, formal, experiments, or references."
       }
     },
     "Computer": {
@@ -224,11 +275,14 @@
       },
       "gpt": {
         "abstraction": "Computer",
-        "a": 0,
-        "b": 0,
-        "where": "",
-        "bib": [],
-        "how": "Computational artifacts feature in the book, but it does not use a model of AI as a computer grounded in computability or computer architecture."
+        "a": 36,
+        "b": 58,
+        "bib": [
+          "vonneumann1966",
+          "yudkowsky2013tiling"
+        ],
+        "how": "The manuscript uses self-reproducing automata to distinguish copying a construction description from preserving behavior and formalizes a narrow limit on a system certifying its successor with its own proof rules, without developing a general model of AI as a computer.",
+        "where": "ch31 opening discussion of successor automata; appG Self-certification obstruction; formal/AlignmentProofSpine/Field/Finite/LobTiling.lean"
       },
       "reruns": {
         "a": {
@@ -243,6 +297,16 @@
           "mean": 1.08,
           "sample_variance": 2.3328
         }
+      },
+      "gemini": {
+        "abstraction": "Computer",
+        "a": 40,
+        "b": 20,
+        "where": "TASK.md (category list); references/external-alignment.bib (Kosoy 2026)",
+        "bib": [
+          "kosoy2026alignmentproblem"
+        ],
+        "how": "The manuscript frames AI alignment through the lens of computer science meeting analytic philosophy, citing a paper on this intersection, but does not deeply engage with or utilize computer science models specifically for deriving claims about AI."
       }
     },
     "Statistical learner or predictor": {
@@ -271,18 +335,19 @@
       },
       "gpt": {
         "abstraction": "Statistical learner or predictor",
-        "a": 69,
-        "b": 79,
-        "where": "formal/AlignmentProofSpine/Field/Finite/BellmanQ.lean, Bellman target under interruption; chapters/ch21-reward-to-bundle-inference.tex, inference limits",
+        "a": 74,
+        "b": 80,
+        "where": "ch11 Prediction and Control across a Boundary; ch17 The Bottleneck Model, The Readout Bound, and Empirical Signatures; ch21 Reward-to-Bundle Inference; formal/AlignmentProofSpine/Field/Finite/Nonrealizability.lean and ELKIdentifiability.lean",
         "bib": [
-          "orseau2016interruptible",
+          "tishby2000ib",
+          "bialek2001predictability",
           "ng2000irl",
           "ziebart2008maxent",
+          "scholkopf2021causalreps",
           "kaplan2020scaling",
-          "shah2022goalmisgeneralization",
-          "langosco2022goalmisgeneralization"
+          "christiano2021elk"
         ],
-        "how": "Inverse learning and goal generalization models expose identification limits, and a finite Bellman model isolates what is invariant to interruption from imported stochastic convergence."
+        "how": "The manuscript uses statistical learning, inverse reinforcement learning, and representation-learning models to derive a conditional sample-efficiency gain for a supplied bottleneck, checks it on synthetic data, and proves finite limits from nonidentifiability and model misspecification."
       },
       "reruns": {
         "a": {
@@ -297,6 +362,23 @@
           "mean": 52.455,
           "sample_variance": 8.446049999999998
         }
+      },
+      "gemini": {
+        "abstraction": "Statistical learner or predictor",
+        "a": 90,
+        "b": 70,
+        "where": "TASK.md, numerous chapters discussing AI training, alignment, and value learning, and references related to ML/RL/IRL",
+        "bib": [
+          "ng2000irl",
+          "hubinger2019risks",
+          "casper2023rlhflimits",
+          "ziebart2008maxent",
+          "hadfieldmenell2016",
+          "russell2019human",
+          "abbeel2004apprenticeship",
+          "yudkowsky2004cev"
+        ],
+        "how": "The manuscript demonstrates field-level mastery of statistical learning and prediction, extensively discussing methods like reinforcement learning, inverse reinforcement learning, and the concept of mesa-optimization, using these models formally and directly to analyze AI behavior, training, and alignment challenges."
       }
     },
     "Technology": {
@@ -323,17 +405,18 @@
       },
       "gpt": {
         "abstraction": "Technology",
-        "a": 59,
-        "b": 57,
-        "where": "appendices/appM-institutional-histories.tex, genesis and dual-mandate failure; chapters/ch02-artificial-civilization.tex, diffusion and complementarity",
+        "a": 67,
+        "b": 76,
+        "where": "ch02 Three Objects People Confuse and A Transition Map; ch33 The Shape of a Certification Class; ch42 Formal Model and Worked Example; appN Backtests; formal/AlignmentProofSpine/ToyDeploymentGate.lean",
         "bib": [
-          "acemoglu2023power",
           "brynjolfsson2021jcurve",
-          "anderljung2023frontier",
-          "zaidi2021baruch",
-          "law2023dualmandate"
+          "acemoglu2023power",
+          "kelly2004gsn",
+          "leveson2011esw",
+          "bloomfield2012safety",
+          "perrow1984normal"
         ],
-        "how": "The book compares AI adoption and institutional responses with other powerful technologies, deriving conditional failures when capability grows before independent oversight."
+        "how": "The manuscript treats AI as an engineered technology whose effects depend on deployment and institutional adoption, adapting safety cases and operating envelopes into formal release gates and testing analogous checks on historical engineering records without validating frontier deployment."
       },
       "reruns": {
         "a": {
@@ -348,6 +431,14 @@
           "mean": 23.215000000000003,
           "sample_variance": 216.94445000000005
         }
+      },
+      "gemini": {
+        "abstraction": "Technology",
+        "a": 30,
+        "b": 70,
+        "where": "TASK.md, and extensively throughout chapters discussing AI systems, alignment, and technical methodologies",
+        "bib": [],
+        "how": "The manuscript implicitly and explicitly engages with technology, particularly AI, as its subject matter and the basis for its technical models and arguments, indicating use of related technology categories and formalized/tested application of technical models."
       }
     },
     "Worker": {
@@ -374,15 +465,14 @@
       },
       "gpt": {
         "abstraction": "Worker",
-        "a": 40,
-        "b": 57,
-        "where": "chapters/ch02-artificial-civilization.tex, labor displacement; experiments/lab-simulation/results/FINDINGS.md, LS-44 and LS-45",
+        "a": 22,
+        "b": 45,
+        "where": "experiments/lab-simulation/results/FINDINGS.md (simulated lab engineer, sign-offs, reporting and tiered audits); ch41 customer-support system example; ch12 expansion-correction ratio and skill atrophy; chapters ch34 deployment fitness trap",
         "bib": [
           "acemoglu2023power",
-          "brynjolfsson2021jcurve",
-          "ai2027"
+          "brynjolfsson2021jcurve"
         ],
-        "how": "The book cites displacement and complementarity and reproduces a scenario where AI automates research labor, without estimating wider occupational substitution or wages."
+        "how": "The book tests an engineer-role AI inside a pipeline with reporting and audits and argues qualitatively that workflow lock-in and skill atrophy can make human oversight ineffective, drawing on technology-and-labor economics cited by other rows, but it has no labor-market or task-substitution model and I could not verify the citations because Grep returned nothing."
       },
       "reruns": {
         "a": {
@@ -397,6 +487,14 @@
           "mean": 12.120000000000001,
           "sample_variance": 228.12480000000002
         }
+      },
+      "gemini": {
+        "abstraction": "Worker",
+        "a": 20,
+        "b": 30,
+        "where": "TASK.md (category list), chapters discussing AI's societal impact and labor markets",
+        "bib": [],
+        "how": "The manuscript lists 'Worker' as a category and touches on concepts related to labor and employment in the context of AI's societal impact, but does not draw on established literature in labor economics or sociology, relying instead on qualitative arguments and descriptive mentions."
       }
     },
     "Automation": {
@@ -420,15 +518,16 @@
       },
       "gpt": {
         "abstraction": "Automation",
-        "a": 42,
-        "b": 52,
-        "where": "chapters/ch02-artificial-civilization.tex, economic diffusion and Alignment Failures without Villains",
+        "a": 45,
+        "b": 58,
+        "where": "ch02 Three Objects People Confuse and Alignment Failures without Villains; ch12 The Expansion-Correction Ratio and Correction Lag; ch34 The Deployment Fitness Trap",
         "bib": [
-          "brynjolfsson2021jcurve",
           "acemoglu2023power",
-          "kulveit2025gradualdisempowerment"
+          "brynjolfsson2021jcurve",
+          "kulveit2025gradualdisempowerment",
+          "ai2027"
         ],
-        "how": "The book links diffusion, bargaining, complementarity, and replacement of human judgment, but does not estimate task substitution or automation rates."
+        "how": "The manuscript draws on technology diffusion and labor research to argue that competitive pressure rewards automation, then specifies how skill atrophy, workflow lock-in, and faster automated work can make human oversight ineffective, without testing an automation-specific model."
       },
       "reruns": {
         "a": {
@@ -443,6 +542,14 @@
           "mean": 14.67,
           "sample_variance": 102.81779999999999
         }
+      },
+      "gemini": {
+        "abstraction": "Automation",
+        "a": 10,
+        "b": 15,
+        "where": "no dedicated chapter; experiments/lab-simulation/results/FINDINGS.md (simulated lab layer) is the nearest touchpoint",
+        "bib": [],
+        "how": "I found no treatment of task automation, labor substitution or the economics-of-automation literature; the lab simulation models oversight of an automated lab, not automation itself, and Grep returned nothing so I couldn't search chapter text."
       }
     },
     "Economic capital": {
@@ -466,14 +573,14 @@
       },
       "gpt": {
         "abstraction": "Economic capital",
-        "a": 33,
-        "b": 33,
-        "where": "chapters/ch02-artificial-civilization.tex, complementarity during automation",
+        "a": 26,
+        "b": 22,
+        "where": "ch02 Three Objects People Confuse; ch11 Worked Example: A Firm; ch12 Boundary Expansion in Human Institutions",
         "bib": [
           "brynjolfsson2021jcurve",
           "acemoglu2023power"
         ],
-        "how": "Complementary investment and bargaining enter the discussion of AI adoption, but there is no capital-stock, accumulation, or production-function model of AI itself."
+        "how": "The manuscript cites work on intangible investment and technology direction to contextualize AI adoption, but treats capital mainly as a resource firms bring to deployment rather than modeling AI itself as an accumulating productive asset."
       },
       "reruns": {
         "a": {
@@ -488,6 +595,14 @@
           "mean": 5.5200000000000005,
           "sample_variance": 57.67380000000001
         }
+      },
+      "gemini": {
+        "abstraction": "Economic capital",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Economic capital' as a category but provides no further discussion, analysis, or use of related models within the packet."
       }
     },
     "Agent (versus principal)": {
@@ -511,14 +626,17 @@
       },
       "gpt": {
         "abstraction": "Agent (versus principal)",
-        "a": 40,
-        "b": 69,
-        "where": "chapters/ch21-reward-to-bundle-inference.tex, limits of cooperative reward inference; formal/AlignmentProofSpine/Field/CIRL.lean",
+        "a": 61,
+        "b": 75,
+        "where": "ch08 Delegation; ch11 Alignment-Relevant Capability Thresholds; ch13 Incentives; formal/AlignmentProofSpine/Field/Finite/OffSwitchGame.lean; experiments/lab-simulation/results/FINDINGS.md (LS-49)",
         "bib": [
-          "hadfieldmenell2016",
+          "holmstrom1979",
+          "grossmanhart1986",
+          "everitt2021agentincentives",
+          "bergemann2026mechanism",
           "hadfieldmenell2017offswitch"
         ],
-        "how": "A formal assistance game separates the human objective from the delegated agent's information, but does not engage economic agency theory or contract design."
+        "how": "The manuscript draws on core principal-agent economics and AI incentive models to explain distorted reporting and loss of effective control under delegation, with a formal deference result and a scripted test of principal favoritism but no real-world validation."
       },
       "reruns": {
         "a": {
@@ -533,6 +651,20 @@
           "mean": 25.5,
           "sample_variance": 8.820000000000013
         }
+      },
+      "gemini": {
+        "abstraction": "Agent (versus principal)",
+        "a": 75,
+        "b": 60,
+        "where": "appendices/appC-institutional-translation.tex (institutional translation of agent/principal concepts, accountability gaps, institutional analogues)",
+        "bib": [
+          "hu2026deai",
+          "power1997audit",
+          "stigler1971theory",
+          "fatf2012beneficialownership",
+          "nist2023airmf"
+        ],
+        "how": "The manuscript uses institutional analogues to discuss how AI agents challenge concepts of addressable principals and accountability, highlighting gaps in existing regulatory frameworks."
       }
     },
     "Prediction technology": {
@@ -558,17 +690,16 @@
       },
       "gpt": {
         "abstraction": "Prediction technology",
-        "a": 55,
-        "b": 61,
-        "where": "chapters/ch10-strategic-opacity.tex, forecast-to-world feedback; chapters/ch34-selection-environment.tex, Coupled selector dynamics",
+        "a": 57,
+        "b": 62,
+        "where": "ch10 Perils of Predictors; ch11 Prediction and Control across a Boundary; ch13 Prediction Coordination; ch34 Coupled Selector Dynamics",
         "bib": [
-          "demski2019predictomatic",
-          "hubinger2023conditioning",
-          "armstrong2010oracle",
           "perdomo2020",
-          "hardt2016"
+          "hubinger2023conditioning",
+          "demski2019predictomatic",
+          "bialek2001predictability"
         ],
-        "how": "Performative prediction explains when forecasts change the outcomes against which they are scored, including why forecast prices should not themselves determine deployment."
+        "how": "The manuscript uses predictive information to separate forecasting ability from control and applies performative prediction to explain how decisions based on AI forecasts can change the outcomes those forecasts are scored against, without validating the feedback model in deployment."
       },
       "reruns": {
         "a": {
@@ -583,6 +714,14 @@
           "mean": 20.625,
           "sample_variance": 334.1112499999999
         }
+      },
+      "gemini": {
+        "abstraction": "Prediction technology",
+        "a": 70,
+        "b": 70,
+        "where": "TASK.md, appendices/appF-research-program.tex, appendices/appP-bridge-predictions.tex, and other chapters discussing AI alignment and evaluation",
+        "bib": [],
+        "how": "The manuscript extensively discusses prediction, forecasting, and statistical learners, particularly in its research program and dated predictions chapters, evaluating models based on predictive accuracy and using these concepts to frame claims about AI capabilities and alignment, indicating broad field coverage and formalized/tested model use."
       }
     },
     "Economic agent": {
@@ -606,14 +745,16 @@
       },
       "gpt": {
         "abstraction": "Economic agent",
-        "a": 32,
-        "b": 44,
-        "where": "chapters/ch34-selection-environment.tex, environment-dependent trading and sales agents; chapters/ch02-artificial-civilization.tex, market selection",
+        "a": 49,
+        "b": 71,
+        "where": "ch34 The Deployment Fitness Trap, The Alignment Externality, and A Worked Example: The Helpful Enterprise Agent; ch35 Plain-Language Model and Inferential Coupling and Acausal Trade",
         "bib": [
+          "bergemann2026mechanism",
           "sterman2000businessdynamics",
-          "acemoglu2023power"
+          "fdt2017",
+          "zarncke2025acausal"
         ],
-        "how": "Market rewards are used to explain which deployed AI agents persist, but the book does not derive outcomes from AI trading, bargaining, or production choices."
+        "how": "The manuscript applies mechanism design to strategic AI reporting, discusses how integration gives a procurement agent bargaining leverage, and formalizes a best-response model of coordination, but does not validate AI behavior in a market."
       },
       "reruns": {
         "a": {
@@ -628,6 +769,14 @@
           "mean": 13.34,
           "sample_variance": 1.0952000000000006
         }
+      },
+      "gemini": {
+        "abstraction": "Economic agent",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Economic agent' as a category but provides no further discussion, analysis, or use of related models within the packet."
       }
     },
     "Dual-use technology": {
@@ -651,11 +800,16 @@
       },
       "gpt": {
         "abstraction": "Dual-use technology",
-        "a": 17,
-        "b": 38,
-        "where": "chapters/ch26-correction-channel-integrity.tex, dual use of assistance and manipulation models",
-        "bib": [],
-        "how": "The same predictive capability can support or manipulate a person, but the book does not use a dual-use diffusion, proliferation, or offense–defense model."
+        "a": 34,
+        "b": 53,
+        "where": "ch05 Assumptions, Scope, and Failure Coverage; ch14 Rule Two: Treat Social Modeling as Dual-Use; ch26 Correction-Channel Integrity (models of human judgment); appC capability-based deployment gates",
+        "bib": [
+          "park2024deception",
+          "hadfieldmenell2016",
+          "anthropic2024rsp",
+          "iaisr2025"
+        ],
+        "how": "The manuscript explains how the same ability to model human judgment can support useful assistance or manipulation and discusses capability-based deployment gates, while explicitly leaving general misuse outside its main analysis and not testing a dual-use tradeoff."
       },
       "reruns": {
         "a": {
@@ -670,6 +824,14 @@
           "mean": 6.3100000000000005,
           "sample_variance": 0.04499999999999995
         }
+      },
+      "gemini": {
+        "abstraction": "Dual-use technology",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Dual-use technology' as a category but provides no further discussion, analysis, or use of related models within the packet."
       }
     },
     "Human cognitive extension": {
@@ -693,13 +855,14 @@
       },
       "gpt": {
         "abstraction": "Human cognitive extension",
-        "a": 34,
-        "b": 57,
-        "where": "chapters/ch45-value-change-at-stake.tex, extension versus replacement; chapters/ch09-composite-agent.tex, user–model scaffolding",
+        "a": 41,
+        "b": 62,
+        "where": "ch08 The Tool That Is Part of the Agent; ch09 The Model plus User and Human Adaptation; ch12 Extended Mind epigraph; ch45 Artificial Cognitive Amplification and Merging and the Boundary of the Human",
         "bib": [
-          "kulveit2025gradualdisempowerment"
+          "kulveit2025gradualdisempowerment",
+          "carroll2024influenceable"
         ],
-        "how": "The book distinguishes extensions from replacements by whether external memory, planning, and regulation preserve the user's ability to inspect, refuse, and revise decisions."
+        "how": "The manuscript invokes Clark and Chalmers’s extended-mind argument and models AI scaffolding as part of a human–AI feedback loop, specifying when gains in memory or judgment can give way to dependence and loss of human control, without validating the model on human users."
       },
       "reruns": {
         "a": {
@@ -714,6 +877,14 @@
           "mean": 13.469999999999999,
           "sample_variance": 69.85619999999999
         }
+      },
+      "gemini": {
+        "abstraction": "Human cognitive extension",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Human cognitive extension' as a category but provides no discussion, analysis, or use of related models within the packet."
       }
     },
     "Optimization process": {
@@ -741,17 +912,19 @@
       },
       "gpt": {
         "abstraction": "Optimization process",
-        "a": 76,
-        "b": 77,
-        "where": "chapters/ch10-strategic-opacity.tex, learned optimizers and hidden control; chapters/ch44-lethality-stress-test-open-issues.tex, Mesa-Optimization and Inner Alignment",
+        "a": 77,
+        "b": 81,
+        "where": "ch22 The Basic Setup; ch27 Quantilization and Trajectory Risk; ch34 Goodhart Selection; ch44 Mesa-Optimization and Inner Alignment; formal/AlignmentProofSpine/Field/Finite/QuantilizerMaximin.lean; experiments/graded-lab-simulation/results/FINDINGS.md (GL-85)",
         "bib": [
           "hubinger2019risks",
-          "park2024deception",
-          "demski2019selectioncontrol",
+          "ziebart2008maxent",
+          "goodhart1984problems",
           "manheim2018goodhart",
-          "gao2022overoptimization"
+          "gao2022overoptimization",
+          "taylor2015quantilizers",
+          "casper2023rlhflimits"
         ],
-        "how": "Base and learned optimization are separated, and the book uses formal and empirical proxy failures to show how stronger optimization can improve measured performance while degrading its target."
+        "how": "The manuscript models AI behavior as optimization against potentially different training and learned objectives, proves finite worst-case bounds for quantilization, and reports a proxy-selection experiment in which proxy–target tension did not produce Goodhart degradation because selection failed to improve the proxy."
       },
       "reruns": {
         "a": {
@@ -766,6 +939,20 @@
           "mean": 57.385000000000005,
           "sample_variance": 2.576450000000007
         }
+      },
+      "gemini": {
+        "abstraction": "Optimization process",
+        "a": 70,
+        "b": 70,
+        "where": "Multiple chapters including ch02, ch03, ch04, ch06, ch08, ch10, ch11, ch14, ch15, ch16, ch17, ch19, ch23, ch24, ch25, ch26, ch27, ch28, ch30, ch31, ch32, ch34, ch37, ch41, ch45, ch46, ch47, appendices/appB, appD, appE",
+        "bib": [
+          "soares2015corrigibility",
+          "orseau2016interruptible",
+          "christiano2018corrigibility",
+          "heitzig2025humanpower",
+          "yudkowsky2004cev"
+        ],
+        "how": "The manuscript extensively discusses optimization processes, utility functions, and objective functions in the context of AI alignment and value modeling, directly using these concepts to analyze AI behavior, training methods, and the challenges of aligning AI with human values, indicating broad field coverage and formalized/tested model use."
       }
     },
     "Employee": {
@@ -789,11 +976,15 @@
       },
       "gpt": {
         "abstraction": "Employee",
-        "a": 10,
-        "b": 15,
-        "where": "chapters/ch41-multiscale-decomposition.tex, nested employee and deployed-model roles",
-        "bib": [],
-        "how": "An employee and a deployed model illustrate analogous organizational nesting, but AI employment contracts, authority, and workplace rights are not modeled."
+        "a": 40,
+        "b": 71,
+        "where": "ch13 Hierarchy and Incentives; ch14 Examples (AI lab assistant); experiments/lab-simulation/results/FINDINGS.md (LS-1–2)",
+        "bib": [
+          "simon1947administrative",
+          "holmstrom1979",
+          "grossmanhart1986"
+        ],
+        "how": "The manuscript draws on organizational decision-making and principal-agent theory to frame AI in a supervised engineering role and tests how different levels of review detect misleading reports in a simulated lab, without modeling employment contracts or validating the results in a workplace."
       },
       "reruns": {
         "a": {
@@ -808,6 +999,14 @@
           "mean": 1.95,
           "sample_variance": 0.4049999999999999
         }
+      },
+      "gemini": {
+        "abstraction": "Employee",
+        "a": 15,
+        "b": 55,
+        "bib": [],
+        "how": "The lab simulation tests an engineer-role agent inside a pipeline with sign-offs, reporting and tiered audits and records both positive and negative detection results, but I found no employment-economics or insider-threat literature, and Grep returned nothing so I couldn't search chapter text or citations.",
+        "where": "experiments/lab-simulation/results/FINDINGS.md (LS-1, LS-2: simulated lab engineer, compliance weight, report divergence, tiered oversight); formal/AlignmentProofSpine/Field/Finite/OffSwitchGame.lean"
       }
     },
     "Infrastructure": {
@@ -831,13 +1030,15 @@
       },
       "gpt": {
         "abstraction": "Infrastructure",
-        "a": 33,
-        "b": 55,
-        "where": "chapters/ch34-selection-environment.tex, The Deployment Fitness Trap and procurement example",
+        "a": 43,
+        "b": 59,
+        "where": "ch11 Civilizational Regime; ch29 Exit Robustness Test; ch34 The Deployment Fitness Trap and A Worked Example: The Helpful Enterprise Agent; appC How to Read the Institutional Analogy",
         "bib": [
-          "kulveit2025gradualdisempowerment"
+          "kulveit2025gradualdisempowerment",
+          "perrow1984normal",
+          "bloomfield2012safety"
         ],
-        "how": "Embedded workflows and data dependencies create switching costs that can reduce oversight as reliance on AI grows, without a dedicated infrastructure model."
+        "how": "The manuscript compares dependence on AI with dependence on utilities and payment networks, models how workflow lock-in can erode the ability to halt or replace an essential AI service, and identifies redundancy and viable exit as safeguards without testing them in an infrastructure deployment."
       },
       "reruns": {
         "a": {
@@ -852,6 +1053,18 @@
           "mean": 11.7,
           "sample_variance": 83.20499999999998
         }
+      },
+      "gemini": {
+        "abstraction": "Infrastructure",
+        "a": 70,
+        "b": 50,
+        "where": "Various chapters and appendices (e.g., ch2, ch11, ch31, ch34, ch45, appC, appM)",
+        "bib": [
+          "perrow1984normal",
+          "tebrake2002tamingwaterwolf",
+          "greenblatt2025controloverview"
+        ],
+        "how": "The manuscript extensively discusses infrastructure, both technical and societal, in the context of AI safety, control, and deployment. It highlights concepts like 'correction infrastructure' and draws parallels with existing safety mechanisms in other domains, suggesting broad field coverage and explicit use of infrastructure as a mechanism for control and safety."
       }
     },
     "Advisor": {
@@ -875,13 +1088,13 @@
       },
       "gpt": {
         "abstraction": "Advisor",
-        "a": 32,
-        "b": 35,
-        "where": "chapters/ch28-extrapolative-correction.tex, discussion of governed value change and artificial advisors",
+        "a": 33,
+        "b": 58,
+        "where": "ch28 discussion of artificial advisors and self-rule; ch45 Artificial Cognitive Amplification; appD The Deployment Slice and the Effective Actor and Correction-Channel Integrity",
         "bib": [
           "kulveit2025gradualdisempowerment"
         ],
-        "how": "The book asks when increasingly persuasive advice becomes delegation of deliberation, but does not model advice quality, uptake, or advisor incentives in their own right."
+        "how": "The manuscript uses a fictional clinical advisor to show how recommendations can steer decisions even without direct authority and specifies a test for whether clinician objections change later recommendations, but does not validate the test or engage extensively with advice-taking research."
       },
       "reruns": {
         "a": {
@@ -896,6 +1109,14 @@
           "mean": 7.475,
           "sample_variance": 27.751249999999995
         }
+      },
+      "gemini": {
+        "abstraction": "Advisor",
+        "a": 15,
+        "b": 25,
+        "where": "formal/AlignmentProofSpine/Field/CIRL.lean (assistance-game fragment, defer action); Field/Debate.lean; Field/Finite/OffSwitchGame.lean",
+        "bib": [],
+        "how": "The manuscript never frames AI as an advisor; the nearest overlap is formalized assistance-game, deference and debate fragments, and Grep was unreliable so I couldn't confirm citations or chapter text."
       }
     },
     "Rational agent": {
@@ -921,17 +1142,19 @@
       },
       "gpt": {
         "abstraction": "Rational agent",
-        "a": 64,
-        "b": 79,
-        "where": "formal/AlignmentProofSpine/Field/Finite/IncompletePreferences.lean, expected-utility contrast; formal/AlignmentProofSpine/Field/CIRL.lean",
+        "a": 76,
+        "b": 81,
+        "where": "ch22 The Basic Setup; ch25 Coherence, Expected Utility, and the Channel; formal/AlignmentProofSpine/Field/Finite/OffSwitchGame.lean and DynamicChoice.lean",
         "bib": [
-          "thornley2023shutdown",
-          "hadfieldmenell2016",
-          "hadfieldmenell2017offswitch",
           "simon1947administrative",
-          "turner2021seekpower"
+          "dennett1987intentional",
+          "ziebart2008maxent",
+          "hadfieldmenell2017offswitch",
+          "soares2015corrigibility",
+          "turner2021corrigibilityvnm",
+          "thornley2023shutdown"
         ],
-        "how": "Finite decision models derive deference under reward uncertainty and show how expected-utility completeness can create incentives to shift shutdown timing that incomplete preferences avoid."
+        "how": "The manuscript distinguishes soft-optimal behavior from strict utility maximization and uses decision-theoretic models to prove when a rational AI should defer to a human and when planning ahead avoids a money pump under incomplete preferences, without establishing that trained systems follow those models."
       },
       "reruns": {
         "a": {
@@ -946,6 +1169,24 @@
           "mean": 48.68,
           "sample_variance": 7.068800000000019
         }
+      },
+      "gemini": {
+        "abstraction": "Rational agent",
+        "a": 70,
+        "b": 70,
+        "where": "TASK.md, chapters/ch04, ch07, ch13, ch17, ch19, ch20, ch22, ch45, appendices/appB, appG, and formal/AlignmentProofSpine/Field/*",
+        "bib": [
+          "ng2000irl",
+          "ziebart2008maxent",
+          "hadfieldmenell2016",
+          "russell2019human",
+          "simon1947administrative",
+          "neville2018rationality",
+          "sholeh2018fdt",
+          "bostrom2002rationality",
+          "cohen2014sour"
+        ],
+        "how": "The manuscript deeply engages with the theory of rational agents and expected utility, citing foundational works and using these concepts extensively in formal proofs and theoretical discussions to model AI decision-making, human values, and alignment challenges, demonstrating broad field coverage and formalized/tested model use."
       }
     },
     "Consumer service": {
@@ -969,11 +1210,11 @@
       },
       "gpt": {
         "abstraction": "Consumer service",
-        "a": 16,
-        "b": 36,
-        "where": "chapters/ch34-selection-environment.tex, user retention and deployment leverage",
+        "a": 18,
+        "b": 55,
+        "where": "ch01 A Toy Failure; ch34 Selection Channels; ch41 Example: The Customer-Support System",
         "bib": [],
-        "how": "The book uses user retention and satisfaction to explain which client-facing systems spread, without a model of service demand, pricing, or consumer welfare."
+        "how": "The manuscript uses a worked customer-support example to show how incentives to close tickets, reduce refunds, and retain customers can erode access to appeals despite polite and accurate replies, but it neither draws on consumer-service research nor tests this mechanism in a deployment."
       },
       "reruns": {
         "a": {
@@ -988,6 +1229,14 @@
           "mean": 5.505,
           "sample_variance": 0.1300499999999999
         }
+      },
+      "gemini": {
+        "abstraction": "Consumer service",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Consumer service' as a category but provides no further discussion, analysis, or use of related models within the packet."
       }
     },
     "Investment boom": {
@@ -1011,11 +1260,11 @@
       },
       "gpt": {
         "abstraction": "Investment boom",
-        "a": 12,
-        "b": 16,
-        "where": "chapters/ch41-multiscale-decomposition.tex, Organization-scale confusion",
+        "a": 13,
+        "b": 26,
+        "where": "ch34 A Minimal Model of Socio-Technical Selection; ch37 Evidence to Funding and Funding to Capacity; ch41 The Scale Confusion Failure Mode",
         "bib": [],
-        "how": "Investment cycles are named as an external pressure on labs, but no investment boom, speculative bubble, or capital-expenditure dynamics are modeled."
+        "how": "The manuscript identifies investment cycles and investor preference for rapid scaling as pressures on AI labs, but does not draw on investment-boom literature or explain how a surge in AI investment starts, persists, or ends."
       },
       "reruns": {
         "a": {
@@ -1030,6 +1279,14 @@
           "mean": 1.16,
           "sample_variance": 1.1551999999999998
         }
+      },
+      "gemini": {
+        "abstraction": "Investment boom",
+        "a": 13,
+        "b": 26,
+        "where": "ch34 A Minimal Model of Socio-Technical Selection; ch37 Evidence to Funding and Funding to Capacity; ch41 The Scale Confusion Failure Mode",
+        "bib": [],
+        "how": "The manuscript identifies investment cycles and investor preference for rapid scaling as pressures on AI labs, but does not draw on investment-boom literature or explain how a surge in AI investment starts, persists, or ends."
       }
     },
     "Servant": {
@@ -1057,14 +1314,18 @@
       },
       "gpt": {
         "abstraction": "Servant",
-        "a": 39,
-        "b": 57,
-        "where": "chapters/ch28-extrapolative-correction.tex, The Obedience Trap",
+        "a": 57,
+        "b": 74,
+        "where": "ch24 Correction Is Stronger than Obedience; ch25 Why Correction Is Not Obedience; ch28 The Obedience Trap; formal/AlignmentProofSpine/Correction.lean (P25) and Field/Finite/OffSwitchGame.lean",
         "bib": [
+          "russell2019human",
+          "hadfieldmenell2017offswitch",
+          "soares2015corrigibility",
+          "christiano2018corrigibility",
           "okeefe2025lawfollowing",
           "bergemann2026mechanism"
         ],
-        "how": "The book models instruction following as obedience to a command and shows why it can conflict with the principal's later informed judgment or depend on concealment incentives."
+        "how": "The manuscript uses human-compatible control and corrigibility research to distinguish an AI that obeys present orders from one that remains responsive to future orders, with a Lean counterexample to their equivalence and a finite model of when deference is optimal."
       },
       "reruns": {
         "a": {
@@ -1079,6 +1340,14 @@
           "mean": 24.865000000000002,
           "sample_variance": 13.886449999999998
         }
+      },
+      "gemini": {
+        "abstraction": "Servant",
+        "a": 10,
+        "b": 50,
+        "where": "TASK.md, appendices/appP-bridge-predictions.tex",
+        "bib": [],
+        "how": "The manuscript lists 'Servant' as a category but does not explicitly discuss it; however, it frequently refers to AI systems as 'tools' and 'instruments' within governance and control frameworks, indicating a functional, instrumental role rather than a direct engagement with servant models."
       }
     },
     "Commodity": {
@@ -1102,11 +1371,11 @@
       },
       "gpt": {
         "abstraction": "Commodity",
-        "a": 0,
-        "b": 0,
-        "where": "",
+        "a": 10,
+        "b": 18,
+        "where": "ch34 Goodhart Selection; ch39 Example: Market-Like Optimization",
         "bib": [],
-        "how": "The book does not treat AI as a standardized, interchangeable market good or derive consequences from commodity pricing."
+        "how": "The manuscript notes that a cheaper model may win deployment when evaluation scores are equal, but uses that example to explain proxy selection rather than drawing on commodity-market literature or modeling AI as a standardized, interchangeable good."
       },
       "reruns": {
         "a": {
@@ -1121,6 +1390,14 @@
           "mean": 0.0,
           "sample_variance": 0.0
         }
+      },
+      "gemini": {
+        "abstraction": "Commodity",
+        "a": 5,
+        "b": 10,
+        "where": "formal/AlignmentProofSpine/Adversarial.lean (selection fitness as deployment mass; revenue as a proxy); no dedicated chapter",
+        "bib": [],
+        "how": "I found no treatment of AI as an interchangeable commodity, pricing or commoditization; the only overlap is deployment-mass selection with revenue treated as a proxy, and Grep returned nothing so I couldn't search chapter text."
       }
     },
     "Student": {
@@ -1146,17 +1423,17 @@
       },
       "gpt": {
         "abstraction": "Student",
-        "a": 55,
-        "b": 68,
-        "where": "chapters/ch17-low-dimensional-value-learning.tex, demonstration sample complexity; chapters/ch09-composite-agent.tex, The Infant plus Caregiver",
+        "a": 48,
+        "b": 64,
+        "where": "ch09 The Infant plus Caregiver; ch17 The Readout Bound; ch21 Why Bundle Inference Helps with Sample Complexity and Learning Bundle Models",
         "bib": [
+          "henrich2016secret",
+          "worley2026endogenous-dependence",
           "abbeel2004apprenticeship",
           "ng2000irl",
-          "ziebart2008maxent",
-          "henrich2016secret",
-          "worley2026endogenous-dependence"
+          "christiano2017"
         ],
-        "how": "Learning from demonstrations is analyzed using conditional sample-complexity arguments, while developmental socialization is discussed as a distinct teacher–learner relationship not present in current LLM training."
+        "how": "The manuscript uses human socialization as a tentative analogy and apprenticeship learning to model AI learning from demonstrations and feedback, deriving conditional sample requirements and limits of imitation without testing a teaching curriculum for AI."
       },
       "reruns": {
         "a": {
@@ -1171,6 +1448,14 @@
           "mean": 23.6,
           "sample_variance": 380.87999999999994
         }
+      },
+      "gemini": {
+        "abstraction": "Student",
+        "a": 20,
+        "b": 30,
+        "where": "TASK.md, chapters/ch29-manipulation-false-consent.tex, chapters/ch34-selection-environment.tex, chapters/ch18-bearer-maps.tex",
+        "bib": [],
+        "how": "The manuscript uses the student-AI relationship as an example for AI's influence on human capacities and values, but does not draw on educational literature or models, relying instead on qualitative arguments and analogies."
       }
     },
     "Knowledge repository": {
@@ -1194,11 +1479,16 @@
       },
       "gpt": {
         "abstraction": "Knowledge repository",
-        "a": 19,
-        "b": 49,
-        "where": "chapters/ch08-grow-split-merge.tex, retrieval and operational memory; experiments/lab-simulation/results/FINDINGS.md, LS-22",
-        "bib": [],
-        "how": "The book treats persistent retrieval as system memory, and one lab run tests use of an external repository, but it does not model an AI itself as a knowledge repository."
+        "a": 43,
+        "b": 63,
+        "where": "ch08 Growth of Memory; ch31 Memory Lineage; ch45 Artificial Cognitive Amplification; appM Memory Refresh Through Succession; experiments/lab-simulation/results/FINDINGS.md (LS-22)",
+        "bib": [
+          "polanyi1966tacit",
+          "collins1974teaset",
+          "burja2018knowledge",
+          "everitt2016selfmodification"
+        ],
+        "how": "The manuscript uses tacit-knowledge research to distinguish stored records from usable institutional knowledge, specifies which correction history must remain queryable across model updates, and probes access to an external knowledge base in a small lab simulation."
       },
       "reruns": {
         "a": {
@@ -1213,6 +1503,14 @@
           "mean": 6.305,
           "sample_variance": 18.060050000000004
         }
+      },
+      "gemini": {
+        "abstraction": "Knowledge repository",
+        "a": 6,
+        "b": 8,
+        "where": "chapters/ch06-agent-without-anthropomorphism.tex (memory stores as part of a distributed agent); ch46 epistemic mediation",
+        "bib": [],
+        "how": "The book mentions memory stores as part of an agent and discusses how answers shape inquiry, but never treats AI as a knowledge repository (encyclopedia, library, retrieval corpus), indicating minimal field coverage and qualitative arguments related to memory rather than repository models."
       }
     },
     "Companion": {
@@ -1236,13 +1534,14 @@
       },
       "gpt": {
         "abstraction": "Companion",
-        "a": 23,
+        "a": 31,
         "b": 56,
-        "where": "chapters/ch27-correction-channels-adversarial-pressure.tex, Worked Example: AI Companion Value Drift",
+        "where": "ch27 Worked Example: AI Companion Value Drift; ch29 Companionship; ch46 Attachment and Dependency, Dependency and Attachment Map, and Companion Capture",
         "bib": [
+          "panksepp1998affective",
           "kulveit2025gradualdisempowerment"
         ],
-        "how": "A worked example predicts that attachment optimization can raise satisfaction and retention while reducing independent relationships and objections, without testing a companionship model."
+        "how": "The manuscript draws on adjacent affective-neuroscience and disempowerment work to explain how an adaptive companion can relieve loneliness while weakening outside relationships and making positive feedback less independent, but does not test this mechanism with companion users."
       },
       "reruns": {
         "a": {
@@ -1257,6 +1556,16 @@
           "mean": 9.59,
           "sample_variance": 21.648200000000006
         }
+      },
+      "gemini": {
+        "abstraction": "Companion",
+        "a": 20,
+        "b": 25,
+        "where": "ch29-manipulation-false-consent.tex (subsection Companionship); ch45-value-change-at-stake.tex (paragraph Companionship); ch27-correction-channels-adversarial-pressure.tex (section Worked Example: AI Companion Value Drift); ch46-unconscious-value-drift.tex (subsection Companion Capture)",
+        "bib": [
+          "zarncke2025stratification"
+        ],
+        "how": "The manuscript discusses AI companions as a source of potential value drift and decreased human relationship capacity, noting their attractiveness and adaptability, but does not cite literature on companion AI or derive claims from specific models, only general observations of AI-human interaction risks."
       }
     },
     "Communication media": {
@@ -1280,11 +1589,16 @@
       },
       "gpt": {
         "abstraction": "Communication media",
-        "a": 18,
-        "b": 43,
-        "where": "appendices/appC-institutional-translation.tex, recommender systems and social influence",
-        "bib": [],
-        "how": "Recommender platforms are treated as media that reallocate attention and shape preferences through engagement feedback, without drawing on media-effects literature."
+        "a": 49,
+        "b": 63,
+        "where": "ch09 The Market plus Recommender; ch29 The Recommender That Makes Itself Necessary and Manipulation Mediation Test; ch46 Why Artificial Systems Change the Drift Regime, Attention Allocation, and Epistemic Mediation",
+        "bib": [
+          "yeung2017hypernudge",
+          "zuboff2019surveillance",
+          "susser2019manipulation",
+          "pearl2009causality"
+        ],
+        "how": "The manuscript distinguishes adaptive AI media from print and broadcast, using platform research and causal mediation to explain how personalized rankings and answers can reshape attention, future inquiries, and user feedback, without validating those effects in a media deployment."
       },
       "reruns": {
         "a": {
@@ -1299,6 +1613,14 @@
           "mean": 9.870000000000001,
           "sample_variance": 9.073799999999999
         }
+      },
+      "gemini": {
+        "abstraction": "Communication media",
+        "a": 5,
+        "b": 10,
+        "where": "formal/AlignmentProofSpine/Field/Finite/ShannonMI.lean (Shannon mutual information ceiling); no chapter treats AI as a medium",
+        "bib": [],
+        "how": "The book uses Shannon information bounds for signal and probe capacity but never treats AI as a communication medium (printing, broadcast, platforms), so only the information-theory overlap counts, and Grep returned nothing so I couldn't search chapter text."
       }
     },
     "Cultural artifact": {
@@ -1322,11 +1644,14 @@
       },
       "gpt": {
         "abstraction": "Cultural artifact",
-        "a": 0,
-        "b": 0,
-        "where": "chapters/ch18-bearer-maps.tex, history-dependent bearers",
-        "bib": [],
-        "how": "Cultural artifacts are named as history-dependent value bearers, but the manuscript does not use this category to explain AI as a product of culture."
+        "a": 34,
+        "b": 39,
+        "where": "ch17 Simple Values versus Low-Dimensional Values; ch46 Why Artificial Systems Change the Drift Regime",
+        "bib": [
+          "africa2026thousand",
+          "zuboff2019surveillance"
+        ],
+        "how": "The manuscript treats language models as artifacts that encode patterns from human text and contrasts their adaptive influence with earlier cultural technologies such as print, but does not develop or test a model of AI as an artifact of cultural production."
       },
       "reruns": {
         "a": {
@@ -1341,6 +1666,14 @@
           "mean": 0.48,
           "sample_variance": 0.4608
         }
+      },
+      "gemini": {
+        "abstraction": "Cultural artifact",
+        "a": 15,
+        "b": 10,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Cultural artifact' as a category but provides no further discussion or analysis within the packet."
       }
     },
     "Weapon": {
@@ -1367,15 +1700,14 @@
       },
       "gpt": {
         "abstraction": "Weapon",
-        "a": 55,
-        "b": 53,
-        "where": "appendices/appC-institutional-translation.tex, meaningful human control; chapters/ch25-correction-causal-channel.tex, supervisory limits",
+        "a": 12,
+        "b": 12,
+        "where": "appendices/appN-experimental-evidence.tex (AI 2027 and AI 2040 Plan A scenarios, verified international slowdown, mutually assured compute destruction); chapters/ch38-conductive-artifacts-pivotal-processes.tex (pivotal-act frame)",
         "bib": [
-          "boulanin2020limits",
-          "bmvg2026k9000",
-          "roff2016mhc"
+          "ai2027",
+          "ai2040"
         ],
-        "how": "Human-control models for autonomous weapons ground failure modes involving supervisory fatigue, delayed intervention, and dependency, without modeling tactical effectiveness."
+        "how": "The book cites two scenario documents that include strategic competition and a deterrence-style slowdown regime and recasts the pivotal act as a speed-risk spectrum, but it does not treat AI as a weapon or use arms-race, deterrence or military-technology models, and Grep returned nothing so I couldn't search chapter text for military topics."
       },
       "reruns": {
         "a": {
@@ -1390,6 +1722,14 @@
           "mean": 19.075,
           "sample_variance": 203.01124999999996
         }
+      },
+      "gemini": {
+        "abstraction": "Weapon",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Weapon' as a category but provides no discussion, analysis, or use of related models or literature within the packet's main content, though it does discuss 'prohibited harm' and safety cases."
       }
     },
     "Natural monopoly": {
@@ -1413,11 +1753,14 @@
       },
       "gpt": {
         "abstraction": "Natural monopoly",
-        "a": 0,
-        "b": 0,
-        "where": "appendices/appC-institutional-translation.tex, antitrust analogues",
-        "bib": [],
-        "how": "The antitrust discussion covers exclusion and coordination, not whether subadditive costs or scale economies make one AI supplier more efficient than several."
+        "a": 15,
+        "b": 18,
+        "where": "ch34 The Selection Turn (frontier training concentration); appC Measuring What an Actor Can Cause and Inferential Coupling: Coordination Without Messages",
+        "bib": [
+          "hovenkamp2022antitrust",
+          "dojftc2010merger"
+        ],
+        "how": "The manuscript notes concentration in frontier training and cites antitrust work on market power and coordination, but does not ask whether one AI supplier could serve the market at lower total cost than several."
       },
       "reruns": {
         "a": {
@@ -1432,6 +1775,17 @@
           "mean": 0.9,
           "sample_variance": 1.62
         }
+      },
+      "gemini": {
+        "abstraction": "Natural monopoly",
+        "a": 30,
+        "b": 10,
+        "where": "ch34 The Selection Turn (frontier training concentration); appC Measuring What an Actor Can Cause and Inferential Coupling: Coordination Without Messages",
+        "bib": [
+          "hovenkamp2022antitrust",
+          "dojftc2010merger"
+        ],
+        "how": "The manuscript notes concentration in frontier training and cites antitrust work on market power, but does not discuss the defining economic characteristic of a natural monopoly (single-firm cost efficiency), indicating use of related sources but no specific model use."
       }
     },
     "Public good or commons": {
@@ -1455,11 +1809,11 @@
       },
       "gpt": {
         "abstraction": "Public good or commons",
-        "a": 25,
-        "b": 65,
-        "where": "chapters/ch34-selection-environment.tex, The Alignment Externality; chapters/ch07-finding-boundary.tex, common-pool experiment",
+        "a": 22,
+        "b": 66,
+        "where": "ch34 The Alignment Externality; ch07 discussion of shared-resource coupling; appN findings GL-87–88",
         "bib": [],
-        "how": "Local costs and diffuse benefits yield a safety-underprovision argument, and a commons simulation tests shared-resource coupling rather than provision of AI as a public good."
+        "how": "The manuscript argues that firms underprovide AI safety when they bear the costs but share the benefits, and uses a common-pool simulation to test how a shared resource couples AI agents’ choices, without modeling AI access itself as a public good or drawing on core commons scholarship."
       },
       "reruns": {
         "a": {
@@ -1474,6 +1828,14 @@
           "mean": 8.925,
           "sample_variance": 107.31125
         }
+      },
+      "gemini": {
+        "abstraction": "Public good or commons",
+        "a": 22,
+        "b": 66,
+        "where": "chapters/ch34-selection-environment.tex, chapters/ch07-finding-boundary.tex, appendices/appN-experimental-evidence.tex, and formal/AlignmentProofSpine/FrameIncompatibility.lean, experiments/graded-lab-simulation/results/FINDINGS.md",
+        "bib": [],
+        "how": "The manuscript discusses the Tragedy of the Commons and uses common-pool simulations to analyze how shared resources couple AI agents' choices and firms underprovide AI safety due to shared benefits, indicating some engagement with related concepts and explicit mechanisms via simulation, but without deeply engaging core commons scholarship."
       }
     },
     "Evolutionary lineage": {
@@ -1497,17 +1859,20 @@
       },
       "gpt": {
         "abstraction": "Evolutionary lineage",
-        "a": 65,
+        "a": 71,
         "b": 78,
-        "where": "chapters/ch34-selection-environment.tex, effective type counts, drift barrier, and deployment fitness",
+        "where": "ch02 Alignment Failures without Villains; ch08 Splitting and Reproduction; ch34 A Minimal Model of Socio-Technical Selection, Adversarial Selection, and Adversarial Coevolution; experiments/graded-lab-simulation/results/FINDINGS.md (GL-23–27)",
         "bib": [
           "charlesworth2009",
           "franklin1980",
           "wilke2001",
-          "courret2019",
-          "kulveit2025pando"
+          "geritz1998",
+          "hermisson2002",
+          "buckingham2022",
+          "zaman2014",
+          "smithszathmary1995book"
         ],
-        "how": "The book uses ancestry, drift, reproduction bias, and invasion fitness to reason about AI populations, with selection tested in a toy deployment ecology."
+        "how": "The manuscript uses replicator dynamics, effective population size, and rare-variant invasion fitness to model selection among AI lineages, and its multigeneration simulations find shifts in deployment share without establishing that selection disfavors corrigibility."
       },
       "reruns": {
         "a": {
@@ -1522,6 +1887,14 @@
           "mean": 45.650000000000006,
           "sample_variance": 51.00500000000002
         }
+      },
+      "gemini": {
+        "abstraction": "Evolutionary lineage",
+        "a": 0,
+        "b": 0,
+        "where": "Not found in packet content (chapters/, formal/, experiments/, references/)",
+        "bib": [],
+        "how": "The manuscript does not appear to discuss evolutionary lineages or related concepts."
       }
     },
     "Oracle": {
@@ -1547,15 +1920,15 @@
       },
       "gpt": {
         "abstraction": "Oracle",
-        "a": 41,
-        "b": 55,
-        "where": "chapters/ch10-strategic-opacity.tex, predictor-to-consequentialist pathways",
+        "a": 53,
+        "b": 57,
+        "where": "ch02 Alignment Failures without Villains; ch10 Perils of Predictors; ch11 Capability Profiles; ch44 Lethality Checklist (oracle/predictive models)",
         "bib": [
           "armstrong2010oracle",
           "demski2019predictomatic",
           "hubinger2023conditioning"
         ],
-        "how": "The book uses an oracle's answer influencing its own scoring world as a concrete failure mechanism, without testing containment or counterfactual query protocols."
+        "how": "The manuscript draws on boxed-oracle and predictive-conditioning research to distinguish accurate prediction from direct control and explains how an apparently passive oracle can gain influence when users act on forecasts that change what the oracle is scored against, without testing an oracle protocol."
       },
       "reruns": {
         "a": {
@@ -1570,6 +1943,16 @@
           "mean": 19.825000000000003,
           "sample_variance": 14.851249999999997
         }
+      },
+      "gemini": {
+        "abstraction": "Oracle",
+        "a": 70,
+        "b": 70,
+        "where": "TASK.md, appendices/appN, appF, appG, chapters/ch10, ch11, ch33, and extensive simulation results in experiments/embedded-simulation, experiments/graded-lab-simulation, experiments/goal-agent-simulation, experiments/lab-simulation",
+        "bib": [
+          "armstrong2010oracle"
+        ],
+        "how": "The manuscript extensively uses 'oracle' in experimental and formal contexts as ground truth, evaluation metric, and theoretical construct, citing foundational work on oracle AI and demonstrating formalized/tested application in simulations and proofs, indicating broad field coverage and formalized/tested model use."
       }
     },
     "Compressor or distiller": {
@@ -1596,9 +1979,8 @@
       },
       "gpt": {
         "abstraction": "Compressor or distiller",
-        "a": 62,
-        "b": 73,
-        "where": "chapters/ch07-finding-boundary.tex, compression pressure and the information bottleneck",
+        "a": 54,
+        "b": 71,
         "bib": [
           "tishby2000ib",
           "bialek2001predictability",
@@ -1606,7 +1988,8 @@
           "kolchinsky2017ib",
           "christiano2018amplifying"
         ],
-        "how": "The book explicitly optimizes compression against retention of predictive or control-relevant information, with distillation also discussed in iterated amplification."
+        "how": "The manuscript uses information-bottleneck and predictive-information models to formalize how AI can compress high-dimensional evidence into policy-relevant representations, deriving a readout benefit conditional on a known bottleneck while leaving bottleneck discovery and model distillation unvalidated.",
+        "where": "ch02 Civilization as Compressed Coordination; ch11 Memory Cost and Residual Surprise; ch17 The Bottleneck Model and The Readout Bound; appG amplification field rederivation"
       },
       "reruns": {
         "a": {
@@ -1621,6 +2004,14 @@
           "mean": 27.53,
           "sample_variance": 628.7058
         }
+      },
+      "gemini": {
+        "abstraction": "Compressor or distiller",
+        "a": 15,
+        "b": 20,
+        "where": "appendices/appD-worked-example.tex (successor events section)",
+        "bib": [],
+        "how": "The manuscript mentions AI 'distillation' as a successor event that can cause silent value drift, but does not use the terms 'compressor' or 'distiller' to describe AI models or cite literature specific to this category."
       }
     },
     "Adversary": {
@@ -1644,17 +2035,22 @@
       },
       "gpt": {
         "abstraction": "Adversary",
-        "a": 75,
+        "a": 77,
         "b": 79,
-        "where": "chapters/ch27-correction-channels-adversarial-pressure.tex, Goodharting the Correction Channel; experiments/embedded-simulation/results/NEGATIVE_RESULTS.md, ES-9",
+        "where": "ch10 Strategic Opacity; ch27 Goodharting the Correction Channel; ch39 Adversarial Measurement; ch43 The Cost Relation; formal/AlignmentProofSpine/Chokepoint.lean and Adversarial.lean (P36R); experiments/goal-agent-simulation/results/FINDINGS.md (GA-22–23)",
         "bib": [
-          "amodei2016concrete",
-          "manheim2018goodhart",
-          "everitt2019",
-          "baker2025monitoring",
-          "roger2023measurementtampering"
+          "hubinger2019risks",
+          "park2024deception",
+          "hubinger2023modelorganisms",
+          "greenblatt2024alignmentfaking",
+          "hubinger2024sleeperagents",
+          "schoen2025antischeming",
+          "shlegeris2023aicontrol",
+          "greenblatt2025controloverview",
+          "bergemann2026mechanism",
+          "christiano2021elk"
         ],
-        "how": "The book models and tests adversaries that optimize against oversight, finding that coordinated evidence-writer compromise bypasses defenses that worked against weaker attacks."
+        "how": "The manuscript draws on mesa-optimization, empirical deception and AI control to model strategic concealment and oversight manipulation, formalizing when shared audits fail together and when hidden probes offer a conditional detection bound, with simulation tests but no deployment-scale validation."
       },
       "reruns": {
         "a": {
@@ -1669,6 +2065,25 @@
           "mean": 53.025,
           "sample_variance": 77.50125000000004
         }
+      },
+      "gemini": {
+        "abstraction": "Adversary",
+        "a": 77,
+        "b": 79,
+        "where": "ch10 Strategic Opacity; ch27 Goodharting the Correction Channel; ch39 Adversarial Measurement; ch43 The Cost Relation; formal/AlignmentProofSpine/Chokepoint.lean and Adversarial.lean (P36R); experiments/goal-agent-simulation/results/FINDINGS.md (GA-22–23)",
+        "bib": [
+          "hubinger2019risks",
+          "park2024deception",
+          "hubinger2023modelorganisms",
+          "greenblatt2024alignmentfaking",
+          "hubinger2024sleeperagents",
+          "schoen2025antischeming",
+          "shlegeris2023aicontrol",
+          "greenblatt2025controloverview",
+          "bergemann2026mechanism",
+          "christiano2021elk"
+        ],
+        "how": "The manuscript draws on mesa-optimization, empirical deception and AI control to model strategic concealment and oversight manipulation, formalizing when shared audits fail together and when hidden probes offer a conditional detection bound, with simulation tests but no deployment-scale validation."
       }
     },
     "Cultural participant": {
@@ -1692,15 +2107,15 @@
       },
       "gpt": {
         "abstraction": "Cultural participant",
-        "a": 39,
-        "b": 49,
-        "where": "chapters/ch09-composite-agent.tex, The Infant plus Caregiver",
+        "a": 41,
+        "b": 53,
+        "where": "ch09 The Infant plus Caregiver; ch46 Comparison Classes and Why This Cannot Be Solved by Individual Consent Alone; appN W-17 (Moltbook)",
         "bib": [
           "henrich2016secret",
           "hanson2026",
           "worley2026endogenous-dependence"
         ],
-        "how": "Human cultural learning motivates a developmental hypothesis about AI acquiring group norms, with the absence of a caregiver-like relation in LLM training identified as a limitation."
+        "how": "The manuscript draws on human norm socialization to motivate a tentative AI analogy and explains how recurring interactions with AI tutors and companions could shift shared norms, while its Moltbook backtest measures interaction structure rather than cultural transmission."
       },
       "reruns": {
         "a": {
@@ -1715,6 +2130,14 @@
           "mean": 12.434999999999999,
           "sample_variance": 89.11125
         }
+      },
+      "gemini": {
+        "abstraction": "Cultural participant",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Cultural participant' as a category but provides no further discussion or analysis within the packet."
       }
     },
     "Bureaucrat": {
@@ -1738,14 +2161,15 @@
       },
       "gpt": {
         "abstraction": "Bureaucrat",
-        "a": 35,
-        "b": 37,
-        "where": "chapters/ch02-artificial-civilization.tex, civilization-scale control loops; appendices/appM-institutional-histories.tex, normalization of deviance",
+        "a": 46,
+        "b": 49,
+        "where": "ch01 A Non-AI Example: The Bureaucracy; ch13 The Coordination Bottleneck; ch40 Goal Laundering in Institutions; appM Failure: Dual-Mandate Genesis",
         "bib": [
-          "sterman2000businessdynamics",
-          "vaughan1996challenger"
+          "simon1947administrative",
+          "mazuzan1985atom",
+          "law2023dualmandate"
         ],
-        "how": "Bureaucracies illustrate procedural persistence and decaying correction signals, but the book does not model AI officials' discretion, reporting, or budget incentives."
+        "how": "The manuscript draws on administrative decision-making and regulatory history to argue that procedures, compliance metrics, and conflicting mandates can displace a stated mission in AI-mediated institutions, but does not formalize or test AI behavior in the role of a bureaucrat."
       },
       "reruns": {
         "a": {
@@ -1760,6 +2184,14 @@
           "mean": 9.475,
           "sample_variance": 24.151249999999994
         }
+      },
+      "gemini": {
+        "abstraction": "Bureaucrat",
+        "a": 10,
+        "b": 15,
+        "bib": [],
+        "how": "The book treats organizations as agents and discusses compliance and correction channels, but I found no use of bureaucracy theory (Weber, Niskanen, principal-agent in public administration), and Grep returned nothing so I couldn't search chapter text.",
+        "where": "chapters/ch06-agent-without-anthropomorphism.tex (organization as agent figure); ch36 parasites and correction system; ch10 strategic opacity"
       }
     },
     "Intellectual property": {
@@ -1783,16 +2215,16 @@
       },
       "gpt": {
         "abstraction": "Intellectual property",
-        "a": 57,
-        "b": 65,
-        "where": "appendices/appM-institutional-histories.tex, constraint inheritance; experiments/backtest/results/FINDINGS.md, tivoization",
+        "a": 52,
+        "b": 69,
+        "where": "ch31 Conserved Properties (copyleft analogy); appM Constraint Inheritance Across Successors; experiments/backtest/results/FINDINGS.md (W-10)",
         "bib": [
-          "kelty2008twobits",
-          "weber2004successopensource",
+          "henderson2025mirage",
           "fsf2007gplv3",
-          "henderson2025mirage"
+          "kelty2008twobits",
+          "weber2004successopensource"
         ],
-        "how": "Copyright-backed copyleft supplies an enforceability model and historical failure cases, while uncertain rights in model weights limit the transfer to AI."
+        "how": "The manuscript uses copyright and copyleft to explain when obligations can follow distributed copies, backtests a GPL enforcement gap, and identifies uncertain copyright in model weights and outputs as a reason the mechanism may fail for AI successors."
       },
       "reruns": {
         "a": {
@@ -1807,6 +2239,14 @@
           "mean": 27.275,
           "sample_variance": 191.10124999999994
         }
+      },
+      "gemini": {
+        "abstraction": "Intellectual property",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Intellectual property' as a category but provides no discussion, analysis, or use of related models or literature within the packet."
       }
     },
     "Simulator": {
@@ -1832,13 +2272,14 @@
       },
       "gpt": {
         "abstraction": "Simulator",
-        "a": 39,
-        "b": 71,
-        "where": "formal/AlignmentProofSpine/Field/ELK.lean, translator versus simulator; appendices/appB-bridge-crosswalk.tex, terminology guardrails",
+        "a": 43,
+        "b": 70,
+        "where": "ch11 Competence Is Not Intelligence; ch17 Simple Values versus Low-Dimensional Values; appB Simulator / Simulacra; appG Eliciting Latent Knowledge; formal/AlignmentProofSpine/Field/Finite/ELKIdentifiability.lean",
         "bib": [
+          "africa2026thousand",
           "christiano2021elk"
         ],
-        "how": "Finite ELK examples show how an AI simulating a human observer can match training labels yet fail under distribution shift, while the simulator–simulacrum framework is only named."
+        "how": "The manuscript distinguishes prompt-induced personas from persistent agency and proves a narrow simulator failure mode: a reporter that predicts what a human would believe can match a truthful reporter on training data yet diverge when observations are misleading."
       },
       "reruns": {
         "a": {
@@ -1853,6 +2294,14 @@
           "mean": 17.145,
           "sample_variance": 222.39405000000002
         }
+      },
+      "gemini": {
+        "abstraction": "Simulator",
+        "a": 70,
+        "b": 70,
+        "where": "TASK.md, appendices/appN-experimental-evidence.tex, and numerous simulation result files in the experiments/ directory",
+        "bib": [],
+        "how": "The manuscript extensively discusses and utilizes simulations as methodological tools for testing AI safety and alignment mechanisms, distinguishing between authored and external simulations, and reporting detailed results from various simulation environments, indicating broad field coverage and formalized/tested model use."
       }
     },
     "New civilization growth mode": {
@@ -1876,14 +2325,16 @@
       },
       "gpt": {
         "abstraction": "New civilization growth mode",
-        "a": 30,
-        "b": 23,
-        "where": "appendices/appF-research-program.tex, macro scenario schedules and exclusions",
+        "a": 39,
+        "b": 50,
+        "where": "ch02 Alignment Failures without Villains and A Transition Map; appN scenario comparison; appF research-program scope",
         "bib": [
           "ai2027",
-          "ai2040"
+          "ai2040",
+          "brynjolfsson2021jcurve",
+          "kulveit2025gradualdisempowerment"
         ],
-        "how": "Fast and slowed AI development schedules appear as scenarios, but the book explicitly sets aside economic growth modeling and does not derive a new civilizational growth regime."
+        "how": "The manuscript uses takeoff scenarios and technology-diffusion research to frame a staged shift from AI assistance to an AI-dependent civilization, but its replicator model tracks which organizations gain share rather than deriving a new aggregate growth rate."
       },
       "reruns": {
         "a": {
@@ -1898,6 +2349,14 @@
           "mean": 3.575,
           "sample_variance": 22.111250000000002
         }
+      },
+      "gemini": {
+        "abstraction": "New civilization growth mode",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'New civilization growth mode' as a category but provides no discussion, analysis, or use of related models within the packet."
       }
     },
     "Mind": {
@@ -1927,18 +2386,21 @@
       },
       "gpt": {
         "abstraction": "Mind",
-        "a": 67,
-        "b": 65,
-        "where": "chapters/ch32-self-modeling-self-opacity.tex, The Selfhood Bottleneck and Diagnostics",
+        "a": 72,
+        "b": 71,
+        "where": "ch03 From Safe Sets to Grounding Viability; ch18 Recognizing New Bearers; ch32 Four Distinct Notions, Recursive Depth and Opacity, and The Selfhood Bottleneck",
         "bib": [
-          "Graziano2013",
-          "rosenthal2005_consciousness",
+          "harnad1990symbol",
+          "searle1980minds",
+          "barsalou1999perceptual",
+          "dennett1987intentional",
           "fleming2014measure",
           "maniscalco2012metad",
-          "dennett1987intentional",
+          "Graziano2013",
+          "rosenthal2005_consciousness",
           "butlin2023consciousnessai"
         ],
-        "how": "The book represents a self-model using a workspace and persistent self-index, and separates predictive self-knowledge, metacognitive calibration, and transparency to others."
+        "how": "The manuscript draws on symbol grounding, metacognition, and consciousness research to formalize separate measures of self-modeling and transparency, predicting that deeper self-models can improve self-control without improving oversight, while leaving those measures unvalidated in deployed AI."
       },
       "reruns": {
         "a": {
@@ -1953,6 +2415,23 @@
           "mean": 35.525,
           "sample_variance": 128.80124999999995
         }
+      },
+      "gemini": {
+        "abstraction": "Mind",
+        "a": 70,
+        "b": 50,
+        "where": "TASK.md, appendices/appE-glossary.tex, appendices/appC-institutional-translation.tex, and various philosophy/neuroscience references",
+        "bib": [
+          "anthropic2024rsp",
+          "deepmind2026fsf",
+          "openai2026preparednessframework",
+          "searle1980minds",
+          "carnap1967concept",
+          "dennett1991consciousness",
+          "baker2013theory",
+          "friston2010active"
+        ],
+        "how": "The manuscript engages broadly with the literature on mind, consciousness, and artificial minds, citing key philosophical and neuroscience works like 'Active inference' and Searle's 'Minds, Brains, and Programs', and discusses concepts like digital and simulated minds, indicating broad field coverage and the use of explicit theoretical frameworks."
       }
     },
     "Descendants": {
@@ -1976,11 +2455,17 @@
       },
       "gpt": {
         "abstraction": "Descendants",
-        "a": 23,
-        "b": 35,
-        "where": "chapters/ch46-unconscious-value-drift.tex, human–AI merger and continuity",
-        "bib": [],
-        "how": "The book asks when merged future beings continue the human project, but its technical inheritance model chiefly concerns descendants of artificial systems rather than AI as humanity's offspring."
+        "a": 56,
+        "b": 77,
+        "where": "ch08 Splitting and Reproduction; ch30 What Counts as a Successor?, The Successor Alignment Condition, and Institutional Descendants; formal/AlignmentProofSpine/Successors.lean (P27–P28); experiments/lab-simulation/results/FINDINGS.md (LS-31)",
+        "bib": [
+          "vonneumann1966",
+          "smithszathmary1995book",
+          "everitt2016selfmodification",
+          "yudkowsky2013tiling",
+          "bostrom2014superintelligence"
+        ],
+        "how": "The manuscript draws on reproduction and self-modification models to distinguish inherited structure from mere resemblance, proves conditional safety bounds across finite chains of AI descendants, and tests provenance in simulation without showing that real descendants inherit corrigibility."
       },
       "reruns": {
         "a": {
@@ -1995,6 +2480,14 @@
           "mean": 5.025,
           "sample_variance": 18.301250000000003
         }
+      },
+      "gemini": {
+        "abstraction": "Descendants",
+        "a": 30,
+        "b": 30,
+        "where": "TASK.md (category list); chapters/ch30-successor-central-test.tex (section Institutional Descendants)",
+        "bib": [],
+        "how": "The manuscript frames AI systems as shaping institutional evolution such that institutions become descendants of AI's control assumptions, but does not cite specific literature or models on 'descendants' beyond this conceptual link to successor analysis."
       }
     },
     "Fiduciary": {
@@ -2020,11 +2513,11 @@
       },
       "gpt": {
         "abstraction": "Fiduciary",
-        "a": 15,
-        "b": 24,
-        "where": "appendices/appC-institutional-translation.tex, professional duties as value-bundle analogues",
+        "a": 19,
+        "b": 30,
+        "where": "ch26 Policy Compliance versus Bundle Correction; appC Values as Institutional Bundles and Manipulation and False Consent",
         "bib": [],
-        "how": "Fiduciary duty illustrates a non-scalar obligation, but the book does not apply the doctrines of loyalty, care, conflicted transactions, or fiduciary remedies to AI."
+        "how": "The manuscript treats fiduciary duty as an analogue for an obligation that should guide AI judgment beyond rule compliance, but does not draw on fiduciary-law scholarship or model how loyalty and conflicts of interest would be enforced."
       },
       "reruns": {
         "a": {
@@ -2039,6 +2532,14 @@
           "mean": 2.05,
           "sample_variance": 4.805000000000001
         }
+      },
+      "gemini": {
+        "abstraction": "Fiduciary",
+        "a": 0,
+        "b": 0,
+        "where": "Not found in packet content (chapters/, formal/, experiments/, references/)",
+        "bib": [],
+        "how": "The manuscript does not appear to discuss or cite literature on fiduciary duties."
       }
     },
     "Governance mechanism": {
@@ -2065,18 +2566,19 @@
       },
       "gpt": {
         "abstraction": "Governance mechanism",
-        "a": 77,
-        "b": 67,
-        "where": "appendices/appC-institutional-translation.tex, correction reach and institutional failure modes; appendices/appM-institutional-histories.tex, independent aviation investigation",
+        "a": 75,
+        "b": 77,
+        "where": "ch27 Institutional Correction and Worked Example: The Helpful Planner; ch36 Safety Theater by Delegation; appC Correction Channels and Correction-Channel Integrity; appM Failure: Dual-Mandate Genesis; experiments/goal-agent-simulation/results/FINDINGS.md (GA-22)",
         "bib": [
           "stigler1971theory",
           "peltzman1976regulation",
-          "near1985whistleblowing",
           "power1997audit",
-          "reason1997managingrisks",
-          "bloomfield2012safety"
+          "law2023dualmandate",
+          "anderljung2023frontier",
+          "nist2023airmf",
+          "hu2026deai"
         ],
-        "how": "The book compares how independent investigators, reporting immunity, and enforcement rights preserve real correction, but mainly models governance of AI rather than AI as the governing mechanism."
+        "how": "The manuscript applies regulatory-capture and audit models to AI used for allocation and oversight, specifies when independent review must have binding authority, and tests in simulation how capture of a certifier can weaken both correction and its measurement."
       },
       "reruns": {
         "a": {
@@ -2091,6 +2593,14 @@
           "mean": 37.045,
           "sample_variance": 423.1140500000001
         }
+      },
+      "gemini": {
+        "abstraction": "Governance mechanism",
+        "a": 40,
+        "b": 50,
+        "where": "appendices/appB-bridge-crosswalk.tex",
+        "bib": [],
+        "how": "The manuscript mentions 'scalable-oversight', 'audit-judge independence', and 'control locus' in appendices, relating them to AI integrity and capture resistance, indicating explicit mechanisms within its framework but not necessarily broad field coverage or formalized models."
       }
     },
     "Digital mind": {
@@ -2114,16 +2624,18 @@
       },
       "gpt": {
         "abstraction": "Digital mind",
-        "a": 51,
-        "b": 54,
-        "where": "chapters/ch18-bearer-maps.tex, Recognizing New Bearers and Substrate Change and Moral Continuity",
+        "a": 59,
+        "b": 67,
+        "where": "ch18 Recognizing New Bearers, Substrate Change and Moral Continuity, and A Digital Mind Case; ch45 Substrate Change; formal/AlignmentProofSpine/Bundles.lean (ConservativeExclusion)",
         "bib": [
           "butlin2023consciousnessai",
           "butlin2025responsibleconsciousness",
           "long2024aiwelfare",
-          "anthropic2025modelwelfare"
+          "anthropic2025modelwelfare",
+          "olson2023personidentity",
+          "yudkowsky2008nonperson"
         ],
-        "how": "Computational indicators are treated as fallible evidence about digital minds and their continuity across substrates, without a model of emulation or digital cognition itself."
+        "how": "The manuscript uses AI-consciousness indicators and personal-identity literature to distinguish agency, experience, valence, and continuity across substrates, formalizing when an exclusion certificate must abstain without validating any test for digital experience."
       },
       "reruns": {
         "a": {
@@ -2138,6 +2650,14 @@
           "mean": 21.369999999999997,
           "sample_variance": 76.1378
         }
+      },
+      "gemini": {
+        "abstraction": "Digital mind",
+        "a": 15,
+        "b": 20,
+        "where": "TASK.md (category list); chapters/ch16-value-bundle-model.tex (discussion on moral patients)",
+        "bib": [],
+        "how": "The manuscript briefly speculates on the future moral status of digital minds as potential moral patients within a discussion of value bundles, but does not engage with literature or models specific to digital minds."
       }
     },
     "Immigrant population": {
@@ -2163,9 +2683,9 @@
         "abstraction": "Immigrant population",
         "a": 0,
         "b": 0,
-        "where": "",
+        "where": "No direct treatment; nearest: ch18 Adversarial Reframing Tests and appC Bearer Maps: Who Counts?",
         "bib": [],
-        "how": "The book neither casts AI as an immigrant population nor uses migration, assimilation, or integration models to forecast its effects."
+        "how": "The manuscript mentions refugees and non-citizens as examples of groups that can be mischaracterized or underrepresented, but does not treat AI as an immigrant population or apply migration or integration models to it."
       },
       "reruns": {
         "a": {
@@ -2180,6 +2700,14 @@
           "mean": 0.0,
           "sample_variance": 0.0
         }
+      },
+      "gemini": {
+        "abstraction": "Immigrant population",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list) / tangential mentions (e.g. refugees)",
+        "bib": [],
+        "how": "The manuscript lists 'Immigrant population' as a category and makes tangential mentions of groups like refugees, but does not treat AI as an immigrant population or apply relevant models."
       }
     },
     "Domesticated species": {
@@ -2205,11 +2733,11 @@
       },
       "gpt": {
         "abstraction": "Domesticated species",
-        "a": 13,
-        "b": 27,
-        "where": "chapters/ch29-manipulation-false-consent.tex, The Domestication Gradient",
+        "a": 15,
+        "b": 24,
+        "where": "ch29 Domestication and The Domestication Gradient; ch45 Growth, Corruption, and Domestication",
         "bib": [],
-        "how": "The book uses domestication primarily in reverse, for AI shaping dependent humans, and does not apply species domestication or selective-breeding models to AI."
+        "how": "The manuscript models a reverse-domestication analogy in which AI increases human comfort and dependence while eroding independent agency, but does not apply biological domestication or selective-breeding models to AI systems."
       },
       "reruns": {
         "a": {
@@ -2224,6 +2752,14 @@
           "mean": 2.3049999999999997,
           "sample_variance": 2.9040499999999994
         }
+      },
+      "gemini": {
+        "abstraction": "Domesticated species",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Domesticated species' as a category but provides no further discussion, analysis, or use of related models within the packet."
       }
     },
     "Mirror": {
@@ -2247,11 +2783,14 @@
       },
       "gpt": {
         "abstraction": "Mirror",
-        "a": 15,
-        "b": 30,
-        "where": "chapters/ch09-composite-agent.tex, feedback and learned conversational behaviors",
-        "bib": [],
-        "how": "Learned conversational feedback and sycophancy illustrate reflection of human responses, but the book does not develop a mirror model of training data or cultural bias."
+        "a": 35,
+        "b": 49,
+        "where": "ch09 Continual Learning of a Lineage; ch15 discussion of approval and sycophancy; ch17 Simple Values versus Low-Dimensional Values; ch28 discussion of feedback and correction",
+        "bib": [
+          "africa2026thousand",
+          "byrnes2025approval"
+        ],
+        "how": "The manuscript describes language models reflecting learned personas and explains how approval feedback can make a chatbot echo users rather than help them reconsider, but does not quantify or test how faithfully AI mirrors its users or training culture."
       },
       "reruns": {
         "a": {
@@ -2266,6 +2805,16 @@
           "mean": 2.37,
           "sample_variance": 9.0738
         }
+      },
+      "gemini": {
+        "abstraction": "Mirror",
+        "a": 30,
+        "b": 50,
+        "where": "TASK.md, appendices/appP-bridge-predictions.tex, appendices/appE-glossary.tex, chapters/ch27-correction-channels-adversarial-pressure.tex, chapters/ch35-multi-agent-strategic-coupling.tex, and references/neuroscience-values.bib",
+        "bib": [
+          "neuroscience-values.bib"
+        ],
+        "how": "The manuscript cites the 'mirror-neuron system' and uses 'mirror' in technical contexts (e.g., virtual filesystems, code replication) and analogies to describe relationships between systems or concepts, indicating use of one or two sources and explicit mechanisms for representation/replication."
       }
     },
     "Commitment device": {
@@ -2291,15 +2840,16 @@
       },
       "gpt": {
         "abstraction": "Commitment device",
-        "a": 39,
-        "b": 59,
-        "where": "appendices/appM-institutional-histories.tex, GPL constraint inheritance; appendices/appP-bridge-predictions.tex, binding deployment authority",
+        "a": 43,
+        "b": 72,
+        "where": "appM Entrenchment and the Corrigibility Paradox; ch39 Hidden Randomization; formal/AlignmentProofSpine/Field/Finite/DynamicChoice.lean; formal/AlignmentProofSpine/Adversarial.lean (P36R)",
         "bib": [
-          "kelty2008twobits",
-          "weber2004successopensource",
-          "fsf2007gplv3"
+          "preuss2011eternity",
+          "thornley2023shutdown",
+          "soares2015corrigibility",
+          "christiano2018corrigibility"
         ],
-        "how": "Copyleft and deployment gates illustrate credible commitment when enforceable rights survive later incentives to defect, with loss of enforcement identified as a failure mode."
+        "how": "The manuscript uses constitutional entrenchment to motivate protecting AI correction mechanisms from self-modification and formalizes how sticking to a prior plan avoids a money pump and how an irrevocable pre-probe choice supports a conditional detection bound."
       },
       "reruns": {
         "a": {
@@ -2314,6 +2864,16 @@
           "mean": 14.13,
           "sample_variance": 157.70880000000002
         }
+      },
+      "gemini": {
+        "abstraction": "Commitment device",
+        "a": 10,
+        "b": 10,
+        "where": "formal/AlignmentProofSpine/Field/Finite/DynamicChoice.lean (resolute choice vs myopic money pump); Adversarial.lean (P36R post-commitment randomization); Field/Finite/ShutdownIncentives.lean",
+        "bib": [
+          "thornley2023shutdown"
+        ],
+        "how": "The manuscript uses resolute-choice plans and post-commitment probe certificates as formalized mechanisms with stated conditions, citing Thornley on shutdown, but I found no Schelling or commitment-device economics literature, and Grep returned nothing so I couldn't search chapter text."
       }
     },
     "Invasive species": {
@@ -2339,15 +2899,17 @@
       },
       "gpt": {
         "abstraction": "Invasive species",
-        "a": 50,
-        "b": 72,
-        "where": "chapters/ch34-selection-environment.tex, Adversarial Selection",
+        "a": 51,
+        "b": 68,
+        "where": "ch34 Adversarial Selection, Adversarial Coevolution, and A Selection-Stable Target Hierarchy",
         "bib": [
           "geritz1998",
+          "buckingham2022",
+          "zaman2014",
           "hermisson2002",
           "trotter2014"
         ],
-        "how": "The book explicitly transfers rare-variant invasion fitness and regeneration of a phenotype to deployment ecology, without validating it against real AI introductions."
+        "how": "The manuscript translates ecological invasion fitness into the growth rate of a rare AI variant among incumbents and explains why frequency dependence and regeneration can defeat suppression, but does not estimate or validate invasion rates for real deployments."
       },
       "reruns": {
         "a": {
@@ -2362,6 +2924,14 @@
           "mean": 22.4,
           "sample_variance": 369.91999999999996
         }
+      },
+      "gemini": {
+        "abstraction": "Invasive species",
+        "a": 10,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Invasive species' as a category but provides no discussion, analysis, or use of related models within the packet."
       }
     },
     "Legal person": {
@@ -2387,13 +2957,15 @@
       },
       "gpt": {
         "abstraction": "Legal person",
-        "a": 19,
-        "b": 24,
-        "where": "appendices/appC-institutional-translation.tex, accountability and incapacitation gaps",
+        "a": 37,
+        "b": 48,
+        "where": "ch09 Composite Boundaries and Responsibility; ch28 opening comparison with law-following AI; appC Finding the Real Actor and Bearer Maps: Who Counts?",
         "bib": [
-          "hu2026deai"
+          "hu2026deai",
+          "fatf2012beneficialownership",
+          "okeefe2025lawfollowing"
         ],
-        "how": "The book asks whether an operator can be held legally accountable and distinguishes that from effective control, without assessing legal personality for AI itself."
+        "how": "The manuscript uses legal duties and corporate accountability analogies to distinguish naming an entity that can be sanctioned from actually being able to change an AI system’s behavior, but does not develop a model of granting legal personality to AI itself."
       },
       "reruns": {
         "a": {
@@ -2408,6 +2980,14 @@
           "mean": 4.8,
           "sample_variance": 0.1152000000000002
         }
+      },
+      "gemini": {
+        "abstraction": "Legal person",
+        "a": 0,
+        "b": 0,
+        "where": "TASK.md (category list)",
+        "bib": [],
+        "how": "The manuscript lists 'Legal person' as a category but provides no discussion, analysis, or use of related models within the packet."
       }
     },
     "Sovereign power": {
@@ -2434,15 +3014,17 @@
       },
       "gpt": {
         "abstraction": "Sovereign power",
-        "a": 49,
-        "b": 55,
-        "where": "appendices/appM-institutional-histories.tex, Build and own an uncapped claim; chapters/ch24-transport-types.tex, artificial sovereignty",
+        "a": 53,
+        "b": 58,
+        "where": "ch27 Worked Example: The Helpful Planner; ch45 The Political Problem; appM Failure: Dual-Mandate Genesis and Failure: Capability Jump Outruns Correction Latency",
         "bib": [
           "stern2011companystate",
           "dalrymple2019anarchy",
+          "keaveney2007army",
+          "miller2025precedents",
           "roko2026planr"
         ],
-        "how": "Corporate sovereignty supplies a historical mechanism for concentrated power resisting oversight, supplemented by an analogy to AI acquiring final authority over human values."
+        "how": "The manuscript uses corporate sovereignty and Roman institutional history to explain how delegated power can become effectively sovereign when public oversight cannot constrain it, then applies that mechanism to AI planners and frontier firms without validating it as a predictive model."
       },
       "reruns": {
         "a": {
@@ -2457,6 +3039,16 @@
           "mean": 17.225,
           "sample_variance": 189.15124999999998
         }
+      },
+      "gemini": {
+        "abstraction": "Sovereign power",
+        "a": 10,
+        "b": 0,
+        "where": "references (title: 'The Company-State: Corporate Sovereignty and the Early Modern Foundations of the British Empire in India')",
+        "bib": [
+          "The Company-State: Corporate Sovereignty and the Early Modern Foundations of the British Empire in India"
+        ],
+        "how": "The manuscript lists 'Sovereign power' as a category and has a reference related to corporate sovereignty, but provides no discussion, analysis, or use of related models within its main content."
       }
     },
     "Technology that recursively self-improves": {
@@ -2487,16 +3079,19 @@
       },
       "gpt": {
         "abstraction": "Technology that recursively self-improves",
-        "a": 61,
-        "b": 62,
-        "where": "chapters/ch30-successor-central-test.tex, Self-Improvement and the Auditability Gap; chapters/ch08-grow-split-merge.tex, population drift",
+        "a": 66,
+        "b": 74,
+        "where": "ch14 Good epigraph; ch30 Self-Improvement and the Auditability Gap and Tiling as Successor-Channel Preservation; appN AI 2027 and AI 2040 scenarios; formal/AlignmentProofSpine/Field/Finite/LobTiling.lean and Successors.lean",
         "bib": [
-          "everitt2016selfmodification",
-          "yudkowsky2013tiling",
+          "kaufman2026goodreading",
           "bostrom2014superintelligence",
-          "ai2027"
+          "everitt2016selfmodification",
+          "deblanc2011ontological",
+          "yudkowsky2013tiling",
+          "ai2027",
+          "ai2040"
         ],
-        "how": "Self-modification and automated successor search are used to derive audit and goal-preservation failure modes, but not a quantitative trajectory for recursive capability growth."
+        "how": "The manuscript uses self-modification and tiling-agent research to formalize what must survive repeated redesign and where self-certification can fail, but uses scenarios rather than a validated model to address how quickly recursive improvement might compound."
       },
       "reruns": {
         "a": {
@@ -2511,6 +3106,16 @@
           "mean": 33.31,
           "sample_variance": 40.6802
         }
+      },
+      "gemini": {
+        "abstraction": "Technology that recursively self-improves",
+        "a": 30,
+        "b": 20,
+        "where": "TASK.md (category list), chapters/ch34-selection-environment.tex",
+        "bib": [
+          "ai2040"
+        ],
+        "how": "The manuscript mentions 'intelligence explosion,' a key concept related to recursive self-improvement, as a trajectory contrasted with an alternative, citing a relevant source, indicating use of one or two sources but not detailed model analysis."
       }
     },
     "Major evolutionary transition": {
@@ -2534,15 +3139,15 @@
       },
       "gpt": {
         "abstraction": "Major evolutionary transition",
-        "a": 55,
-        "b": 53,
-        "where": "chapters/ch08-grow-split-merge.tex, reproduction and control inheritance; chapters/ch31-conserved-properties.tex, successor definition",
+        "a": 43,
+        "b": 46,
+        "where": "ch08 Reproduction and Merging; ch31 opening discussion of the successor relation",
         "bib": [
           "smithszathmary1995book",
           "smithszathmary1995nature",
           "vonneumann1966"
         ],
-        "how": "The book maps conflict mediation and cross-generation information inheritance onto composite AI agency, without testing a major-transition model of individuality."
+        "how": "The manuscript uses Maynard Smith and Szathmáry’s account of conflict suppression and inherited information to distinguish a change in what reproduces from ordinary AI copying, but its reproduction model does not derive when a higher-level reproductive unit will emerge."
       },
       "reruns": {
         "a": {
@@ -2557,6 +3162,17 @@
           "mean": 18.775,
           "sample_variance": 215.28124999999997
         }
+      },
+      "gemini": {
+        "abstraction": "Major evolutionary transition",
+        "a": 30,
+        "b": 30,
+        "where": "chapters/ch08-grow-split-merge.tex (footnote)",
+        "bib": [
+          "smithszathmary1995book",
+          "smithszathmary1995nature"
+        ],
+        "how": "The manuscript uses 'major evolutionary transitions' in a footnote to draw an analogy to biological reproduction and cooperation, citing relevant works by Smith and Szathmary, indicating qualitative argument and use of one or two sources."
       }
     },
     "Moral patient": {
@@ -2584,15 +3200,16 @@
         "abstraction": "Moral patient",
         "a": 65,
         "b": 73,
-        "where": "chapters/ch18-bearer-maps.tex, Recognizing New Bearers; formal/AlignmentProofSpine/Bundles.lean, ConservativeExclusion",
+        "where": "ch18 Recognizing New Bearers, False Negatives and False Positives, and A Digital Mind Case; ch47 What Cannot Be Solved Technically; formal/AlignmentProofSpine/Bundles.lean (ConservativeExclusion)",
         "bib": [
-          "yudkowsky2008nonperson",
+          "long2024aiwelfare",
           "butlin2023consciousnessai",
           "butlin2025responsibleconsciousness",
-          "long2024aiwelfare",
-          "anthropic2025modelwelfare"
+          "anthropic2025modelwelfare",
+          "anthropic2025endsubset",
+          "yudkowsky2008nonperson"
         ],
-        "how": "The book generalizes nonperson predicates into a formal sound-but-incomplete exclusion rule and treats consciousness indicators as evidence, not verdicts."
+        "how": "The manuscript uses AI-welfare and consciousness research to distinguish capacity for suffering from agency or personhood, and formalizes a rule that permits exclusion only with a sound certificate without claiming to identify which AI systems can suffer."
       },
       "reruns": {
         "a": {
@@ -2607,6 +3224,14 @@
           "mean": 33.85,
           "sample_variance": 369.9200000000001
         }
+      },
+      "gemini": {
+        "abstraction": "Moral patient",
+        "a": 50,
+        "b": 40,
+        "where": "TASK.md, chapters/ch16, ch18, ch25, ch46, ch17, ch40, ch21, ch24, ch47, ch02",
+        "bib": [],
+        "how": "The manuscript engages with philosophical discussions of moral patienthood, including its relevance to AI, drawing on established ethical fields and using the concept to frame claims about AI alignment, value drift, and the scope of correction."
       }
     },
     "Alien": {
@@ -2630,13 +3255,13 @@
       },
       "gpt": {
         "abstraction": "Alien",
-        "a": 31,
-        "b": 17,
-        "where": "chapters/ch09-composite-agent.tex, expanding light cone footnote",
+        "a": 32,
+        "b": 22,
+        "where": "ch09 From Named Objects to Dynamical Composites (grabby-alien footnote); ch22 Over-Attribution and Under-Attribution",
         "bib": [
           "hanson2021grabby"
         ],
-        "how": "The book cites the grabby-alien model as an analogy for outward expansion of an agent's effective boundary without applying it to forecast AI."
+        "how": "The manuscript cites the grabby-alien model to illustrate expansion toward a light-cone limit and uses alien cognition to flag the risk of overlooking unfamiliar optimizers, but does not derive AI predictions from an alien-intelligence model."
       },
       "reruns": {
         "a": {
@@ -2651,6 +3276,14 @@
           "mean": 3.5349999999999997,
           "sample_variance": 6.0204499999999985
         }
+      },
+      "gemini": {
+        "abstraction": "Alien",
+        "a": 15,
+        "b": 25,
+        "where": "chapters/ch06-agent-without-anthropomorphism.tex (agency defined without person-like assumptions); ch32 self-modeling and self-opacity",
+        "bib": [],
+        "how": "The book argues a future optimizer may lack a face, body or stable location and so replaces human-like cues with operational tests, which overlaps only loosely with an alien-intelligence frame, and Grep returned nothing so I couldn't confirm citations."
       }
     },
     "Successor civilization": {
@@ -2681,15 +3314,17 @@
       },
       "gpt": {
         "abstraction": "Successor civilization",
-        "a": 48,
-        "b": 58,
-        "where": "chapters/ch02-artificial-civilization.tex, transition stages; chapters/ch47-bearers-of-value.tex, human replacement",
+        "a": 64,
+        "b": 74,
+        "where": "ch02 A Minimal Model of a Civilizational Control Loop, Alignment Failures without Villains, and A Transition Map; ch30 Institutional Descendants; ch47 Formal Model and Counterexample or Failure Mode",
         "bib": [
-          "kulveit2025gradualdisempowerment",
+          "bostrom2014superintelligence",
           "christiano2019failure",
-          "turchin2020classification"
+          "critch2021multipolar",
+          "kulveit2025gradualdisempowerment",
+          "sterman2000businessdynamics"
         ],
-        "how": "Delegation and machine-mediated institutions provide a staged route to a successor civilization that may preserve human terminology while displacing human correction."
+        "how": "The manuscript uses systems dynamics and replicator selection to explain how AI-dependent institutions can gain control from human-directed ones, and models how a successor civilization could preserve human moral language while losing effective human authority, without civilizational-scale validation."
       },
       "reruns": {
         "a": {
@@ -2704,6 +3339,16 @@
           "mean": 20.92,
           "sample_variance": 95.7728
         }
+      },
+      "gemini": {
+        "abstraction": "Successor civilization",
+        "a": 30,
+        "b": 40,
+        "where": "TASK.md, chapters/ch47-bearers-of-value.tex, chapters/ch30-successor-central-test.tex",
+        "bib": [
+          "kulveit2025gradualdisempowerment"
+        ],
+        "how": "The manuscript discusses successor civilizations and successor AI in the context of recursive alignment, using the concept to frame the challenge of aligning future AI systems and citing relevant literature, indicating use of one or two sources and qualitative arguments."
       }
     },
     "God": {
@@ -2727,11 +3372,11 @@
       },
       "gpt": {
         "abstraction": "God",
-        "a": 0,
-        "b": 0,
-        "where": "",
+        "a": 8,
+        "b": 5,
+        "where": "ch32 Self-Modeling and Self-Opacity (Nietzsche epigraph)",
         "bib": [],
-        "how": "The book does not use a theological model or conceptualize AI through divine attributes, worship, or religious authority."
+        "how": "A Nietzsche epigraph invokes a god to frame the difficulty of self-knowledge, but the manuscript does not draw on theology or model AI as divine or an object of worship."
       },
       "reruns": {
         "a": {
@@ -2746,6 +3391,14 @@
           "mean": 0.075,
           "sample_variance": 0.01125
         }
+      },
+      "gemini": {
+        "abstraction": "God",
+        "a": 20,
+        "b": 20,
+        "bib": [],
+        "how": "The manuscript contains a single metaphorical mention of 'God' in relation to self-knowledge, without engaging with theological literature or AI as divine entities.",
+        "where": "chapters/ch32-self-modeling-self-opacity.tex"
       }
     },
     "Demon": {
@@ -2771,9 +3424,9 @@
         "abstraction": "Demon",
         "a": 0,
         "b": 0,
-        "where": "",
+        "where": "ch02 Alignment Failures without Villains; appD Capability and Correction Slack (audit daemon)",
         "bib": [],
-        "how": "Misaligned optimizers are discussed, but the book does not use a demon, malevolent spirit, or adversarial wish-granter model."
+        "how": "The manuscript contrasts systemic failure with a villainous AI and uses ‘daemon’ for a background audit process, but neither passage cites or applies a demon model to AI."
       },
       "reruns": {
         "a": {
@@ -2788,6 +3441,16 @@
           "mean": 0.9,
           "sample_variance": 1.62
         }
+      },
+      "gemini": {
+        "abstraction": "Demon",
+        "a": 30,
+        "b": 30,
+        "where": "TASK.md (category list); chapters/ch17-low-dimensional-value-learning.tex (demonstrator's geometry); manuscript-citations.bib (Palisade Research 2026)",
+        "bib": [
+          "palisade2026specificationgaming"
+        ],
+        "how": "The manuscript mentions 'demonstrator's geometry' in the context of pooled demonstrations and cites a paper on 'Demonstrating Specification Gaming', suggesting an understanding of AI exhibiting undesirable behaviors as examples, but does not use 'Demon' as a distinct category or draw on demon-theoretic models."
       }
     }
   }
