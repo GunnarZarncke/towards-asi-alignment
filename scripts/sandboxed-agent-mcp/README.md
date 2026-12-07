@@ -72,7 +72,14 @@ After enabling, the parent agent gets tools:
 | `effort` | string | Optional; Agent SDK only (`claude` / `openrouter`) |
 | `provider` | string | `claude` (default), `openrouter`, or `openai` |
 
-Returns the sub-agent’s final result text (no streaming yet).
+Returns the sub-agent’s final result text (no streaming yet). Library callers can use
+`sandbox.run_sandboxed_ex` for `session_id` and prompt-cache token counts; see
+`openai_engine.run_openai_responses` for `gpt-6.*` / `-sol` tool loops.
+
+**Prompt caching (library / worker):** Claude and OpenRouter use Agent SDK
+`system_prompt: {type: custom, snapshot: true}` plus `resume`. OpenAI `gpt-6.*` uses the
+Responses API with `prompt_cache_key` and `previous_response_id` (persisted via
+`conversation_path`). Chat Completions remains for `gpt-4o`-class models.
 
 Example OpenRouter blind read (keys in repo `.env` visible to Cursor, not in MCP config):
 

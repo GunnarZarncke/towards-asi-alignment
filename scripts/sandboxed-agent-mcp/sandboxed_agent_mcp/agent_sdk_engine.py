@@ -13,8 +13,32 @@ from claude_agent_sdk.types import (
 )
 
 from .constants import MAX_READ_FILE_BYTES, READ_TOOLS, WRITE_TOOLS
+from .result import SandboxedResult
 from .pathguard import path_field_allowed
 from .validate import validate_invocation
+
+
+def _system_prompt_for_cache(system_prompt: str):
+    if not system_prompt.strip():
+        return system_prompt
+    return {
+        "type": "custom",
+        "prompt": system_prompt,
+        "snapshot": True,
+    }
+
+
+def _usage_cache(usage: dict | None) -> tuple[int | None, int | None]:
+    if not usage:
+        return None, None
+    read = usage.get("cacheReadInputTokens") or usage.get("cache_read_input_tokens")
+    create = usage.get("cacheCreationInputTokens") or usage.get(
+        "cache_creation_input_tokens"
+    )
+    return (
+        int(read) if read is not None else None,
+        int(create) if create is not None else None,
+    )
 
 
 async def run_agent_sdk(
@@ -26,7 +50,8 @@ async def run_agent_sdk(
     max_turns: int = 30,
     model: str | None = None,
     effort: str | None = None,
-) -> str:
+    resume: str | None = None,
+) -> "SandboxedResult":
     validate_invocation(prompt=prompt, root=root, system_prompt=system_prompt)
 
     allowed = list(READ_TOOLS)
@@ -89,7 +114,7 @@ async def run_agent_sdk(
     tool_matcher = "Read|Glob|Grep|Write|Edit|MultiEdit"
     options = ClaudeAgentOptions(
         cwd=real_root,
-        system_prompt=system_prompt,
+        system_prompt=_system_prompt_for_cache(system_prompt),
         setting_sources=[],
         tools=allowed,
         allowed_tools=allowed,
@@ -102,13 +127,24 @@ async def run_agent_sdk(
         max_turns=max_turns,
         model=model,
         effort=effort,
+        resume=resume,
     )
 
     final: str | None = None
     errors: list[str] = []
+    session_id: str | None = None
+    cache_read: int | None = None
+    cache_create: int | None = None
 
     async for message in query(prompt=prompt, options=options):
         if isinstance(message, ResultMessage):
+            session_id = message.session_id or session_id
+            if message.usage:
+                cr, cc = _usage_cache(message.usage)
+                if cr is not None:
+                    cache_read = cr
+                if cc is not None:
+                    cache_create = cc
             if message.is_error:
                 detail = message.result or message.errors
                 raise RuntimeError(f"Sandboxed agent failed: {detail}")
@@ -118,7 +154,12 @@ async def run_agent_sdk(
                 errors.extend(message.errors)
 
     if final is not None:
-        return final
+        return SandboxedResult(
+            result=final,
+            session_id=session_id,
+            cache_read_input_tokens=cache_read,
+            cache_creation_input_tokens=cache_create,
+        )
     if errors:
         raise RuntimeError("; ".join(errors))
-    return ""
+    return SandboxedResult(result="", session_id=session_id)

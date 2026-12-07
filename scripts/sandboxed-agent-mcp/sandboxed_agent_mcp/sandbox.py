@@ -8,6 +8,7 @@ import os
 import sys
 
 from .provider_env import child_environ, validate_provider
+from .result import SandboxedResult
 from .validate import validate_invocation
 
 
@@ -21,7 +22,41 @@ async def run_sandboxed(
     model: str | None = None,
     effort: str | None = None,
     provider: str = "claude",
+    resume: str | None = None,
+    conversation_path: str | None = None,
+    fresh_conversation: bool = False,
 ) -> str:
+    return (
+        await run_sandboxed_ex(
+            prompt=prompt,
+            root=root,
+            system_prompt=system_prompt,
+            allow_write=allow_write,
+            max_turns=max_turns,
+            model=model,
+            effort=effort,
+            provider=provider,
+            resume=resume,
+            conversation_path=conversation_path,
+            fresh_conversation=fresh_conversation,
+        )
+    ).result
+
+
+async def run_sandboxed_ex(
+    *,
+    prompt: str,
+    root: str,
+    system_prompt: str,
+    allow_write: bool = True,
+    max_turns: int = 30,
+    model: str | None = None,
+    effort: str | None = None,
+    provider: str = "claude",
+    resume: str | None = None,
+    conversation_path: str | None = None,
+    fresh_conversation: bool = False,
+) -> SandboxedResult:
     validate_invocation(prompt=prompt, root=root, system_prompt=system_prompt)
     p = validate_provider(provider)
     env = child_environ(os.environ, p)
@@ -42,6 +77,9 @@ async def run_sandboxed(
         "max_turns": max_turns,
         "model": model,
         "effort": effort,
+        "resume": resume,
+        "conversation_path": conversation_path,
+        "fresh_conversation": fresh_conversation,
     }
     stdin_bytes = json.dumps(payload).encode("utf-8")
 
@@ -82,4 +120,10 @@ async def run_sandboxed(
     result = data.get("result")
     if not isinstance(result, str):
         raise RuntimeError("Sandbox worker returned non-string result")
-    return result
+    return SandboxedResult(
+        result=result,
+        session_id=data.get("session_id"),
+        cache_read_input_tokens=data.get("cache_read_input_tokens"),
+        cache_creation_input_tokens=data.get("cache_creation_input_tokens"),
+        provider=p,
+    )
