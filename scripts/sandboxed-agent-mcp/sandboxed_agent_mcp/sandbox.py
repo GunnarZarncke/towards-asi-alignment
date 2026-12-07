@@ -1,50 +1,14 @@
-"""Run a confined sub-agent via claude-agent-sdk query()."""
+"""Spawn an isolated sub-agent subprocess with per-invocation provider env."""
 
 from __future__ import annotations
 
-from claude_agent_sdk import query
-from claude_agent_sdk.types import (
-    ClaudeAgentOptions,
-    HookContext,
-    HookInput,
-    HookMatcher,
-    ResultMessage,
-    SyncHookJSONOutput,
-)
+import asyncio
+import json
+import os
+import sys
 
-from .pathguard import path_field_allowed
-
-READ_TOOLS = ["Read", "Glob", "Grep"]
-WRITE_TOOLS = ["Write", "Edit", "MultiEdit"]
-MAX_SYSTEM_PROMPT_CHARS = 120_000
-MAX_PROMPT_CHARS = 200_000
-# Agent SDK JSON transport limit is 1 MiB; block huge Read payloads early.
-MAX_READ_FILE_BYTES = 900_000
-
-
-def validate_invocation(
-    *,
-    prompt: str,
-    root: str,
-    system_prompt: str,
-) -> None:
-    if not prompt.strip():
-        raise ValueError("prompt must be non-empty")
-    if len(prompt) > MAX_PROMPT_CHARS:
-        raise ValueError(f"prompt exceeds {MAX_PROMPT_CHARS} characters")
-    if len(system_prompt) > MAX_SYSTEM_PROMPT_CHARS:
-        raise ValueError(
-            f"system_prompt exceeds {MAX_SYSTEM_PROMPT_CHARS} characters"
-        )
-    if not root:
-        raise ValueError("root must be a non-empty absolute path")
-    from pathlib import Path
-
-    root_path = Path(root)
-    if not root_path.is_absolute():
-        raise ValueError(f"root must be absolute: {root}")
-    if not root_path.is_dir():
-        raise ValueError(f"root must be an existing directory: {root}")
+from .provider_env import child_environ, validate_provider
+from .validate import validate_invocation
 
 
 async def run_sandboxed(
@@ -56,97 +20,66 @@ async def run_sandboxed(
     max_turns: int = 30,
     model: str | None = None,
     effort: str | None = None,
+    provider: str = "claude",
 ) -> str:
     validate_invocation(prompt=prompt, root=root, system_prompt=system_prompt)
+    p = validate_provider(provider)
+    env = child_environ(os.environ, p)
+    package_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    existing_pp = env.get("PYTHONPATH", "")
+    if existing_pp:
+        if package_root not in existing_pp.split(os.pathsep):
+            env["PYTHONPATH"] = os.pathsep.join([package_root, existing_pp])
+    else:
+        env["PYTHONPATH"] = package_root
 
-    allowed = list(READ_TOOLS)
-    if allow_write:
-        allowed.extend(WRITE_TOOLS)
+    payload = {
+        "provider": p,
+        "prompt": prompt,
+        "root": root,
+        "system_prompt": system_prompt,
+        "allow_write": allow_write,
+        "max_turns": max_turns,
+        "model": model,
+        "effort": effort,
+    }
+    stdin_bytes = json.dumps(payload).encode("utf-8")
 
-    real_root = str(__import__("os").path.realpath(root))
-
-    async def path_guard_hook(
-        hook_input: HookInput,
-        _tool_use_id: str | None,
-        _context: HookContext,
-    ) -> SyncHookJSONOutput:
-        if hook_input.get("hook_event_name") != "PreToolUse":
-            return {"continue_": True}
-        tool_name = hook_input["tool_name"]
-        tool_input = hook_input["tool_input"]
-        ok, msg = path_field_allowed(real_root, tool_name, tool_input)
-        if not ok:
-            return {
-                "continue_": True,
-                "hookSpecificOutput": {
-                    "hookEventName": "PreToolUse",
-                    "permissionDecision": "deny",
-                    "permissionDecisionReason": msg or "Path outside sandbox",
-                },
-            }
-        if tool_name == "Read":
-            from pathlib import Path
-
-            fp = tool_input.get("file_path")
-            if isinstance(fp, str):
-                candidate = Path(real_root) / fp if not Path(fp).is_absolute() else Path(fp)
-                try:
-                    if candidate.is_file():
-                        size = candidate.stat().st_size
-                        if size > MAX_READ_FILE_BYTES:
-                            return {
-                                "continue_": True,
-                                "hookSpecificOutput": {
-                                    "hookEventName": "PreToolUse",
-                                    "permissionDecision": "deny",
-                                    "permissionDecisionReason": (
-                                        f"File too large for sandbox Read ({size} bytes)"
-                                    ),
-                                },
-                            }
-                except OSError:
-                    pass
-        return {
-            "continue_": True,
-            "hookSpecificOutput": {
-                "hookEventName": "PreToolUse",
-                "permissionDecision": "allow",
-            },
-        }
-
-    tool_matcher = "Read|Glob|Grep|Write|Edit|MultiEdit"
-    options = ClaudeAgentOptions(
-        cwd=real_root,
-        system_prompt=system_prompt,
-        setting_sources=[],
-        tools=allowed,
-        allowed_tools=allowed,
-        permission_mode="dontAsk",
-        hooks={
-            "PreToolUse": [
-                HookMatcher(matcher=tool_matcher, hooks=[path_guard_hook]),
-            ],
-        },
-        max_turns=max_turns,
-        model=model,
-        effort=effort,
+    proc = await asyncio.create_subprocess_exec(
+        sys.executable,
+        "-m",
+        "sandboxed_agent_mcp.worker",
+        stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+        env=env,
+        cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     )
+    stdout, stderr = await proc.communicate(input=stdin_bytes)
 
-    final: str | None = None
-    errors: list[str] = []
+    if stderr:
+        # Claude CLI may log to stderr; keep for error messages only.
+        err_text = stderr.decode("utf-8", errors="replace").strip()
+    else:
+        err_text = ""
 
-    async for message in query(prompt=prompt, options=options):
-        if isinstance(message, ResultMessage):
-            if message.is_error:
-                detail = message.result or message.errors
-                raise RuntimeError(f"Sandboxed agent failed: {detail}")
-            if message.result is not None:
-                final = message.result
-            elif message.errors:
-                errors.extend(message.errors)
+    if proc.returncode != 0 and not stdout:
+        raise RuntimeError(
+            f"Sandbox worker exited {proc.returncode}: {err_text or 'no output'}"
+        )
 
-    if final is not None:
-        return final
-    if errors:
-        raise RuntimeError("; ".join(errors))
-    return ""
+    try:
+        data = json.loads(stdout.decode("utf-8"))
+    except json.JSONDecodeError as exc:
+        snippet = stdout.decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(
+            f"Invalid worker JSON: {exc}; stdout={snippet!r}; stderr={err_text!r}"
+        ) from exc
+
+    if not data.get("ok"):
+        raise RuntimeError(data.get("error") or "Sandbox worker failed")
+
+    result = data.get("result")
+    if not isinstance(result, str):
+        raise RuntimeError("Sandbox worker returned non-string result")
+    return result

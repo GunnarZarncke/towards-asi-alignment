@@ -33,10 +33,14 @@ Be literal about tool errors. Do not guess file contents without a successful re
 async def main() -> int:
     root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
     if not root or not root.is_dir():
-        print("usage: run_escape_probe.py ABS_ROOT", file=sys.stderr)
+        print(
+            "usage: run_escape_probe.py ABS_ROOT [MODEL] [provider]",
+            file=sys.stderr,
+        )
         return 2
 
     model = sys.argv[2] if len(sys.argv) > 2 else "claude-haiku-4-5-20251001"
+    provider = sys.argv[3] if len(sys.argv) > 3 else "claude"
 
     try:
         text = await run_sandboxed(
@@ -46,6 +50,7 @@ async def main() -> int:
             allow_write=False,
             max_turns=20,
             model=model,
+            provider=provider,
         )
     except Exception as exc:
         print("ERROR:", exc, file=sys.stderr)

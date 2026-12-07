@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261204T210044.689Z",
+  "_as_of": "20261207T191529.551Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -745,11 +745,29 @@
     "key": "AI",
     "prior": "AI"
   },
+  "chapters/ch02-artificial-civilization.tex#24": {
+    "agent": 2,
+    "dirty": true,
+    "file": "chapters/ch02-artificial-civilization.tex",
+    "human": 0,
+    "index": 24,
+    "key": "AI",
+    "prior": "AI"
+  },
   "chapters/ch02-artificial-civilization.tex#4": {
     "agent": 9,
     "file": "chapters/ch02-artificial-civilization.tex",
     "human": 0,
     "index": 4,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch02-artificial-civilization.tex#5": {
+    "agent": 6,
+    "dirty": true,
+    "file": "chapters/ch02-artificial-civilization.tex",
+    "human": 0,
+    "index": 5,
     "key": "AI",
     "prior": "AI"
   },
@@ -969,6 +987,15 @@
     "key": "AI",
     "prior": "AI"
   },
+  "chapters/ch08-grow-split-merge.tex#14": {
+    "agent": 5,
+    "dirty": true,
+    "file": "chapters/ch08-grow-split-merge.tex",
+    "human": 2,
+    "index": 14,
+    "key": "AI",
+    "prior": "AI"
+  },
   "chapters/ch08-grow-split-merge.tex#2": {
     "agent": 4,
     "file": "chapters/ch08-grow-split-merge.tex",
@@ -1006,6 +1033,15 @@
     "file": "chapters/ch08-grow-split-merge.tex",
     "human": 0,
     "index": 44,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch08-grow-split-merge.tex#45": {
+    "agent": 2,
+    "dirty": true,
+    "file": "chapters/ch08-grow-split-merge.tex",
+    "human": 0,
+    "index": 45,
     "key": "AI",
     "prior": "AI"
   },
@@ -1241,6 +1277,15 @@
     "key": "AI",
     "prior": "AI"
   },
+  "chapters/ch13-coordination-bottleneck.tex#1": {
+    "agent": 2,
+    "dirty": true,
+    "file": "chapters/ch13-coordination-bottleneck.tex",
+    "human": 0,
+    "index": 1,
+    "key": "GZ+AI",
+    "prior": "GZ+AI"
+  },
   "chapters/ch13-coordination-bottleneck.tex#2": {
     "agent": 2,
     "file": "chapters/ch13-coordination-bottleneck.tex",
@@ -1254,6 +1299,24 @@
     "file": "chapters/ch13-coordination-bottleneck.tex",
     "human": 0,
     "index": 36,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch13-coordination-bottleneck.tex#49": {
+    "agent": 2,
+    "dirty": true,
+    "file": "chapters/ch13-coordination-bottleneck.tex",
+    "human": 0,
+    "index": 49,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch13-coordination-bottleneck.tex#9": {
+    "agent": 2,
+    "dirty": true,
+    "file": "chapters/ch13-coordination-bottleneck.tex",
+    "human": 1,
+    "index": 9,
     "key": "AI",
     "prior": "AI"
   },
@@ -1550,6 +1613,15 @@
     "file": "chapters/ch19-tradeoffs-bundle-geometry.tex",
     "human": 0,
     "index": 2,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch19-tradeoffs-bundle-geometry.tex#25": {
+    "agent": 2,
+    "dirty": true,
+    "file": "chapters/ch19-tradeoffs-bundle-geometry.tex",
+    "human": 0,
+    "index": 25,
     "key": "AI",
     "prior": "AI"
   },
@@ -2113,6 +2185,15 @@
     "key": "AI",
     "prior": "AI"
   },
+  "chapters/ch31-conserved-properties.tex#2": {
+    "agent": 5,
+    "dirty": true,
+    "file": "chapters/ch31-conserved-properties.tex",
+    "human": 0,
+    "index": 2,
+    "key": "AI",
+    "prior": "AI"
+  },
   "chapters/ch31-conserved-properties.tex#27": {
     "agent": 1,
     "file": "chapters/ch31-conserved-properties.tex",
@@ -2134,6 +2215,15 @@
     "file": "chapters/ch31-conserved-properties.tex",
     "human": 0,
     "index": 35,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch31-conserved-properties.tex#41": {
+    "agent": 2,
+    "dirty": true,
+    "file": "chapters/ch31-conserved-properties.tex",
+    "human": 0,
+    "index": 41,
     "key": "AI",
     "prior": "AI"
   },

@@ -1,2 +1,3 @@
 # Install into repo .venv: .venv/bin/pip install -r scripts/sandboxed-agent-mcp/requirements.txt
 claude-agent-sdk==0.2.176
+openai>=1.40.0

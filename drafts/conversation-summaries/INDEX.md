@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-07 | **Sandboxed MCP multi-provider** — Per-call `provider` (Claude, OpenRouter, OpenAI); subprocess env; binding blinding instrument. | [2026-12-07-sandbox-mcp-multi-provider.md](2026-12-07-sandbox-mcp-multi-provider.md) |
 | 2026-12-05 | **Export pair-per-publication** — One LOG+SUMMARY per `kx publish`; frozen 11-26 and 12-03 pairs; draft 12-05. | [2026-12-05-export-pair-convention.md](2026-12-05-export-pair-convention.md) |
 | 2026-12-05 | **Knowledge export pulse refresh** — superseded by pair convention + `2026-12-05_tsa_*` draft. | [2026-12-05-knowledge-export-pulse.md](2026-12-05-knowledge-export-pulse.md) |
 | 2026-12-05 | **Harmful agentic activity detection plan** — Production detection of agent units and harm indicators from operator logs; tender gap; funding card drafted, not added. | [2026-12-05-harmful-agency-detection-plan.md](2026-12-05-harmful-agency-detection-plan.md) |

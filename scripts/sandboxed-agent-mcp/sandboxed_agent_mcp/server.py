@@ -9,11 +9,14 @@ from .sandbox import run_sandboxed
 
 server = MCPServer(
     name="sandboxed-agent",
-    version="0.1.0",
+    version="0.2.0",
     instructions=(
-        "Spawn an isolated Claude Agent SDK sub-agent confined to `root` with a "
-        "custom system prompt. File tools only; no shell. Requires `claude` CLI "
-        "on PATH and Claude Code auth (subscription OAuth or API key)."
+        "Spawn an isolated sub-agent confined to `root` with a custom system prompt. "
+        "File tools only; no shell. Inner agent runs in a subprocess with per-call "
+        "`provider`: claude (Agent SDK + Claude CLI), openrouter (same SDK via "
+        "OpenRouter Messages API), or openai (OpenAI API tool loop). "
+        "Keys come from the host environment (OPENROUTER_API_KEY, OPENAI_API_KEY, "
+        "Anthropic/Claude auth) — not from MCP env hacks."
     ),
 )
 
@@ -21,12 +24,12 @@ server = MCPServer(
 @server.tool(
     name="sandbox_auth_status",
     description=(
-        "Report which Claude auth mode the sub-agent subprocess will likely use "
-        "(no secrets). Use before blind runs to avoid accidental API-key billing."
+        "Report auth readiness for a provider (no secrets). Optional `provider` "
+        "selects claude, openrouter, or openai; omit for all three."
     ),
 )
-def sandbox_auth_status() -> dict[str, str | bool]:
-    return auth_summary()
+def sandbox_auth_status(provider: str | None = None) -> dict:
+    return auth_summary(provider)
 
 
 @server.tool(
@@ -44,6 +47,7 @@ async def run_sandboxed_agent(
     max_turns: int = 30,
     model: str | None = None,
     effort: str | None = None,
+    provider: str = "claude",
 ) -> str:
     return await run_sandboxed(
         prompt=prompt,
@@ -53,6 +57,7 @@ async def run_sandboxed_agent(
         max_turns=max_turns,
         model=model,
         effort=effort,
+        provider=provider,
     )
 
 

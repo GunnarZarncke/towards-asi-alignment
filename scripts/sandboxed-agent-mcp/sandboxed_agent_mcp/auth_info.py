@@ -1,30 +1,27 @@
-"""Non-secret hint about which Claude auth path the sub-agent subprocess will use."""
+"""Non-secret hint about which auth path the sub-agent subprocess will use."""
 
 from __future__ import annotations
 
-import os
-from pathlib import Path
+from typing import Any
+
+from .provider_env import provider_auth_hints
 
 
-def auth_mode() -> str:
-    """
-    Report likely billing/auth path for the Agent SDK (Claude CLI subprocess).
-
-    API key in the environment overrides subscription OAuth (see README).
-    """
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return "anthropic_api_key"
-    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        return "claude_code_oauth_token"
-    cred = Path.home() / ".claude" / ".credentials.json"
-    if cred.is_file():
-        return "claude_cli_credentials_file"
-    return "claude_cli_login_or_missing"
+def auth_mode(provider: str = "claude") -> str:
+    hints = provider_auth_hints(provider=provider)
+    mode = hints.get("mode")
+    return mode if isinstance(mode, str) else "unknown"
 
 
-def auth_summary() -> dict[str, str | bool]:
-    return {
-        "mode": auth_mode(),
-        "anthropic_api_key_set": bool(os.environ.get("ANTHROPIC_API_KEY")),
-        "claude_code_oauth_token_set": bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")),
-    }
+def auth_summary(provider: str | None = None) -> dict[str, Any]:
+    """Report readiness for blind-run provenance (no secrets)."""
+    base = provider_auth_hints()
+    if provider is not None:
+        base.update(provider_auth_hints(provider=provider))
+    else:
+        base["providers"] = {
+            "claude": provider_auth_hints(provider="claude"),
+            "openrouter": provider_auth_hints(provider="openrouter"),
+            "openai": provider_auth_hints(provider="openai"),
+        }
+    return base

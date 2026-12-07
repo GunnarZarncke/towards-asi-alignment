@@ -43,14 +43,16 @@ generators. This protocol is for **orchestrator → blind reader/generator** wor
      carries everything (document in session log).
    - `allow_write: false` for readers/scorers; `true` only when generation must
      write artifacts **inside** `root`.
-   - `model` — cheap model acceptable for read/score tasks when wired by caller
-     (orchestrator passes via probe scripts / future MCP arg).
+   - `provider` — `claude`, `openrouter`, or `openai` (per-call subprocess env;
+     keys from host `.env`, not MCP config).
+   - `model` — cheap model acceptable for read/score tasks (OpenRouter slug or
+     OpenAI name when using those providers).
 3. **Orchestrator rules:** do not pass answer keys, verdicts, or rubric thresholds
    in prompt or system prompt; do not read held-out material in the same session
    turn before recording the sub-agent output.
-4. **Record provenance:** session log — `root` path, model, read/write flag,
-   auth summary line, sub-agent agent id if returned; store verbatim prompt in
-   log or annex when load-bearing.
+4. **Record provenance:** session log — `root` path, `provider`, model, read/write
+   flag, `sandbox_auth_status(provider=...)` line; store verbatim prompt in log or
+   annex when load-bearing.
 
 ---
 

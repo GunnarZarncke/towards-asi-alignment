@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-05 (export pair-per-publication + knowledge-tsa publish; bubble-connector-template docs; harmful-agency plan; EU tender notes).
+Last updated: 2026-12-07 (sandbox MCP `provider` per call).
 
 ---
 
@@ -31,6 +31,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-07:** **Sandboxed MCP multi-provider** — `run_sandboxed_agent` `provider` (`claude` | `openrouter` | `openai`); isolated worker subprocess env; OpenRouter smoke OK. Log: `2026-12-07-sandbox-mcp-multi-provider.md`.
 
 **2026-12-05:** **Knowledge export — one pair per publication** — Pairs `2026-11-26`, `2026-12-03`, `2026-12-05` frozen; published to [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) (`c9c45c691a`; host `9bee551d08`). Same convention pushed to [bubble-connector-template](https://github.com/GunnarZarncke/bubble-connector-template). Log: `2026-12-05-export-pair-convention.md`.
 
