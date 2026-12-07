@@ -17,6 +17,7 @@ roles:
 related:
   - external-services/ai-safety-claims
   - funding/prediction-evaluation-program
+  - funding/prediction-tournament-series
   - chapters/appP
 external:
   - label: "Registry site"

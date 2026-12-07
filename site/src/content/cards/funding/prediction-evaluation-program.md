@@ -19,6 +19,7 @@ roles:
   - Independent protocol reviewer
   - Independent evaluators and red teams
 related:
+  - funding/prediction-tournament-series
   - predictions/overview
   - external-services/ai-safety-claims
   - chapters/appP

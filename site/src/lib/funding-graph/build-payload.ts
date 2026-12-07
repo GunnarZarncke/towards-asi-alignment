@@ -30,6 +30,7 @@ const SHORT_LABEL: Record<string, string> = {
   "competitive-lab-selection": "Competitive labs",
   "alignment-crux-map": "Crux Map",
   "prediction-evaluation-program": "Prediction evaluations",
+  "prediction-tournament-series": "Prediction tournaments",
   "claims-registry-host": "Claims host"
 };
 
