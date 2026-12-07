@@ -1,6 +1,7 @@
 ---
 import Badge from "./Badge.astro";
 import ConceptCardLink from "./ConceptCardLink.astro";
+import SortableTables from "./SortableTables.astro";
 import fieldProjections from "../data/field-projections.json";
 import fieldProjectionGems from "../data/field-projection-gems.json";
 
@@ -32,13 +33,13 @@ const ledgerStatusVariant = (status: string) => {
     Ledger and proofs: {leanHref ? <a href={leanHref}>Lean dependency spine</a> : "Appendix G (Lean dependency spine)"}.
   </p>
   <div class="table-wrap">
-    <table>
+    <table data-sortable-table>
       <thead>
         <tr>
-          <th>Agenda</th>
-          <th>Book-facing claim</th>
-          <th>Ledger</th>
-          <th>Chapters</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="0">Agenda</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="1">Book-facing claim</th>
+          <th scope="col">Ledger</th>
+          <th scope="col">Chapters</th>
         </tr>
       </thead>
       <tbody>
@@ -75,6 +76,7 @@ const ledgerStatusVariant = (status: string) => {
       </tbody>
     </table>
   </div>
+  <SortableTables />
 </section>
 
 <style>

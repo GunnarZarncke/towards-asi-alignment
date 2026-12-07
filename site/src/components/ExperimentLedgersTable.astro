@@ -1,5 +1,6 @@
 ---
 import LinkIndicator from "./LinkIndicator.astro";
+import SortableTables from "./SortableTables.astro";
 import experiments from "../data/experiments.json";
 import { cardHref } from "../lib/site-urls";
 
@@ -94,12 +95,12 @@ const backtestLedger = (experiments.ledgers as Ledger[]).find((ledger) => ledger
           </p>
         )}
         <div class="table-wrap">
-          <table>
+          <table data-sortable-table>
             <thead>
               <tr>
-                <th>Line</th>
-                <th>Key findings</th>
-                <th>Full ledger (GitHub)</th>
+                <th scope="col" data-sortable data-sort-type="text" data-col-index="0">Line</th>
+                <th scope="col">Key findings</th>
+                <th scope="col">Full ledger (GitHub)</th>
               </tr>
             </thead>
             <tbody>
@@ -145,3 +146,5 @@ const backtestLedger = (experiments.ledgers as Ledger[]).find((ledger) => ledger
     </p>
   )
 }
+
+<SortableTables />

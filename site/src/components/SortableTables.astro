@@ -1,0 +1,6 @@
+---
+/** Loads sortable-tables.js once per page (script self-guards duplicate inclusion). */
+const href = `${import.meta.env.BASE_URL}sortable-tables.js`.replace(/\/{2,}/g, "/").replace(":/", "://");
+---
+
+<script src={href} defer></script>

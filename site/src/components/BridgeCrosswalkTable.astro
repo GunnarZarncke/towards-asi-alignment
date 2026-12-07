@@ -1,5 +1,6 @@
 ---
 import crosswalkRows from "../data/bridge-crosswalk.json";
+import SortableTables from "./SortableTables.astro";
 
 interface Props {
   cardHref: (slug: string) => string;
@@ -29,14 +30,14 @@ function cardForBridge(bridge: string, cards: string[]) {
     Full appendix text: <a href={chapterHref("appb")}>Appendix B</a>.
   </p>
   <div class="table-wrap">
-    <table>
+    <table data-sortable-table>
       <thead>
         <tr>
-          <th>Bridge</th>
-          <th>Field noun</th>
-          <th>Field crux</th>
-          <th>Owning agenda(s)</th>
-          <th>Book's move</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="0">Bridge</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="1">Field noun</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="2">Field crux</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="3">Owning agenda(s)</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="4">Book's move</th>
         </tr>
       </thead>
       <tbody>
@@ -67,6 +68,7 @@ function cardForBridge(bridge: string, cards: string[]) {
       </tbody>
     </table>
   </div>
+  <SortableTables />
 </section>
 
 <style>

@@ -3,6 +3,7 @@ import fieldData from "../data/field-agendas.json";
 import { stanceDirectionLabel } from "../lib/field-matrix-cell";
 import { cardHref } from "../lib/site-urls";
 import StanceMark from "./StanceMark.astro";
+import SortableTables from "./SortableTables.astro";
 
 interface Props {
   base: string;
@@ -29,17 +30,17 @@ function slugForAgendaName(name: string) {
     Primary sources behind matrix tags. External links open in a new tab.
   </p>
   <div class="table-wrap">
-    <table>
+    <table data-sortable-table>
       <thead>
         <tr>
-          <th scope="col">ID</th>
-          <th scope="col">Agenda</th>
-          <th scope="col">Bridge</th>
-          <th scope="col">Type</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="0">ID</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="1">Agenda</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="2">Bridge</th>
+          <th scope="col" data-sortable data-sort-type="text" data-col-index="3">Type</th>
           {showStance && (
             <>
-              <th scope="col">Direction</th>
-              <th scope="col">Weight</th>
+              <th scope="col" data-sortable data-sort-type="text" data-col-index="4">Direction</th>
+              <th scope="col" data-sortable data-sort-type="number" data-col-index="5">Weight</th>
             </>
           )}
           <th scope="col">Evidence</th>
@@ -61,7 +62,7 @@ function slugForAgendaName(name: string) {
               {showStance && (
                 <>
                   <td>{stanceDirectionLabel(direction)}</td>
-                  <td class="stance-weight">
+                  <td class="stance-weight" data-sort-value={direction && direction !== "unclear" ? (entry.weight ?? 1) : undefined}>
                     {!direction ? (
                       "—"
                     ) : direction === "unclear" ? (
@@ -98,6 +99,7 @@ function slugForAgendaName(name: string) {
       Treat as editorial heuristics for the field map, not ground-truth verdicts on the sources.
     </p>
   )}
+  <SortableTables />
 </section>
 
 <style>

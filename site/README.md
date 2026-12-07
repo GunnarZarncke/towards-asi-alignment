@@ -114,6 +114,10 @@ When you add or edit a card, decide its preview image and any in-page figure bef
 
 See also the **Card graphics** table in root [`AGENTS.md`](../AGENTS.md) (Companion site section).
 
+## Sortable tables
+
+Opt-in client sort (~3.7 KB `public/sortable-tables.js`, no npm dep). On a table: `data-sortable-table`. On sortable `<th>`: `data-sortable`, `data-sort-type="text"|"number"`, `data-col-index`. Optional `data-sort-value` on cells; table-level `data-sort-default-col` / `data-sort-default-dir`. Include `<SortableTables />` once per page (or per component). Wide matrices (field coverage grid, spec sheet) intentionally excluded.
+
 ## Deploy
 
 Pushes to `main` run `.github/workflows/site.yml`, which builds `site/` and pushes `site/dist/` to the `gh-pages` branch via **branch-based** publishing (`peaceiris/actions-gh-pages`) on `ubuntu-24.04`.

@@ -642,6 +642,28 @@ th {
   color: var(--color-muted);
 }
 
+table[data-sortable-table] th.sortable-th {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+table[data-sortable-table] th.sortable-th:hover {
+  color: var(--color-text, inherit);
+}
+
+table[data-sortable-table] th.sortable-th[aria-sort="ascending"]::after {
+  content: " \2191";
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+table[data-sortable-table] th.sortable-th[aria-sort="descending"]::after {
+  content: " \2193";
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
 html.layout-full-width {
   --max-wide: 100%;
   --max-readable: none;

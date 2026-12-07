@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
+import SortableTables from "../../components/SortableTables.astro";
 import { bookHref } from "../../lib/site-urls";
 import notation from "../../data/notation.json";
 
@@ -24,12 +25,12 @@ const totalSymbols = notation.reduce((n: number, section: { entries: unknown[] }
     <section class="readable">
       <h2>{section.title}</h2>
       <div class="table-wrap">
-        <table>
+        <table data-sortable-table>
           <thead>
             <tr>
-              <th>Symbol</th>
-              <th>Definition</th>
-              <th>Home</th>
+              <th scope="col" data-sortable data-sort-type="text" data-col-index="0">Symbol</th>
+              <th scope="col" data-sortable data-sort-type="text" data-col-index="1">Definition</th>
+              <th scope="col" data-sortable data-sort-type="text" data-col-index="2">Home</th>
             </tr>
           </thead>
           <tbody>
@@ -47,4 +48,6 @@ const totalSymbols = notation.reduce((n: number, section: { entries: unknown[] }
       </div>
     </section>
   ))}
+
+  <SortableTables />
 </SiteLayout>
