@@ -14,6 +14,8 @@ Prompts: paraphrase-only
 - content: `knowledge-export/tsa/2026-12-08_tsa_SUMMARY.md` — funding awards and open asks, Hanson draft/enforced scoring gate, growth-integration v2, methods, field-bets table, blinding leak, site updates.
 - content: `knowledge-export/tsa/2026-12-08_tsa_LOG.md` — pair journal.
 - housekeeping: `knowledge-export/tsa/index.md` — draft pair note.
+- content: SUMMARY — companion-site links in funding and field-bets table; author trim; usage pointer to `index.md`.
+- housekeeping: commit `e1d3e81acf` (initial pair).
 
 ## Open / next
 

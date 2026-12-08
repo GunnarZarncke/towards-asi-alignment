@@ -2,11 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-08 (Sherwood Moore knowledge import).
+Last updated: 2026-12-08 (knowledge export draft pulse).
 
 ---
 
 ## Open work
+
+**Knowledge export:** Draft pair `knowledge-export/tsa/2026-12-08_tsa_*` (funding delta, Hanson gate, field bets, blinding leak in LOG); not published. **Next:** `bin/kx publish tsa` when ready. Log: `2026-12-08-knowledge-export-draft-pulse.md`.
 
 **Hanson abstractions evaluation card:** Enforced blind pool complete (`21cc7c1211`); draft card prose updated for n=3 and v2 construction link (`2026-12-08-hanson-draft-card-three-runs.md`). **Next:** human pass on high-spread rows; lift `status: draft` when ready.
 
@@ -35,6 +37,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-08:** **Knowledge export draft pulse** — `2026-12-08_tsa_*` pair; site-linked field-bets table (`e1d3e81acf`). Log: `2026-12-08-knowledge-export-draft-pulse.md`.
 
 **2026-12-08:** **Sherwood Moore bubble import** — `knowledge-import/SherwoodMoore/sherwood` from [SherwoodMoore/knowledge](https://github.com/SherwoodMoore/knowledge); `SYNTHESIS.md` map. Log: `2026-12-08-sherwood-knowledge-import.md`.
 

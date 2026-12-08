@@ -2,6 +2,8 @@
 
 **Last updated:** 2026-12-08 (draft pair; not yet published — run `bin/kx publish tsa` when ready).
 
+**Usage and forwarding:** see [index.md](index.md#usage).
+
 Read `2026-12-05_tsa_SUMMARY.md` for the prior disclosed pulse. This file rolls up changes since that publication (`Source-Commit` `8f53dfcfb9`).
 
 ---
