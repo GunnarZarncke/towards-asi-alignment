@@ -25,3 +25,4 @@ Prompts: (session paraphrase)
 
 ## Commits
 - `de76dd2761` Import knowledge from SherwoodMoore/sherwood
+- `da18f62e46` Record SherwoodMoore bubble import in SYNTHESIS and handoff

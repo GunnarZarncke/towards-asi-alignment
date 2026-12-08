@@ -111,6 +111,7 @@ Card-notes triage **closed** 2026-08-17 — [`drafts/attic/site-card-notes-triag
 - [ ] **Alignment Crux Map (M, field-mapping component).** Select work from the [original Crux Map plan](../drafts/plans/field/alignment-crux-map.md) against the [funded field-mapping scope](../site/src/content/cards/funding/ai-safety-field-mapping.md); the component has no separate ask.
 - [ ] **LW wiki tag remaining splices / Iliad canon lessons (S each, unscheduled).** Catalog [`lw-wiki-tags.md`](../drafts/plans/outreach/lw-wiki-tags.md) (corrigibility + embedded agency already live; remaining rows one-clause); [`iliad-communal-canon.md`](../drafts/plans/outreach/iliad-communal-canon.md).
 - [ ] **Pairwise researcher-interest matching — Bubble Connector (M+).** Details TBD.
+- [ ] **Sherwood Moore — Q2 connection exemplars (S–M, outreach).** From [`knowledge-import/SherwoodMoore/sherwood/`](../knowledge-import/SherwoodMoore/sherwood/) (`2026-12-07_sherwood_SUMMARY.md` Q2): draft labeled examples of **useful / misleading / missed** research connections for bubble-agent eval case design (Observatory axis vs bridge map, Hanson crosswalk vs folk lens, blinding leaks, homographs, empty field cells, withheld negatives). Target artifact: `drafts/outreach/sherwood-q2-connection-examples.md` for Thu 10 Dec discussion with Antonia; **do not** copy into `knowledge-export/tsa/` or republish import text without Sherwood’s permission. Optional tie-in: map patterns to Inspect dataset/scorer fields without committing TSA to Inspect as host stack.
 
 ---
 
