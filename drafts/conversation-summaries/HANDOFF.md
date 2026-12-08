@@ -2,13 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-07 (Hanson enforced blind + site sortable tables).
+Last updated: 2026-12-08 (Hanson draft card three-run prose).
 
 ---
 
 ## Open work
 
-**Hanson enforced blind scoring:** **Complete** (claude / gpt / gemini 59×59; commit `c62d720312`). Site pool n=3. Human pass before publishing draft card. Log: `2026-12-07-hanson-enforced-blind.md`.
+**Hanson abstractions evaluation card:** Enforced blind pool complete (`21cc7c1211`); draft card prose updated for n=3 and v2 construction link (`2026-12-08-hanson-draft-card-three-runs.md`). **Next:** human pass on high-spread rows; lift `status: draft` when ready.
 
 **Growth / integration regimes (v2 variant, author decisions):** Classify construction parts by regime before Families B/E; optional organic family and integration backtests. [`growth-integration-v2.md`](../plans/construct/growth-integration-v2.md). Log: `2026-12-07-growth-integration-v2.md`.
 
@@ -35,6 +35,10 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-08:** **Hanson draft card (three runs)** — Card copy and reruns JSON `complete_runs` catalog; growth-integration v2 link for construction lenses. Log: `2026-12-08-hanson-draft-card-three-runs.md`.
+
+**2026-12-07:** **Hanson enforced blind reruns** — claude / gpt / gemini 59×59 merged; site pool n=3 (`21cc7c1211`). Log: `2026-12-07-hanson-enforced-blind.md` (updated same session).
 
 **2026-12-07:** **Site sortable tables** — Opt-in `sortable-tables.js` on bridge crosswalk, projections, experiment ledgers, and related easy tables (commit `a5443bc4da`).
 

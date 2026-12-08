@@ -5,11 +5,11 @@ status: "draft"
 summary: "How Robin Hanson’s AI lenses does this project cover?"
 decision: "When doing a gap review, there is no approach you can use that is working on a higher abstraction level than Robin Hanson's."
 external:
-  - label: "Rerun scores and variance"
+  - label: "All complete runs (JSON)"
     url: "https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-reruns.json"
   - label: "Hanson — Perfect Storm of Abstractions"
     url: "https://www.overcomingbias.com/p/ai-a-perfect-storm-of-abstractions"
-  - label: "Full 59-row table (repository)"
+  - label: "Original pass table (markdown)"
     url: "https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-coverage.md"
   - label: "Hanson median scores (repository context)"
     url: "https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/context/hanson-2026-12-ai-perfect-storm-abstractions.md"
@@ -33,15 +33,15 @@ related:
   - "bridge-assumptions"
 ---
 
-Software tops [Robin Hanson’s list of ways to think about human-level AI](https://www.overcomingbias.com/p/ai-a-perfect-storm-of-abstractions). In *Towards Superintelligence Alignment* (TSA), optimization gets the highest score. The difference results from how you ask the questions: Hnaso probably ask: How quickly will firms adopt a tool? This project would ask: What happens when the firms that give a tool/software more authority outcompete those that can still stop it?
+Software tops [Robin Hanson’s list of ways to think about human-level AI](https://www.overcomingbias.com/p/ai-a-perfect-storm-of-abstractions). In *Towards Superintelligence Alignment* (TSA), optimization gets the highest score. The difference results from how you ask the questions: Hanson probably ask: How quickly will firms adopt a tool? This project would ask: What happens when the firms that give a tool/software more authority outcompete those that can still stop it?
 
-Hanson’s **Match × Power** asks how well a lens fits future AI and how much is known about things that fit it. Maybe using this approach to discover gaps in this project. So, how much of each lens’s literature does this project draws on (**coverage**)? And how precisely it uses that lens to derive claims (**model use**)? 
+Hanson’s **Match × Power** asks how well a lens fits future AI and how much is known about things that fit it. Here: how much of each lens’s literature does TSA draw on (**coverage**)? How precisely does it use that lens’s models to derive claims (**model use**)?
 
 ## Main observations
 
-1. **The rankings barely line up.** Spearman rank correlation with Hanson’s scores was 0.084 and 0.035 across the two reruns (sample variance 0.0012). That compares what the book uses with what Hanson’s raters thought would be useful for prediction. It doesn’t tell us which lens predicts better.
-2. **The high-doom lenses still get more use.** The nine lenses Hanson highlights averaged 28.2 versus 8.3 for the others in one rerun, and 37.5 versus 18.1 in the other. The raters differed on the absolute levels, but the gap was 20.0 versus 19.3 points (sample variance 0.20 points²).
-3. **The book often changes the question.** Recursive self-improvement becomes a question about [what survives a successor change](/cards/concept/successor-stability/), not how fast takeoff will be. [Software assurance](/cards/chapter/ch42/) counts as real use of the software lens for one rater in particular: 17.5 versus 37.1 (variance 191.1 points²). [Chapter 2](/cards/chapter/ch02/) cites diffusion and labor work without attempting a forecast of adoption or wages.
+1. **The rankings barely line up.** Spearman ρ between Hanson’s Ma×Po and TSA a·b is about 0.074, 0.099, and 0.072 on the three enforced blind runs (mean 0.081; sample variance 0.00024 across those ρ values). ρ on pooled means across lenses is about 0.11. That compares what the book uses with what Hanson’s raters thought would be useful for prediction; it does not say which lens will predict better.
+2. **The high-doom lenses still get more use.** On the enforced pool, mean a·b on Hanson’s nine highlighted lenses is about 30.9 versus 13.6 on the other 50 (gap about 17.3 points; sample variance of the per-rater gaps about 18.6). Absolute levels differ by rater (GPT highest, Claude lowest), but doom lenses rank higher in every enforced arm.
+3. **The book often changes the question.** Recursive self-improvement becomes [what survives a successor change](/cards/concept/successor-stability/), not takeoff speed. [Software assurance](/cards/chapter/ch42/) reads as strong software-lens use to one rater and thin field citation to another (pooled C×M about 29 ± 16). [Chapter 2](/cards/chapter/ch02/) cites diffusion and labor-direction work with an explicit non-sufficiency sentence, not an adoption or wage forecast.
 
 Where the book declines a framing:
 
@@ -52,20 +52,26 @@ Where the book declines a framing:
 
 ## Strongest TSA-side scores
 
-These are the five highest mean combined scores across the two reruns. Variance is in squared score points.
+Five highest mean **C×M** across the three blind reruns. Parenthetical values are sample variance of the three per-rater products (squared score points).
 
-- **Optimization process — 57.4 (variance 2.6).** [Deployment selection](/cards/chapter/ch34/) and [mesa-optimization](/cards/chapter/ch44/) separate what training rewards from what keeps spreading after deployment. Both raters found explicit mechanisms and proxy failures.
-- **Adversary — 53.0 (77.5).** [Correction under pressure](/cards/chapter/ch27/) asks whether evidence stays trustworthy when a system can benefit from misleading its overseer. The book gives finite formal examples and controlled simulation results, not a general detection guarantee.
-- **Statistical learner or predictor — 52.5 (8.4).** The [readout bound](/cards/chapter/ch17/) asks how much evidence a learner needs once a representation is given. That is a narrower result than showing how to learn the representation itself. This lens rose substantially from the original pass.
-- **Rational agent — 48.7 (7.1).** [Corrigibility](/cards/chapter/ch26/) uses decision-theoretic models to ask when an agent has incentives to accept or resist intervention. The formal examples depend on their assumptions; they do not establish that deployed systems maximize expected utility.
-- **Evolutionary lineage — 45.7 (51.0).** The [selection model](/cards/chapter/ch34/) uses fitness and drift to ask which variants persist, including whether a rare variant can spread. Toy experiments probe the mechanism; they do not measure its strength in deployed AI.
+- **Statistical learner or predictor — 52.0 (247).** The [readout bound](/cards/chapter/ch17/) and ELK-related formal work; raters disagreed on how much representation learning is in scope.
+- **Rational agent — 50.0 (133).** [Corrigibility](/cards/chapter/ch26/) and decision-theoretic examples; not a claim that deployed systems are expected-utility maximizers.
+- **Optimization process — 49.3 (156).** [Deployment selection](/cards/chapter/ch34/) and [mesa-optimization](/cards/chapter/ch44/); mechanisms and proxy failure modes, partly stress-tested in simulation.
+- **Adversary — 47.3 (560).** [Correction under pressure](/cards/chapter/ch27/); one rater scored much lower than the other two on the same passages.
+- **Governance mechanism — 39.3 (361).** Institutions, certification, and appendices on policy translation; spread across raters on depth of governance literature.
+
+Many of Hanson’s highest-rated lenses---software, information technology, general-purpose technology, worker, economic capital---fit **growth, integration, and construction** (diffusion, product life cycles, labor and capital allocation) more than this project's alignment-spine focus.
+THis suggests additional considerations for a [later v2 revision](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/drafts/plans/construct/growth-integration-v2.md).
+
 
 ## Data table
 
-Pooled **Coverage**, **Models**, and **C×M** from the enforced blind reruns (rounded mean ± sample stdev across raters), with Hanson **Match**, **Power**, and **Ma×Po** and the nine **doom** lenses he highlighted. Per-run and original-pass columns: [full coverage table](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-coverage.md) and [rerun JSON](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-reruns.json).
+Pooled **Coverage**, **Models**, and **C×M** from the three enforced blind reruns (rounded mean ± sample stdev across raters), with Hanson **Match**, **Power**, and **Ma×Po** and the nine **doom** lenses he highlighted.
+
+Per-lens **original** scores plus **claude**, **gpt**, and **gemini** enforced rows (`where`, `bib`, `how`): [rerun JSON](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-reruns.json) (`protocol.complete_runs`). Narrative original pass: [coverage table](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-coverage.md).
 
 ## Footnotes
 
-Scores are 0–100; table cells show rounded pooled means with ± rounded sample stdev when **n** &gt; 1. **C×M** = round(Coverage × Models / 100) per rater, then pooled like the other columns. Manuscript, appendices, Lean spine, bibliography, and experiment findings only; v2 construction planning excluded.
+Scores are 0–100; table cells show rounded pooled means with ± rounded sample stdev when **n** &gt; 1. **C×M** = round(Coverage × Models / 100) per rater, then pooled like the other columns.
 
-± is sample stdev across reruns with complete scores (enforced: Sonnet, `gpt-6.2-sol`, Gemini 2.5 Flash on OpenRouter when merged). Earlier Opus/Sol **Cursor Task** runs remain in the JSON for audit.
+Enforced blind arms (complete 59×59): Claude Sonnet 5-5, OpenAI `gpt-6.2-sol`, Gemini 2.5 Flash Lite on OpenRouter via `run_sandboxed_agent`. Earlier non-binding runs stay in the JSON for audit only.
