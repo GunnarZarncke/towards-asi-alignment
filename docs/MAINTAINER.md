@@ -244,7 +244,7 @@ Pulse extract for collaborators; canonical work map stays HANDOFF + TODO.
 
 | Action | When | Check |
 |--------|------|--------|
-| Draft or refresh SUMMARY/LOG | User asks to share or refresh the feed | Work only in the **open** publication pair (`YYYY-MM-DD_tsa_LOG.md` + `YYYY-MM-DD_tsa_SUMMARY.md`); append LOG, rewrite that SUMMARY with `Last updated:`; after `kx publish`, do not edit that pair — open a new date prefix. Keep `feed.yaml`, **Usage**, and **Forwarding** in [`knowledge-export/tsa/index.md`](../knowledge-export/tsa/index.md); update `SYNTHESIS.md` if imports or connections change; withhold per fork table |
+| Draft or refresh SUMMARY/LOG | User asks to share or refresh the feed | Work only in the **open** publication pair (`YYYY-MM-DD_tsa_LOG.md` + `YYYY-MM-DD_tsa_SUMMARY.md`); append LOG, rewrite that SUMMARY with `Last updated:`; after `kx publish`, do not edit that pair — open a new date prefix. Keep `feed.yaml`, **Usage**, and **Forwarding** in [`knowledge-export/tsa/index.md`](../knowledge-export/tsa/index.md); in the open SUMMARY link to `index.md#usage` (do not duplicate Usage/Forwarding); update `SYNTHESIS.md` if imports or connections change; withhold per fork table |
 | Publish | Explicit request after review | Commit export tree (includes `feed.yaml`); `bin/kx publish tsa --message "…"` from repo root — publication adds `BUBBLE.md` and stamps `feed.yaml` `version` (see [`KNOWLEDGE_EXCHANGE.md`](../KNOWLEDGE_EXCHANGE.md)) |
 | Import another feed | Explicit request | `bin/kx import …`; digest in `SYNTHESIS.md`; no republish without decision |
 | Tests | After changing `bin/kx` or feed layout | `bash tests/kx_test.sh` |

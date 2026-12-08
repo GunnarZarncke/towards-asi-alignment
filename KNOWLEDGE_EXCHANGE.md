@@ -17,14 +17,9 @@ The publication repository is named `knowledge-<feed>`. Its `main` branch is the
 
 ## Setup
 
-The host repository is whatever project you already have. Copy `bin/kx` into it, or add this repository as a submodule and run the script from there. Forking this template and cloning the fork is a rarer way to start, and a custom workflow is fine. `kx` reads the host, owner, and URL style from that project's `origin`.
-
-1. Configure `git config user.name` and `user.email` in the host repository.
-2. For GitHub provisioning, install the GitHub CLI and run `gh auth login`.
-3. Put one audience in `knowledge-export/<feed>/`. Every feed starts with `feed.yaml`, then
-   **Usage** and **Forwarding** in `index.md`. Replace the example `general` feed before the first
-   real publication.
-4. Answer the questions in `AGENT_INSTRUCTIONS.md` and record them before an agent publishes.
+The host repository is TSA with `bin/kx` integrated, not vendored
+Export is standard in `knowledge-export/<feed>/`. Every feed starts with `feed.yaml`, **Usage** and **Forwarding** in `index.md`. 
+Details in [`SYNTHESIS.md`](SYNTHESIS.md) before an agent publishes. See **Bubble connector** in [`AGENTS.md`](AGENTS.md).
 
 ## Export layout
 
@@ -41,8 +36,6 @@ index.md
 ### `feed.yaml`
 
 The metadata file is named **`feed.yaml`** (not `feed.yml`). One file per export directory.
-**Usage** and **Forwarding** stay in `index.md` and in each `*_SUMMARY.md`; do not put them in
-`feed.yaml`, and do not copy `feed.yaml` keys into `index.md`.
 
 ```yaml
 author: "<person or organization name>"
@@ -63,7 +56,7 @@ version: unset    # replaced on each kx publish with the connector git tag or co
 Override the published version string with environment variable `KX_VERSION` when needed (for
 example when `bin/kx` was copied without its git history).
 
-A dated log records each disclosure and is not rewritten after publication.
+Each publication uses one matched dated `*_LOG.md` + `*_SUMMARY.md` pair. Append to the open LOG and refresh that SUMMARY while drafting; after `kx publish`, do not edit that pair. See **Publication pairs** in each feed's `index.md`.
 
 `kx publish` adds `BUBBLE.md` at the root of that repository. The file points at the bubble connector template. Do not put a file of that name in the export directory.
 
@@ -91,7 +84,7 @@ bin/kx restore general
 
 `refresh` fetches the publisher's `main` tip, including a rewritten history, and commits the new submodule pointer when it changed. A dirty submodule is left alone.
 
-`add-reader` invites someone to the publication repository. On a personal GitHub account the invitation is the platform's normal collaborator invite (**write** — GitHub does not offer read-only collaborators on personal private repos). On an organization it requests read (`pull`). An existing collaborator is left as they are. Write on `knowledge-<feed>` is not access to your private host repository; see **What is shared — before access or readers** in `AGENT_INSTRUCTIONS.md`.
+`add-reader` invites someone to the publication repository. On a personal GitHub account the invitation is the platform's normal collaborator invite (**write** — GitHub does not offer read-only collaborators on personal private repos). On an organization it requests read (`pull`). An existing collaborator is left as they are. Write on `knowledge-<feed>` is not access to your private host repository; see **What is shared — before access or readers** in [`AGENTS.md`](AGENTS.md) (Bubble connector).
 
 `restore` force-pushes `refs/kx/published/<feed>` to `main` on `kx-export-<feed>`, undoing commits someone else added on the host. It does not change the trusted ref, does not read your export directory, and does nothing if remote `main` already matches. You need a prior successful publication (a local trusted ref). `kx publish` does this itself when it can tell the remote commit is not yours. If you have multiple checkd out clones of the repo, run pblish on all clone before using restore. It will tell you if restore is needed.
 
