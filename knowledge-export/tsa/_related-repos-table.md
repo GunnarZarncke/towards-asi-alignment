@@ -1,4 +1,4 @@
-_Auto-generated; paste into SUMMARY or regenerate via `generate_related_repos.py`._
+_Auto-generated from `metadata/related-repos.yml`; linked from `knowledge-export/tsa/index.md`. Do not edit by hand._
 
 TSA is the host repository for the book, Lean spine, in-repo sims, and companion site. Much of the intellectual lineage lives in **sibling repos** (separate git histories, same research program) or in **adjacent repos** (registry, external collaborators). PDFs and extracts are often mirrored under `context/` in the host tree; the host does not vendor full sibling trees.
 

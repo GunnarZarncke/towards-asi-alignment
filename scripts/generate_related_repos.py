@@ -4,9 +4,8 @@
 Outputs:
   - docs/RELATED_REPOS.md
   - site/src/data/related-repos.json
-  - knowledge-export/tsa/_related-repos-table.md
+  - knowledge-export/tsa/_related-repos-table.md (live sibling tables for the tsa feed; see index.md)
   - Patches <!-- related-repos:start/end --> in llms.txt and REVIEWING_FOR_AGENTS.md
-  - Patches <!-- tsa-related-repos:start/end --> in knowledge-export/tsa/2026-11-26_tsa_SUMMARY.md
 
 Usage:
   scripts/generate_related_repos.py          # write
@@ -27,8 +26,6 @@ ROOT = Path(__file__).resolve().parents[1]
 YAML_PATH = ROOT / "metadata" / "related-repos.yml"
 MARKER_START = "<!-- related-repos:start -->"
 MARKER_END = "<!-- related-repos:end -->"
-TSA_MARKER_START = "<!-- tsa-related-repos:start -->"
-TSA_MARKER_END = "<!-- tsa-related-repos:end -->"
 
 HOST = "https://github.com/GunnarZarncke/towards-asi-alignment"
 
@@ -191,7 +188,8 @@ def render_tsa_block(catalog: dict) -> str:
 
 def render_tsa_snippet_md(catalog: dict) -> str:
     return (
-        "_Auto-generated; paste into SUMMARY or regenerate via `generate_related_repos.py`._\n\n"
+        "_Auto-generated from `metadata/related-repos.yml`; linked from "
+        "`knowledge-export/tsa/index.md`. Do not edit by hand._\n\n"
         + render_tsa_block(catalog)
     )
 
@@ -229,19 +227,12 @@ def outputs(catalog: dict) -> dict[Path, str]:
 def patch_files(catalog: dict) -> dict[Path, str]:
     llms_body = render_llms_block(catalog)
     reviewing_body = render_reviewing_block(catalog)
-    tsa_body = render_tsa_block(catalog)
     return {
         ROOT / "llms.txt": patch_markers(
             ROOT / "llms.txt", MARKER_START, MARKER_END, llms_body
         ),
         ROOT / "REVIEWING_FOR_AGENTS.md": patch_markers(
             ROOT / "REVIEWING_FOR_AGENTS.md", MARKER_START, MARKER_END, reviewing_body
-        ),
-        ROOT / "knowledge-export" / "tsa" / "2026-11-26_tsa_SUMMARY.md": patch_markers(
-            ROOT / "knowledge-export" / "tsa" / "2026-11-26_tsa_SUMMARY.md",
-            TSA_MARKER_START,
-            TSA_MARKER_END,
-            tsa_body,
         ),
     }
 
@@ -276,7 +267,10 @@ def main() -> int:
         print("related-repos: up to date")
         return 0
 
-    print("[generate] related-repos: docs/RELATED_REPOS.md, site JSON, TSA block, llms.txt")
+    print(
+        "[generate] related-repos: docs/RELATED_REPOS.md, site JSON, "
+        "knowledge-export/tsa/_related-repos-table.md, llms.txt"
+    )
     return 0
 
 

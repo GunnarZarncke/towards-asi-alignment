@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-08 | **Related repos feed path** — No patch of frozen SUMMARY; `_related-repos-table.md` + `make check`. | [2026-12-08-related-repos-feed-only.md](2026-12-08-related-repos-feed-only.md) |
 | 2026-12-08 | **Sherwood import + bubble upgrade** — Import, export draft, template `b9189be`, epistemic fork. | [2026-12-08-sherwood-import-bubble-upgrade.md](2026-12-08-sherwood-import-bubble-upgrade.md) |
 | 2026-12-08 | **Sherwood knowledge import** — `kx import` SherwoodMoore/knowledge; SYNTHESIS map. | [2026-12-08-sherwood-knowledge-import.md](2026-12-08-sherwood-knowledge-import.md) |
 | 2026-12-08 | **Knowledge export draft pulse** — `2026-12-08_tsa_*` pair: awards, funding asks, Hanson gate, field bets, blinding leak. | [2026-12-08-knowledge-export-draft-pulse.md](2026-12-08-knowledge-export-draft-pulse.md) |

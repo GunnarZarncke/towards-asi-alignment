@@ -40,6 +40,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 ## Recently shipped
 
+**2026-12-08:** **Related repos in feed only** — Generator no longer patches frozen `2026-11-26` SUMMARY; sibling tables live in `knowledge-export/tsa/_related-repos-table.md` (`index.md` links). Log: `2026-12-08-related-repos-feed-only.md`.
+
 **2026-12-08:** **Bubble connector `b9189be`** — Publication-pair docs, agent sensitivity rules, Draft epistemic fork in `SYNTHESIS.md`; `kx_test` passed. Log: `2026-12-08-sherwood-import-bubble-upgrade.md`.
 
 **2026-12-08:** **Knowledge export draft pulse** — `2026-12-08_tsa_*` pair; site-linked field-bets table (`e1d3e81acf`). Log: `2026-12-08-knowledge-export-draft-pulse.md`.
