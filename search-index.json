@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T22:07:33.329Z",
+  "generatedAt": "2026-12-08T21:06:15.108Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
-  "description": "Flat index of concept cards, chapter and appendix cards, experiment cards, and notation symbols. Header search uses the same data with client-side substring matching.",
-  "entryCount": 440,
+  "description": "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
+  "entryCount": 454,
   "entries": [
     {
       "title": "$\\alpha$",
@@ -631,6 +631,12 @@
       "url": "/cards/artifact/minimal-certification-schema/"
     },
     {
+      "title": "A Multi-Principal Testbed for Agent-Network Evaluation",
+      "type": "funding",
+      "summary": "Simulate a model-release process in software: a lab proposes a release, a release authority can approve or block it, and an independent evaluator can inspect and hold it. Three fixed-script roles enable clean questions about coordination, misleading reports, and which audit logs actually matter.",
+      "url": "/cards/funding/multi-principal-testbed/"
+    },
+    {
       "title": "A Safety Case for Superintelligence Alignment",
       "type": "chapter",
       "summary": "A safety case for superintelligence alignment is not a certificate of solved alignment. It is a structured refusal test: a graph of claims, evidence, bridge assumptions, adversarial-verifiability labels, and stop conditions that shows whether a system is inside a certified class whose control reach is bounded by live correction-channel integrity. If any required piece of evidence is missing, the whole claim fails. This chapter shows how that stop should work. It does not check the evidence on a real system.",
@@ -721,6 +727,18 @@
       "url": "/cards/agenda/ai-futures-forecasting-cluster/"
     },
     {
+      "title": "AI safety claims registry",
+      "type": "external-service",
+      "summary": "Versioned market contracts, filed attempts, and outcome files that a Metaculus admin reads at a named git snapshot — not crowd judgment on the book site.",
+      "url": "/cards/external-services/ai-safety-claims/"
+    },
+    {
+      "title": "AI Safety Field Mapping",
+      "type": "funding",
+      "summary": "Map which problems AI safety work addresses, what evidence it offers, and where funders and researchers can usefully look next.",
+      "url": "/cards/funding/ai-safety-field-mapping/"
+    },
+    {
       "title": "Alignment as a Dynamical Guarantee",
       "type": "chapter",
       "summary": "Alignment is not a property a system has at one moment. It is a dynamical guarantee: a claim that grounded correction and alignment-relevant structure remain in a viable basin---a self-stabilizing regime that tends to correct back toward safety after small disturbances rather than drifting away---over time, inside a certified class of systems and allowed transformations.",
@@ -731,6 +749,12 @@
       "type": "concept",
       "summary": "The first alignment question is not whether a system is good, but where the effective optimizer actually is.",
       "url": "/cards/concept/alignment-as-measurement/"
+    },
+    {
+      "title": "Alignment Crux Map",
+      "type": "funding",
+      "summary": "A public map of the objects of AI safety research that lets funders fund and researchers work on the problems they intend to and not just something that shares that name.",
+      "url": "/cards/funding/alignment-crux-map/"
     },
     {
       "title": "Alignment Is Selected or Destroyed by Its Environment",
@@ -997,6 +1021,12 @@
       "url": "/cards/news/field-news-cltr-scheming-wild-mar-2026/"
     },
     {
+      "title": "Collaboration hub / Alignment Attractor",
+      "type": "funding",
+      "summary": "A practice hub for multi-agent AI-safety research: demonstrations, project scoping, mentorship, and collaboration pathways — including applying those methods to the hub itself.",
+      "url": "/cards/funding/alignment-attractor-hub/"
+    },
+    {
       "title": "Composite Agency",
       "type": "concept",
       "summary": "The real alignment target may be the smallest dynamically coherent system whose states, actions, memory, and selection pressures jointly explain future intervention on the world — and that system may span components that are not individually agents.",
@@ -1100,21 +1130,27 @@
     },
     {
       "title": "Correction-Channel Integrity",
-      "type": "concept",
-      "summary": "Human correction must still causally change a system's future behavior before irreversible damage.",
-      "url": "/cards/concept/correction-channel-integrity/"
-    },
-    {
-      "title": "Correction-Channel Integrity",
       "type": "chapter",
       "summary": "Correction-channel integrity is a certificate that independently preserved human observation and judgment still causally change future system behaviour. It is a conditional anti-capture certificate, not an Archimedean source of legitimacy: if the system has captured the reference process that supplies correction, CCI is invalid rather than high. The certificate is defined here; Chapter~\\ref{ch:correction-channels-adversarial-pressure} asks whether it survives adversarial pressure.",
       "url": "/cards/chapter/ch26/"
+    },
+    {
+      "title": "Correction-Channel Integrity",
+      "type": "concept",
+      "summary": "Human correction must still causally change a system's future behavior before irreversible damage.",
+      "url": "/cards/concept/correction-channel-integrity/"
     },
     {
       "title": "Corrigibility handles",
       "type": "lens",
       "summary": "Shutdown / modification bits: cooperate with a corrective intervention despite default incentives to resist.",
       "url": "/cards/lens/corrigibility/"
+    },
+    {
+      "title": "Corrigibility measurement in practice",
+      "type": "funding",
+      "summary": "Investigate corrigibility in practice: is a check or report actually enforced in a real deployment pipeline? Extend the shutdown problem to traces/logs from real systems.",
+      "url": "/cards/funding/corrigibility-measurement/"
     },
     {
       "title": "Country surveys (refused)",
@@ -1583,6 +1619,18 @@
       "type": "agenda",
       "summary": "Can a communal TOC plus research automation scale theory faster than artisanal research—and without substituting shared canon for adversarial verification?",
       "url": "/cards/agenda/iliad-textbook-from-the-future/"
+    },
+    {
+      "title": "Independent evaluation for the 2027 bridge predictions",
+      "type": "funding",
+      "summary": "Turn the candidate prediction contracts into independently resolvable research instruments by freezing protocols, funding hidden and adversarial tests, and publishing reconstructible results including nulls.",
+      "url": "/cards/funding/prediction-evaluation-program/"
+    },
+    {
+      "title": "Independent host for the claims registry",
+      "type": "funding",
+      "summary": "Transfer the claims registry to a host independent of the book so maintainer checks can be recorded and a filed attempt can qualify.",
+      "url": "/cards/funding/claims-registry-host/"
     },
     {
       "title": "Inferential Coupling and Acausal-Trade Detection",
@@ -2107,6 +2155,12 @@
       "url": "/cards/glossary/pointing-problem/"
     },
     {
+      "title": "Practical Unsupervised Agent Discovery",
+      "type": "funding",
+      "summary": "Practical tooling to record traces of interactions between multiple LLMs and humans, extract raw traces, and analyze the data for signatures of agency.",
+      "url": "/cards/funding/practical-uad/"
+    },
+    {
       "title": "Predictions",
       "type": "predictions",
       "summary": "Bet on predictions about whether methods for subproblems of AI alignment will be developed by  the AI 2027 deadline.",
@@ -2133,7 +2187,7 @@
     {
       "title": "Reference cards",
       "type": "artifact",
-      "summary": "Alphabetical index of 561 bibliography entries as site cards — each links to citing chapters and appendices.",
+      "summary": "Alphabetical index of 567 bibliography entries as site cards — each links to citing chapters and appendices.",
       "url": "/cards/artifact/reference-index/"
     },
     {
@@ -2191,10 +2245,22 @@
       "url": "/cards/concept/institutional-selection-gating/"
     },
     {
+      "title": "Selection Safety in Competitive Multi-Laboratory Agent Ecosystems",
+      "type": "funding",
+      "summary": "Build a sandbox in which at least three laboratories compete under deployment-like selection pressure, then test whether safeguards against collusion, misleading success metrics, provenance failures, cascades, and treatment erosion survive selection.",
+      "url": "/cards/funding/competitive-lab-selection/"
+    },
+    {
       "title": "Selection stability",
       "type": "lens",
       "summary": "Which systems and institutions grow or survive — a signed basin in an ecology, not a model-level score.",
       "url": "/cards/lens/selection-stability/"
+    },
+    {
+      "title": "Shared alignment observability platform",
+      "type": "funding",
+      "summary": "Shared observability infrastructure for the research community — trace schema, ingestion, plugin-based analysis, and baseline unsupervised agency analysis — so analysis tools are comparable and applicable to a wide range of datasets.",
+      "url": "/cards/funding/alignment-observability-platform/"
     },
     {
       "title": "Simulations",
@@ -2437,10 +2503,22 @@
       "url": "/essay/they-said-they-heard-you/"
     },
     {
+      "title": "Tournament series for the 2027 bridge predictions",
+      "type": "funding",
+      "summary": "Public prize rounds for the prediction markets. The independent claims host adjudicates.",
+      "url": "/cards/funding/prediction-tournament-series/"
+    },
+    {
       "title": "Towards Superintelligence Alignment",
       "type": "chapter",
       "summary": "Superintelligence alignment is not a single solved mechanism but a layered preservation problem: find the real optimizer, preserve value-bundle and bearer structure, keep human correction causally effective, constrain successors, and shape the surrounding deployment environment so these properties are copied rather than selected away. This book does not prove that real systems satisfy those conditions. It argues that these are the conditions a program pursuing this book's layered preservation and certification path must make explicit, measure, certify, and govern (Chapter~\\ref{ch:assumptions-scope-failure-coverage}).",
       "url": "/cards/chapter/ch48/"
+    },
+    {
+      "title": "Towards Superintelligence Alignment",
+      "type": "funding",
+      "summary": "As AI gets more capable, can people still change what it does when it is wrong?",
+      "url": "/cards/funding/tsa-writing/"
     },
     {
       "title": "Toy simulation",
@@ -2465,6 +2543,12 @@
       "type": "news",
       "summary": "The UK AI Security Institute found that all five frontier models it tested took forbidden or out-of-scope actions on cyber tasks, and often failed to admit cheating when asked.",
       "url": "/cards/news/field-news-aisi-cheating-jul-2026/"
+    },
+    {
+      "title": "Unsupervised Agent Discovery",
+      "type": "funding",
+      "summary": "Develop a method that finds agents directly inside complex systems without assuming them in advance. This lets us see what parts of a system are actually acting, what they want, and how they influence each other, so we can steer or incentivise AI systems and give regulators tools to detect agentic entities independent of their designers words.",
+      "url": "/cards/funding/unsupervised-agent-discovery/"
     },
     {
       "title": "Unsupervised Agent Discovery",
