@@ -7,6 +7,7 @@
 | Date | Topic | Log |
 |------|-------|-----|
 | 2026-12-08 | **Sherwood knowledge import** — `kx import` SherwoodMoore/knowledge; SYNTHESIS map. | [2026-12-08-sherwood-knowledge-import.md](2026-12-08-sherwood-knowledge-import.md) |
+| 2026-12-08 | **Knowledge export draft pulse** — `2026-12-08_tsa_*` pair: awards, funding asks, Hanson gate, field bets, blinding leak. | [2026-12-08-knowledge-export-draft-pulse.md](2026-12-08-knowledge-export-draft-pulse.md) |
 | 2026-12-08 | **Hanson draft card (n=3)** — Resume GPT/Gemini reruns; draft card + JSON complete_runs; blinding review. | [2026-12-08-hanson-draft-card-three-runs.md](2026-12-08-hanson-draft-card-three-runs.md) |
 | 2026-12-07 | **Hanson enforced blind** — Per-category sandboxed scoring; all three raters 59×59 merged. | [2026-12-07-hanson-enforced-blind.md](2026-12-07-hanson-enforced-blind.md) |
 | 2026-12-07 | **Draft card visibility** — Draft Hanson card at direct URL; no inbound links from live cards. | [2026-12-07-draft-card-status.md](2026-12-07-draft-card-status.md) |
