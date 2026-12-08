@@ -2,3 +2,7 @@
 	path = knowledge-import/AntoniaFi/observatory
 	url = git@github.com:AntoniaFi/knowledge-observatory.git
 	branch = main
+[submodule "knowledge-import/SherwoodMoore/sherwood"]
+	path = knowledge-import/SherwoodMoore/sherwood
+	url = git@github.com:SherwoodMoore/knowledge.git
+	branch = main
