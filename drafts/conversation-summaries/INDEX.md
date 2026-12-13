@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-11 | Agoric authority and amendment | [Session](2026-12-11-agoric-authority.md) |
 | 2026-12-08 | **Related repos feed path** — No patch of frozen SUMMARY; `_related-repos-table.md` + `make check`. | [2026-12-08-related-repos-feed-only.md](2026-12-08-related-repos-feed-only.md) |
 | 2026-12-08 | **Sherwood import + bubble upgrade** — Import, export draft, template `b9189be`, epistemic fork. | [2026-12-08-sherwood-import-bubble-upgrade.md](2026-12-08-sherwood-import-bubble-upgrade.md) |
 | 2026-12-08 | **Sherwood knowledge import** — `kx import` SherwoodMoore/knowledge; SYNTHESIS map. | [2026-12-08-sherwood-knowledge-import.md](2026-12-08-sherwood-knowledge-import.md) |

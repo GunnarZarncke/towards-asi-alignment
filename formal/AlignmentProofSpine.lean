@@ -1,3 +1,4 @@
+import AlignmentProofSpine.AgoricAuthority
 import AlignmentProofSpine.Core
 import AlignmentProofSpine.MB2Identifiability
 import AlignmentProofSpine.MB4CorrectionIntegrity

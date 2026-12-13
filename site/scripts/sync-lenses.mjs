@@ -121,7 +121,8 @@ function renderOverview() {
       "bridge-assumptions",
       "alignment-target",
       "correction-channel-integrity",
-      "field-map-starting-points"
+      "field-map-starting-points",
+      "lenses/divided-authority"
     ]),
     "external:",
     `  - label: "Frames relations note"`,
@@ -131,6 +132,10 @@ function renderOverview() {
     "---",
     "",
     body,
+    "",
+    "### Divided authority",
+    "",
+    "[Divided authority](/cards/lens/divided-authority/) is a construction framework connected to robust invariance. The Lean example compares two protocols with the same initial approval check. A proposer acting alone can reach release only in the protocol that lets it amend its authority. The proof checks finite reachability under the modeled rules.",
     ""
   ].join("\n");
 }

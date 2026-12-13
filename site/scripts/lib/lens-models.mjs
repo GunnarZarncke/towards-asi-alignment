@@ -143,6 +143,11 @@ A correction is an external input too. If that input is placed in D, and the cor
 
 **Leaves open.** The class D, and whether K is a good set. Invariance of a fully captured K is lock-in under the same rule.`,
 
+  "divided-authority": `**Given.** A protocol whose state includes the allocation of powers, a starting state, a coalition, and a forbidden outcome. Steps include execution, delegation, and rule changes available to the coalition.
+
+**Rule.** Ask whether any finite path reaches the forbidden outcome. Lean’s \`invariant_iff\` shows that closure of a region under every modeled step is equivalent to closure under every finite path starting anywhere in that region. This is the fixed-protocol case of [robust invariance](/cards/lens/robust-invariance/).
+
+**Leaves open.** Whether the step model covers effective authority, which coalitions can force an outcome against an active defender, and whether legitimate correction and useful execution remain possible.`,
   "selection-stability": `**Given.** A population of systems or institutions, and a selector inside the same dynamics: whatever in the model decides what grows, what is copied, and what is deployed.
 
 **Rule.** A design sits in a signed basin when that selector increases its share, or keeps rivals from invading. The sign is part of the claim: a basin can be stable and harmful. [Viability](/cards/lens/existential-viability/) of one model-level trajectory is a different claim. A design can meet a model-level score and still shrink when the selector rewards a rival, such as persuasion or reckless deployment.

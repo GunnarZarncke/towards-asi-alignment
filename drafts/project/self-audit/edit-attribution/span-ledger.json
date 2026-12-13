@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261208T164351.162Z",
+  "_as_of": "20261211T201303.169Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -1089,6 +1089,14 @@
     "key": "GZ",
     "prior": "GZ"
   },
+  "chapters/ch09-composite-agent.tex#22": {
+    "agent": 2,
+    "file": "chapters/ch09-composite-agent.tex",
+    "human": 0,
+    "index": 22,
+    "key": "GZ+AI",
+    "prior": "GZ+AI"
+  },
   "chapters/ch09-composite-agent.tex#32": {
     "agent": 2,
     "file": "chapters/ch09-composite-agent.tex",
@@ -2142,6 +2150,14 @@
     "file": "chapters/ch29-manipulation-false-consent.tex",
     "human": 0,
     "index": 5,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch30-successor-central-test.tex#10": {
+    "agent": 3,
+    "file": "chapters/ch30-successor-central-test.tex",
+    "human": 0,
+    "index": 10,
     "key": "AI",
     "prior": "AI"
   },

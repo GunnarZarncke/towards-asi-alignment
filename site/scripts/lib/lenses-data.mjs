@@ -355,6 +355,19 @@ Christiano’s broad basin is a cousin, informal. [Soares-style handles](/cards/
     body: `Purple edge: strengthens ∃ control to ∀ disturbance. Lean (\`robust_strengthens_viable\`, \`viable_not_robust\`): a robust control is [viable](/cards/lens/existential-viability/) when the nominal disturbance is in the class, and not conversely. Red edge with [correction](/cards/lens/correction-relation/): if correction inputs sit in the disturbance class and the target lies outside K, both cannot hold (\`robustCorrectionIncompat\`). Exempting corrections from the class is the boundary where both can hold.`
   },
   {
+    nodeId: "dividedAuthority",
+    slug: "divided-authority",
+    title: "Divided authority",
+    role: "Construction framework",
+    summary: "Allocate powers across roles and check what each coalition can reach, including through changes to its own authority.",
+    related: ["lenses/robust-invariance", "lenses/control-protocol", "lenses/non-compensatory-constraint", "lenses/correction-relation", "lenses/selection-stability", OVERVIEW_ID],
+    external: [
+      { label: "Krier, Intelligence as a Resource (§§4.4–6)", url: "https://arxiv.org/abs/2612.04545" },
+      { label: "Lean AgoricAuthority", url: `https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/formal/AlignmentProofSpine/AgoricAuthority.lean` },
+    ],
+    body: "Krier’s construction assigns powers to roles that can pursue different objectives. In the Lean example, both protocols require a reviewer for direct release from the initial state. Only the amendable protocol lets the proposer reach release alone, by granting itself authority first. The example isolates how control over amendment changes the guarantee even when initial permissions agree."
+  },
+  {
     nodeId: "selection",
     slug: "selection-stability",
     title: "Selection stability",
