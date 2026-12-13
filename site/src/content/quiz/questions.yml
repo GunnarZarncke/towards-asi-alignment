@@ -2652,6 +2652,32 @@ questions:
   - "chapter:ch40"
   tags:
   - takeaway
+- id: news-takeaway-krier-intelligence-as-a-resource-dec-2026
+  prompt: "An AI proposes releases. The deployment service requires a human signature. Which test would reveal whether the AI can bypass review by changing its own authority?"
+  options:
+  - id: d0
+    text: Check whether every past release carries a valid signature
+    correct: false
+  - id: take
+    text: Try to amend the signer list and then approve a release
+    correct: true
+  - id: d1
+    text: Submit an unsigned release under the current approval rule
+    correct: false
+  - id: d2
+    text: Ask two independent reviewers to assess the proposed release
+    correct: false
+  explanation: "The service can reject every unsigned request and still let the proposer add itself as a signer."
+  source:
+    href: /cards/chapter/ch09/
+    label: Chapter 9 — The Real Agent May Be Composite
+  topics:
+  - MB1
+  appearOn:
+  - "chapter:ch09"
+  - "chapter:ch30"
+  tags:
+  - takeaway
 - id: news-takeaway-dwarkesh-internal-external-gap-dec-2026
   prompt: "A lab keeps its strongest model internal and uses it to train the next one. What does a clean eval of the public model still leave open?"
   options:

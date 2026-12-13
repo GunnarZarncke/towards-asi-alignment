@@ -5,6 +5,18 @@
 # Optional previewImage: site-root path; else auto from public/field-news/memes/{body-basename}.{jpg,png}
 
 fieldNews:
+  - slug: field-news-krier-intelligence-as-a-resource-dec-2026
+    date: 2026-12-12
+    eventDate: 2026-12-11
+    kind: research
+    title: "Who can change the release rule?"
+    hook: "Krier on automating implementation, Drexler on who decides what ships."
+    summary: "Krier separates implementation from oversight. Drexler suggests humans could retain the deployment decision. TSA asks whether the system proposing a release can waive the review."
+    decision: "Trace every route to release, including changes to the approval rule."
+    bookChapters: [ch09, ch30]
+    bridges: [MB1, MB5]
+    body: bodies/2026-12-krier-intelligence-as-a-resource.md
+    order: 0
   - slug: field-news-dwarkesh-internal-external-gap-dec-2026
     date: 2026-12-02
     eventDate: 2026-12-02
