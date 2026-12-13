@@ -6,8 +6,17 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
-| 2026-12-12 | Krier news | [Session](2026-12-12-krier-news.md) |
-| 2026-12-11 | Agoric authority and amendment | [Session](2026-12-11-agoric-authority.md) |
+| 2026-12-13 | **Limited-information-gain paper** — Standard spin-out folder, biblatex build, frozen PDF; root `.tex` removed. | [2026-12-13-limited-information-gain-paper.md](2026-12-13-limited-information-gain-paper.md) |
+| 2026-12-13 | **Florian bubble-dev session** — Import tried and reverted; SYNTHESIS pointer only; reset dropped `236d037bf6`. | [2026-12-13-florian-bubble-dev-session.md](2026-12-13-florian-bubble-dev-session.md) |
+| 2026-12-12 | **Krier news** — Field news card on intelligence as a resource; release-rule example and signer-amendment quiz. | [2026-12-12-krier-news.md](2026-12-12-krier-news.md) |
+| 2026-12-11 | **Agoric authority and amendment** — `AgoricAuthority` Lean spine, divided-authority lens card, Ch. 9/30 citations. | [2026-12-11-agoric-authority.md](2026-12-11-agoric-authority.md) |
+| 2026-12-10 | **Florian bubble-dev noted, not imported** — Superseded by 2026-12-13 log. | [2026-12-10-florian-bubble-dev-import.md](2026-12-10-florian-bubble-dev-import.md) |
+| 2026-12-10 | **CIRIS markets-view pointers** — Explorer linked from the CIRIS card, claims card, predictions draft, and Market 4 note. Stakes stay unscored. | [2026-12-10-ciris-markets-view-pointers.md](2026-12-10-ciris-markets-view-pointers.md) |
+| 2026-12-09 | **Predictions post transcript edit** — Transcript extracts, TSA references, and explicit gaps in the LessWrong draft. | [2026-12-09-predictions-post-transcript-edit.md](2026-12-09-predictions-post-transcript-edit.md) |
+| 2026-12-09 | **TSA-on-itself process sources** — §1.1 corpus: agent instructions, `drafts/plans/`, `knowledge-export/`. | [2026-12-09-tsa-on-itself-process-sources.md](2026-12-09-tsa-on-itself-process-sources.md) |
+| 2026-12-09 | **P(doom \| ASI_i) calculator** — Shared-measurement ORs, split composition markets, small-s prefill, figure copy buttons, calculation graph. | [2026-12-09-pdoom-asi-i.md](2026-12-09-pdoom-asi-i.md) |
+| 2026-12-09 | **Predictions transcript cleanup** — Names, prior-post title, Metaculus 6509 resolution. Larger market mismatches reported, not rewritten. | [2026-12-09-predictions-transcript-cleanup.md](2026-12-09-predictions-transcript-cleanup.md) |
+| 2026-12-09 | **P(doom \| ASI_i) post** — Decomposition, \(o\), proxy markets, and limitations in the predictions draft. | [2026-12-09-pdoom-asi-i-post.md](2026-12-09-pdoom-asi-i-post.md) |
 | 2026-12-08 | **Related repos feed path** — No patch of frozen SUMMARY; `_related-repos-table.md` + `make check`. | [2026-12-08-related-repos-feed-only.md](2026-12-08-related-repos-feed-only.md) |
 | 2026-12-08 | **Sherwood import + bubble upgrade** — Import, export draft, template `b9189be`, epistemic fork. | [2026-12-08-sherwood-import-bubble-upgrade.md](2026-12-08-sherwood-import-bubble-upgrade.md) |
 | 2026-12-08 | **Sherwood knowledge import** — `kx import` SherwoodMoore/knowledge; SYNTHESIS map. | [2026-12-08-sherwood-knowledge-import.md](2026-12-08-sherwood-knowledge-import.md) |

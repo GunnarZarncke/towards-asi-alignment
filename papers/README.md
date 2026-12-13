@@ -12,6 +12,7 @@ Spin-out papers with their LaTeX sources, frozen PDFs, and build scripts.
 | Path Construction | [path-construction.tex](path-construction/path-construction.tex) | [PDF](path-construction/path-construction.pdf) | `path-construction/build.sh` |
 | Combining Alignment Criteria (draft) | [alignment-criteria.tex](alignment-criteria/alignment-criteria.tex) | [PDF](alignment-criteria/alignment-criteria.pdf) | `alignment-criteria/build.sh` |
 | Captured Agreement Is Not Correction (draft) | [anti-capture-validity.tex](anti-capture-validity/anti-capture-validity.tex) | [PDF](anti-capture-validity/anti-capture-validity.pdf) | `anti-capture-validity/build.sh` |
+| The Information-Limited Gain of Adaptive AI Control (draft) | [limited-information-gain.tex](limited-information-gain/limited-information-gain.tex) | [PDF](limited-information-gain/limited-information-gain.pdf) | `limited-information-gain/build.sh` |
 | Constructing Alignment: Christianity as a Case Study (draft) | [constructing_alignment_christianity.tex](institutions-and-construction/constructing_alignment_christianity.tex) | — (no frozen PDF; draft with feedback notes) | — |
 
 Paper dates are frozen in the source files; rebuilding is for verification and does not update them. Papers are spin-outs and are not part of the manuscript PDF.

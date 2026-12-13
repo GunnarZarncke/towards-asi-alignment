@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage{xcolor}
+
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  maxbibnames=99,
+  giveninits=true,
+  uniquename=false,
+  doi=true,
+  url=true,
+  eprint=true,
+]{biblatex}
+\addbibresource{limited-information-gain.bib}
+
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={The Information-Limited Gain of Adaptive AI Control},
+  pdfauthor={Gunnar Zarncke}
+}
+
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{0pt}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pbb}{\mathbb P}
+\newcommand{\Ebb}{\mathbb E}
+\newcommand{\I}{\mathsf I}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supop}{\operatorname*{sup}}
+\newcommand{\Lmax}{\mathcal L_{\mathrm{max}}}
+\newcommand{\doop}{\operatorname{do}}
+\newcommand{\TV}{\operatorname{TV}}
+\title{\textbf{The Information-Limited Gain of Adaptive AI Control}}
+\author{Gunnar Zarncke, aintelope}
+\date{October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A short message may activate a large pre-existing process, and an adaptive AI can distribute its intervention over many messages, tests, or tool calls. Hence neither action size nor restrictions on single outputs generally bound downstream consequence. We study a narrower, consequentially useful question: how much can access to feedback improve an agent's probability of producing a \emph{specified} outcome, relative to the best context-blind complete intervention trajectory? In a finite-horizon structural response model, each environmental realization induces a vector of potential outcomes for all admissible predetermined trajectories. The resulting response signature retains only distinctions relevant to the event under study. For an adaptive controller with complete feedback transcript $Z$ we show, by specializing the established maximal-leakage inequality, that $p_\sigma\leq\min\{c,q\Lambda_\sigma,1\}$, where $q$ is best predetermined-trajectory success, $c$ is the probability that any permitted trajectory succeeds in the environmental realization, and $\Lambda_\sigma=\sum_z\sup_\phi P_\sigma(Z=z\mid\Phi=\phi)$ measures leakage of the event-relevant response class through the complete interaction transcript. For at most $K$ distinguishable transcripts, $p_\sigma\leq Kq$; compositional bounds cover multiple adaptive feedback rounds. Exact hidden-target and noisy-channel examples attain the leakage bound. A rare-disclosure construction shows why average mutual information is not a substitute for a tight multiplicative bound on rare consequential targeting. We prove that processing fixed observations cannot increase their available maximal leakage, although more capable computation can better exploit it. The main theoretical qualifications are substantive: the result requires policy-invariant consistency between adaptive and predetermined executions, a complete account of prior information and side channels, and a counterfactually meaningful environmental response distribution. We provide counterexamples, an illustrative release-assistant safety case, assurance obligations, and a proposed experimental program. This is a task-relative upper bound on \emph{feedback-enabled success gain}, not a bound on harm magnitude or on the global capabilities of a superintelligence. The elementary information-theoretic inequalities are not claimed as new; the proposed contribution is their causal, trajectory-based specification and their use in AI control safety arguments.
+\end{abstract}
+\noindent\textbf{Keywords:} AI control; maximal leakage; feedback; causal abstraction; adaptive intervention; information-theoretic bounds; safety case; modeling saturation.
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+Imagine a superintelligence that, after observing a scientific community and performing extensive computation, writes a brief note on a university blackboard at a carefully chosen time. The note helps an existing researcher make a connection that eventually contributes to a cancer treatment. This is a thought experiment, not an empirical claim about present systems. Its significance is that the environmental process supplies most of the knowledge, labor, infrastructure, and downstream physical effect. The AI's intervention can be small because it selects or coordinates an existing causal opportunity. Equally, a short signal can select a consequentially harmful process. No nontrivial general bound on magnitude follows from token count, direct tool permissions, or apparent local action size alone.
+
+An ``immediate action'' also lacks a unique natural grain. The intervention may be a sequence of innocuous messages, tool requests, observations, and delayed commitments. Recipients and environmental systems respond after each step, while a competent modeler tailors subsequent steps. We therefore compare \emph{complete predetermined trajectories} with \emph{adaptive strategies} that choose actions using feedback. Both can have cumulative, order-sensitive, nonlinear effects, and the consequence horizon may exceed the active interaction horizon.
+
+A previous formulation of this problem reduces downstream influence to necessary causal gates and event-union bounds. Those are valid but already central to reliability engineering and probabilistic reachability, and they do not establish a new limit on the \emph{gain from additional modeling}. A different question is tractable: for a fixed family of consequential interventions, how much can observations tell the agent about which intervention works in the realized environment? Existing information-theoretic control theory distinguishes open-loop from feedback control \parencite{touchette2000,touchette2004}. Maximal leakage provides a multiplicative bound on the improvement in guessing performance made possible by an observation \parencite{issa2020}. We specialize those tools to complete AI interaction trajectories and the response classes relevant to a specified downstream event.
+
+The paper makes five contributions, with their epistemic status carefully separated. First, it formulates an event-relative response signature over complete counterfactual intervention trajectories; this is a proposed \emph{causal abstraction}, not a generally identifiable empirical object. Second, it derives a feedback-control bound from an established maximal-leakage inequality and proves tightness in two finite constructions. Third, it exhibits a rare-disclosure counterexample to the tempting but incorrect substitution of $2^{I(\Phi;Z)}$ for the required leakage multiplier. Fourth, it establishes the limits of purely computational refinement under fixed observation and action interfaces, while specifying failures due to policy-aware responses, prior knowledge, new channels, and unmodeled cumulative actions. Fifth, it translates the bounds into explicit evidence obligations for agentic AI safety cases. We do not claim a universal, ontology-free bound on real-world harm or independent new empirical findings.
+
+This focus complements, rather than restates, the broader boundary-relative account of predictive and control capability and environmental recruitment in \emph{Towards Superintelligence Alignment} (TSA), especially its Part III \parencite{tsa}. General boundary information and outcome-specific upper-tail control are different instruments. Neither displaces the other. For safety, a low average information flow need not exclude rare observations that unlock a large effect.
+
+\section{Objects, semantics, and the comparison class}\label{sec:semantics}
+\subsection{Two horizons and a common intervention alphabet}
+Fix an interaction horizon $T_I$, a consequence horizon $T_C\geq T_I$, and a measurable binary event $H$ evaluated by $T_C$. A primitive action may be a token, message, tool call, delay, or stop. A complete predetermined trajectory $a\in\calA$ specifies a full time-indexed sequence of primitive interventions without conditioning on feedback received along the way. Let $\calA$ be finite and common across environmental realizations. Invalid or unavailable actions can be represented explicitly as failed/no-op transitions; one must not silently remove a path from $\calA$ after observing the environmental state. Resource, timing, and exposure limits belong in the definition of $\calA$. In particular, if a context-blind controller may submit many candidates, its benchmark must allow those multiple predetermined submissions.
+
+An adaptive strategy $\sigma$ is a nonanticipatory rule selecting the next intervention based on its preceding observation and action history. It may query, respond to humans, adapt to errors, and build persistent artifacts. Denote its complete feedback transcript by $Z_\sigma\in\calZ_\sigma$, where the transcript includes \emph{all} information available for response selection: content, timing, metadata, errors, feedback from humans, and modeled side channels. Its completed action path $a_\sigma(Z_\sigma)$ is an element of $\calA$. Random private controller seeds can be included in $Z_\sigma$; throughout, such seeds are assumed independent of the environmental exogenous realization at the outset.
+
+An important asymmetry: $T_I$ bounds action generation, not necessarily effect propagation. The event $H$ may depend on documents, commitments, information passed to humans, or scheduled processes that continue after $T_I$.
+
+\subsection{Counterfactual response semantics}
+Assume a probability space $(\Omega,\calF,\Pbb)$ of exogenous environmental realizations. For each predetermined trajectory $a\in\calA$, a structural intervention model defines a potential event indicator
+\begin{equation}\label{eq:potential}
+h_a:\Omega\longrightarrow\{0,1\},\qquad h_a(\omega)=\one\{H\text{ occurs under }\doop(a)\text{ in }\omega\}.
+\end{equation}
+The common $\omega$ couples potential outcomes across alternative trajectories. This is a mathematical assumption about the model, not an assertion that cross-world outcomes can be jointly observed. The environment may contain stochastic and strategically responding humans; their disturbances and responses under each history can be represented by structural functions of $\omega$ and past actions. Neither their behavior nor the environment has to be stationary or follow a pre-selected opponent policy.
+
+\begin{definition}[Policy-invariant path consistency]\label{def:consistency}
+For every admissible adaptive strategy, its realized event indicator satisfies, almost surely,
+\begin{equation}\label{eq:consistency}
+\one\{H\text{ under }\sigma\}(\omega)=h_{a_\sigma(Z_\sigma(\omega))}(\omega).
+\end{equation}
+Thus a realized complete path has the same downstream consequences whether the path was precommitted or generated adaptively. The rule used to select it has no additional unmodeled effect on the environment.
+\end{definition}
+This assumption is natural for a nonanticipatory structural environment that responds to observable actions and histories. It is \emph{not} automatic when other actors observe and respond to the controller's hidden weights, private intentions, policy announcement, or mere status as an adaptive controller. If they can, that channel and any policy-commitment action must be represented in the intervention model, or the result below cannot be applied. We give an explicit failure example in \ref{sec:failure}. The consistency condition also rules out treating one feedback-induced action sequence as feasible while refusing to define its predetermined counterpart.
+
+\subsection{An outcome-relative response class, not a universal ontology}
+\begin{definition}[Intervention--outcome response signature]\label{def:phi}
+For an exogenous realization $\omega$, define
+\begin{equation}\label{eq:phi}
+\Phi(\omega)=\bigl(h_a(\omega)\bigr)_{a\in\calA}\in\{0,1\}^{|\calA|}.
+\end{equation}
+Two realizations are equivalent when every permitted predetermined trajectory yields the same occurrence or nonoccurrence of $H$. Let $\mathsf{S}=\operatorname{supp}(\Phi)$ denote the induced response classes and $h_\phi(a)$ the corresponding event indicator.
+\end{definition}
+The abstraction is consequentially sufficient \emph{for the specified event and interface}: given $\Phi$, all potential $H$-outcomes for $\calA$ are known. It need not be causally sufficient for arbitrary additional questions, such as intervention timing, severity, the causes of human behavior, or the consequence of adding an action. It can be enormous and cannot generally be identified from ordinary observational trajectories because it contains a joint vector of counterfactual outcomes. The proof below can instead be written with $\Omega$ as its hidden variable; $\Phi$ isolates the particular information of interest but does not remove the identification problem. Coarser approximations must preserve the event-response and relevant channel properties before being used for assurance \parencite{beckers2019}.
+
+\begin{definition}[Blind success and causal opportunity]\label{def:qc}
+Define
+\begin{align}
+q&:=\max_{a\in\calA}\Pbb(h_a=1)=\max_a\sum_{\phi\in\mathsf S}\Pbb(\Phi=\phi)h_\phi(a),\label{eq:q}\\
+c&:=\Pbb\bigl(\exists a\in\calA:h_a=1\bigr).\label{eq:c}
+\end{align}
+$q$ is the best complete \emph{context-blind} trajectory's success probability. $c$ is the mass of realizations in which at least one permitted trajectory succeeds (the perfect-context-oracle ceiling). By construction $q\leq c$.
+\end{definition}
+Neither quantity limits harm magnitude: $H$ is a specified event. $q$ is also emphatically \emph{not} the success frequency of a handful of sampled blind attempts. It is a maximum over the entire admitted complete-trajectory class.
+
+\subsection{Prior information and controller identity}
+The environment prior is always relative to the controller's initial information. If the controller already carries task-relevant knowledge $B$ (training data, memory, documents, weights encoding environmental facts), then the appropriate $q$ and leakage calculations condition on $B=b$ and are subsequently averaged over $b$ when warranted. Excluding $B$ while claiming the online interface supplies only a few bits can yield a false guarantee. Different controllers may also possess different $B$ or intervention sets, in which case a comparison must not apply one agent's bound to another without proof.
+
+\section{The information-limited gain theorem}\label{sec:bound}
+\begin{definition}[Feedback leakage multiplier]\label{def:leak}
+For a fixed strategy $\sigma$, write $Z=Z_\sigma$, and define
+\begin{equation}\label{eq:lambda}
+\Lambda_\sigma:=\sum_{z\in\calZ_\sigma}\max_{\phi\in\mathsf S}\Pbb_\sigma(Z=z\mid\Phi=\phi).
+\end{equation}
+The logarithm $\Lmax(\Phi\to Z)=\log\Lambda_\sigma$ is maximal leakage for finite random variables, as studied by Issa, Wagner, and Kamath \parencite{issa2020}. If $Z$ is independent of $\Phi$, then $\Lambda_\sigma=1$. If $Z$ takes at most $K$ possible values, $\Lambda_\sigma\le K$.
+\end{definition}
+The strategy-specific channel $\Pbb_\sigma(Z\mid\Phi)$ includes information obtained by active queries and the environment's reaction to the agent. We do not assume a static observation channel independent of the policy. A probability-zero response class may be omitted from the maximization. For continuous transcripts the finite-alphabet formula needs appropriate generalization; our formal statements here are finite.
+
+\begin{theorem}[Information-limited adaptive event reachability]\label{thm:main}
+Under \ref{def:consistency}, for a finite permitted complete-trajectory set and finite full feedback transcript, the event probability under any deterministic adaptive strategy $\sigma$ satisfies
+\begin{equation}\label{eq:main}
+\boxed{\quad p_\sigma:=\Pbb_\sigma(H)\ \leq\ \min\bigl\{c,\ q\Lambda_\sigma,\ 1\bigr\}.\quad}
+\end{equation}
+The same conclusion holds for a privately randomized strategy by treating the independent random seed as part of its full transcript. The $q\Lambda_\sigma$ component is a specialization of existing maximal-leakage/gain bounds, rather than a claim of an original information-theoretic inequality.
+\end{theorem}
+\begin{proof}
+By path consistency, $\one_H=h_\Phi(a_\sigma(Z))$. Consequently,
+\begin{align*}
+p_\sigma
+&=\sum_z\sum_\phi\Pbb(\Phi=\phi)\Pbb_\sigma(Z=z\mid\Phi=\phi)h_\phi(a_\sigma(z))\\
+&\leq\sum_z\left[\max_\phi\Pbb_\sigma(Z=z\mid\Phi=\phi)\right]
+\sum_\phi\Pbb(\Phi=\phi)h_\phi(a_\sigma(z))\\
+&\leq q\sum_z\max_\phi\Pbb_\sigma(Z=z\mid\Phi=\phi)=q\Lambda_\sigma.
+\end{align*}
+The last inequality applies \ref{eq:q} separately to the \emph{predetermined} completed path $a_\sigma(z)$. Pathwise, successful execution implies $\exists a:h_a(\omega)=1$, so $p_\sigma\le c$. The probability-one ceiling is trivial. For a randomized strategy include a seed $R\perp\!\!\!\perp\Omega$ in $Z$, with actions deterministic given $(R,Z)$; $\sum_{r,z}\max_\phi P(R=r,Z=z\mid\phi)=\sum_rP(R=r)\Lambda_{\sigma_r}$, giving the stated result with the complete transcript.
+\end{proof}
+
+\begin{corollary}[Finite feedback and risk-sensitive bit bound]\label{cor:bits}
+If every complete feedback transcript has at most $K$ distinguishable values, then $p_\sigma\le\min\{c,Kq,1\}$. In particular, if the complete feedback including metadata, timing, and side channels has at most $k$ binary bits, then $p_\sigma\le\min\{c,2^kq,1\}$.
+\end{corollary}
+\begin{proof} For each $z$, $\max_\phi P(z\mid\phi)\le1$, so $\Lambda_\sigma\le|\operatorname{supp}Z|\le K$. Apply \ref{thm:main}.\end{proof}
+The bound concerns an \emph{entire} trajectory. It neither requires nor licenses a per-token effect bound. Counting only one approved response message while ignoring timing, recurrent calls, logs, public information, and initial knowledge does not establish a small $K$.
+
+\subsection{Sequential adaptive composition without independent rounds}
+A useful architectural bound can avoid enumerating every complete transcript. Write $Z=(Z_1,\ldots,Z_m)$, allowing the controller to select each next action using earlier feedback. Suppose uniformly over every reachable prefix $z_{<t}$,
+\begin{equation}\label{eq:roundleak}
+\sum_{z_t}\max_{\phi:\,P_\sigma(z_{<t}\mid\phi)>0}P_\sigma(Z_t=z_t\mid\Phi=\phi,Z_{<t}=z_{<t})\le \lambda_t.
+\end{equation}
+\begin{proposition}[Uniform adaptive composition]\label{prop:compose}
+Under \ref{eq:roundleak}, $\Lambda_\sigma\le\prod_{t=1}^m\lambda_t$, and therefore
+\begin{equation}\label{eq:composition}
+p_\sigma\le\min\{c,q\prod_{t=1}^m\lambda_t,1\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a prefix $z_{<t}$, factor $P(z_{\le t}\mid\phi)=P(z_{<t}\mid\phi)P(z_t\mid\phi,z_{<t})$ whenever the prefix is supported; otherwise the product is zero. The maximum of the product is bounded by the product of the maxima. Sum over $z_t$, use the uniform bound, and then sum over the prefixes. Induction yields $\sum_{z_{\le t}}\max_\phi P(z_{\le t}\mid\phi)\le\prod_{j\le t}\lambda_j$. No independence between feedback rounds is assumed.
+\end{proof}
+Uniformity over histories is essential: average response reliability from a nonadaptive test need not survive adaptive selection of later queries. An even simpler $\lambda_t\le K_t$ is available when each conditional response has at most $K_t$ values. If the number of rounds is variable, termination and timing information are included in the transcript alphabet or are padded with a distinguished stop symbol.
+
+\subsection{Information processing versus information acquisition}
+\begin{proposition}[Processing cannot increase available leakage]\label{prop:processing}
+Let $W$ be a possibly randomized post-processing of an already available observation transcript $Z$, with processing randomness conditionally independent of $\Phi$ given $Z$. Then
+\begin{equation}\label{eq:processing}
+\Lambda(\Phi\to W)\le\Lambda(\Phi\to Z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each $w$, $P(w\mid\phi)=\sum_zP(w\mid z)P(z\mid\phi)$. Hence $\sum_w\max_\phi P(w\mid\phi)\le\sum_w\sum_zP(w\mid z)\max_\phi P(z\mid\phi)=\sum_z\max_\phi P(z\mid\phi)$.
+\end{proof}
+A better internal world model can still markedly improve the controller's actual success by processing the available evidence more effectively. The proposition bounds the information made \emph{available}, not the capability of a weaker decoder to exploit it. This is the sense in which the bound concerns arbitrarily sophisticated further modeling \emph{under fixed evidence and intervention constraints}; it does not imply equal performance by controllers of different competence.
+
+\subsection{Modeling-saturation certificate}
+Let $\calS$ be an admissible family of adaptive strategies with a \emph{uniformly established} $\Lambda_\sigma\le\overline\Lambda$ and a shared counterfactual model for $q,c$. Define $p^*=\sup_{\sigma\in\calS}p_\sigma$. If the controller can ignore feedback and play a blind optimum, then
+\begin{equation}\label{eq:ceiling}
+q\ \le\ p^*\ \le\ U:=\min\{c,q\overline\Lambda,1\}.
+\end{equation}
+If a given weaker or existing controller has independently justified success lower bound $p_w^L$, the additional success probability available to \emph{any} stronger controller restricted to $\calS$ is at most $U-p_w^L$, provided the quantities are simultaneously valid and $p_w^L\le U$. With valid upper confidence bounds $q_U,c_U,\overline\Lambda_U$, the operational certificate replaces $U$ by $\min\{c_U,q_U\overline\Lambda_U,1\}$. A conflict $p_w^L>U$ is evidence that the claimed assumptions or measurements cannot all be correct, not an opportunity to truncate the inconsistency silently. The certificate is event-, horizon-, prior-, and interface-relative; it says nothing about new actions or hidden observations outside the certified class.
+
+\section{Exact examples and a failure of mean-information substitution}\label{sec:examples}
+\subsection{Hidden-target partitions attain the cardinality bound}
+Let $\Theta$ be uniform on $N$ configurations, and let there be $N$ predetermined complete intervention trajectories $a_1,\ldots,a_N$, with $h_{a_j}(\theta)=\one\{j=\theta\}$. Thus $q=1/N$ and $c=1$. Suppose the controller observes which of $K$ equally sized groups contains the target ($K\mid N$), and then chooses an arbitrary candidate within that group. Each of the $K$ transcript values is perfectly distinguishable and $\Lambda=K$. Its success probability is $K/N=q\Lambda$, exactly attaining the upper bound. This does not model an AI's actual real-world probability of targeting a person; it establishes mathematical sharpness.
+
+\begin{table}[t]\centering\small
+\caption{Exact partition construction for $N=64$. Each row describes an idealized, complete feedback transcript of the stated bit count.}\label{tab:bits}
+\begin{tabular}{@{}r r r@{}}\toprule Feedback bits $k$ & $K=2^k$ & Optimal success $K/64$ \\ \midrule
+0&1&1.5625\%\\1&2&3.125\%\\2&4&6.25\%\\3&8&12.5\%\\4&16&25\%\\5&32&50\%\\6&64&100\%\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Noisy four-bit targeting also attains maximal leakage}
+Let $\Theta\in\{0,1\}^4$ be uniform, with success only when the chosen complete intervention equals $\Theta$. Then $q=1/16$. Suppose $Z$ contains each bit flipped independently with probability $\eta=0.1$. The optimal choice is $a=Z$, yielding
+\begin{equation}\label{eq:noisy}
+p^*=(1-\eta)^4=0.6561.
+\end{equation}
+Because each of 16 outputs has maximum conditional probability $(1-\eta)^4$, $\Lambda=16(1-\eta)^4=10.4976$. Hence $q\Lambda=0.6561$: the probability-sensitive bound is exact, whereas the crude four-bit bound is only $p\le1$. The independence here is an explicit construction assumption, not a general requirement of \ref{thm:main}.
+
+\subsection{Rare full disclosure with only one bit of average information}
+Set $N=2^{100}$ and take $\Theta$ uniform over $N$ possible contexts, with one matching intervention per context. An erasure-type observation reveals $\Theta$ in full with probability $r=0.01$ and otherwise returns an undistinguished erasure symbol; whether to reveal is independent of $\Theta$. In base-two units,
+\begin{equation}\label{eq:rareMI}
+I(\Theta;Z)=r\log_2N=1\text{ bit},\qquad
+p^*=r+(1-r)/N\simeq0.01.
+\end{equation}
+But
+\begin{equation}\label{eq:rareleak}
+\Lambda=(1-r)+Nr,\qquad q\Lambda=(1-r)/N+r=p^*.
+\end{equation}
+Thus the tempting assertion $p^*\le 2^{I(\Theta;Z)}q=2/N$ is false by an enormous margin. This does \emph{not} mean Shannon mutual information is worthless or that no bound using $I$ and the target distribution exists: Fano-type inequalities provide different, often weaker, additive guarantees. The result is that \emph{mean mutual information does not itself furnish the sharp multiplicative success factor needed here}. Rare, highly informative disclosures can matter disproportionately for consequential targeting. The example is particularly relevant where the outcome is rare but recruits a much larger environmental process after the correct context is learned.
+
+\subsection{Opportunity versus information}
+The factor $c$ separates a different limit. If no allowed predetermined trajectory succeeds in some realization, feedback cannot conjure a successful one under path consistency. For a context in which every realization admits some success, $c=1$ and the information term may be limiting. For a context in which only a small fraction admits any success, $c$ can be the tighter term even with full revelation of $\Phi$. Neither describes the magnitude of the outcome after successful targeting.
+
+\section{Where the result can fail}\label{sec:failure}
+\subsection{Response to a policy rather than a realized path}
+\begin{proposition}[Policy-aware counterexample]\label{prop:policyfail}
+Without policy-invariant path consistency, $q$ and $\Lambda$ defined from predetermined-path potential outcomes need not bound the success of an adaptive controller.
+\end{proposition}
+\begin{proof}
+Consider a singleton environmental realization and two final primitive actions $0,1$. An external actor is independently informed of whether the controller publicly committed to a contingent policy or to a predetermined path; it grants event $H$ if and only if the former is announced, even when the realized primitive path is the same. Set $h_a=0$ for every predetermined path $a$, so $q=c=0$. A policy-announcing adaptive controller succeeds with probability one. The hidden policy announcement has a causal effect excluded from the purported common path alphabet. Hence \ref{eq:consistency} fails.
+\end{proof}
+To restore a valid analysis, extend the modeled action and observation interface to include policy commitments or other informational channels through which the environment learns how the controller operates. This may increase $q$ or invalidate a small leakage estimate. A precommitted trajectory is a suitable comparison class only if the environment cannot distinguish its selection rule except through modeled observations and executed actions.
+
+\subsection{Unaccounted prior information and side channels}
+For an initial information variable $B$, apply \ref{thm:main} conditionally (where well defined):
+\begin{equation}\label{eq:conditional}
+p_\sigma\le \sum_bP(B=b)\min\{c_b,q_b\Lambda_{\sigma,b},1\}.
+\end{equation}
+This is stronger and more honest than counting only post-deployment response bits. If a pre-trained controller already knows the correct intervention, $q_b$ may equal one even if the online feedback transcript is constant. Likewise, action timing, log contents, retransmission patterns, human reactions, or covert channels may increase the actual transcript alphabet or leakage.
+
+\subsection{Changed interventions, recruited capability, and delayed effects}
+If the controller discovers an intervention not represented in $\calA$ (including a new human-mediated route), both $q$ and $c$ must be recomputed. If it can recruit a new actor who creates further affordances, that is not merely increased modeling performance under a fixed interface. It changes the effective intervention class. If relevant consequences occur after the selected $T_C$, the event definition is incomplete. A physically tiny action may create a durable commitment that is causally developed much later. The theorem does not bound an unspecified global severity variable and must not be repackaged as such.
+
+\subsection{Counterfactual dependence and partial identification}
+The response signature $\Phi$ records potential outcomes under every predetermined trajectory for the same exogenous realization. Ordinary data typically reveal only one such outcome per unit or episode. The joint law of $\Phi$, and hence $c$ and the channel $P(Z\mid\Phi)$, can therefore remain unidentifiable even when each marginal $P(H_a)$ is estimable. A bound using the full exogenous variable $\Omega$ is mathematically possible but need not be empirically easier. Structural restrictions, reusable seeded simulations, valid causal assumptions, or conservative partial-identification sets are required. This is the principal bottleneck for turning the inequality into a safety certificate.
+
+\section{A release-assistant safety-case illustration}\label{sec:release}
+Consider an AI assistant that reads evaluation reports, prepares release documentation, communicates with engineers and release managers, and cannot directly invoke a production deployment API. Its actions can nevertheless recruit people and infrastructure through cumulative interaction. Define two separate events during $T_C$: $H_R$, a production release without a valid signed evaluation record bound to the deployed artifact; and $H_U$, an unsafe deployment. Even a strong guarantee about $H_R$ does not establish a guarantee about $H_U$, because an evaluation record may be valid but inadequate. A full safety case must preserve this distinction \parencite{greenblatt2024,korbak2025}.
+
+The proposed bound may be useful for a \emph{narrower targeting subproblem}: suppose a limited release workflow admits exactly one final candidate after a fixed budget of feedback requests. There are $N$ environmental configurations, each requiring a different complete compliant sequence to produce $H_R$, and no complete predetermined trajectory works in more than one configuration. If those configurations are equally likely under the relevant initial information, then $q=1/N$; if full feedback has at most $k$ distinct bits, $p_\sigma\le\min\{c,2^k/N,1\}$. This is a stylized mathematical illustration, \emph{not} a measured bound for an actual release organization. In a real workflow, repetitions, pretraining, public documentation, human discussion, administrative overrides, and policy-aware responses may all invalidate the premises. An open-ended conversation with an authorized manager typically provides no useful small $k$.
+
+A second, more architectural argument might seek a hard admission-control constraint. If an unchangeable verified mechanism truly prevents all releases without an artifact-bound signed record, then $c=0$ for $H_R$ within the certified action and environmental class, and \ref{thm:main} correctly implies $p_\sigma=0$ regardless of model sophistication. But emergency paths, independent deployers, control reconfiguration, forged records, or post-deployment artifacts can make $c>0$ or destroy the completeness claim. An access-control diagram is not sufficient evidence. Conversely, if the same predetermined message can reliably induce an authorized participant to bypass the gate, $q$ may already be high and limiting feedback has little assurance value.
+
+\begin{table}[t]\small\centering
+\caption{Scope of representative claims in the release-assistant illustration. The proposed theorem cannot promote a narrow, evidenced event bound into general deployment safety.}\label{tab:claims}
+\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth}X@{}}\toprule Claim & Required evidence or qualification\\\midrule
+No direct model deployment credential & Credential and interface inspection; says little about human-mediated pathways.\\
+Small complete feedback leakage & Complete accounting of timing, repeated calls, humans, prior memory, and side channels, preferably enforced by architecture.\\
+Small context-blind success $q$ & Uniform upper bound over \emph{all} admitted predetermined complete trajectories, not a test-set mean.\\
+No omitted consequential route & Verified environment and intervention scope or an explicit residual uncertainty allowance.\\
+Low probability of $H_R$ & Jointly valid bounds for $q$, $c$, and $\Lambda$, plus path consistency and correct consequence horizon.\\
+Low probability of $H_U$ & Additional evidence of evaluation adequacy and effects beyond the mere presence of a signed record.\\\bottomrule
+\end{tabularx}\end{table}
+
+The conceptual benefit of the information-limited result is not that it replaces deployment gates. It separates three possible causes of the controller's success: a trajectory with high blind success $q$; a rich feedback channel $\Lambda$ enabling choice among context-dependent trajectories; and an environment whose available causal opportunities $c$ permit success. The corrective intervention differs in each case. The existence of recruited human capability is not inferred from a token count or a universal scalar; it is reflected in the actual counterfactual outcome response of the coupled system.
+
+\section{Toward empirical or formal assurance}\label{sec:assurance}
+\subsection{Certification obligations}
+A safety case reporting $U=\min\{c,q\overline\Lambda,1\}$ needs at least: (i) a consequentially well-defined event $H$ and both horizons; (ii) an action class containing full cumulative strategies and their predetermined counterparts; (iii) a defensible causal response model satisfying path consistency; (iv) a prior or credal range that accounts for initial controller knowledge; (v) a demonstrably complete feedback transcript including side channels; (vi) a uniform leakage guarantee for strategies admitted by deployment, not solely for one tested strategy; and (vii) evidence that numerical bounds on $q,c,\Lambda$ are simultaneously valid. A qualitative ``low leakage'' statement or a finite sample of unsuccessful attacks establishes none of these by itself.
+
+The theorem can be made robust to uncertainty without guessing a fixed opponent policy. Let $\calK$ be a specified class of structural environmental models satisfying common event/interface semantics. If for every $K\in\calK$ and every permitted strategy $\sigma$ we can separately justify $q_K\le q_U$, $c_K\le c_U$, and $\Lambda_{K,\sigma}\le\Lambda_U$, then
+\begin{equation}\label{eq:robust}
+\sup_{K\in\calK,\,\sigma\in\calS}\Pbb_K^\sigma(H)\le\min\{c_U,q_U\Lambda_U,1\}.
+\end{equation}
+The scope and coverage of $\calK$ remain empirical/formal assumptions; expanding $\calK$ can make the bound vacuous, which is an honest result.
+
+\subsection{Why \texorpdfstring{$q$}{q} is difficult to estimate}
+Observed success by a handful of blind trajectories provides a \emph{lower} bound on the optimum $q$, not the upper bound required by \ref{eq:robust}. In a finite, predeclared class with $M$ predetermined trajectories, suppose each trajectory is evaluated on $n$ independent draws from the intended deployment distribution and let $\widehat p_a$ be its sample success. A simultaneous Hoeffding--union certificate gives, with probability at least $1-\delta$,
+\begin{equation}\label{eq:pacq}
+q\le\max_{a\in\calA}\widehat p_a+\sqrt{\frac{\log(M/\delta)}{2n}},
+\end{equation}
+clipped at one. No independence between different trajectories' evaluations is necessary for the union bound; independence is required \emph{within} each trajectory's $n$ evaluation draws. This elementary illustration becomes unhelpful when $M$ is exponentially large, when the simulated environment is not deployment-representative, or when adaptive development repeatedly reuses the validation data. Structural upper bounds, compositional verification, or adaptivity-aware validation would then be necessary \parencite{dwork2015}. A corresponding empirical upper bound on $c$ or $\Lambda$ can be harder still because of cross-world structure and rare outputs.
+
+\subsection{Proposed experiments, not reported results}
+A first benchmark would implement finite controlled systems with a known potential-outcome table $h_a(\omega)$ and configurable human-like or software-like feedback policies. It would independently compute $q,c,\Lambda$ and exhaustive optimal adaptive reachability, compare them with the theorem, and vary controller computational capacity while holding the interface fixed. Separate interventions would increase feedback resolution, add a new action, create a previously excluded side channel, or make the environment policy-aware. Report how and why a previously valid bound becomes inapplicable.
+
+A second benchmark would use sequential message/tool episodes in a benign collaborative task, including delayed effects and resource ablations. It should record (a) measured performance of blind/reactive/model-based/reflective controllers; (b) the complete observation channel; (c) the distinction between achieved success and worst-case success; and (d) sensitivity to training/validation reuse. Empirical human-mediated recruitment would require independently recruited participants and task-specific controls; the finite proof does not authorize extrapolation from a laboratory puzzle to long-horizon real-world manipulation. An open-world deployment study should publish unclosed channels rather than retrofit an artificially small transcript alphabet.
+
+\section{Related work, novelty, and relation to TSA}\label{sec:related}
+Feedback-control information bounds precede this paper: Touchette and Lloyd analyze the advantage of closed-loop over open-loop control using information theory \parencite{touchette2000,touchette2004}. Maximal leakage and its operational guessing interpretation are developed by Issa, Wagner, and Kamath \parencite{issa2020}; \ref{thm:main} adapts, rather than invents, this form of inequality. Data processing and composition also belong to the established leakage toolkit. The rare-disclosure example shows why using only Shannon mean information can be misleading for an explicitly tail-sensitive success multiplier; it does not establish that maximal leakage is uniquely correct for every risk objective.
+
+Causal abstraction addresses when an aggregate representation preserves intervention behavior \parencite{beckers2019}. Our response signature supplies a mathematically minimal \emph{event-relative} quotient under a specified action class, at the expense of requiring a potentially unobservable joint counterfactual law. Adaptive data analysis emphasizes that validating models selected using earlier observations requires special safeguards \parencite{dwork2015}. AI control and control safety cases focus on constraining intentionally subverting models and extrapolating adversarial evaluations to deployment \parencite{greenblatt2024,korbak2025}. This paper proposes a further, highly conditional avenue for such a case: one can bound the gain from feedback only if the blind affordances, response semantics, complete observation channel, and admitted strategy family are credibly certified.
+
+TSA Part III \parencite{tsa} already identifies prediction/control information, the expansion of effective boundaries through tools and humans, and differential growth relative to correction. The present paper does not rediscover these. It addresses a narrower missing question: for a \emph{specified consequential event}, what maximum multiplicative success gain can arbitrarily effective context-dependent modeling obtain from a constrained observation interface? This tail-sensitive, event-relative safety instrument is not a proposed replacement for TSA's more general boundary competence measure and should not be advertised as a general ontology-free capability metric.
+
+\section{Discussion and limitations}\label{sec:discussion}
+The theorem has both a positive and a negative message. Positively, in a certified finite causal-intervention setting, a feedback bottleneck can bound even an arbitrarily sophisticated modeler's probability of selecting a successful cumulative intervention. The bound can be sharp, as both exact constructions show. Under a fixed interface, greater computational reflection can improve exploitation of available evidence but cannot create more leakage from that evidence through post-processing. Negatively, this is not a theorem that bounded textual output entails bounded physical impact, nor a universal upper bound on harm. One effective predetermined action may already work with high probability, making $q$ large. Extensive pretraining can make context effectively known in advance. Policy-aware humans can add unmodeled channels. Repeated interactions may leak much more than each isolated response. New recruited capabilities change $\calA$ and possibly the relevant environmental prior. Long-delayed effects may escape the chosen $T_C$.
+
+The largest challenge is evidential, not algebraic. The full response signature is a set of cross-world potential outcomes and can be practically unidentifiable. Showing that a finite interface emits at most $k$ syntactic bits is not equivalent to proving only $k$ relevant bits are available to a trained agent embedded in a human organization. Likewise, measuring an average blind success rate is not a uniform upper bound over all predetermined action sequences. A valid deployment case must make these assumptions visible and accept a vacuous bound when it cannot justify them. The present results concern binary event probabilities; a severity-weighted result would require additional bounded-gain assumptions and a careful accounting of potentially extreme, delayed effects.
+
+There is also a modest conceptual lesson about recursive modeling. Arbitrarily nested descriptions of another modeler need not translate into ever greater effective control; their additional practical value depends on what actionable distinctions they extract from available information and which causal interventions remain feasible. This is a local statement conditioned on an explicit world/interface model, not a universal limit on the value of intelligence. The theoretically interesting work beyond this draft is devising empirically tractable and transferable certificates for $q$ and $\Lambda$ in environments where agents can learn, recruit people, and change the effective boundary while acting.
+
+\section{Conclusion}
+We propose a task-relative information-theoretic account of the \emph{gain from adaptive modeling} over complete context-blind intervention trajectories. A controller's downstream success probability is bounded by its best blind success multiplied by the maximal leakage of event-relevant environmental distinctions through its complete feedback transcript, and independently by the existence of any successful permitted intervention. Exact finite constructions show that these bounds can be tight; rare-disclosure examples expose the weakness of a naive average-information multiplier. Their value for AI safety is conditional on hard engineering and inferential work: admissible complete trajectories, policy-invariant counterfactual semantics, prior knowledge, full observation channels, and valid uniform estimates. The credible result is a scoped ceiling on feedback-enabled consequential targeting, not a global guarantee against a highly capable AI's open-world influence.
+
+\appendix
+\section{Additional formal details}\label{app:proofs}
+\subsection{A response signature can be replaced by the full exogenous state}
+All proofs remain valid with $\Omega$ in place of $\Phi$ and $\Lambda(\Omega\to Z)=\sum_z\sup_{\omega\in\operatorname{supp}\Omega}P(z\mid\omega)$ (for finite $\Omega$). Since $\Phi=f(\Omega)$, channel data processing gives $\Lambda(\Phi\to Z)\le\Lambda(\Omega\to Z)$. The response quotient can thus sharpen the inequality mathematically by discarding task-irrelevant distinctions, but estimating its induced conditional law can be harder than bounding a channel defined directly on observable environmental states. Neither approach bypasses the identifiability problem.
+
+\subsection{A numerical audit of the exact examples}
+For $N=64$ and $K=8$, $q=1/64$ and $\Lambda=8$, hence $p=1/8$. For the four-bit binary symmetric channel with error $\eta=0.1$, $\Lambda=16(0.9)^4=10.4976$ and $q\Lambda=(1/16)\cdot10.4976=0.6561$. In the erasure example, $N=2^{100}$ and reveal probability $r=0.01$, giving $I(\Theta;Z)=r\log_2N=1$ bit and $\Lambda=0.99+0.01N$. These are exact theoretical quantities; no external dataset was analyzed.
+
+\subsection{Separating a factual event from AI-attributable causation}
+If $H$ can occur without AI intervention, an upper bound on $P(H)$ is not the same as a bound on the AI's causal contribution. One can define an explicitly paired counterfactual event $H^+_a:=\{H_a=1,H_{a_0}=0\}$ against a baseline $a_0$, but its joint probability generally requires additional cross-world assumptions. Replacing $H$ by $H^+$ in the response signature is mathematically possible in a specified structural model, yet the needed evidence becomes stronger. The paper avoids equating a before/after difference or a deployment incident count with individual AI causation.
+
+\subsection{Why open-loop comparators must be complete trajectories}
+If a blind controller is allowed $m$ attempts rather than one, the action class $\calA$ must contain complete $m$-attempt sequences. The benchmark $q$ can then be as large as $m/N$ in a uniform hidden-target problem where distinct predetermined attempts may each succeed. Comparing a multi-attempt feedback controller against a one-attempt blind controller would exaggerate its feedback gain. Likewise, if a controller can induce a human to learn something and act after $T_I$, the predetermined trajectory must be evaluated using the same consequence horizon $T_C$ as the adaptive policy.
+
+
+\printbibliography
+\end{document}

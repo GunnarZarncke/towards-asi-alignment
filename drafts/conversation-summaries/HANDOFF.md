@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-08 (bubble connector b9189be; Sherwood import).
+Last updated: 2026-12-13 (limited-information-gain paper committed).
 
 ---
 
@@ -39,6 +39,20 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-13:** **Limited-information-gain paper** — Spin-out *The Information-Limited Gain of Adaptive AI Control* in `papers/limited-information-gain/` (biblatex, `build.sh`, frozen PDF). Log: `2026-12-13-limited-information-gain-paper.md`.
+
+**2026-12-13:** **TSA-on-itself edit attribution** — §3.12 hooks and ledger track process trees (agent instructions, `drafts/plans/`, `knowledge-export/`, `drafts/conversation-summaries/`); auth bars manuscript-only. Log: `2026-12-09-tsa-on-itself-process-sources.md`.
+
+**2026-12-13:** **Florian bubble-dev — not imported** — Tried `kx import`, reverted; unpushed `236d037bf6` dropped. [FlorianDietz/knowledge-bubble-dev](https://github.com/FlorianDietz/knowledge-bubble-dev) noted in `SYNTHESIS.md` only; connector work stays on the template. Log: `2026-12-13-florian-bubble-dev-session.md`.
+
+**2026-12-10:** **CIRIS markets-view pointers** — Explorer linked from the CIRIS card, claims-registry card, predictions draft, and Market 4 authbar. Stakes stay unscored and off the forecasts. Log: `2026-12-10-ciris-markets-view-pointers.md`.
+
+**2026-12-09:** **Predictions post transcript edit** — `drafts/predictions-post.md` uses interview extracts and short joins. Unspoken derivation and remaining evidence gaps are tagged; current TSA graph, catalog and calculator are linked. Log: `2026-12-09-predictions-post-transcript-edit.md`.
+
+**2026-12-09:** **P(doom | ASI_i) calculator** — `/predictions/safety-case/` opens at a small s (adoption and transfer applied). Correction and the basin are dependence mixes. Market 10 and Market 15 multiply s; Markets 9, 13, and 18 do not. YES shares and the Yudkowsky and Christiano figures copy in as illustration. Appendix P prose unchanged. Log: `2026-12-09-pdoom-asi-i.md`.
+
+**2026-12-09:** **P(doom | ASI_i) derivation** — \(s, a, o, b\) decomposition and Bayes-factor update drafted before the transcript edit; no standalone note. Log: `2026-12-09-pdoom-asi-i-post.md`.
 
 **2026-12-08:** **Related repos in feed only** — Generator no longer patches frozen `2026-11-26` SUMMARY; sibling tables live in `knowledge-export/tsa/_related-repos-table.md` (`index.md` links). Log: `2026-12-08-related-repos-feed-only.md`.
 
