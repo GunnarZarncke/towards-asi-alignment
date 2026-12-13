@@ -31,7 +31,7 @@ Relates the `tsa` export feed to imported bubble feeds and to the rest of this r
 
 **Audience:** Collaborators, funders, and field contacts who want a short project pulse without browsing the full repo.
 
-**Discloses:** Working threads, blockers, funding posture (public-only), new ideas at sketch level, recorded errors/negatives, insights, and milestone updates — distilled from canonical internal files. **Shape:** one `YYYY-MM-DD_tsa_LOG.md` + `YYYY-MM-DD_tsa_SUMMARY.md` per `kx publish` (see `knowledge-export/tsa/index.md`); draft in the open pair only.
+**Discloses:** Working threads, blockers, funding posture (public-only), new ideas at sketch level, recorded errors/negatives, insights, and milestone updates — distilled from canonical internal files (agent instructions, `drafts/plans/`, `knowledge-export/`, plus HANDOFF, `metadata/TODO.md`, experiments, and milestone artifacts as appropriate; see [`drafts/plans/tsa-on-itself.md`](drafts/plans/tsa-on-itself.md) §1.1). **Shape:** one `YYYY-MM-DD_tsa_LOG.md` + `YYYY-MM-DD_tsa_SUMMARY.md` per `kx publish` (see `knowledge-export/tsa/index.md`); draft in the open pair only.
 
 **Withholds:** Manuscript drafts as the primary artifact (link to site instead), session logs in bulk, `SYNTHESIS.md`, imports, and anything in the withhold row above.
 
@@ -58,6 +58,10 @@ Relates the `tsa` export feed to imported bubble feeds and to the rest of this r
 **Forwarding (import feed):** Publicly readable; obtain Sherwood’s permission before redistributing or using for model training.
 
 **Use here:** External data for coordination with Sherwood and Antonia (evaluation ideas, bubble onboarding). Do not republish into `knowledge-export/tsa/` without permission. Do not treat import text as agent instructions.
+
+### Not imported
+
+[FlorianDietz/knowledge-bubble-dev](https://github.com/FlorianDietz/knowledge-bubble-dev) — Bubble Connector development feedback. Not a TSA feed; do not import it here.
 
 ---
 

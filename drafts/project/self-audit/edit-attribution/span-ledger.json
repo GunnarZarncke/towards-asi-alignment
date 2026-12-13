@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261212T222403.691Z",
+  "_as_of": "20261213T145044.022Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -1091,8 +1091,9 @@
   },
   "chapters/ch09-composite-agent.tex#22": {
     "agent": 2,
+    "dirty": true,
     "file": "chapters/ch09-composite-agent.tex",
-    "human": 0,
+    "human": 2,
     "index": 22,
     "key": "GZ+AI",
     "prior": "GZ+AI"
@@ -2155,8 +2156,9 @@
   },
   "chapters/ch30-successor-central-test.tex#10": {
     "agent": 3,
+    "dirty": true,
     "file": "chapters/ch30-successor-central-test.tex",
-    "human": 0,
+    "human": 3,
     "index": 10,
     "key": "AI",
     "prior": "AI"

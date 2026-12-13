@@ -33,7 +33,13 @@ rm -f "$idx"  # git needs a missing or valid index file, not an empty one
 export GIT_INDEX_FILE="$idx"
 git read-tree HEAD
 git add -u
-git add -- chapters appendices frontmatter site/src 2>/dev/null || true
+# Paths must match TRACKED_TOPS / TRACKED_ROOT_FILES in scripts/hooks/edit_attr.py
+git add -- \
+  chapters appendices frontmatter site/src \
+  drafts/plans knowledge-export drafts/conversation-summaries \
+  .cursor/rules \
+  AGENTS.md INSTRUCTIONS.md REVIEWING_FOR_AGENTS.md llms.txt \
+  2>/dev/null || true
 tree="$(git write-tree)"
 # The stamp makes every snapshot commit unique: turns are keyed by start sha, and an
 # identical tree+parent+message in the same second would otherwise give the same hash.

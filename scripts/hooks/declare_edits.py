@@ -2,8 +2,10 @@
 """Declare which tracked files an unmeasurable shell edit will change.
 
 Use before a Claude Code background command, or any Cursor shell command, that writes under
-chapters/, appendices/, frontmatter/, or site/src/. Foreground Claude Code commands are
-measured by the hooks and need no declaration.
+any path tracked by edit attribution (see TRACKED_TOPS in scripts/hooks/edit_attr.py:
+manuscript, site/src, agent instruction files, drafts/plans/, knowledge-export/,
+drafts/conversation-summaries/). Foreground Claude Code commands are measured by the hooks
+and need no declaration.
 
   python3 scripts/hooks/declare_edits.py 'chapters/ch1*.tex' 're:^site/src/content/cards/'
 

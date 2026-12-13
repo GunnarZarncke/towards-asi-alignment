@@ -23,6 +23,19 @@ So the project is a socio-technical process with an optimizer, instruments, corr
 | Selection basin (ch34, ch37) | What the environment selects for: checkable properties, the open lane, nothing from readers | `make check`; author attention | A stop condition for the project itself (M1 applied to the book) |
 | Adversarial verifiability (ch43) | Cost of faking "verified" / "reviewed" in a summary | Hostile review (also AI) | Blind status re-derivation; verification claims tied to artifacts |
 
+### 1.1 Process sources (corpus)
+
+Instruments and workflows that ground the reflexive layer (export pulses, §3.2 generated counts, §3.14 generator identity, ablation channel inventory, handoff) treat the following as **canonical process sources**, together with `metadata/TODO.md`, `drafts/conversation-summaries/HANDOFF.md`, and session logs:
+
+| Class | Paths | Role |
+|---|---|---|
+| **Agent instructions** | `AGENTS.md`, `INSTRUCTIONS.md`, `REVIEWING_FOR_AGENTS.md`, `llms.txt`, and tool-scoped project rules when present (e.g. `.cursor/rules/`, `.claude/settings.json` hooks) | Instruction stack the optimizer runs under |
+| **Plans** | `drafts/plans/` | Lane state, freezes, instrument specs (this plan included) |
+| **Knowledge export** | `knowledge-export/` (this repo: `knowledge-export/tsa/`) | Curated outward pulse; must stay consistent with host sources |
+| **Conversation handoff** | `drafts/conversation-summaries/` | Session logs, HANDOFF, INDEX — durable conversation state |
+
+Manuscript (`chapters/`, `appendices/`, `frontmatter/`) and site-native prose remain the **book** layer. The four process classes above are in the **conversation-attribution** layer: §3.12 snapshots, shell stat maps, ledgers, commit trailers, and the unattributed-share stop all count their line volume. Authorship bars (§3.12) still apply only to manuscript `\begin{authbar}` spans.
+
 ## 2. Adversarial dynamics (who the adversaries are)
 
 None of these is malice; all are selected, which is ch10's point.
@@ -118,13 +131,15 @@ From session logs: proposals made by agents vs accepted unchanged vs modified vs
 
 Intervals are cut between consecutive snapshots of **all** sessions; each interval is attributed from the set of agent turns open across it, so overlapping sessions do not produce false human intervals. A file in exactly one open turn's edit list goes to that turn; several candidates give `agent-overlap`. Files changed that no open turn reported editing (see per-tool file lists below) are attributed `human-during-agent` unless an open turn ran a shell command that could not be measured (`agent-bash`) or declared the file (`agent-declared`, below), so a hand edit made while an agent runs is not silently credited to the agent. Turn ends and file lists are persisted per turn in `telemetry/turns.jsonl`, not only in the live session state.
 
-**Snapshot mechanism** (`scripts/hooks/snapshot.sh <label> <tool> <session> [generation]`). A commit object no branch points to, built from a temporary index private to that call (concurrent snapshots must not share one index lock), stored under `refs/snapshots/` with a millisecond timestamp. It never touches the working tree, the real index, or `HEAD`. The index is `git add -u` plus untracked files under `chapters/`, `appendices/`, `frontmatter/`, and `site/src/` (not a full `git add -A`, which would pull local experiment dumps into every snapshot).
+**Snapshot mechanism** (`scripts/hooks/snapshot.sh <label> <tool> <session> [generation]`). A commit object no branch points to, built from a temporary index private to that call (concurrent snapshots must not share one index lock), stored under `refs/snapshots/` with a millisecond timestamp. It never touches the working tree, the real index, or `HEAD`. The index is `git add -u` plus untracked files under the tracked trees in `scripts/hooks/edit_attr.py` (`TRACKED_TOPS`, `TRACKED_ROOT_FILES`; see §1.1), not a full `git add -A` (which would pull local experiment dumps into every snapshot).
 
 ```sh
 export GIT_INDEX_FILE="$(mktemp "$(git rev-parse --git-dir)/snapshot-index.XXXXXX")"; rm -f "$GIT_INDEX_FILE"
 git read-tree HEAD
 git add -u
-git add -- chapters appendices frontmatter site/src
+# paths in scripts/hooks/snapshot.sh (mirrors edit_attr.py)
+git add -- chapters appendices frontmatter site/src drafts/plans knowledge-export \
+  drafts/conversation-summaries .cursor/rules AGENTS.md INSTRUCTIONS.md …
 tree=$(git write-tree)
 c=$(git commit-tree "$tree" -p HEAD -m "snapshot $label $tool $session $generation")
 git update-ref "refs/snapshots/<UTC stamp with ms>-$label-$tool-$session" "$c" ""
@@ -166,14 +181,15 @@ Agent-Delta: 12 files, +388/-95 lines (claude/57652ed0)
 
 Optional lines appear when non-zero: `Rejected-Delta` (agent lines undone by hand), `Unattributed-Delta`, `Interrupts: n (tool/session, …)`, `Correction-Prompts: n`. A `Human-Delta: 0 files` trailer with no `Rejected-Delta` or `Interrupts` line is informative: agent output accepted as is. Human commits made from Cursor or the CLI run the same hooks, so attribution is uniform. `post-commit`: append the interval rows to the ledger.
 
-**Tracked paths.** Snapshots stay whole-tree, so a missed file list still bounds the interval. The ledger, commit trailers, the unattributed-share stop, and bar derivation count two trees only:
+**Tracked paths.** Snapshots stay whole-tree, so a missed file list still bounds the interval. The ledger, commit trailers, and the unattributed-share stop count every path `tracked_class()` accepts in `scripts/hooks/edit_attr.py` (§1.1 plus book trees):
 
 - **Manuscript:** `chapters/`, `appendices/`, `frontmatter/`.
 - **Site:** `site/src/`, except paths a sync script rewrites from the manuscript. Chapter pages under `site/src/content/book/` are `sync:chapters` output and are not a second edit. Site-native prose (news, cards, pages) is tracked.
+- **Process (conversation attribution):** agent instruction files (`AGENTS.md`, `INSTRUCTIONS.md`, `REVIEWING_FOR_AGENTS.md`, `llms.txt`, `.cursor/rules/`), `drafts/plans/`, `knowledge-export/`, `drafts/conversation-summaries/`.
 
-A diff outside those trees adds no ledger row and does not move a bar.
+A diff outside those paths adds no ledger row. Bar derivation still touches manuscript `.tex` spans only.
 
-**Ledger** (`scripts/human_delta.py`). Walks `refs/snapshots/` in time order, pairs consecutive snapshots into intervals with the attribution table above, runs `git diff --numstat` on tracked paths only, and appends one row per interval per file to `telemetry/edit-intervals.jsonl` (gitignored raw): `{ts_start, ts_end, kind, tool, session, generation, file, class (manuscript|site), chapter?, added, removed}`. `--month YYYY-MM` writes a committed aggregate `drafts/project/self-audit/edit-attribution/YYYY-MM.csv`: lines by kind × class × chapter, plus the unattributed share of manuscript and site lines.
+**Ledger** (`scripts/human_delta.py`). Walks `refs/snapshots/` in time order, pairs consecutive snapshots into intervals with the attribution table above, runs `git diff --numstat` on tracked paths only, and appends one row per interval per file to `telemetry/edit-intervals.jsonl` (gitignored raw): `{ts_start, ts_end, kind, tool, session, generation, file, class (manuscript|site|instructions|plans|knowledge-export|conversation), chapter?, added, removed}`. `--month YYYY-MM` writes a committed aggregate `drafts/project/self-audit/edit-attribution/YYYY-MM.csv`: lines by kind × class × chapter, plus the unattributed share across all tracked classes.
 
 **Bars, updated per touched span.** On each commit that changes a tracked manuscript span, and whenever `scripts/human_delta.py --derive-bars` is run, recompute the key for each `\begin{authbar}` span whose tracked lines changed since the previous derivation:
 
@@ -208,8 +224,8 @@ Each derivation appends one row per changed key to `drafts/project/self-audit/ed
 | Object | Collect | Hook events | Tier |
 |---|---|---|---|
 | Views (what each actor observed) | file reads, grep/glob, web fetches, memory reads, attachments | Claude `PostToolUse` on `Read\|Grep\|Glob\|WebFetch\|WebSearch`; Cursor `beforeReadFile`; attachments from the prompt hooks | full |
-| Comms channels | writes/reads of HANDOFF, INDEX, TODO, session logs, memory dir; parent↔subagent messages; commit messages | derived from edit + read logs; Claude `SubagentStart`/`SubagentStop` with the Task input; channel typed `broadcast` or `thread` | full |
-| Generator identity | model id, system-prompt hash, tool-list hash, hashes of `AGENTS.md`/`INSTRUCTIONS.md`/`CLAUDE.md` at session start | Claude `SessionStart` + transcript model field; Cursor `stop.model`; wrap the experiments' own API calls identically | full |
+| Comms channels | writes/reads of HANDOFF, INDEX, TODO, session logs, `drafts/plans/`, `knowledge-export/`, memory dir; parent↔subagent messages; commit messages | derived from edit + read logs; Claude `SubagentStart`/`SubagentStop` with the Task input; channel typed `broadcast` or `thread` | full |
+| Generator identity | model id, system-prompt hash, tool-list hash, hashes of agent instruction files (§1.1) at session start | Claude `SessionStart` + transcript model field; Cursor `stop.model`; wrap the experiments' own API calls identically | full |
 | Handles | permission prompts and denials, `make check`/CI verdicts, reverts, mid-turn human messages, stop hooks that blocked | Claude `PermissionRequest`/`Notification`; Cursor `beforeShellExecution`; CI; git | full |
 | Message contents | verbatim prompts, assistant text, tool I/O, subagent prompts/results, exposed reasoning | archive transcripts on `SessionEnd`; Cursor `afterAgentResponse`/`afterAgentThought`; local only, hashes in the ledger | deep |
 

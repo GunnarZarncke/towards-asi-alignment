@@ -2,8 +2,9 @@
 """Edit-attribution ledger, commit trailers, weekly/monthly summaries, bar derivation.
 
 Interval kinds and bar weights: see scripts/hooks/edit_attr.py.
-Stop (drafts/plans/tsa-on-itself.md §3.12): unattributed share of tracked lines above 20%
-in a week or month -> exit 1; fix hook coverage before trusting the bars.
+Stop (drafts/plans/tsa-on-itself.md §3.12): unattributed share of tracked lines (book +
+process trees; see edit_attr.tracked_class) above 20% in a week or month -> exit 1; fix hook
+coverage before trusting the bars. Auth bars apply to manuscript .tex only.
 """
 
 from __future__ import annotations

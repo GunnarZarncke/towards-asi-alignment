@@ -49,7 +49,20 @@ LOST_AFTER = timedelta(hours=6)
 
 HUMAN_KINDS = ("human", "human-during-agent")
 AGENT_KINDS = ("agent", "agent-declared", "agent-bash", "agent-interrupted", "agent-overlap")
-TRACKED_TOPS = ("chapters", "appendices", "frontmatter", "site/src")
+# Book layer + process layer (TSA-on-itself conversation attribution). Keep snapshot.sh in sync.
+TRACKED_TOPS = (
+    "chapters",
+    "appendices",
+    "frontmatter",
+    "site/src",
+    "drafts/plans",
+    "knowledge-export",
+    "drafts/conversation-summaries",
+    ".cursor/rules",
+)
+TRACKED_ROOT_FILES = frozenset(
+    ("AGENTS.md", "INSTRUCTIONS.md", "REVIEWING_FOR_AGENTS.md", "llms.txt")
+)
 
 CORRECTION_START = re.compile(
     r"^\s*(no\b|nope\b|not\s+(that|this|what)\b|don'?t\b|do\s+not\b|stop\b|wait\b|undo\b|"
@@ -117,6 +130,14 @@ def tracked_class(rel: str) -> str | None:
         return "manuscript"
     if rel.startswith("site/src/"):
         return "site"
+    if rel in TRACKED_ROOT_FILES or rel.startswith(".cursor/rules/"):
+        return "instructions"
+    if rel.startswith("drafts/plans/"):
+        return "plans"
+    if rel.startswith("knowledge-export/"):
+        return "knowledge-export"
+    if rel.startswith("drafts/conversation-summaries/"):
+        return "conversation"
     return None
 
 
@@ -247,18 +268,28 @@ def pattern_matches(pattern: str, rel: str) -> bool:
 def stat_map(root: Path) -> dict[str, list[int]]:
     """(mtime_ns, size) for every tracked-tree file; ~20 ms on this repo."""
     out: dict[str, list[int]] = {}
+
+    def add_path(p: Path) -> None:
+        if not p.is_file():
+            return
+        rel = str(p.relative_to(root)).replace("\\", "/")
+        if not tracked_class(rel):
+            return
+        try:
+            st = p.stat()
+        except OSError:
+            return
+        out[rel] = [st.st_mtime_ns, st.st_size]
+
+    for name in TRACKED_ROOT_FILES:
+        add_path(root / name)
     for top in TRACKED_TOPS:
-        for dp, _, files in os.walk(root / top):
+        base = root / top
+        if not base.exists():
+            continue
+        for dp, _, files in os.walk(base):
             for f in files:
-                p = Path(dp) / f
-                rel = str(p.relative_to(root)).replace("\\", "/")
-                if not tracked_class(rel):
-                    continue
-                try:
-                    st = p.stat()
-                except OSError:
-                    continue
-                out[rel] = [st.st_mtime_ns, st.st_size]
+                add_path(Path(dp) / f)
     return out
 
 

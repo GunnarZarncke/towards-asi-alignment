@@ -155,7 +155,7 @@ Edit attribution (§3.12 of `drafts/plans/tsa-on-itself.md`): Claude Code and Cu
 6. **Session logs classify their own work** as content or bookkeeping (one word per Done bullet), with `kind` (new-work / correction / feedback / notes / housekeeping) and `uptake` (local / status / rule / gate).
 7. **Every AI tool snapshots around its replies.**
 8. **Session logs cite prompt ids** under Trigger.
-9. **Shell edits to tracked trees are measured or declared.** Claude Code foreground shell commands are measured by the hooks; nothing to do. Before a Claude Code background command, or any Cursor terminal command, that writes under `chapters/`, `appendices/`, `frontmatter/`, or `site/src/`, run `python3 scripts/hooks/declare_edits.py '<glob>' ['re:<regex>' ...]` naming what the command targets. An unmeasured edit without a declaration is labelled `agent-bash`; never leave it to be read as a hand edit.
+9. **Shell edits to tracked trees are measured or declared.** Claude Code foreground shell commands are measured by the hooks; nothing to do. Before a Claude Code background command, or any Cursor terminal command, that writes under any path in `scripts/hooks/edit_attr.py` (`TRACKED_TOPS`, `TRACKED_ROOT_FILES`; book + process trees per `drafts/plans/tsa-on-itself.md` §1.1), run `python3 scripts/hooks/declare_edits.py '<glob>' ['re:<regex>' ...]` naming what the command targets. An unmeasured edit without a declaration is labelled `agent-bash`; never leave it to be read as a hand edit.
 
 ## Project layout
 

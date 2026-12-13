@@ -2,7 +2,7 @@
 
 Shareable pulse for **Towards Superintelligence Alignment (TSA)**: what is in motion, what is blocked, funding posture, ideas, recorded errors, insights, and recent updates. 
 
-**Canonical detail** lives in the public host repository [towards-asi-alignment](https://github.com/GunnarZarncke/towards-asi-alignment) (HANDOFF, `metadata/TODO.md`, experiments, book). This feed is a **curated extract**, not a second task list.
+**Canonical detail** lives in the public host repository [towards-asi-alignment](https://github.com/GunnarZarncke/towards-asi-alignment): agent instructions (`AGENTS.md`, `INSTRUCTIONS.md`, and related), lane plans under `drafts/plans/`, prior pulses in `knowledge-export/tsa/`, plus HANDOFF, `metadata/TODO.md`, experiments, and the book. This feed is a **curated extract**, not a second task list ([`drafts/plans/tsa-on-itself.md`](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/drafts/plans/tsa-on-itself.md) §1.1).
 
 **Outside the host tree:** sibling and related repos — live summary tables in [`_related-repos-table.md`](_related-repos-table.md) (regenerated from host [`metadata/related-repos.yml`](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/metadata/related-repos.yml)); canonical catalog [`docs/RELATED_REPOS.md`](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/docs/RELATED_REPOS.md) on the host.
 
