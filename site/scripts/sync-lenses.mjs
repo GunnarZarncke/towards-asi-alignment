@@ -132,10 +132,6 @@ function renderOverview() {
     "---",
     "",
     body,
-    "",
-    "### Divided authority",
-    "",
-    "[Divided authority](/cards/lens/divided-authority/) sits in the guarantees cluster. It specializes robust invariance: the protocol is already fixed, and the coalition's moves, including amendment, are the disturbances. A non-compensatory ban composes as the forbidden set. Closure and correction conflict when a correction is itself a coalition step and aims outside the safe region. There is no edge to the control protocol or to selection stability: a safety rate is not this closure claim, and the step model has no selector.",
     ""
   ].join("\n");
 }
