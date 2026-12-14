@@ -32,8 +32,6 @@ digraph AlignmentFrameRelations {
 (round trips matter)"];
     state [label="State utility
 (scalar order on states)"];
-    // Layout-only routing stub (not a criterion; omitted from Lean inventory).
-    state_corr_gap [shape=point, width=0.01, height=0.01, label="", style=invis];
     hstate [label="Record-carrying state
 (state × record of the walk)"];
     dist [label="Outcome lottery
@@ -83,6 +81,8 @@ on–off floor (non-obs.)"];
 (∃ control in supplied K)"];
     robust [label="Robust invariance
 (∀ disturbance in class)"];
+    dividedAuthority [label="Divided authority
+(coalition paths, including amendment)"];
     selection [label="Selection stability
 (signed basin · ecology)"];
   }
@@ -130,9 +130,12 @@ on–off floor (non-obs.)"];
 
   // Same geometry, stronger quantifier.
   viable -> robust [color="#6B3FA0", fontcolor="#6B3FA0", label="strengthens\n∃ control to ∀ disturbance"];
+  // Trailing blank lines keep this label above the arrow.
+  dividedAuthority -> robust [label="specializes\nfixed protocol;\ncoalition moves as disturbances\n\n"];
 
   // Composition used by the correction reading. Not implications.
   deontic -> correction [color="#2E7D32", fontcolor="#2E7D32", label="composes\nadmissible region"];
+  deontic -> dividedAuthority [color="#2E7D32", fontcolor="#2E7D32", label="composes\nban is the forbidden set"];
   cycle -> correction [color="#2E7D32", fontcolor="#2E7D32", label="composes\nroute residue inside the region"];
   human_power -> correction [color="#2E7D32", fontcolor="#2E7D32", label="composes\npositive direction inside the region"];
   au_floor -> human_power [color="#2E7D32", fontcolor="#2E7D32", label="composes\npointwise floor on one landscape"];
@@ -144,19 +147,12 @@ on–off floor (non-obs.)"];
   correction -> safecase [color="#2E7D32", fontcolor="#2E7D32", label="composes\nonly the represented relation"];
 
   // Acceptance relations that exclude each other in the named class.
-  // state–correction rigidity: anchor stub on state, route to correction without a global detour.
-  state -> state_corr_gap [style=invis, weight=10000, minlen=1];
-  state_corr_gap -> weighted_scalar [style=invis, weight=100];
-  state -> state_corr_gap [dir=none, constraint=false, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nfixed U rejects updates that\nlower its chosen outcome"];
-  state_corr_gap -> correction [dir=none, constraint=false, color="#B00020", penwidth=2];
+  state -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nfixed U rejects updates that\nlower its chosen outcome"];
   hstate -> correction [dir=none, style=dotted, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nprotecting the channel\nmeans seeking correction\nunless the record sees the channel"];
   state -> cycle [dir=none, style=dotted, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nnonzero round trip\n(state carries no record)"];
   deontic -> weighted_scalar [dir=none, style=dashed, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nunless an exact penalty exists"];
   au_floor -> weighted_scalar [dir=none, style=dashed, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nif one goal is spent to raise another"];
   ai_power -> human_power [dir=none, color="#E8590C", fontcolor="#E8590C", penwidth=2, label="incompatible\nwhen the option pool\ndoes not grow"];
   robust -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nif corrections count as disturbances\nand aim outside the set"];
-
-  // Layout only: Guarantees then Warrants (LR); align viability / safety case.
-  selection -> proof [style=invis, weight=100];
-  viable -> safecase [style=invis, weight=100];
+  dividedAuthority -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nif a correction is a coalition step\nand aims outside the set"];
 }
