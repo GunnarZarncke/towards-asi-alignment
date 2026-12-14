@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T21:06:15.108Z",
+  "generatedAt": "2026-12-14T17:07:19.257Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
   "description": "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
-  "entryCount": 454,
+  "entryCount": 456,
   "entries": [
     {
       "title": "$\\alpha$",
@@ -1219,6 +1219,12 @@
       "url": "/cards/chapter/ch40/"
     },
     {
+      "title": "Divided authority",
+      "type": "lens",
+      "summary": "Allocate powers across roles and check what each coalition can reach, including through changes to its own authority.",
+      "url": "/cards/lens/divided-authority/"
+    },
+    {
       "title": "Does CorrectionIntegrity faithfully capture corrigibility?",
       "type": "lean-check",
       "summary": "Christiano dynamical corrigibility and thinner field projections (shutdown, interruptibility) are relocatable inside correction-channel integrity; Lean proves forward links and load-bearing separations.",
@@ -2187,7 +2193,7 @@
     {
       "title": "Reference cards",
       "type": "artifact",
-      "summary": "Alphabetical index of 567 bibliography entries as site cards — each links to citing chapters and appendices.",
+      "summary": "Alphabetical index of 568 bibliography entries as site cards — each links to citing chapters and appendices.",
       "url": "/cards/artifact/reference-index/"
     },
     {
@@ -2693,6 +2699,12 @@
       "type": "chapter",
       "summary": "The deepest alignment question is not whether an artificial system preserves human values, but whether humanity can consciously govern changes to its own value-generating process under artificial cognitive amplification. Humanity does not need to prevent value change. It needs to remain capable of noticing, judging, and authoring the changes by which it becomes something else.",
       "url": "/cards/chapter/ch45/"
+    },
+    {
+      "title": "Who can change the release rule?",
+      "type": "news",
+      "summary": "Krier separates implementation from oversight. Drexler suggests humans could retain the deployment decision. TSA asks whether the system proposing a release can waive the review.",
+      "url": "/cards/news/field-news-krier-intelligence-as-a-resource-dec-2026/"
     },
     {
       "title": "Who do you tell when an AI safety guard fails?",
