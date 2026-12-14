@@ -111,6 +111,11 @@
     "texts": ["The model is safe for RSI development\nbut not for users."]
   },
   {
+    "id": "krier-intelligence-as-a-resource",
+    "template_description": "distracted boyfriend meme",
+    "texts": ["AI labs", "RSI", "deploy control"]
+  },
+  {
     "id": "quiz-hub-og",
     "template_file": "quiz-game-show.jpg",
     "layout": "game-show-bubbles",

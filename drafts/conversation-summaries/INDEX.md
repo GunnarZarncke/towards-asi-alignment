@@ -6,6 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-14 | **Krier meme + OG check** — Field-news preview meme; `make check` gate for latest news `previewImage`; CI `build-og-images` fix. | [2026-12-14-krier-meme-og-check.md](2026-12-14-krier-meme-og-check.md) |
+| 2026-12-13 | **rogue-discovery weekend plan** — Apart Track 3 execution plan in sibling repo; harm/setup labeling, richness gate; TSA summary only. | [2026-12-13-rogue-discovery-weekend-plan.md](2026-12-13-rogue-discovery-weekend-plan.md) |
 | 2026-12-13 | **Limited-information-gain paper** — Standard spin-out folder, biblatex build, frozen PDF; root `.tex` removed. | [2026-12-13-limited-information-gain-paper.md](2026-12-13-limited-information-gain-paper.md) |
 | 2026-12-13 | **Florian bubble-dev session** — Import tried and reverted; SYNTHESIS pointer only; reset dropped `236d037bf6`. | [2026-12-13-florian-bubble-dev-session.md](2026-12-13-florian-bubble-dev-session.md) |
 | 2026-12-12 | **Krier news** — Field news card on intelligence as a resource; release-rule example and signer-amendment quiz. | [2026-12-12-krier-news.md](2026-12-12-krier-news.md) |

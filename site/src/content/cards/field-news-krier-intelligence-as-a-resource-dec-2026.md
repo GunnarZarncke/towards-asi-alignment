@@ -6,6 +6,7 @@ summary: "Krier separates implementation from oversight. Drexler suggests humans
 decision: "Trace every route to release, including changes to the approval rule."
 releasedAt: "2026-12-12T00:00:00.000Z"
 eventDate: "2026-12-11T00:00:00.000Z"
+previewImage: "/field-news/memes/2026-12-krier-intelligence-as-a-resource.jpg"
 bookChapters:
   - "ch09"
   - "ch30"
@@ -39,6 +40,10 @@ Krier on automating implementation, Drexler on who decides what ships.
 </blockquote>
 
 ## Who can change the release rule?
+
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-12-krier-intelligence-as-a-resource.jpg" alt="Distracted boyfriend meme: AI labs look at RSI while deploy control is neglected." />
+</figure>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch09/">this project</a> · Ch. 9, Composite Boundaries and Responsibility</p>

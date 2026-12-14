@@ -22,7 +22,7 @@ Every `field-news-*` slug in `metadata/field-news.yml` **must** have a matching 
 | 4 | Sync: `cd site && npm run sync:field-news-memes && npm run sync:field-news` |
 | 5 | **Quiz takeaway (required):** id `news-takeaway-{slug without field-news- prefix}` in [`site/src/content/quiz/questions.yml`](../site/src/content/quiz/questions.yml). Helper: add `Q(...)` to [`scripts/attic/write_news_takeaway_quiz.py`](../scripts/attic/write_news_takeaway_quiz.py), run it, copy into `questions.yml`. **`appearOn` must be `chapter:*` only** — never a news card. |
 | 6 | Optional: `\autocite{}` in chapters; new `.bib` key if sources cited (see Bibliography) |
-| 7 | Verify: `make check` (quiz bank row); spot-check `/news/` and the card page locally |
+| 7 | Verify: `make check` (quiz bank row + **field news og preview** for the newest card); spot-check `/news/` and the card page locally |
 
 **Example:** slug `field-news-ward-monitoring-oct-2026` → quiz id `news-takeaway-ward-monitoring-oct-2026`.
 

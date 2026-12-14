@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-13 (limited-information-gain paper committed).
+Last updated: 2026-12-14 (Krier field-news meme + OG preview check).
 
 ---
 
@@ -19,6 +19,8 @@ Last updated: 2026-12-13 (limited-information-gain paper committed).
 **Harmful agentic activity detection (plan, author decisions open):** Production detection of agent units and harm indicators from operator logs, for regulators who do not take the provider's roster. EU AI Safety Tools tender as the adjacent purchase that is not yet this shape. Funding card drafted in the plan, not added. Next: author answers plan §10. [`harmful-agency-detection.md`](../plans/harmful-agency-detection.md). Log: `2026-12-05-harmful-agency-detection-plan.md`.
 
 **Steering-structure detection (sketch, not scheduled):** Who steers an agent in an incident — observational fingerprints, interventions, sim/backtest, deferred. [`steering-structure.md`](../plans/steering-structure.md). First step named there: frozen GH Archive fingerprint backtest. Log: `2026-12-04-steering-structure-plan.md`.
+
+**rogue-discovery (Apart hackathon, sibling repo):** Track 3 weekend build — [`rogue-discovery/plans/weekend-execution.md`](https://github.com/GunnarZarncke/rogue-discovery/blob/main/plans/weekend-execution.md). AoE **2026-12-13 23:59**; execution not in this repo. Log: `2026-12-13-rogue-discovery-weekend-plan.md`.
 
 **V2 bridge dynamics (open question only):** How much harder a neighbor becomes when one bridge is partly worse — example, MB1 less precise by a stated amount, MB7 harder by how much. Not an experiment yet. [`embedded-v2.md`](../plans/construct/embedded-v2.md) § Open question. Log: `2026-12-03-bridge-dynamics-question.md`.
 
@@ -39,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-14:** **Krier field-news meme + OG preview gate** — Distracted boyfriend (`AI labs` / `RSI` / `deploy control`); `make check` runs `check-field-news-og-preview.mjs` so newest news must resolve a public preview before `build:og-images`. Log: `2026-12-14-krier-meme-og-check.md`.
 
 **2026-12-13:** **Limited-information-gain paper** — Spin-out *The Information-Limited Gain of Adaptive AI Control* in `papers/limited-information-gain/` (biblatex, `build.sh`, frozen PDF). Log: `2026-12-13-limited-information-gain-paper.md`.
 

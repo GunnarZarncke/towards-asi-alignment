@@ -28,6 +28,10 @@ external:
 
 ## Who can change the release rule?
 
+<figure class="book-figure book-figure--meme">
+<img src="/field-news/memes/2026-12-krier-intelligence-as-a-resource.jpg" alt="Distracted boyfriend meme: AI labs look at RSI while deploy control is neglected." />
+</figure>
+
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch09/">this project</a> · Ch. 9, Composite Boundaries and Responsibility</p>
 <p>To assess that design, ask which actors can bring about a consequential action, including by delegating authority or changing the rules that govern it.</p>

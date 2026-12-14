@@ -73,6 +73,7 @@ add_check "frame graph vs Lean" "$PYTHON" scripts/check_frame_graph.py
 add_check "specify/construct instances" "$PYTHON" formal/scripts/check_specify_construct_instances.py
 add_check "field-v2 sync" npm --prefix site run sync:field-v2 -- --check
 add_check "quiz bank" "$PYTHON" scripts/check_quiz_bank.py
+add_check "field news og preview" node site/scripts/check-field-news-og-preview.mjs
 add_check "quiz length" "$PYTHON" scripts/check_quiz_length_tell.py
 add_check "field matrix tests" node --test reference/field-agendas/scripts/matrix-cell.test.mjs
 add_check "chapter demo publish" node --test site/scripts/lib/publish-demo-analytics.test.mjs
