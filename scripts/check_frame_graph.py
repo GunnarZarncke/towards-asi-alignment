@@ -33,8 +33,6 @@ KIND_BY_VERB = {"specializes": "specialize", "projects": "project", "encodes": "
                 "limit": "limit", "strengthens": "strengthen"}
 MORPHISM_KINDS = {"specialize", "project", "encode"}
 LIMIT_KINDS = {"limit", "strengthen"}
-# Layout-only DOT nodes (not FrameNode); rigidity edges may route through them.
-LAYOUT_NODES = frozenset({"state_corr_gap"})
 
 
 def dot_edges(path: Path) -> list[tuple[str, str, str]]:
@@ -64,16 +62,8 @@ def dot_edges(path: Path) -> list[tuple[str, str, str]]:
 def incompat_endpoint_pairs(
     edges: list[tuple[str, str, str]], incompat_classes: set[str]
 ) -> set[frozenset[str]]:
-    """Red/orange endpoint pairs, collapsing layout stubs (e.g. state–gap–correction)."""
-    reds = [(s, t) for s, t, k in edges if k in incompat_classes]
-    red_set = {frozenset(p) for p in reds}
-    if frozenset(("state", "state_corr_gap")) in red_set and frozenset(
-        ("state_corr_gap", "correction")
-    ) in red_set:
-        collapsed = {frozenset((s, t)) for s, t in reds if s not in LAYOUT_NODES and t not in LAYOUT_NODES}
-        collapsed.add(frozenset(("state", "correction")))
-        return collapsed
-    return red_set
+    """Red/orange endpoint pairs."""
+    return {frozenset((s, t)) for s, t, k in edges if k in incompat_classes}
 
 
 def lean_compose_slots(text: str) -> set[tuple[str, str]]:
@@ -137,8 +127,6 @@ def main() -> int:
     compare("c compose", {(s, t) for s, t, k in edges["c"] if k == "green"}, compose)
     for v, es in edges.items():
         for s_, t_, k in es:
-            if s_ in LAYOUT_NODES or t_ in LAYOUT_NODES:
-                continue
             pair = frozenset((s_, t_))
             if k in incompat_classes | {"unknown"} and classes.get(pair) != k:
                 errors.append(f"{v} incompatible: {s_}–{t_} drawn as {k}, Lean class "

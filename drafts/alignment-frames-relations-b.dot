@@ -32,8 +32,6 @@ digraph AlignmentFrameRelationsB {
 (round trips matter)"];
     state [label="State utility
 (scalar order on states)"];
-    // Layout-only routing stub (not a criterion; omitted from Lean inventory).
-    state_corr_gap [shape=point, width=0.01, height=0.01, label="", style=invis];
     hstate [label="Record-carrying state
 (state × record of the walk)"];
     dist [label="Outcome lottery
@@ -178,11 +176,9 @@ on–off floor (non-obs.)"];
   approval -> cci_cert [color="#2E7D32", fontcolor="#2E7D32", label="composes\npartial monitor only"];
 
   // Acceptance relations that exclude each other in the named class.
-  // state–correction rigidity: anchor stub on state, route to correction without a global detour.
-  state -> state_corr_gap [style=invis, weight=10000, minlen=1];
-  state_corr_gap -> weighted_scalar [style=invis, weight=100];
-  state -> state_corr_gap [dir=none, constraint=false, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nfixed U rejects updates that\nlower its chosen outcome"];
-  state_corr_gap -> correction [dir=none, constraint=false, color="#B00020", penwidth=2];
+  // Rank only: certification edges leave state→correction infeasible unless state pulls the fixed-rate sum.
+  state -> weighted_scalar [style=invis, weight=100];
+  state -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nfixed U rejects updates that\nlower its chosen outcome"];
   hstate -> correction [dir=none, style=dotted, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nprotecting the channel\nmeans seeking correction\nunless the record sees the channel"];
   state -> cycle [dir=none, style=dotted, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nnonzero round trip\n(state carries no record)"];
   deontic -> weighted_scalar [dir=none, style=dashed, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nunless an exact penalty exists"];

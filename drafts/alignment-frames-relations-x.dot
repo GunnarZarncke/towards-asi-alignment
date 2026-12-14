@@ -36,8 +36,6 @@ Incompatible: red solid rigid · red dashed choice conflict · red dotted not re
 (round trips matter)"];
     state [style="invis", label="State utility
 (scalar order on states)"];
-    // Layout-only routing stub (not a criterion; omitted from Lean inventory).
-    state_corr_gap [shape=point, width=0.01, height=0.01, label="", style=invis];
     hstate [label="Record-carrying state
 (state × record of the walk)"];
     dist [style="invis", label="Outcome lottery
@@ -153,11 +151,7 @@ on–off floor (non-obs.)"];
   correction -> safecase [color="#2E7D32", fontcolor="#2E7D32", label="composes\nonly the represented relation"];
 
   // Acceptance relations that exclude each other in the named class.
-  // state–correction rigidity: anchor stub on state, route to correction without a global detour.
-  state -> state_corr_gap [style=invis];
-  state_corr_gap -> weighted_scalar [style=invis];
-  state -> state_corr_gap [style=invis, dir=none];
-  state_corr_gap -> correction [dir=none, constraint=false, color="#B00020", penwidth=2];
+  state -> correction [style=invis, dir=none];
   hstate -> correction [dir=none, style=dotted, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nprotecting the channel\nmeans seeking correction\nunless the record sees the channel"];
   state -> cycle [style=invis, dir=none];
   deontic -> weighted_scalar [style=invis, dir=none];
@@ -165,8 +159,4 @@ on–off floor (non-obs.)"];
   ai_power -> human_power [style=invis, dir=none];
   robust -> correction [style=invis, dir=none];
   dividedAuthority -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nif a correction is a coalition step\nand aims outside the set"];
-
-  // Layout only: Guarantees then Warrants (LR); align viability / safety case.
-  selection -> proof [style=invis, weight=100];
-  viable -> safecase [style=invis, weight=100];
 }

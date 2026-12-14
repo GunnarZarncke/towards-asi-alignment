@@ -13,6 +13,8 @@ Prompts: paraphrase
 - content: No edge to control or to selection stability. A safety rate is not path-closure. The step model has no selector.
 - bookkeeping: Lens cards regenerated. Site graph and `drafts/alignment-frames-relations.svg` (and variant x) re-rendered. The specialize label carries two trailing blank lines so it sits above the arrow.
 - content: Krier field-news card links robust invariance, the non-compensatory constraint, and correction. The correction quote is the Chapter 26 sentence on a preserved pathway.
+- correction: Removed the layout-only `state_corr_gap` node. State–correction is one edge. Graph b keeps an invisible `state → weighted_scalar` rank edge; without it certification edges make the ranking infeasible.
+- correction: Removed the invisible `selection → proof` and `viable → safecase` edges. On graph a, Warrants now sits above Guarantees.
 
 ## Decisions
 - Authority-closure is robust invariance with a trivial control, not a second quantifier and not existential viability.
@@ -28,4 +30,5 @@ Prompts: paraphrase
 - `drafts/alignment-frames-relations.dot`
 
 ## Commits
+- f7a545f60f
 - (this session)

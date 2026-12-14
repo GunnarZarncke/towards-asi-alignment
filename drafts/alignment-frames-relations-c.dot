@@ -30,8 +30,6 @@ digraph AlignmentFrameRelationsC {
 (round trips matter)"];
     state [label="State utility
 (scalar order on states)"];
-    // Layout-only routing stub (not a criterion; omitted from Lean inventory).
-    state_corr_gap [shape=point, width=0.01, height=0.01, label="", style=invis];
     weighted_scalar [label="Fixed-rate sum
 (fixed exchange rates)"];
     criteria_vector [label="Criteria vector
@@ -126,11 +124,7 @@ on–off floor (non-obs.)"];
   correction -> safecase [color="#2E7D32", fontcolor="#2E7D32", label="composes\nonly the represented relation"];
 
   // Acceptance relations that exclude each other in the named class.
-  // state–correction rigidity: anchor stub on state, route to correction without a global detour.
-  state -> state_corr_gap [style=invis, weight=10000, minlen=1];
-  state_corr_gap -> weighted_scalar [style=invis, weight=100];
-  state -> state_corr_gap [dir=none, constraint=false, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nfixed U rejects updates that\nlower its chosen outcome"];
-  state_corr_gap -> correction [dir=none, constraint=false, color="#B00020", penwidth=2];
+  state -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nfixed U rejects updates that\nlower its chosen outcome"];
   state -> cycle [dir=none, style=dotted, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nnonzero round trip\n(state carries no record)"];
   deontic -> weighted_scalar [dir=none, style=dashed, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nunless an exact penalty exists"];
   au_floor -> weighted_scalar [dir=none, style=dashed, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nif one goal is spent to raise another"];
@@ -139,8 +133,4 @@ on–off floor (non-obs.)"];
   dividedAuthority -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nif a correction is a coalition step\nand aims outside the set"];
   cci_cert -> weighted_scalar [dir=none, style=dashed, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nfailed coordinate vs\ntask trade-off"];
   criteria_vector -> cci_cert [dir=none, style=dashed, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nwhen every admissible option\nis task-dominated"];
-
-  // Layout only.
-  selection -> proof [style=invis, weight=100];
-  viable -> safecase [style=invis, weight=100];
 }

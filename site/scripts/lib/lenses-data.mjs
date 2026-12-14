@@ -464,8 +464,6 @@ export function lensPublicPath(slug) {
  * resolved from the source at sync time, so they follow edits to the file. */
 const INCOMPAT = {
   "state->correction": ["FrameIncompatibility", "stateCorrectionIncompat"],
-  "state->state_corr_gap": ["FrameIncompatibility", "stateCorrectionIncompat"],
-  "state_corr_gap->correction": ["FrameIncompatibility", "stateCorrectionIncompat"],
   "state->cycle": ["FrameIncompatibility", "stateCycleIncompat"],
   "dividedAuthority->correction": ["FrameIncompatibility", "authorityCorrectionIncompat"],
   "hstate->correction": ["FrameHistoryState", "hstateCorrectionIncompat"],

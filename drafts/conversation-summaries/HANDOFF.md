@@ -42,7 +42,7 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 ## Recently shipped
 
-**2026-12-14:** **Divided authority on the criteria graph** — Guarantees node. Specializes robust invariance (unit control), composes with the non-compensatory ban as the forbidden set, rigid conflict with correction when the correcting step is a coalition move. No edge to control or selection. Log: `2026-12-14-divided-authority-graph.md`.
+**2026-12-14:** **Divided authority on the criteria graph** — Guarantees node. Specializes robust invariance (unit control), composes with the non-compensatory ban as the forbidden set, rigid conflict with correction when the correcting step is a coalition move. No edge to control or selection. Layout stub and the invisible Guarantees–Warrants edges are removed; on graph a, Warrants sits above Guarantees. Graph b keeps an undrawn rank edge from state to the fixed-rate sum. Log: `2026-12-14-divided-authority-graph.md`.
 
 **2026-12-14:** **Krier field-news meme + OG preview gate** — Distracted boyfriend (`AI labs` / `RSI` / `deploy control`); `make check` runs `check-field-news-og-preview.mjs` so newest news must resolve a public preview before `build:og-images`. Log: `2026-12-14-krier-meme-og-check.md`.
 
