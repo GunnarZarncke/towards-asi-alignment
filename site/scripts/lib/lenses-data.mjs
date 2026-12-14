@@ -365,7 +365,7 @@ Christiano’s broad basin is a cousin, informal. [Soares-style handles](/cards/
       { label: "Krier, Intelligence as a Resource (§§4.4–6)", url: "https://arxiv.org/abs/2612.04545" },
       { label: "Lean AgoricAuthority", url: `https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/formal/AlignmentProofSpine/AgoricAuthority.lean` },
     ],
-    body: "Krier’s construction assigns powers to roles that can pursue different objectives. In the Lean example, both protocols require a reviewer for direct release from the initial state. Only the amendable protocol lets the proposer reach release alone, by granting itself authority first. The example isolates how control over amendment changes the guarantee even when initial permissions agree."
+    body: "Krier’s construction assigns powers to roles that can pursue different objectives. In the Lean example, both protocols require a reviewer for direct release from the initial state. Only the amendable protocol lets the proposer reach release alone, by granting itself authority first. The example isolates how control over amendment changes the guarantee even when initial permissions agree. On the criteria graph this node specializes [robust invariance](/cards/lens/robust-invariance/). A [non-compensatory ban](/cards/lens/non-compensatory-constraint/) composes as the forbidden set. [Correction](/cards/lens/correction-relation/) conflicts when the correcting step belongs to the coalition and aims outside the safe region."
   },
   {
     nodeId: "selection",
@@ -467,6 +467,7 @@ const INCOMPAT = {
   "state->state_corr_gap": ["FrameIncompatibility", "stateCorrectionIncompat"],
   "state_corr_gap->correction": ["FrameIncompatibility", "stateCorrectionIncompat"],
   "state->cycle": ["FrameIncompatibility", "stateCycleIncompat"],
+  "dividedAuthority->correction": ["FrameIncompatibility", "authorityCorrectionIncompat"],
   "hstate->correction": ["FrameHistoryState", "hstateCorrectionIncompat"],
   "deontic->weighted_scalar": ["FrameIncompatibility", "deonticScalarIncompat"],
   "au_floor->weighted_scalar": ["FrameIncompatibility", "nonobsScalarIncompat"],
@@ -488,6 +489,7 @@ const MAP_DECLS = {
   "exact->route": ["FrameDecision", "isGradient_iff_closed_walks_zero"],
   "route->cycle": ["FrameDecision", "closed_walk_ignores_exact"],
   "corrig->correction": ["FrameDecision", "corrig_correction_square"],
+  "dividedAuthority->robust": ["FrameAuthority", "authority_closed_iff_robust_unit"],
   "correction->corrig": ["FrameDecision", "shutdown_bit_loses_relation"],
   "cev->state": ["FrameLimits", "forced_halt_converges"]
 };
@@ -529,6 +531,7 @@ export function leanHrefForEdge(edge) {
   }
   if (verb === "composes") {
     if (key === "deontic->correction") return leanDeclHref("FrameCorrector", "corrector_decides_under_constraint");
+    if (key === "deontic->dividedAuthority") return leanDeclHref("FrameAuthority", "complement_closed_iff_unreachable");
     return `${ghLean()}/FrameComposePaths.lean`;
   }
   if (verb === "isomorphic") return leanDeclHref("FrameDecision", "isGradient_iff_closed_walks_zero");

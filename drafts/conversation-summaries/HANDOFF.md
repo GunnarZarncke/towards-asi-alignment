@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-14 (Krier field-news meme + OG preview check).
+Last updated: 2026-12-14 (divided authority on the criteria graph).
 
 ---
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-14:** **Divided authority on the criteria graph** — Guarantees node. Specializes robust invariance (unit control), composes with the non-compensatory ban as the forbidden set, rigid conflict with correction when the correcting step is a coalition move. No edge to control or selection. Log: `2026-12-14-divided-authority-graph.md`.
 
 **2026-12-14:** **Krier field-news meme + OG preview gate** — Distracted boyfriend (`AI labs` / `RSI` / `deploy control`); `make check` runs `check-field-news-og-preview.mjs` so newest news must resolve a public preview before `build:og-images`. Log: `2026-12-14-krier-meme-og-check.md`.
 

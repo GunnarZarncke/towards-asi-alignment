@@ -252,6 +252,14 @@ The quantifier belongs in the claim. Expected success does not imply a tail boun
 - **Relation to TSA:** TSA requires explicit deployment classes, disturbance assumptions, and horizons. Its current formal spine offers conditional logical composition, not a measured real-world failure probability.
 - **Common category error:** Moving from expected performance to a tail, worst-case, or adversarial guarantee without a valid inference.
 
+### Divided authority
+
+- **Object:** A protocol whose state includes the allocation of powers, together with a coalition and a forbidden outcome. Steps include execution, delegation, and amendment available to that coalition.
+- **Measure:** Unreachability of the forbidden outcome along finite coalition paths. With the safe region taken to be the complement, this is closure of that region under every coalition step.
+- **Representative sources:** Krier, *Intelligence as a Resource* (2026), §§4.4–6; the release example in `formal/AlignmentProofSpine/AgoricAuthority.lean`.
+- **Relation to TSA:** This is robust invariance with the control already fixed and with coalition moves as the disturbances. It does not say the coalition can force the outcome against a defender, and it does not say the protocol survives selection.
+- **Common category error:** Treating a fixed approval gate as closure after the untrusted role can amend the gate.
+
 ### Selection stability
 
 - **Object:** A population of systems and institutions under deployment, competition, replacement, and succession.
@@ -351,6 +359,8 @@ The example does not prove that the learning route is legitimate. Evidence can b
 - A live correction handle does not imply that the correcting process is legitimate.
 - Correction possibility does not determine which substantive outcomes are good.
 - Existential viability does not imply robust invariance.
+- A fixed approval gate does not imply authority-closure once amendment is a coalition move.
+- Authority-closure does not imply selection stability.
 - Viability does not choose a good set.
 - A stable equilibrium can be captured.
 - A model-relative proof does not imply world-model coverage.

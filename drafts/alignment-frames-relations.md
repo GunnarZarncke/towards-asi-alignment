@@ -56,7 +56,7 @@ Composition is legal when the interface in the spinout draft is stated. Roles la
 
 A non-compensatory constraint defines an admissible set. Inside it, a cycle-sensitive route value can rank learning above rewiring even though the endpoints match. A human-power aggregate or a welfare score can then choose among admissible routes. A task scalar comes after those constraints. Non-obstruction is a pointwise floor on one human's attainable-utility landscape. Attainable-utility preservation is a soft penalty on movement of a related landscape. They compose with each other as floor and penalty. Neither one is the correction relation.
 
-Viability composes with a supplied set. If the set is the set of states in which the correction relation still clears its thresholds, viability is the persistence claim for that relation. Selection stability composes in the same way when the selector is part of the dynamics being closed. A safety case composes as a warrant: proofs, monitors, and control protocols are leaves. A model-relative proof certifies the property written in the specification. A control protocol supplies evidence under an intentional-subversion assumption. Neither leaf chooses the correction relation.
+Viability composes with a supplied set. If the set is the set of states in which the correction relation still clears its thresholds, viability is the persistence claim for that relation. A non-compensatory ban composes with divided authority by taking the forbidden outcome to be the complement of the safe region. Unreachability of that outcome along coalition paths is closure of the complement (`complement_closed_iff_unreachable`). The ban is not thereby turned into a finite penalty. Selection stability composes with viability when the selector is part of the dynamics being closed. It does not compose with divided authority: the authority step model has no selector. A safety case composes as a warrant: proofs, monitors, and control protocols are leaves. A model-relative proof certifies the property written in the specification. A control protocol supplies evidence under an intentional-subversion assumption. Neither leaf chooses the correction relation.
 
 Human power composes as a positive direction inside the admissible region. It can also be used as a rival top-level target that treats correction as instrumental. Those are different compositions. The graph draws only the first.
 
@@ -76,11 +76,15 @@ Agent empowerment and a human-power aggregate are incompatible in situations whe
 
 Robust invariance quantifies over a class of disturbances. A correction is an external input too. If correction inputs belong to that class and a legitimate correction aims at a state outside the invariant set, the correction cannot take effect. Counting a correction as a disturbance is the same as requiring the set to be closed under that correction. Existential viability is not in this conflict, because "some control stays in the set" leaves the corrector free to steer elsewhere. The coherent form separates adversarial inputs, against which the set is invariant, from correction inputs, which must stay effective. That split only helps if the system cannot decide which inputs count as corrections.
 
+The same conflict pulls back to divided authority (`authorityCorrectionIncompat`). If a legitimate correction is one of the coalition's steps and aims outside the safe region, closure and correction cannot both hold. If the corrector is not a coalition step, closure does not forbid it. A control protocol's safety rate is not this closure claim, so the graph has no edge from the control node. The fixed approval gate in the release example is a protocol a control gate can sit in; it is not the closure claim once amendment is a move.
+
 A special case is a set in which every state is captured. There, robust invariance is lock-in: the stability that makes the set look safe also keeps correction from ever being live. Robust invariance does not distinguish such a set from a good one, which is why stability needs a sign before it counts as a guarantee.
 
 ## Quantifiers, and the duals that are not here
 
 Existential viability says some admissible control stays in the set. Robust invariance says the chosen control stays in the set under every disturbance in a named class. The second strengthens the quantifier. It is not a dual theory of the first, and the first does not imply the second.
+
+Divided authority specializes robust invariance. The protocol is already fixed, so the control is trivial, and the disturbance class is the coalition's legal moves, including amendment of its own authority. A feedback control that stays in the set by choosing one action is not this claim: another action the coalition can take may leave the set (`authority_closed_iff_robust_unit`, `feedback_robust_not_authority_closed`). The release example keeps the same initial joint-approval denial and loses closure of the pending region once amendment is a move (`amendment_changes_closure`).
 
 In temporal logic, the De Morgan dual of "always \(\varphi\)" is "eventually not \(\varphi\)." Liveness, "eventually \(\psi\)," is a companion requirement for a correction handle that must be usable in time. It is not that dual.
 
@@ -144,6 +148,7 @@ Controlled vocabulary for the last two columns (extend only with a named entry i
 | `deontic-admissibility` | forbid / obligation on acts or coordinates |
 | `dynamics+set` | ∃ viability kernel |
 | `dynamics+set` | ∀ controlled invariance |
+| `authority-protocol` | ∀ coalition step stays in the safe region |
 | `selection-population` | invasion resistance / signed basin |
 | `formal-model+spec` | proof relative to model |
 | `deployment-under-threat` | control / monitor protocol |
@@ -185,6 +190,7 @@ Nodes in **variant b** only are marked †. **Variant c** is the subset of rows 
 | `preserve_tuple` † | Deployment preserve tuple (coordinates for K) | `(Constraint, deployment-vector, tuple / coordinate preservation)` | Supplies deployment coordinates to viability / selection |
 | `viable` | Existential viability (∃ control in supplied K) | `(Guarantee, dynamics+set, ∃ control in supplied set K)` | K often “correction still clears thresholds” |
 | `robust` | Robust invariance (∀ disturbance in class) | `(Guarantee, dynamics+set, ∀ disturbance in class)` | Strengthens quantifier over `viable` |
+| `dividedAuthority` | Divided authority | `(Guarantee, authority-protocol, ∀ coalition step in the safe region)` | Specializes `robust` at a unit control; the ban composes as the forbidden set |
 | `selection` | Selection stability | `(Guarantee, selection-population, invasion resistance / signed basin)` | Selector inside closed dynamics |
 | `proof` | Model-relative proof | `(Protocol, formal-model+spec, proof relative to model)` | Leaf evidence; does not pick target |
 | `control` | Control protocol | `(Protocol, deployment-under-threat, monitor / control satisfaction)` | Subversion model explicit in claim |
@@ -228,6 +234,7 @@ Module: [`FrameComposePaths.lean`](../formal/AlignmentProofSpine/FrameComposePat
 | --- | --- | --- |
 | `landscapeHumanTarget` | Soft AUP → non-obstruction → human power → correction | `au_penalty→au_floor→human_power→correction` |
 | `admissibleRegion` | Deontic admissible set | `deontic→correction` |
+| `forbiddenOutcome` | Ban as the forbidden set | `deontic→dividedAuthority` |
 | `routeResidueInRegion` | Cycle residue inside region | `cycle→correction` |
 | `certificateOnRelation` | Floors + relation scored + **K** | `deontic→cci_cert`, `correction→cci_cert`, `correction→viable`, `cci_cert→viable` |
 | `certificateEvidence` | Warrant leaves on coordinates | `proof|control|approval → cci_cert` |
@@ -248,6 +255,7 @@ Module: [`FrameMorphisms.lean`](../formal/AlignmentProofSpine/FrameMorphisms.lea
 | `weighted_scalar → criteria_vector` | specialize | criteria vector → criteria vector | `restrict.fixedWeightOrder` | rates fixed |
 | `lex → criteria_vector` | specialize | lex priority → criteria vector | `prioritize.lexOrder` | strict priority |
 | `corrig → correction` | specialize | handles → correction relation | `restrict.oneHandleNamedOperators` | named operators |
+| `dividedAuthority → robust` | specialize | authority protocol → controlled dynamics | `restrict.unitControlCoalitionMoves` | unit control; coalition moves are the disturbances |
 | `state → route` | specialize | bare state → edge reward | `induceGradient.exactPotential` | **additive constant on U** |
 | `dist → state` | project | lottery → bare state | `expectationFunctional` | **no section** |
 | `criteria_vector → weighted_scalar` | project | criteria vector → criteria vector | `scalarize.chosenWeights` | **no section** |
@@ -288,6 +296,7 @@ Per-frame non-vacuity inside `H` was dropped from the template: a fixed-utility 
 | state–correction | evaluator vs update | rigidity | choice set with (U, U') values, endorsed flag | update makes the agent pick an outcome U ranks strictly lower | update that keeps a U-optimal choice: both accept |
 | ai_power–human_power | shared resource | shared resource | option counts before/after | total options do not grow | pool grows: both gain |
 | robust–correction | quantifier conflict | rigidity | dynamics with adversarial and correction inputs, `K`, correction target | correction inputs are in the robustness class and the target lies outside `K` | corrections exempt from the robustness class: both hold |
+| dividedAuthority–correction | quantifier conflict | rigidity | same carrier; acceptance is authority-closure | a correction is a coalition step and the target lies outside `K` | the correction is not a coalition step: both hold |
 
 General results beyond the instances:
 

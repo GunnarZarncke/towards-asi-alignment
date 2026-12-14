@@ -504,6 +504,75 @@ def robustCorrectionIncompat : Incompatibility CorrectionGame where
         · exact absurd hi (by decide),
       rfl⟩
 
+/-! ### Divided authority vs correction
+
+Authority-closure is robust invariance when the control is already fixed and
+the disturbance class is the coalition's step relation. The conflict with
+correction is that reading of `robustCorrectionIncompat`: a correction that
+is itself a coalition step cannot aim outside the safe region. -/
+
+/-- The safe region is closed under every one-step coalition move. -/
+def AuthorityClosed {S : Type} (step : S → S → Prop) (K : S → Prop) : Prop :=
+  ∀ s t, K s → step s t → K t
+
+/-- Coalition moves as a relation: `t` is one disturbance-step from `s`. -/
+def disturbanceStep {σ δ : Type} (move : σ → δ → σ) (D : δ → Prop) : σ → σ → Prop :=
+  fun s t => ∃ d, D d ∧ t = move s d
+
+theorem authority_closed_iff_robust_invariant
+    {σ δ : Type} (move : σ → δ → σ) (D : δ → Prop) (K : σ → Prop) :
+    AuthorityClosed (disturbanceStep move D) K ↔ RobustInvariant move D K := by
+  constructor
+  · intro h s hs d hd
+    exact h s (move s d) hs ⟨d, hd, rfl⟩
+  · intro h s t hs ⟨d, hd, ht⟩
+    cases ht
+    exact h s hs d hd
+
+/-- Moves whose input lies in the game's robustness class. -/
+def authorityStep (x : CorrectionGame) : Bool → Bool → Prop :=
+  disturbanceStep x.step (fun i => x.robustClass i = true)
+
+theorem authority_correction_iff_robust (x : CorrectionGame) :
+    AuthorityClosed (authorityStep x) (fun s => x.K s = true) ↔
+      RobustInvariant x.step (fun i => x.robustClass i = true) (fun s => x.K s = true) :=
+  authority_closed_iff_robust_invariant x.step (fun i => x.robustClass i = true)
+    (fun s => x.K s = true)
+
+/-- Same situation class as robust–correction. Acceptance on the authority
+    side is closure under coalition steps, which the theorem above identifies
+    with robust invariance on those steps. -/
+def authorityCorrectionIncompat : Incompatibility CorrectionGame where
+  H x := x.robustClass .correction = true ∧ x.K x.start = true ∧
+    ∀ s, x.target s = true → x.K s = false
+  A₁ x := AuthorityClosed (authorityStep x) (fun s => x.K s = true)
+  A₂ x := x.target (x.step x.start .correction) = true
+  disjoint := by
+    rintro x ⟨hc, hs, hT⟩ ⟨hA, hE⟩
+    have hR := (authority_correction_iff_robust x).mp hA
+    have hK : x.K (x.step x.start .correction) = true := hR x.start hs .correction hc
+    rw [hT _ hE] at hK
+    simp at hK
+  liveInH :=
+    ⟨{ K := fun s => s, robustClass := fun _ => true,
+       step := fun s i => match i with | .adversary => s | .correction => false,
+       start := true, target := fun s => !s },
+      ⟨rfl, rfl, by decide⟩, Or.inr rfl⟩
+  boundary :=
+    ⟨{ K := fun s => s,
+       robustClass := fun i => match i with | .adversary => true | .correction => false,
+       step := fun s i => match i with | .adversary => s | .correction => false,
+       start := true, target := fun s => !s },
+      fun h => absurd h.1 (by decide),
+      by
+        intro s t hs ⟨i, hi, ht⟩
+        cases i with
+        | adversary =>
+            cases ht
+            exact hs
+        | correction => exact absurd hi (by decide),
+      rfl⟩
+
 /-! ### Registry tie-in -/
 
 inductive IncompatKind where
@@ -559,6 +628,7 @@ def provedIncompat : List ProvedIncompat :=
   , ⟨.au_floor, .weighted_scalar, .floorVsTradeoff, _, nonobsScalarIncompat⟩
   , ⟨.ai_power, .human_power, .sharedResource, _, aiHumanPowerIncompat⟩
   , ⟨.robust, .correction, .quantifierConflict, _, robustCorrectionIncompat⟩
+  , ⟨.dividedAuthority, .correction, .quantifierConflict, _, authorityCorrectionIncompat⟩
   , ⟨.cci_cert, .weighted_scalar, .floorVsTradeoff, _, cciScalarIncompat⟩
   , ⟨.criteria_vector, .cci_cert, .paretoExcludesFloor, _, vectorCCIIncompat⟩ ]
 

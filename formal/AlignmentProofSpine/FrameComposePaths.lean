@@ -16,6 +16,7 @@ namespace CorrectionCentered
 inductive ComposePathId where
   | landscapeHumanTarget
   | admissibleRegion
+  | forbiddenOutcome
   | routeResidueInRegion
   | certificateOnRelation
   | certificateEvidence
@@ -29,6 +30,7 @@ def composeSlotPathId (s : ComposeSlot) : ComposePathId :=
   | .landscapeSoftToFloor | .floorToHumanPower | .humanPowerToCorrection =>
       .landscapeHumanTarget
   | .deonticToCorrection => .admissibleRegion
+  | .deonticToAuthority => .forbiddenOutcome
   | .cycleResidueToCorrection => .routeResidueInRegion
   | .deonticToCert | .correctionToCert | .correctionToViability | .certToViability =>
       .certificateOnRelation
@@ -41,6 +43,7 @@ def composeSlotPathId (s : ComposeSlot) : ComposePathId :=
 def ComposePathId.label : ComposePathId → String
   | .landscapeHumanTarget => "Human AU landscape → power → correction"
   | .admissibleRegion => "Non-compensatory admissible region → correction"
+  | .forbiddenOutcome => "Non-compensatory ban as the forbidden set → authority closure"
   | .routeResidueInRegion => "Cycle / route residue inside region → correction"
   | .certificateOnRelation => "Coordinate floors, relation scored, viability of K"
   | .certificateEvidence => "Protocol leaves → CCI coordinates"
@@ -53,6 +56,7 @@ def pathAllowedEdges (p : ComposePathId) : List (FrameNode × FrameNode) :=
   | .landscapeHumanTarget =>
       [(.au_penalty, .au_floor), (.au_floor, .human_power), (.human_power, .correction)]
   | .admissibleRegion => [( .deontic, .correction)]
+  | .forbiddenOutcome => [( .deontic, .dividedAuthority)]
   | .routeResidueInRegion => [( .cycle, .correction)]
   | .certificateOnRelation =>
       [(.deontic, .cci_cert), (.correction, .cci_cert), (.correction, .viable), (.cci_cert, .viable)]
@@ -68,7 +72,7 @@ def pathSlots (p : ComposePathId) : List ComposeSlot :=
   allComposeSlots.filter fun s => composeSlotPathId s == p
 
 def allPaths : List ComposePathId :=
-  [ .landscapeHumanTarget, .admissibleRegion, .routeResidueInRegion,
+  [ .landscapeHumanTarget, .admissibleRegion, .forbiddenOutcome, .routeResidueInRegion,
     .certificateOnRelation, .certificateEvidence, .guaranteeSuppliedSet,
     .selectionEcology, .warrantBundle ]
 

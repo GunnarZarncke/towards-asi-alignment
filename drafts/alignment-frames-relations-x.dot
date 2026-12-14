@@ -87,6 +87,8 @@ on–off floor (non-obs.)"];
 (∃ control in supplied K)"];
     robust [style="invis", label="Robust invariance
 (∀ disturbance in class)"];
+    dividedAuthority [label="Divided authority
+(coalition paths, including amendment)"];
     selection [label="Selection stability
 (signed basin · ecology)"];
   }
@@ -134,9 +136,12 @@ on–off floor (non-obs.)"];
 
   // Same geometry, stronger quantifier.
   viable -> robust [style=invis];
+  // Trailing blank lines keep this label above the arrow.
+  dividedAuthority -> robust [style=invis];
 
   // Composition used by the correction reading. Not implications.
   deontic -> correction [color="#2E7D32", fontcolor="#2E7D32", label="composes\nadmissible region"];
+  deontic -> dividedAuthority [color="#2E7D32", fontcolor="#2E7D32", label="composes\nban is the forbidden set"];
   cycle -> correction [color="#2E7D32", fontcolor="#2E7D32", label="composes\nroute residue inside the region"];
   human_power -> correction [color="#2E7D32", fontcolor="#2E7D32", label="composes\npositive direction inside the region"];
   au_floor -> human_power [color="#2E7D32", fontcolor="#2E7D32", label="composes\npointwise floor on one landscape"];
@@ -159,6 +164,7 @@ on–off floor (non-obs.)"];
   au_floor -> weighted_scalar [style=invis, dir=none];
   ai_power -> human_power [style=invis, dir=none];
   robust -> correction [style=invis, dir=none];
+  dividedAuthority -> correction [dir=none, color="#B00020", fontcolor="#B00020", penwidth=2, label="incompatible\nif a correction is a coalition step\nand aims outside the set"];
 
   // Layout only: Guarantees then Warrants (LR); align viability / safety case.
   selection -> proof [style=invis, weight=100];

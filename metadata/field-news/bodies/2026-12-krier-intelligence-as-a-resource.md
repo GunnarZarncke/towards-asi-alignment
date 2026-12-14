@@ -37,9 +37,18 @@ external:
 <p>To assess that design, ask which actors can bring about a consequential action, including by delegating authority or changing the rules that govern it.</p>
 </blockquote>
 
+Krier has come up with a genuinely new type of alignment that is closest to [robust invariance](/cards/lens/robust-invariance/) that composes with [non-compensatory constraint](/cards/lens/non-compensatory-constraint/).
+
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/lens/divided-authority/">this project</a> · Divided authority</p>
 <p>In the Lean example, both protocols require a reviewer for direct release from the initial state. Only the amendable protocol lets the proposer reach release alone, by granting itself authority first.</p>
+</blockquote>
+
+It is incompatible with a large class of [correction](/cards/lens/correction-relation/) requirements, though.
+
+<blockquote class="src-quote src-quote--tsa">
+<p class="src-quote-attr"><a href="/cards/chapter/ch26/">this project</a> · Ch. 26, Correction-Channel Integrity</p>
+<p>A correction signal changes the system for the right reason, through a pathway whose authority, meaning, and causal effect are preserved.</p>
 </blockquote>
 
 What if the release is the next model?

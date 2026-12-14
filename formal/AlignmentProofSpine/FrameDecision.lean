@@ -216,6 +216,7 @@ def mapImpls : List (String × String) :=
   , ("appendHistoryToState", "hist_hstate_square")
   , ("longRunAverage.retainCycleSummand", "closed_walk_ignores_exact")
   , ("restrict.oneHandleNamedOperators", "corrig_correction_square")
+  , ("restrict.unitControlCoalitionMoves", "authority_closed_iff_robust_unit")
   , ("forget.shutdownBit", "shutdown_bit_loses_relation")
   , ("scoreProcedureByOutputOnly", "forced_halt_converges")
   , ("subspace.inclusion.exactPotential", "isGradient_iff_closed_walks_zero")

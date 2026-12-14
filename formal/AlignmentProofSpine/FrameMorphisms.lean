@@ -47,6 +47,7 @@ inductive FrameNodeExt where
   | preserve_tuple
   | viable
   | robust
+  | dividedAuthority
   | selection
   | proof
   | control
@@ -59,7 +60,8 @@ def FrameNodeExt.ofC : FrameNode → FrameNodeExt
   | .au_penalty => .au_penalty | .au_floor => .au_floor
   | .ai_power => .ai_power | .human_power => .human_power | .correction => .correction
   | .deontic => .deontic | .cci_cert => .cci_cert | .preserve_tuple => .preserve_tuple
-  | .viable => .viable | .robust => .robust | .selection => .selection
+  | .viable => .viable | .robust => .robust | .dividedAuthority => .dividedAuthority
+  | .selection => .selection
   | .proof => .proof | .control => .control | .approval => .approval | .safecase => .safecase
 
 /-! ### Carriers (mathematical loci before assessment is applied) -/
@@ -90,6 +92,7 @@ inductive CarrierTag where
   | scalarRiskGap
   | deploymentPreserveTuple
   | controlledDynamicsWithSet
+  | authorityProtocol
   | selectionPopulation
   | formalModel
   | deploymentUnderThreat
@@ -123,6 +126,7 @@ def carrierOf : FrameNodeExt → CarrierTag
   | .preserve_tuple => .deploymentPreserveTuple
   | .viable => .controlledDynamicsWithSet
   | .robust => .controlledDynamicsWithSet
+  | .dividedAuthority => .authorityProtocol
   | .selection => .selectionPopulation
   | .proof => .formalModel
   | .control => .deploymentUnderThreat
@@ -145,6 +149,7 @@ inductive EquivalenceNote where
   | strictLexPriority
   | singleHandleNamedOperators
   | procedureOutputOnlyDropsRevisability
+  | unitControlFixedProtocol
   | fixedAuditProtocol
   deriving DecidableEq, Repr
 
@@ -176,6 +181,9 @@ def morphismRegistryA : List MorphismSpec :=
   , { src := .corrig, tgt := .correction, kind := .specialize,
       srcCarrier := .corrigibilityHandles, tgtCarrier := .correctionRelation,
       mapId := "restrict.oneHandleNamedOperators", note := some .singleHandleNamedOperators }
+  , { src := .dividedAuthority, tgt := .robust, kind := .specialize,
+      srcCarrier := .authorityProtocol, tgtCarrier := .controlledDynamicsWithSet,
+      mapId := "restrict.unitControlCoalitionMoves", note := some .unitControlFixedProtocol }
   , { src := .state, tgt := .route, kind := .specialize,
       srcCarrier := .bareState, tgtCarrier := .edgeReward,
       mapId := "induceGradient.exactPotential",
@@ -288,6 +296,9 @@ def mapSignatures : List MapSignature :=
       domain := "{lexicographic order on ℝⁿ}", codomain := "{preorder on ℝⁿ}" }
   , { mapId := "restrict.oneHandleNamedOperators",
       domain := "Handle × Operators", codomain := "CorrectionRelation" }
+  , { mapId := "restrict.unitControlCoalitionMoves",
+      domain := "Authority step relation × safe region",
+      codomain := "RobustViableSet with a unit control" }
   , { mapId := "restrict.cciCoordinateFloors",
       domain := "CCI vector × θ_corr", codomain := "Vector × θ (coordinate floor gate)" }
   , { mapId := "project.deploymentSubVector",

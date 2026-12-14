@@ -52,6 +52,7 @@ inductive ObjectKind where
   | correctionCertificate
   | deploymentVector
   | dynamicsSet
+  | authorityProtocol
   | selectionPopulation
   | formalModelSpec
   | deploymentUnderThreat
@@ -76,6 +77,7 @@ inductive AssessmentKind where
   | tuplePreservation
   | existsControlInSet
   | forallDisturbanceInSet
+  | forallCoalitionStep
   | invasionResistance
   | proofRelativeToModel
   | monitorProtocol
@@ -108,6 +110,7 @@ inductive FrameNode where
   | preserve_tuple
   | viable
   | robust
+  | dividedAuthority
   | selection
   | proof
   | control
@@ -132,6 +135,8 @@ def interfaceOf : FrameNode → Interface
   | .preserve_tuple => { role := .constraint, object := .deploymentVector, assessment := .tuplePreservation }
   | .viable => { role := .guarantee, object := .dynamicsSet, assessment := .existsControlInSet }
   | .robust => { role := .guarantee, object := .dynamicsSet, assessment := .forallDisturbanceInSet }
+  | .dividedAuthority =>
+      { role := .guarantee, object := .authorityProtocol, assessment := .forallCoalitionStep }
   | .selection => { role := .guarantee, object := .selectionPopulation, assessment := .invasionResistance }
   | .proof => { role := .protocol, object := .formalModelSpec, assessment := .proofRelativeToModel }
   | .control => { role := .protocol, object := .deploymentUnderThreat, assessment := .monitorProtocol }
@@ -180,6 +185,8 @@ def incompatWitnesses : List IncompatWitness :=
       reason := "closed option pool: agent gain forces human loss" }
   , { src := .robust, tgt := .correction,
       reason := "corrections counted as disturbances cannot leave the invariant set" }
+  , { src := .dividedAuthority, tgt := .correction,
+      reason := "a correction that is a coalition step and aims outside the set breaks closure" }
   , { src := .cci_cert, tgt := .weighted_scalar,
       reason := "CCI threshold as floor coordinate vs finite-weight scalar" }
   , { src := .criteria_vector, tgt := .cci_cert,
@@ -196,6 +203,7 @@ inductive ComposeSlot where
   | floorToHumanPower
   | humanPowerToCorrection
   | deonticToCorrection
+  | deonticToAuthority
   | deonticToCert
   | cycleResidueToCorrection
   | correctionToCert
@@ -218,6 +226,7 @@ def ComposeSlot.src : ComposeSlot → FrameNode
   | .floorToHumanPower => .au_floor
   | .humanPowerToCorrection => .human_power
   | .deonticToCorrection => .deontic
+  | .deonticToAuthority => .deontic
   | .deonticToCert => .deontic
   | .cycleResidueToCorrection => .cycle
   | .correctionToCert => .correction
@@ -239,6 +248,7 @@ def ComposeSlot.tgt : ComposeSlot → FrameNode
   | .floorToHumanPower => .human_power
   | .humanPowerToCorrection => .correction
   | .deonticToCorrection => .correction
+  | .deonticToAuthority => .dividedAuthority
   | .deonticToCert => .cci_cert
   | .cycleResidueToCorrection => .correction
   | .correctionToCert => .cci_cert
@@ -259,7 +269,7 @@ namespace CorrectionCentered
 
 def allComposeSlots : List ComposeSlot :=
   [ .landscapeSoftToFloor, .floorToHumanPower, .humanPowerToCorrection,
-    .deonticToCorrection, .deonticToCert, .cycleResidueToCorrection,
+    .deonticToCorrection, .deonticToAuthority, .deonticToCert, .cycleResidueToCorrection,
     .correctionToCert, .correctionToViability, .certToViability,
     .preserveToViability, .preserveToSelection, .viabilityToSelection,
     .proofToCert, .controlToCert, .approvalToCert, .proofToSafecase,
