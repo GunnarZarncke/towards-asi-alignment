@@ -23,3 +23,9 @@ Funding awards and prediction funding asks; Hanson enforced blind pool (**n = 3*
 Moved to template **`SUMMARY.md` + `CHANGELOG.md`** (connector `940b934df3`). Prior pair snapshots kept as `2026-*_tsa_*` files only.
 
 Bubble Connector / CIRIS harness sketch (three-way collaboration, discussion only). Public shipments since 5 Dec: corrigibility page, Krier field news, limited-information-gain paper, P(doom | ASI) calculator. Funding delta, Hanson human-pass gate, field-bets table.
+
+---
+
+2026-12-15 — *published*
+
+`knowledge-tsa` `1d65c45304f13dc3095b11a3eaadef100def8840`; host `Source-Commit` `31ff582b5e`.

@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-15 (decision-boundary implementation).
+Last updated: 2026-12-15 (bubble connector publish).
 
 ---
 
@@ -10,7 +10,7 @@ Last updated: 2026-12-15 (decision-boundary implementation).
 
 **Decision boundary, then capability ceiling:** Implemented. Chapter 7 discovery vs Chapter 1 stopping rule; Chapter 43 through-ceiling vs pointwise vs growth. Expectation 3 still open. [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Log: `2026-12-15-decision-boundary-ceiling.md`.
 
-**Knowledge export:** Draft pulse in `knowledge-export/tsa/SUMMARY.md` + `CHANGELOG.md` (funding delta, Hanson gate, field bets, Bubble/CIRIS sketch); not published. **Next:** `bin/kx publish tsa` when ready (connector vendored `940b934df3`; SUMMARY+CHANGELOG layout). Log: `2026-12-08-knowledge-export-draft-pulse.md`, `2026-12-08-sherwood-import-bubble-upgrade.md`.
+**Knowledge export:** Next pulse: rewrite `knowledge-export/tsa/SUMMARY.md` in place; append `CHANGELOG.md` when readers should notice a change. Connector vendored `940b934df3` (SUMMARY+CHANGELOG layout).
 
 **Sherwood Moore Q2 exemplars (outreach):** Labeled useful/misleading/missed connection cases for bubble eval — `metadata/TODO.md`; target `drafts/outreach/sherwood-q2-connection-examples.md` before Thu 10 Dec discussion (optional).
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-15:** **TSA knowledge pulse published** — [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) `1d65c45304`; host `31ff582b5e`. `SUMMARY.md` + `CHANGELOG.md` layout; connector template `940b934df3`. Log: `2026-12-15-bubble-export-publish.md`.
 
 **2026-12-15:** **Corrigibility concept card** — `/cards/concept/corrigibility/` is the plain-language entry (primary/secondary aspects, LW tag tags, funding link). MB4 retitled with scope note to the concept card. Log: `2026-12-15-corrigibility-concept-card.md`.
 

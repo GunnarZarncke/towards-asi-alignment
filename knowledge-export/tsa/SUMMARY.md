@@ -1,6 +1,6 @@
 # tsa — SUMMARY
 
-**Last updated:** 2026-12-15 (not yet published — run `bin/kx publish tsa` when ready).
+**Last updated:** 2026-12-15 (published to [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) `1d65c45304`; host `Source-Commit` `31ff582b5e`).
 
 Rewrite this file in place as the current pulse. Reader notices go in [CHANGELOG.md](CHANGELOG.md); git history keeps every edition.
 

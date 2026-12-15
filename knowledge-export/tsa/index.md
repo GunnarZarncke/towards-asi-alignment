@@ -34,4 +34,6 @@ Before 2026-12-15 the feed used matched `YYYY-MM-DD_tsa_LOG.md` + `YYYY-MM-DD_ts
 | `2026-12-03_tsa_*` | 2026-12-03 (`Source-Commit` `92a9993c23`) |
 | `2026-12-05_tsa_*` | 2026-12-05 (`Source-Commit` `8f53dfcfb9`) |
 
-**Next publication:** refresh `SUMMARY.md` and optionally `CHANGELOG.md`, commit, then `bin/kx publish tsa`.
+**Latest publication (SUMMARY+CHANGELOG layout):** 2026-12-15 — `knowledge-tsa` `1d65c45304`; host `Source-Commit` `31ff582b5e`.
+
+**Next publication:** refresh `SUMMARY.md` and optionally append `CHANGELOG.md`, commit, then `bin/kx publish tsa`.
