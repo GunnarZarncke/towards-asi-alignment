@@ -383,6 +383,25 @@ concepts:
         definition: 'Process that benefits from the appearance of correction while weakening real correction capacity — compliance theater on the correction host. Not a conversational persona using a human as host; not dormant stores that later enable harm. Operational term; biological parasite metaphor in **ch36** only.'
       - term: Correcting judgment (\(J_t\))
         definition: 'The correcting agent''s verdict in the handle-controlled correction trace — not Demski''s unification-of-prediction read on \(J_t\). **ch25** (`eq:handle-controlled-correction-channel-ch25`).'
+  - slug: corrigibility
+    kind: concept
+    title: Corrigibility
+    status: framework
+    summary: 'Whether people can still correct an AI system (stop it, change it, retrain it) without the system working against them. Not all of alignment, but securing its preconditions (no manipulation of overseers, correctable successors, survival under selection) effectively requires all of it.'
+    decision: 'When someone says a system is corrigible, ask which reading they mean, who can issue a correction, and what evidence shows a correction changed later behavior rather than only being acknowledged.'
+    evidence: Evidence would include correction records showing behavior before and after, who issued the correction, how fast it took effect, and whether it held for later versions of the system.
+    bookChapters:
+      - ch25
+      - ch26
+      - ch27
+      - ch28
+    bookLabels:
+      - sec:relation-corrigibility
+      - sec:christiano-corrigibility-invariant-ch28
+    body: bodies/corrigibility.md
+    glossaryTerms:
+      - term: Corrigibility
+        definition: 'Whether people can still correct an AI system without it working against them. Primary aspects are shutdown, non-manipulation (MB4), and selection (MB6); this project''s precise form is correction-channel integrity.'
   - slug: dynamical-guarantee
     kind: concept
     title: The Dynamical Guarantee

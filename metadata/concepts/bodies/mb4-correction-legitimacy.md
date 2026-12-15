@@ -40,6 +40,7 @@ evidenceNotes:
     summary: Board capture reproduces full captured-vs-not delta; admin capture currently null under existing playbook repertoire — a structural negative for half the capture hypothesis.
     resultsPath: https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/experiments/lab-simulation/results/FINDINGS.md
 related:
+  - corrigibility
   - correction-channel-integrity
   - anti-capture-correction-validity
   - mb4a-measured-path-legitimacy
@@ -53,6 +54,8 @@ external:
   - label: Coherent Extrapolated Volition (MIRI)
     url: https://intelligence.org/files/CEV.pdf
 ---
+
+> **Scope.** This card covers one formalized assumption, the core of corrigibility that the book's argument depends on. For a plain-language introduction to corrigibility, its different readings, and the related research project, start with **[Corrigibility](/cards/concept/corrigibility/)**.
 
 In the field this is corrigibility and the off-switch problem. No known utility function is stably corrigible, and shutdownability fights expected-utility maximization. The harder version is legitimacy under manipulation: who holds the correction authority, and would their endorsement still count if they knew what the system knows? Shutdown buttons and interruptibility training are thinner slices of that wall.
 

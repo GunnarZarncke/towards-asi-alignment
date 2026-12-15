@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-15 | **Corrigibility concept card** — Accessible explainer with six readings and the funding link; MB4 retitled "Corrigibility Under Manipulation" with a scope note. | [2026-12-15-corrigibility-concept-card.md](2026-12-15-corrigibility-concept-card.md) |
 | 2026-12-15 | **Decision boundary and capability ceiling** — Lean + Ch. 7/43 prose; informal **ch07→ch11** reading edge; Expectation 3 open. | [2026-12-15-decision-boundary-ceiling.md](2026-12-15-decision-boundary-ceiling.md) |
 | 2026-12-15 | **Decision-boundary plan** — Chapter 7 selection rule, then a through-ceiling reading of Chapter 43. Not started. | [2026-12-15-decision-boundary-plan.md](2026-12-15-decision-boundary-plan.md) |
 | 2026-12-15 | **W-6 in Chapter 34** — Public ranking tracks accuracy, not honesty; distinct from the graded-lab null. | [2026-12-15-ch34-w6.md](2026-12-15-ch34-w6.md) |

@@ -22,6 +22,7 @@ roles:
   - Research advisor
   - Held-out independent reproducer
 related:
+  - corrigibility
   - correction-channel-integrity
   - deployment-gate
   - mb4-correction-legitimacy

@@ -29,7 +29,7 @@ external:
     url: https://arxiv.org/abs/1906.01820
 ---
 
-This is not [MB4 — Corrigibility](/cards/mb4-correction-legitimacy/) relabeled. **MB7c — Bounded Hidden Capability** is the closing step in the inner-alignment chain on [MB7 — Inner Alignment](/cards/mb7-hidden-capability-and-access/): the hidden productive BIQ bound (after [MB7b — Filter Coverage](/cards/mb7b-filter-coverage/)) plus [correction-channel integrity](/cards/correction-channel-integrity/) is assumed to support adversarially robust oversight — pricing the cost of faking the monitored signal.
+This is not [MB4 — Corrigibility Under Manipulation](/cards/mb4-correction-legitimacy/) relabeled. **MB7c — Bounded Hidden Capability** is the closing step in the inner-alignment chain on [MB7 — Inner Alignment](/cards/mb7-hidden-capability-and-access/): the hidden productive BIQ bound (after [MB7b — Filter Coverage](/cards/mb7b-filter-coverage/)) plus [correction-channel integrity](/cards/correction-channel-integrity/) is assumed to support adversarially robust oversight — pricing the cost of faking the monitored signal.
 
 The Lean bridge consumes correction integrity and bounded hidden productive BIQ as antecedents and yields adversarial robustness. Field readers often stop at "looks compliant under eval"; MB7c names the bet that hidden productive control stays bounded and that oversight remains adversarially robust under pressure.
 

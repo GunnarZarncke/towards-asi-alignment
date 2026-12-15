@@ -9,7 +9,7 @@ site glossary entry (`metadata/concepts.yml`) resolves to a manuscript
 
 | Status | Count |
 |--------|------:|
-| `ok` (explicit `sec:`) | 45 |
+| `ok` (explicit `sec:`) | 46 |
 | `inferred` (eq/definition/ch hint → section) | 9 |
 | `chapter-only` (needs `sec:` in bookLabels) | 2 |
 | `missing` | 0 |
@@ -35,6 +35,7 @@ Manuscript: 1405 section labels, 1360 sec/ch ref edges, 144 equation ref edges, 
 | Conserved properties | `successor-stability` | `sec:seven-conserved-properties-ch31` | sec label |
 | Correction-audit evasion | `correction-channel-integrity` | `sec:correction-channel-integrity-def` | sec label |
 | Correction-capacity assumption | `scope-and-correction-capacity` | `sec:correction-capacity-assumption-ch05` | sec label |
+| Corrigibility | `corrigibility` | `sec:relation-corrigibility` | sec label |
 | Ecology size | `attractor-control` | `sec:census-not-ecology-ch34` | sec label |
 | Emergent-ambiguity index (EAI) | `experiment-methodology` | `sec:experimental-methodology-shorthand` | sec label |
 | Feedback-horizon exposure | `attractor-control` | `sec:selection-turn-ch34` | sec label |

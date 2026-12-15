@@ -66,9 +66,9 @@ bridges:
     bookMove: "Bearer maps as an audited layer with admission (ConservativeExclusion) and transport halves; not folded into MB2 identifiability"
   - slug: mb4-correction-legitimacy
     kind: bridge
-    title: MB4 — Corrigibility
+    title: MB4 — Corrigibility Under Manipulation
     status: bridge
-    summary: "Corrigibility under manipulation: does correction preserve the correction process itself? Precise bet: correction-channel integrity requires an unmanipulated judge; MB4a types measured-path legitimacy separately."
+    summary: "The formalized core of corrigibility this project relies on (general explainer: Corrigibility concept card). Does correction preserve the correction process itself? Precise bet: correction-channel integrity requires an unmanipulated judge; MB4a types measured-path legitimacy separately."
     decision: 'Before treating a correction as legitimate, ask who decides, whether that person or process can be manipulated or taken over, and whether their approval would hold if they knew what the system knows.'
     evidence: Evidence would include tests for judge manipulation, capture of the correction source, and correction traces that distinguish genuine uptake from performed agreement.
     bookChapters:

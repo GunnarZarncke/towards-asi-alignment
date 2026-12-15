@@ -42,6 +42,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 ## Recently shipped
 
+**2026-12-15:** **Corrigibility concept card** — `/cards/concept/corrigibility/` is the plain-language entry (primary/secondary aspects, LW tag tags, funding link). MB4 retitled with scope note to the concept card. Log: `2026-12-15-corrigibility-concept-card.md`.
+
 **2026-12-15:** **Decision boundary and capability ceiling** — `BoundaryDecision.lean` separates observational agreement from control and discovery score from the failure-changing enlargement. `AdversariallyVerifiableThrough` is the ceiling; pointwise is not downward closed; growth is not required. Expectation 3 still open. Log: `2026-12-15-decision-boundary-ceiling.md`.
 
 **2026-12-15:** **W-6 in Chapter 34** — Arena Elo × MASK honesty (n=24; honesty −0.105, accuracy +0.811) sits beside the GL-85 selectable-Goodhart null. Cross-section only. Log: `2026-12-15-ch34-w6.md`.

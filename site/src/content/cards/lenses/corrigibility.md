@@ -4,6 +4,7 @@ type: "lens"
 status: "framework"
 summary: "Shutdown / modification bits: cooperate with a corrective intervention despite default incentives to resist."
 related:
+  - "corrigibility"
   - "subsumption-corrigibility"
   - "subsumption-shutdown"
   - "subsumption-interruptibility"
