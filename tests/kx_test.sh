@@ -69,6 +69,17 @@ mkdir -p "$GH_BARE_ROOT" "$TMP/bin"
 : >"$GH_COLLABS"
 echo "acmeorg" >>"$GH_ORGS"
 
+# Keep the user's environment out of the tests. A global or system git config can rewrite
+# URLs (url.<base>.insteadOf), for example GitHub URLs into HTTPS URLs that carry an access
+# token; a rewritten test URL then reaches the network and the error message prints it.
+# Inherited GIT_DIR and friends (set inside git hooks, for example) would point every git
+# command here at the caller's repository instead of the test repositories.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES \
+  GIT_COMMON_DIR GIT_CEILING_DIRECTORIES GIT_NAMESPACE XDG_CONFIG_HOME GIT_CONFIG_PARAMETERS GIT_CONFIG
+export HOME=$TMP/home
+mkdir -p "$HOME"
+export GIT_CONFIG_GLOBAL=/dev/null
+export GIT_CONFIG_NOSYSTEM=1
 export GIT_AUTHOR_NAME=Test
 export GIT_AUTHOR_EMAIL=test@example.com
 export GIT_COMMITTER_NAME=Test
@@ -83,6 +94,11 @@ export GIT_CONFIG_VALUE_2="git@github.com:"
 export GIT_CONFIG_KEY_3="url.${BOB_BARE}.insteadOf"
 export GIT_CONFIG_VALUE_3="ssh://git@private.example.org/bob/knowledge-research.git"
 export GH_BARE_ROOT GH_LOG GH_ORGS GH_COLLABS
+
+# Run outside any repository, so only global, system, and environment config can show up.
+OUTSIDE_CONFIG=$(cd "$TMP" && git config --list --show-origin | grep -v '^command line:' || true)
+[[ -z "$OUTSIDE_CONFIG" ]] || fail "git still reads a config file outside the test: $OUTSIDE_CONFIG"
+ok "git config is isolated from the user's global and system config"
 
 cat >"$TMP/bin/gh" <<'EOF'
 #!/usr/bin/env bash
@@ -327,6 +343,57 @@ case "$PUB_FEED" in
   *"version: test-kx-version"*) ;;
   *) fail "published feed.yaml missing version" ;;
 esac
+
+# Default install: bin/kx copied into the owner's repository. The version line must not
+# describe the host project (its tags and private commits), only the script that ran.
+COPY=$TMP/copyhost
+COPY_BARE=$TMP/copyhost-general.git
+new_repo "$COPY"
+new_bare "$COPY_BARE"
+mkdir -p "$COPY/bin" "$COPY/knowledge-export/general"
+cp "$KX" "$COPY/bin/kx"
+seed_min_export "$COPY/knowledge-export/general"
+in_repo "$COPY" git add -A
+in_repo "$COPY" git commit -q -m "host project"
+in_repo "$COPY" git tag host-v9.9
+in_repo "$COPY" git remote add kx-export-general "$COPY_BARE"
+run_ok "publish from a copied bin/kx" in_repo "$COPY" env -u KX_VERSION bin/kx publish general --message "copy install"
+COPY_FEED=$(git -C "$COPY" show "refs/kx/published/general:feed.yaml")
+case "$COPY_FEED" in
+  *"version: git-blob:$(git hash-object "$KX")"*) ;;
+  *) fail "copied bin/kx did not stamp its own blob hash: $COPY_FEED" ;;
+esac
+case "$COPY_FEED" in
+  *host-v9.9*|*"$(git -C "$COPY" rev-parse --short HEAD)"*) fail "copied bin/kx published the host project's version" ;;
+esac
+ok "a copied bin/kx stamps the script, not the host project"
+
+# A relative invocation from a subdirectory must still find the script (kx cds to the repo root).
+mkdir -p "$COPY/sub"
+echo "x" >"$COPY/knowledge-export/general/extra.md"
+in_repo "$COPY" git add -A
+in_repo "$COPY" git commit -q -m "more export"
+run_ok "publish via ../bin/kx from a subdirectory" bash -c "cd '$COPY/sub' && env -u KX_VERSION ../bin/kx publish general --message 'relative'"
+case "$(git -C "$COPY" show "refs/kx/published/general:feed.yaml")" in
+  *"version: git-blob:"*) ;;
+  *) fail "relative invocation did not stamp the script's blob hash" ;;
+esac
+ok "a relative bin/kx invocation still stamps the script"
+
+# A host that also carries tests/kx_test.sh (a clone or fork used as the working repository)
+# is still the host project: no describe of its tags or dirty state.
+mkdir -p "$COPY/tests"
+cp "$ROOT/tests/kx_test.sh" "$COPY/tests/kx_test.sh"
+echo "y" >"$COPY/knowledge-export/general/extra.md"
+in_repo "$COPY" git add -A
+in_repo "$COPY" git commit -q -m "fork-like host"
+echo "dirty" >"$COPY/notes.md"
+run_ok "publish from a fork-like host" in_repo "$COPY" env -u KX_VERSION bin/kx publish general --message "fork-like"
+FORK_FEED=$(git -C "$COPY" show "refs/kx/published/general:feed.yaml")
+case "$FORK_FEED" in
+  *host-v9.9*|*-dirty*) fail "fork-like host published its own describe output: $FORK_FEED" ;;
+esac
+ok "a clone or fork used as the working repository does not publish its own tags"
 if git -C "$PUB" rev-parse "${PUB1}^" >/dev/null 2>&1; then
   fail "initial publication has a parent"
 fi

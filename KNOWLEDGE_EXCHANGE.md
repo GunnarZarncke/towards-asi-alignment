@@ -17,9 +17,7 @@ The publication repository is named `knowledge-<feed>`. Its `main` branch is the
 
 ## Setup
 
-The host repository is TSA with `bin/kx` integrated, not vendored
-Export is standard in `knowledge-export/<feed>/`. Every feed starts with `feed.yaml`, **Usage** and **Forwarding** in `index.md`. 
-Details in [`SYNTHESIS.md`](SYNTHESIS.md) before an agent publishes. See **Bubble connector** in [`AGENTS.md`](AGENTS.md).
+The host repository is **TSA** with `bin/kx` integrated (not vendored as a submodule). Export lives in `knowledge-export/<feed>/`. Every feed starts with `feed.yaml`, then **Usage** and **Forwarding** in `index.md`. Fork and withhold rules: [`SYNTHESIS.md`](SYNTHESIS.md). Agent publishing rules: **Bubble connector** in [`AGENTS.md`](AGENTS.md) (this host does not ship `AGENT_INSTRUCTIONS.md`).
 
 ## Export layout
 
@@ -28,9 +26,12 @@ This is the same for every published feed, whichever way the host repository was
 ```text
 feed.yaml          metadata (see below)
 index.md
-  ## Usage         who it is for, summary before log, how to ask for further access
+  ## Usage         who it is for, read SUMMARY.md first, how to ask for further access
   ## Forwarding    None, All, Chatham House, or Other
   ## …selected sections…
+SUMMARY.md
+  current state: one-line link to index.md#usage, then pulse sections (no duplicated Usage/Forwarding)
+CHANGELOG.md       optional, append-only: what the owner wants readers to notice (a selection)
 ```
 
 ### `feed.yaml`
@@ -42,7 +43,7 @@ author: "<person or organization name>"
 contact:          # optional — email, URL, or short note; null/empty if none
 type: person      # person | agent | org
 protocol: bubble-connector
-version: unset    # replaced on each kx publish with the connector git tag or commit
+version: unset    # replaced on each kx publish with the connector version
 ```
 
 | Field | Required | Meaning |
@@ -53,10 +54,13 @@ version: unset    # replaced on each kx publish with the connector git tag or co
 | `contact` | no | How to reach the author; leave empty if none |
 | `version` | no in private repo | `unset` until publish; readers see the real tag or hash |
 
-Override the published version string with environment variable `KX_VERSION` when needed (for
-example when `bin/kx` was copied without its git history).
+The published version always describes the connector, never the host project. In a submodule
+checkout of the template it is `git describe` of the template. Otherwise (a copied `bin/kx`, or a
+clone or fork used as the working repository) it is the `KX_RELEASE_VERSION` set in the script at release time, or, if that is empty,
+`git-blob:<hash>` of the script itself (for an unmodified copy, `git log --find-object=<hash>` in the
+template finds the commit it came from). Override it with environment variable `KX_VERSION` when needed.
 
-Each publication uses one matched dated `*_LOG.md` + `*_SUMMARY.md` pair. Append to the open LOG and refresh that SUMMARY while drafting; after `kx publish`, do not edit that pair. See **Publication pairs** in each feed's `index.md`.
+`SUMMARY.md` always holds the current state and is rewritten in place, so a new reader starts there and needs no older file. `CHANGELOG.md`, if the feed keeps one, gets an entry at the bottom when there is something readers should notice; a publication without an entry means nothing. Git history keeps every published edition; readers diff two editions to see exactly what changed. A long SUMMARY may be split into several files by topic; splitting by audience does not work, because every reader of a feed sees every file in it. Feeds that already published dated LOG + SUMMARY pairs can leave them in place as earlier editions and continue with this layout.
 
 `kx publish` adds `BUBBLE.md` at the root of that repository. The file points at the bubble connector template. Do not put a file of that name in the export directory.
 
@@ -84,9 +88,9 @@ bin/kx restore general
 
 `refresh` fetches the publisher's `main` tip, including a rewritten history, and commits the new submodule pointer when it changed. A dirty submodule is left alone.
 
-`add-reader` invites someone to the publication repository. On a personal GitHub account the invitation is the platform's normal collaborator invite (**write** — GitHub does not offer read-only collaborators on personal private repos). On an organization it requests read (`pull`). An existing collaborator is left as they are. Write on `knowledge-<feed>` is not access to your private host repository; see **What is shared — before access or readers** in [`AGENTS.md`](AGENTS.md) (Bubble connector).
+`add-reader` invites someone to the publication repository. On a personal GitHub account the invitation is the platform's normal collaborator invite (**write** — GitHub does not offer read-only collaborators on personal private repos). On an organization it requests read (`pull`). An existing collaborator is left as they are. Write on `knowledge-<feed>` is not access to your private host repository; see **Bubble connector** and **What is shared** in [`AGENTS.md`](AGENTS.md) and [`SYNTHESIS.md`](SYNTHESIS.md).
 
-`restore` force-pushes `refs/kx/published/<feed>` to `main` on `kx-export-<feed>`, undoing commits someone else added on the host. It does not change the trusted ref, does not read your export directory, and does nothing if remote `main` already matches. You need a prior successful publication (a local trusted ref). `kx publish` does this itself when it can tell the remote commit is not yours. If you have multiple checkd out clones of the repo, run pblish on all clone before using restore. It will tell you if restore is needed.
+`restore` force-pushes `refs/kx/published/<feed>` to `main` on `kx-export-<feed>`, undoing commits someone else added on the host. It does not change the trusted ref, does not read your export directory, and does nothing if remote `main` already matches. You need a prior successful publication (a local trusted ref). `kx publish` does this itself when it can tell the remote commit is not yours. If you have multiple checked-out clones of the repo, run publish on all clones before using restore. It will tell you if restore is needed.
 
 `publish` fetches the publication remote before it sends anything. It then compares `refs/kx/published/<feed>` with remote `main`:
 

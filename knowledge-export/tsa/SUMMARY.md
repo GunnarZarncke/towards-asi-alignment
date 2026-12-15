@@ -1,10 +1,12 @@
-# TSA pulse: SUMMARY
+# tsa — SUMMARY
 
-**Last updated:** 2026-12-08 (draft pair; not yet published — run `bin/kx publish tsa` when ready).
+**Last updated:** 2026-12-15 (not yet published — run `bin/kx publish tsa` when ready).
+
+Rewrite this file in place as the current pulse. Reader notices go in [CHANGELOG.md](CHANGELOG.md); git history keeps every edition.
 
 **Usage and forwarding:** see [index.md](index.md#usage).
 
-Read `2026-12-05_tsa_SUMMARY.md` for the prior disclosed pulse. This file rolls up changes since that publication (`Source-Commit` `8f53dfcfb9`).
+Rollup since the last **published** edition (`2026-12-05_tsa_SUMMARY.md`; host `Source-Commit` `8f53dfcfb9`). Older dated `*_tsa_*` pairs in this directory are frozen snapshots from the previous layout.
 
 ---
 
@@ -21,15 +23,50 @@ Read `2026-12-05_tsa_SUMMARY.md` for the prior disclosed pulse. This file rolls 
 
 ---
 
+## Shipped (6–15 Dec)
+
+- [Corrigibility](https://towards-alignment.com/cards/concept/corrigibility/) — differentiated explainer.
+- [Who can change the release rule?](https://towards-alignment.com/cards/news/field-news-krier-intelligence-as-a-resource-dec-2026/) - field news
+- [*The Information-Limited Gain of Adaptive AI Control*](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/papers/limited-information-gain/limited-information-gain.pdf) - spin out paper.
+- [P(doom | ASI) calculator](https://towards-alignment.com/predictions/safety-case/) - updated improved calculator.
+
+---
+
 ## Working on
 
 - **Hanson abstractions vs TSA** `[draft evaluation; human pass gate]`. Robin Hanson’s Dec 2026 “Perfect Storm of Abstractions” (59 lenses) prompted a coverage crosswalk and a **draft** companion card (unlinked from live navigation until review): [On Hanson's AI Abstractions](https://towards-alignment.com/cards/hanson-abstractions-evaluation/). Original pass: five read-only agent reviews + recalibration — **one instrument, not a measurement**. Enforced blind re-scoring with three providers (Claude, GPT, Gemini) is complete (**n = 3** per lens); pooled stats and reruns live in [`reference/hanson-abstractions-tsa-reruns.json`](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-reruns.json). Do not cite enforced numbers externally until the human pass on high-spread rows. Crosswalk table: [`reference/hanson-abstractions-tsa-coverage.md`](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/reference/hanson-abstractions-tsa-coverage.md).
 
 ---
 
+## Blockers
+
+- **predictions post with CIRIS reference** — I am still working on the TSA predictions Lesswrong post that also includes CIRIS as a prominent reference for state of the art. This has to be in my own voice and there is a lots of material an needed validation.
+
+---
+
 ## Methods
 
 - **Sandboxed sub-agent MCP** — per-call `provider` routing (`claude` | `openrouter` | `openai`) in `scripts/sandboxed-agent-mcp/` for binding blind packets (path jail, no parent tools). Used for Hanson enforced scoring.
+
+---
+
+
+## Bubble Connector as an alignment story
+
+Distributed knowledge exchange is a live case of alignment at human scale—not a peripheral tooling story.
+
+- **Distrust is rational.** Researchers withhold sensitive material (drafts, failed runs, pre-resolution bets, withheld negatives) from agent-mediated sharing because **misleading connections** cost more than **missed** ones. That matches how TSA treats green checks, shared instruments, and boundary error ([composite agency](https://towards-alignment.com/cards/concept/composite-agency/), [MB4a](https://towards-alignment.com/cards/mb4a-measured-path-legitimacy/)). Recent internal work (Hanson enforced blind pool; blinding-leak notes in CHANGELOG) is evidence the caution is earned, not Luddite.
+
+- **Harness, not model charm.** Low-context **curated pulses** (this feed’s `SUMMARY.md`, explicit forwarding) are appropriate for public posture and milestones. **High-context** exchange—where an agent reasons over private notebooks—needs stronger structure: permission boundaries, attestation, and paths that do not equate a fluent summary with correction on the real loop.
+
+- **CIRIS as the construction reference.** For sensitive topics, TSA’s working hypothesis is that a **more aligned harness** may be required than a default chat wrapper—runtime and attestation design in the spirit of [CIRIS](https://towards-alignment.com/cards/agenda/ciris/) (named identity, verification scoped to what it actually certifies). TSA stays in the measurement / bridge lane; CIRIS stays in the shipped-runtime lane; the book crosswalk already relates CIRIS to measured-path legitimacy without claiming merger.
+
+- **Three-way collaboration opportunity (discussion only; not funded):**
+  1. **Bubble Connector** — product adoption, connection-quality evaluation, staged low- vs high-context capabilities.
+  2. **TSA** — grounded notions of useful vs misleading links (e.g. bridge/crux map, recorded negatives), frozen eval discipline, export protocol as a partial pattern.
+  3. **CIRIS** — harness patterns for high-stakes knowledge workflows across institutional boundaries.
+
+  Intended complement to—not replacement for—coordination with Observatory (literature taxonomy) and Sherwood’s agent-effectiveness eval proposal. No product merge or grant assumption implied.
 
 ---
 

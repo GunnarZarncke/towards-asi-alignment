@@ -10,7 +10,7 @@ Last updated: 2026-12-15 (decision-boundary implementation).
 
 **Decision boundary, then capability ceiling:** Implemented. Chapter 7 discovery vs Chapter 1 stopping rule; Chapter 43 through-ceiling vs pointwise vs growth. Expectation 3 still open. [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Log: `2026-12-15-decision-boundary-ceiling.md`.
 
-**Knowledge export:** Draft pair `knowledge-export/tsa/2026-12-08_tsa_*` (funding delta, Hanson gate, field bets, blinding leak in LOG); not published. **Next:** `bin/kx publish tsa` when ready (connector vendored `b9189be` on host after EoS commit). Log: `2026-12-08-knowledge-export-draft-pulse.md`, `2026-12-08-sherwood-import-bubble-upgrade.md`.
+**Knowledge export:** Draft pulse in `knowledge-export/tsa/SUMMARY.md` + `CHANGELOG.md` (funding delta, Hanson gate, field bets, Bubble/CIRIS sketch); not published. **Next:** `bin/kx publish tsa` when ready (connector vendored `940b934df3`; SUMMARY+CHANGELOG layout). Log: `2026-12-08-knowledge-export-draft-pulse.md`, `2026-12-08-sherwood-import-bubble-upgrade.md`.
 
 **Sherwood Moore Q2 exemplars (outreach):** Labeled useful/misleading/missed connection cases for bubble eval — `metadata/TODO.md`; target `drafts/outreach/sherwood-q2-connection-examples.md` before Thu 10 Dec discussion (optional).
 

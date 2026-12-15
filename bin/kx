@@ -12,6 +12,11 @@ BUBBLE_NOTE="BUBBLE.md"
 FEED_META="feed.yaml"
 PROTOCOL_ID="bubble-connector"
 TEMPLATE_URL="https://github.com/GunnarZarncke/bubble-connector-template"
+# Release tag of this script. Set it when tagging a release, so that a copy of bin/kx inside
+# another project still reports the connector version. Empty between releases.
+KX_RELEASE_VERSION=""
+# Resolved before any cd, so a relative invocation such as ../bin/kx still finds the script.
+KX_SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
 
 die() {
   echo "kx: $*" >&2
@@ -245,34 +250,38 @@ ${TEMPLATE_URL}
 EOF
 }
 
-# Git describe or commit of the repository that contains bin/kx (not the host project).
+# Version of the bubble connector that runs, for the published feed.yaml. Never describe the
+# host project: with the default install, bin/kx is a plain copy inside the owner's repository,
+# where git describe would publish the owner's own tags, commit count and dirty state.
+#  1. KX_VERSION from the environment, if set.
+#  2. git describe, but only when bin/kx sits in a separate checkout of the template (a
+#     submodule: tests/kx_test.sh next to bin/, outside the repository being published).
+#     A clone or fork used as the working repository is the host project, so it falls through.
+#  3. KX_RELEASE_VERSION above, if set.
+#  4. git-blob:<hash> of this script, which identifies the exact bin/kx that ran
+#     (for an unmodified copy, git log --find-object=<hash> in the template finds it).
 kx_version() {
-  local script_dir repo git_dir
+  local script_dir root v
   if [[ -n "${KX_VERSION:-}" ]]; then
     printf '%s\n' "$KX_VERSION"
     return 0
   fi
-  script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-  repo=$script_dir
-  while [[ "$repo" != "/" ]]; do
-    if git_dir=$(git -C "$repo" rev-parse --git-dir 2>/dev/null); then
-      if [[ "$git_dir" != /* ]]; then
-        git_dir="$repo/$git_dir"
-      fi
-      if [[ -f "$git_dir/HEAD" ]]; then
-        local v
-        v=$(git -C "$repo" describe --tags --always --dirty 2>/dev/null) \
-          || v=$(git -C "$repo" rev-parse HEAD 2>/dev/null) \
-          || v=""
-        if [[ -n "$v" ]]; then
-          printf '%s\n' "$v"
-          return 0
-        fi
-      fi
-    fi
-    repo=$(dirname "$repo")
-  done
-  printf 'unspecified\n'
+  script_dir=$(dirname "$KX_SELF")
+  if root=$(git -C "$script_dir" rev-parse --show-toplevel 2>/dev/null) \
+    && root=$(cd "$root" && pwd -P) \
+    && [[ "$root/bin" == "$script_dir" && -f "$root/tests/kx_test.sh" ]] \
+    && [[ "$root" != "$(cd "$REPO_ROOT" && pwd -P)" ]] \
+    && v=$(git -C "$root" describe --tags --always --dirty 2>/dev/null) \
+    && [[ -n "$v" ]]; then
+    printf '%s\n' "$v"
+    return 0
+  fi
+  if [[ -n "$KX_RELEASE_VERSION" ]]; then
+    printf '%s\n' "$KX_RELEASE_VERSION"
+    return 0
+  fi
+  v=$(git hash-object "$KX_SELF") || die "cannot hash bin/kx for the version line"
+  printf 'git-blob:%s\n' "$v"
 }
 
 feed_meta_scalar() {
@@ -335,7 +344,8 @@ publication_tree() {
   index=$(mktemp)
   blob=$(bubble_note | git hash-object -w --stdin) || { rm -f "$index"; exit 1; }
   feed_sha=$(git rev-parse "${source_tree}:${FEED_META}")
-  version=$(kx_version)
+  # kx_version runs in a command substitution, where set -e does not stop it; check explicitly.
+  version=$(kx_version) && [[ -n "$version" ]] || { rm -f "$index"; exit 1; }
   meta_blob=$(published_feed_yaml "$feed_sha" "$version" | git hash-object -w --stdin) || { rm -f "$index"; exit 1; }
   GIT_INDEX_FILE=$index git read-tree "$source_tree" || { rm -f "$index"; exit 1; }
   GIT_INDEX_FILE=$index git update-index --add --cacheinfo "100644,${blob},${BUBBLE_NOTE}" || { rm -f "$index"; exit 1; }
