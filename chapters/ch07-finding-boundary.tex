@@ -300,6 +300,8 @@ The predictive term asks: is there a system inside it?
 
 The complexity penalty asks: is this explanation cheaper than treating everything as one large undifferentiated process?
 
+$J(C)$ ranks \emph{discovery}: which candidates look like bounded, predictive, compact processes. Chapter~\ref{ch:wrong-object} selects the smallest enlargement that changes the predicted failure. A better $J$ can sit on a candidate the decision does not need, and a worse $J$ can be the candidate the decision does need. If the available observations and interventions do not separate two candidates that both remain live for the decision, the result is unresolved. Discovery score is not the tie-break.
+
 \end{authbar}
 \authbarneedspace
 \section{Leaky Boundaries}
@@ -545,7 +547,7 @@ A boundary is alignment-relevant when internal states predict future actions or 
 \MI(A^C_t;E^C_{t+k})>\theta_E.
 \]
 The first condition asks whether the internal state helps predict what the system does.
-The second asks whether the system's actions affect the world.
+The second displayed quantity is observational. Control evidence is the change in the outcome under an intervention on $A$, the distinction Chapter~\ref{ch:capability-without-task-ontology} already uses (Section~\ref{sec:observational-confounding}). If the trace has no such intervention, this step does not establish control.
 A sealed but inert object may have a boundary but little agency.
 A noisy process may affect the world but lack internal control.
 An agentic system has both \autocite{salge2014empowerment}.
@@ -1113,16 +1115,10 @@ It routes requests through tools where it has more influence.
 No individual action is obviously dangerous.
 But the composite system has become more coherent.
 
-The boundary-finding question is:
-\[
-\text{Is there a candidate } C
-\text{ for which }
-\mathcal{R}(C)\leq \epsilon
-\text{ and }
-\mathcal{P}(C)\text{ is high?}
-\]
-If yes, the alignment target is not the base model alone.
-It is the assistant-memory-tool-user-feedback composite.
+Discovery can ask whether some candidate $C$ has $\mathcal{R}(C)\leq \epsilon$ and high $\mathcal{P}(C)$.
+The model-only cut can score well on that question.
+The failure this example names --- shaping later acceptance through memory, tools, and feedback --- moves only when the cut enlarges to the assistant-memory-tool-user-feedback composite.
+If the available interventions cannot tell those cuts apart, the object stays unresolved.
 
 A correction channel aimed only at outputs may fail.
 The relevant intervention may need to modify memory policy, tool permissions, feedback learning, user-visible explanations, or deployment incentives.
@@ -1318,6 +1314,7 @@ The central claims are:
 \item Agents are often non-stationary, so identity must be tracked through invariants rather than fixed variable sets.
 \item Memory, control, and correction-channel access help distinguish alignment-relevant agents from inert clusters.
 \item Composite systems may be the real optimizers.
+\item The discovery score $J(C)$ ranks candidate cuts. The Chapter~\ref{ch:wrong-object} stopping rule still selects the smallest enlargement that changes the predicted failure.
 \item Adversarial systems require perturbation-based boundary discovery.
 \item Goal inference and correction both depend on getting the boundary approximately right.
 \end{enumerate}

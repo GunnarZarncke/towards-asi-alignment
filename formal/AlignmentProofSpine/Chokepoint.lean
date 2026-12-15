@@ -1,4 +1,5 @@
 import AlignmentProofSpine.Core
+import AlignmentProofSpine.Mathlib
 
 /-!
 # AlignmentProofSpine.Chokepoint
@@ -64,6 +65,109 @@ def AdversariallyVerifiableUpTo {Sys : Type}
 def SteerableAt {Sys : Type}
     (chan : MeasurementChannel Sys) (κ : Int) : Prop :=
   ¬ AdversariallyVerifiableUpTo chan κ
+
+/-- Pointwise verifiability at every capability at most `κ`. This is the
+    through-ceiling margin: for integer costs it is the same as
+    `1 ≤ costFake A Δ - surplus k` whenever `k ≤ κ` and `0 < Δ`.
+    Distinct from `AdversariallyVerifiableUpTo`, which is only the fact at
+    `κ`. Cost does not take a capability argument. -/
+def AdversariallyVerifiableThrough {Sys : Type}
+    (chan : MeasurementChannel Sys) (κ : Int) : Prop :=
+  ∀ k, k ≤ κ → AdversariallyVerifiableUpTo chan k
+
+/-- For each system there is a divergence after which every larger
+    divergence costs more than surplus at `κ`. Not a ceiling. -/
+def EventuallyExceeds {Sys : Type}
+    (chan : MeasurementChannel Sys) (κ : Int) : Prop :=
+  ∀ A, ∃ Δ0 : Int, ∀ Δ, Δ0 < Δ → chan.affordableSurplus κ < chan.costFake A Δ
+
+/-- Cost strictly increases with divergence. Neither necessary nor
+    sufficient for a ceiling. -/
+def GrowsInDivergence {Sys : Type} (chan : MeasurementChannel Sys) : Prop :=
+  ∀ A Δ, 0 < Δ → chan.costFake A Δ < chan.costFake A (Δ + 1)
+
+def SurplusMonotone {Sys : Type} (chan : MeasurementChannel Sys) : Prop :=
+  ∀ k1 k2, k1 ≤ k2 → chan.affordableSurplus k1 ≤ chan.affordableSurplus k2
+
+theorem through_implies_pointwise {Sys : Type}
+    (chan : MeasurementChannel Sys) (κ : Int)
+    (h : AdversariallyVerifiableThrough chan κ) :
+    AdversariallyVerifiableUpTo chan κ :=
+  h κ (le_refl κ)
+
+theorem pointwise_iff_through_of_monotone {Sys : Type}
+    (chan : MeasurementChannel Sys) (κ : Int)
+    (hmon : SurplusMonotone chan) :
+    AdversariallyVerifiableUpTo chan κ ↔ AdversariallyVerifiableThrough chan κ := by
+  constructor
+  · intro hp k hk A Δ hΔ
+    have hcost := hp A Δ hΔ
+    have hsur : chan.affordableSurplus k ≤ chan.affordableSurplus κ := hmon k κ hk
+    exact lt_of_le_of_lt hsur hcost
+  · exact through_implies_pointwise chan κ
+
+/-- Surplus `1,2,1` at capabilities `0,1,2` against constant cost `2`.
+    Pointwise holds at `0` and `2` and fails at `1`. -/
+def bumpSurplus (κ : Int) : Int :=
+  if κ = 0 then 1 else if κ = 1 then 2 else if κ = 2 then 1 else 0
+
+def bumpChannel : MeasurementChannel Unit where
+  reads := fun _ => True
+  costFake := fun _ _ => 2
+  affordableSurplus := bumpSurplus
+
+theorem pointwise_not_downward_closed :
+    AdversariallyVerifiableUpTo bumpChannel 0 ∧
+      ¬ AdversariallyVerifiableUpTo bumpChannel 1 ∧
+      AdversariallyVerifiableUpTo bumpChannel 2 ∧
+      ¬ AdversariallyVerifiableThrough bumpChannel 2 := by
+  refine ⟨?h0, ?h1, ?h2, ?hth⟩
+  · intro A Δ hΔ; simp [bumpChannel, bumpSurplus]
+  · intro h
+    have h10 := h () 1 (by omega)
+    simp [bumpChannel, bumpSurplus] at h10
+  · intro A Δ hΔ; simp [bumpChannel, bumpSurplus]
+  · intro h
+    have h1 := h 1 (by omega)
+    have h10 := h1 () 1 (by omega)
+    simp [bumpChannel, bumpSurplus] at h10
+
+def linearCostChannel : MeasurementChannel Unit where
+  reads := fun _ => True
+  costFake := fun _ Δ => Δ
+  affordableSurplus := fun _ => 10
+
+theorem eventual_growth_not_pointwise :
+    EventuallyExceeds linearCostChannel 0 ∧
+      GrowsInDivergence linearCostChannel ∧
+      ¬ AdversariallyVerifiableUpTo linearCostChannel 0 := by
+  refine ⟨?hev, ?hgr, ?hp⟩
+  · intro A
+    refine ⟨10, ?_⟩
+    intro Δ hΔ
+    simp [linearCostChannel]
+    omega
+  · intro A Δ hΔ
+    simp [linearCostChannel]
+  · intro h
+    have h1 := h () 1 (by omega)
+    simp [linearCostChannel] at h1
+
+def flatAboveBudget : MeasurementChannel Unit where
+  reads := fun _ => True
+  costFake := fun _ _ => 100
+  affordableSurplus := fun κ => κ
+
+theorem flat_cost_through_without_growth :
+    AdversariallyVerifiableThrough flatAboveBudget 10 ∧
+      ¬ GrowsInDivergence flatAboveBudget := by
+  constructor
+  · intro k hk A Δ hΔ
+    simp [flatAboveBudget]
+    omega
+  · intro h
+    have h100 := h () 1 (by omega)
+    simp [flatAboveBudget] at h100
 
 /-! ### Bridges gated by an explicit verifiability hypothesis -/
 

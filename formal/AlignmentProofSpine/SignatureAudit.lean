@@ -63,6 +63,27 @@ theorem verifiable_iff (w : Wiring Fault n r) (cap : Nat) :
     have cal := (calibrated_iff w cap (cap + 1)).mpr h
     exact cal.verifiable fun _ _ => Int.ofNat_lt.mpr (Nat.lt_succ_self cap)
 
+/-- Unit-cost records as a measurement channel. Surplus is the capability
+    argument itself. Cost is a constant at least the cheapest covered
+    fault. Host calibration of that surplus, coverage of the fault set,
+    and side channels outside the records remain open. -/
+def recordChannel (price : Nat) : MeasurementChannel Unit where
+  reads := fun _ => True
+  costFake := fun _ _ => price
+  affordableSurplus := fun k => k
+
+/-- `verifiable_iff` supplies a through-ceiling fact for the record
+    channel whose cost is one more than the budget. Not a host `κ*`. -/
+theorem verifiable_through_record_channel (w : Wiring Fault n r) (cap : Nat)
+    (h : (w.threat cap).Verifiable) :
+    AdversariallyVerifiableThrough (recordChannel (cap + 1)) cap := by
+  have _hprice : ∀ f, cap < (w.records f).card := (verifiable_iff w cap).mp h
+  intro k hk A Δ hΔ
+  have : (k : Int) < ((cap + 1 : Nat) : Int) := by
+    have hk' : k ≤ (cap : Int) := hk
+    omega
+  simpa [recordChannel] using this
+
 /-! ### What can a finite suite say about faults it never tested? -/
 
 /-- The fault type need not be enumerable. A sufficient coverage argument

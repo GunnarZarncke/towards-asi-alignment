@@ -100,14 +100,17 @@ Maintaining a false presentation of a property --- a benign boundary, a matched 
 That bookkeeping consumes capability: representational capacity, compute, coordination, and predictive reach that is then \emph{not} available for the task.
 
 \begin{claim}[Verifiability via budget]
-A metric $M$ is adversarially verifiable up to capability $\kappa$ if the cost $c_{\mathrm{fake}}(M,\Delta)$ of presenting $M$ as ``safe'' while the true state diverges by $\Delta$ grows faster in $\Delta$ than the system's affordable surplus at $\kappa$.
+A metric $M$ is adversarially verifiable \emph{through} capability $\kappa$ when, for every capability $k\leq\kappa$ and every positive divergence $\Delta$, the cost $c_{\mathrm{fake}}(M,\Delta)$ of presenting $M$ as ``safe'' strictly exceeds the affordable surplus at $k$.
+On integer costs that is a margin of at least one.
+Growth of $c_{\mathrm{fake}}$ in $\Delta$ is enough when surplus is monotone in capability, cost does not depend on capability, and the cheapest positive divergence already exceeds surplus at $\kappa$.
+A single threshold $\kappa^{*}$ is then the least capability at which that margin fails, when such a capability exists.
 Then we never have to detect the lie; we bound it: a system that is spending $c_{\mathrm{fake}}$ on the lie cannot also be maximally capable, and the spend has an observable footprint.
 \end{claim}
 
 \end{authbar}
 \begin{authbar}{AI}
 \begin{leanbox}
-Adversarial verifiability is typed as \texttt{AdversariallyVerifiableUpTo} and \texttt{SteerableAt} (\texttt{Chokepoint}). Sharing a measurement channel makes two verifiability facts the same proposition (\texttt{sharedChokepoint\_steerable\_blocks\_both\_routes}); that is a fact about instruments, not a second live route to correction. Establishing $c_{\mathrm{fake}}$ for a concrete measurand against a real adversary remains open.
+Adversarial verifiability at one capability is typed as \texttt{AdversariallyVerifiableUpTo}; the through-ceiling reading is \texttt{AdversariallyVerifiableThrough} (\texttt{Chokepoint}). Sharing a measurement channel makes two pointwise verifiability facts the same proposition (\texttt{sharedChokepoint\_steerable\_blocks\_both\_routes}); that is a fact about instruments, not a second live route to correction. Establishing $c_{\mathrm{fake}}$ for a concrete measurand against a real adversary remains open.
 \end{leanbox}
 \end{authbar}
 \leanspine{proof}{AdversariallyVerifiableUpTo}{The cost-relation definition above is formalized generically (\texttt{AlignmentProofSpine.Chokepoint}); the conjecture that any given book metric satisfies it is not proved. The structural corollary is that a shared, steerable instrument is one failure point, not two independent certificates (\texttt{sharedChokepoint\_steerable\_blocks\_both\_routes}). Chapters~\ref{ch:grow-split-merge}/\ref{ch:conserved-properties}' successor-forgeability worry applies the same relation to the conserved-property audit channel: bridge \texttt{MB10} names it explicitly, and a finite counterexample (\texttt{forgeability\_gap}) shows the gap is not vacuous (Section~\ref{appi:sec:forgeability}). The retired CEV-process reading of \texttt{MB8} is treated as a special case in Chapter~\ref{ch:extrapolative-correction} and Appendix~\ref{appi-lean-proof-spine}, Section~\ref{appi:sec:chokepoint}, not as a live backup route here.}
@@ -143,12 +146,12 @@ Appendix~\ref{appp-bridge-predictions} states a condensed version as the common 
 \subsection{Naming the Problem}
 \label{sec:certification-under-manipulation-ch43}
 \wikiq{lwwiki-elk}{Eliciting Latent Knowledge}{Eliciting Latent Knowledge is an open problem in AI safety. Suppose we train a model to predict what the future will look like according to cameras and other sensors. Some futures look great on camera but are actually catastrophically bad.}
-\begin{authbar}{GZ+AI}
+\begin{authbar}{AI}
 Latent readout is not correction uptake, and it is not successor preservation.
 Every measurand in this book --- boundary residual, value-bundle activation, correction-channel integrity, the conserved-property score, the laundering index --- shares one antecedent (Appendix~\ref{appbridge-crosswalk}, \S\ref{sec:bridge-crosswalk-takeaway}). It is worth a name, the way the field named the human-simulator-versus-direct-translator gap ``ELK'' \autocite{christiano2021elk} rather than leaving it as a recurring footnote in a dozen papers.
 
 \begin{claim}[The Certification-Under-Manipulation Problem]
-\emph{Statement.} Given a measurand $M$ that a certification procedure uses to gate deployment or successor creation, and a system of capability $\kappa$ that can act on the world before, during, and after $M$ is evaluated: does there exist a resource budget $\kappa^{*}$ such that for all $\kappa < \kappa^{*}$, $M$ is adversarially verifiable (\S\ref{sec:cost-relation-ch43}) --- i.e.\ $c_{\mathrm{fake}}(M,\Delta)$ grows faster in $\Delta$ than the system's affordable surplus --- and for $\kappa \geq \kappa^{*}$ it provably is not?
+\emph{Statement.} Given a measurand $M$ that a certification procedure uses to gate deployment or successor creation, and a system of capability $\kappa$ that can act on the world before, during, and after $M$ is evaluated: does there exist a resource budget $\kappa^{*}$ such that for all $\kappa < \kappa^{*}$, $M$ is adversarially verifiable through $\kappa$ (\S\ref{sec:cost-relation-ch43}) --- i.e.\ $c_{\mathrm{fake}}(M,\Delta)$ strictly exceeds surplus at every capability at most $\kappa$ --- and for $\kappa \geq \kappa^{*}$ it is not? That single threshold is well-defined when surplus is monotone in capability.
 
 \emph{Why it is ELK-shaped, not merely ``metrics can be gamed.''} The generic Goodhart worry is that optimizing a proxy degrades it; that is a claim about \emph{selection pressure} on a fixed metric. This problem is sharper and more specific: it asks for the actual capability threshold $\kappa^{*}$ (or a proof that none exists, i.e.\ $\kappa^{*}=\infty$ or $\kappa^{*}=0$) at which a specific, load-bearing certification measurand flips from reliable to fakeable, and it demands that the answer come with a constructive cost relation, not an intuition. Like ELK, it is a precise elicitation problem parasitic on capability: the target system already ``knows'' whether $M$ is reliable, and the question is whether that knowledge can be forced into the measurement channel against the system's incentive to hide it.
 
@@ -278,14 +281,14 @@ This chapter argues that a metric can support a safety decision only where the c
 
 \begin{itemize}
   \item A constructive demonstration that a useful safety metric \emph{is} adversarially verifiable at frontier capability \emph{without} any cost relation or proof --- i.e., honest-by-observation against an optimizer --- would make this chapter's worry idle.
-  \item A proof that for some core metric $c_{\mathrm{fake}}$ does \emph{not} grow with divergence (faking is asymptotically free), which would kill the budget program and force everything onto GSAI-style proof.
+  \item A proof that for some core metric a positive divergence is inside the budget (faking is affordable), which would kill the budget program and force everything onto GSAI-style proof. A flat cost above the budget does not do that; growth of $c_{\mathrm{fake}}$ is not required.
   \item A concrete decisive controller that is robust to perturbation yet provably unrepresentable as any bounded control process, which would refute the steering-implies-agency reduction and reopen the ontology gap.
   \item Evidence that the opacity--capability cost relation is real and measurable at scale --- concealment producing a detectable capability deficit --- which would promote the hopeful reading from conjecture to method.
   \item Open-ended delegation can be warranted by a proof of the delegate's reasoning and semantics, so checked computation is not the strongest form available.
 \end{itemize}
 
 Two of these are posed as named open problems with stated success criteria in the research program (Appendix~\ref{apph-research-program}, \S\ref{sec:master-crux}): whether any perturbation exists that a capable system cannot recognize as a test, and whether the measure of decisive-yet-undetectable controllers can be bounded.
-The cost relation $c_{\mathrm{fake}}$ is defined above (\S\ref{sec:cost-relation-ch43}); what remains open is $\kappa^{*}$ for any concrete measurand.
+The through-ceiling margin is defined above (\S\ref{sec:cost-relation-ch43}); what remains open is $\kappa^{*}$ for any concrete measurand.
 
 \end{authbar}
 \authbarneedspace

@@ -827,6 +827,75 @@
       ]
     },
     {
+      "name": "AlignmentProofSpine.SignatureAudit.verifiable_through_record_channel",
+      "gloss": "Unit-cost record verifiability implies a through-ceiling fact on the matching channel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.BoundaryDecision.observational_agreement_different_control",
+      "gloss": "Same observational (A,Y) counts; intervening on A changes Y only in the controller world",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.BoundaryDecision.discovery_misses_enlargement",
+      "gloss": "A better discovery score can sit on a cut that still predicts the failure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.BoundaryDecision.incomparable_unresolved",
+      "gloss": "Two incomparable enlargements that both flip the failure stay unresolved",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.pointwise_not_downward_closed",
+      "gloss": "Pointwise verifiability at a high capability need not hold at a lower one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.eventual_growth_not_pointwise",
+      "gloss": "Eventual exceedance and growth in divergence do not give a pointwise ceiling",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.flat_cost_through_without_growth",
+      "gloss": "A flat cost above budget can be through-ceiling without growing in divergence",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.pointwise_iff_through_of_monotone",
+      "gloss": "Monotone surplus makes pointwise at a capability equivalent to through that capability",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
       "name": "AlignmentProofSpine.SignatureThreat.Calibrated.verifiable",
       "gloss": "Calibrated cost and budget bounds make a strict margin sufficient to rule out affordable forgery",
       "axioms": [

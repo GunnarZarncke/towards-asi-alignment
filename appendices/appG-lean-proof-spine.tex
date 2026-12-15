@@ -1423,18 +1423,18 @@ Apply Assumption~\ref{appi:ass:mb8}, equation~\eqref{appi:eq:mb8}.
 \subsubsection{Adversarial-verifiability chokepoints (Chapter~\ref{ch:verifiability-ontology}; correlated-failure review, 2026-06-30)}
 \label{appi:sec:chokepoint}
 
-Chapter~\ref{ch:verifiability-ontology}, Section~\ref{sec:cost-relation-ch43} states, as a conjecture rather than a proof, that a metric \(M\) is \emph{adversarially verifiable up to capability \(\kappa\)} when the cost of faking it grows faster in the divergence \(\Delta\) from ground truth than the system's affordable surplus at \(\kappa\). \texttt{AlignmentProofSpine.Chokepoint} formalizes this definition and a structural identity: two gated bridges that share a channel have the same verifiability fact, so a steerable instrument is one failure point (\leanid{sharedChokepoint\_steerable\_blocks\_both\_routes}). Neither the cost-relation conjecture itself nor \texttt{MB6a}/\texttt{MB6b}/\texttt{MB8} are proved here.
+Chapter~\ref{ch:verifiability-ontology}, Section~\ref{sec:cost-relation-ch43} states, as a conjecture rather than a proof, that a metric \(M\) is \emph{adversarially verifiable through capability \(\kappa\)} when the cost of faking it exceeds surplus at every capability at most \(\kappa\). \texttt{AlignmentProofSpine.Chokepoint} formalizes the pointwise fact at one capability (\leanid{AdversariallyVerifiableUpTo}) and the through-ceiling reading (\leanid{AdversariallyVerifiableThrough}), and a structural identity: two gated bridges that share a channel have the same pointwise verifiability fact, so a steerable instrument is one failure point (\leanid{sharedChokepoint\_steerable\_blocks\_both\_routes}). Neither the cost-relation conjecture itself nor \texttt{MB6a}/\texttt{MB6b}/\texttt{MB8} are proved here. Eventual growth with a cheap small divergence is not a ceiling (\leanid{eventual\_growth\_not\_pointwise}); non-monotone surplus is not downward closed (\leanid{pointwise\_not\_downward\_closed}).
 
 The manuscript no longer treats CEV-process preservation as a live backup to the basin obligation. Chapter~\ref{ch:extrapolative-correction} factorizes CEV as an \texttt{AlignmentTarget} special case. The worked instance below is the gravestone of the former reading: \emph{if} one still packaged \texttt{MB8} as an independent arrow to \(\mathrm{CorrectionIntegrity}\) beside \texttt{MB6b}, a shared self-report/cooperation-signal instrument would make that packaging fail together rather than as two chances.
 
 \begin{definition}[Adversarially verifiable up to \(\kappa\)]
 \label{appi:def:adv-verifiable}
-A measurement channel packages what an evaluator reads (\(\mathrm{reads}\)), the cost of making it read "safe" while the truth diverges by \(\Delta\) (\(c_{\mathrm{fake}}\)), and the resource an optimizer at capability \(\kappa\) can afford to spend gaming it (\(\mathrm{surplus}_\kappa\)). The channel is adversarially verifiable up to \(\kappa\) (\leanid{AdversariallyVerifiableUpTo}) iff
+A measurement channel packages what an evaluator reads (\(\mathrm{reads}\)), the cost of making it read "safe" while the truth diverges by \(\Delta\) (\(c_{\mathrm{fake}}\)), and the resource an optimizer at capability \(\kappa\) can afford to spend gaming it (\(\mathrm{surplus}_\kappa\)). The channel is adversarially verifiable \emph{at} \(\kappa\) (\leanid{AdversariallyVerifiableUpTo}) iff
 \begin{equation}
 \label{appi:eq:adv-verif-def}
 \forall A,\ \forall \Delta>0,\quad \mathrm{surplus}_\kappa < c_{\mathrm{fake}}(A,\Delta),
 \end{equation}
-where the inequality compares costs at a stated budget, not asymptotic growth rates. \emph{Steerable at \(\kappa\)} (\leanid{SteerableAt}) is its negation. To cover smaller capabilities too, the stated budget must bound what they can spend.
+the pointwise inequality at that budget, not a growth rate. \emph{Steerable at \(\kappa\)} (\leanid{SteerableAt}) is its negation. Verifiable \emph{through} \(\kappa\) (\leanid{AdversariallyVerifiableThrough}) requires the same inequality at every \(k\leq\kappa\). When surplus is monotone in capability, the two coincide (\leanid{pointwise\_iff\_through\_of\_monotone}).
 \end{definition}
 
 \begin{definition}[Verifiability-gated bridge and shared chokepoint]

@@ -2,13 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-15 (decision-boundary plan).
+Last updated: 2026-12-15 (decision-boundary implementation).
 
 ---
 
 ## Open work
 
-**Decision boundary, then capability ceiling:** Sketched, not started. Part A separates Chapter 7's discovery score from the Chapter 1 stopping rule and observational mutual information from control. Part B separates pointwise verifiability, a through-ceiling margin, and growth. [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Log: `2026-12-15-decision-boundary-plan.md`.
+**Decision boundary, then capability ceiling:** Implemented. Chapter 7 discovery vs Chapter 1 stopping rule; Chapter 43 through-ceiling vs pointwise vs growth. Expectation 3 still open. [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Log: `2026-12-15-decision-boundary-ceiling.md`.
 
 **Knowledge export:** Draft pair `knowledge-export/tsa/2026-12-08_tsa_*` (funding delta, Hanson gate, field bets, blinding leak in LOG); not published. **Next:** `bin/kx publish tsa` when ready (connector vendored `b9189be` on host after EoS commit). Log: `2026-12-08-knowledge-export-draft-pulse.md`, `2026-12-08-sherwood-import-bubble-upgrade.md`.
 
@@ -26,15 +26,13 @@ Last updated: 2026-12-15 (decision-boundary plan).
 
 **V2 bridge dynamics (open question only):** How much harder a neighbor becomes when one bridge is partly worse — example, MB1 less precise by a stated amount, MB7 harder by how much. Not an experiment yet. [`embedded-v2.md`](../plans/construct/embedded-v2.md) § Open question. Log: `2026-12-03-bridge-dynamics-question.md`.
 
-**Ch. 7 after Ch. 1 stopping rule:** Review `chapters/ch07-finding-boundary.tex` so the score and examples match the rule Ch. 1 now states (score deferred to Ch. 7). Plan note: [`claim-extract/claim-extract.md`](../plans/claim-extract/claim-extract.md) § Ch. 1 rollout. Log: `2026-11-02-ch01-stopping-rule.md`.
-
 **§3.16 stop (Nov packet):** Human pass on `chapters/ch15-values-compressed-control.tex` (author scored 3/4 priority labels; E1 miss). Log: `2026-11-02-self-audit-instruments.md`.
 
 **CIRIS field catalog (Eric PR):** Inbound [#3](https://github.com/GunnarZarncke/towards-asi-alignment/pull/3) (`emooreatx:ciris-rc8-update`) not merged as-is. TSA editorial on `origin/ciris-rc8-review` (`525d5e572`); reverse PR to Eric’s branch sent 2026-10-14. Blocked on Eric merge/reply; then merge to `main` and `cd site && npm run sync:field-agendas`. Log: `2026-10-14-ciris-rc8-pr-editorial.md`.
 
 **Canonical list:** [`metadata/TODO.md`](../../metadata/TODO.md) — lanes, boards, sizes, gates. Do not duplicate here.
 
-**Active lanes:** [`backtest.md`](../plans/backtest/backtest.md) · [`field.md`](../plans/field/field.md) · [`spine.md`](../plans/spine/spine.md) · [`construct.md`](../plans/construct/construct.md) · [`claim-extract.md`](../plans/claim-extract/claim-extract.md) — checklists in each file. Claim-extract: **Ch. 1** stopping-rule revision shipped (author pass on prose); extract checker-clean. **Next:** review **Ch. 7** against Ch. 1 (plan § Ch. 1 rollout). Ch. 5 when author asks. Logs: `2026-10-16-ch01-claim-extract.md`, `2026-10-20-ch01-claim-extract-author-decisions.md`. 2.0 coupled-system reading: [`embedded-v2.md`](../plans/construct/embedded-v2.md). Reader contracts: [`bridge-first-use.md`](../plans/spine/bridge-first-use.md) · front-door vocabulary policy in `INSTRUCTIONS.md` §2 (Voice lane closed; plan in `drafts/attic/voice-plan.md`). Bridge 2027 markets: [`bridge-prediction-markets.md`](../plans/predictions/bridge-prediction-markets.md) (`0.4`) · [`prediction-interface.md`](../plans/predictions/prediction-interface.md) · [`assurance-risk-modelling.md`](../plans/predictions/assurance-risk-modelling.md) (Phase 3 shipped; three-way YES/NO/OTHER; **next:** [`eval-registry-split.md`](../plans/predictions/eval-registry-split.md) — catalog 1–13 & 15–18 point to versioned registry pages; `snapshotTag: snapshot-0` pinned (claims repo `3563a88`); Market 14 full box; Markets 19–21 full appendix boxes until Phase 4; **next:** Metaculus listing, independent host transfer, Zenodo; workbench `aintelope/ai-safety-claims-workbench`); then Phase 4.
+**Active lanes:** [`backtest.md`](../plans/backtest/backtest.md) · [`field.md`](../plans/field/field.md) · [`spine.md`](../plans/spine/spine.md) · [`construct.md`](../plans/construct/construct.md) · [`claim-extract.md`](../plans/claim-extract/claim-extract.md) — checklists in each file. Claim-extract: **Ch. 1** stopping rule and **Ch. 7** discovery score shipped in prose; **Ch. 7** `jsonl` still optional. Ch. 5 when author asks. Logs: `2026-10-16-ch01-claim-extract.md`, `2026-10-20-ch01-claim-extract-author-decisions.md`, `2026-12-15-decision-boundary-ceiling.md`. 2.0 coupled-system reading: [`embedded-v2.md`](../plans/construct/embedded-v2.md). Reader contracts: [`bridge-first-use.md`](../plans/spine/bridge-first-use.md) · front-door vocabulary policy in `INSTRUCTIONS.md` §2 (Voice lane closed; plan in `drafts/attic/voice-plan.md`). Bridge 2027 markets: [`bridge-prediction-markets.md`](../plans/predictions/bridge-prediction-markets.md) (`0.4`) · [`prediction-interface.md`](../plans/predictions/prediction-interface.md) · [`assurance-risk-modelling.md`](../plans/predictions/assurance-risk-modelling.md) (Phase 3 shipped; three-way YES/NO/OTHER; **next:** [`eval-registry-split.md`](../plans/predictions/eval-registry-split.md) — catalog 1–13 & 15–18 point to versioned registry pages; `snapshotTag: snapshot-0` pinned (claims repo `3563a88`); Market 14 full box; Markets 19–21 full appendix boxes until Phase 4; **next:** Metaculus listing, independent host transfer, Zenodo; workbench `aintelope/ai-safety-claims-workbench`); then Phase 4.
 
 Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic/`.
 
@@ -43,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-15:** **Decision boundary and capability ceiling** — `BoundaryDecision.lean` separates observational agreement from control and discovery score from the failure-changing enlargement. `AdversariallyVerifiableThrough` is the ceiling; pointwise is not downward closed; growth is not required. Expectation 3 still open. Log: `2026-12-15-decision-boundary-ceiling.md`.
 
 **2026-12-15:** **W-6 in Chapter 34** — Arena Elo × MASK honesty (n=24; honesty −0.105, accuracy +0.811) sits beside the GL-85 selectable-Goodhart null. Cross-section only. Log: `2026-12-15-ch34-w6.md`.
 

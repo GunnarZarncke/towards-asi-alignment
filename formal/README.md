@@ -216,7 +216,8 @@ Manuscript cross-references: `\leanspine{kind}{node}{gloss}` in `metadata/preamb
 | `Successors.lean` | `P27`–`P29`. Safe chains reduce to measurand chains via `SuccessorSafeChain.toMeasurandChain`. Audit links are the hypothesis record `SuccessorAuditLinks`. |
 | `Forgeability.lean` | `forgeability_gap`, `MB10`, `true_harm_bound_of_successor_safe_step`. |
 | `SignatureAudit.lean` | `SignatureAudit.verifiable_iff`: in a finite unit-cost model, each fault must trip checks reading more distinct records than the budget can change. Includes shared-record, missed-fault and calibration regressions. |
-| `Chokepoint.lean` | `AdversariallyVerifiableUpTo`, `SteerableAt`. A shared verification channel gives no independent failure tolerance (`sharedChokepoint_steerable_blocks_both_routes`); independent channels can diverge. |
+| `Chokepoint.lean` | `AdversariallyVerifiableUpTo`, `AdversariallyVerifiableThrough`, `SteerableAt`. A shared verification channel gives no independent failure tolerance (`sharedChokepoint_steerable_blocks_both_routes`); independent channels can diverge. Pointwise is not downward closed; eventual growth is not a ceiling. |
+| `BoundaryDecision.lean` | Observational agreement does not imply control; a better discovery score can miss the failure-changing enlargement; incomparable candidates stay unresolved. |
 | `Defeaters.lean` | Per-hypothesis ways the antecedent fails, with finite toys for several of them. |
 | `FieldInterfaces.lean` | Book-facing interfaces: coverage evidence into `MB9`; regret evidence is not `RiskGap`; a positive measured-path certificate needs legitimacy, coverage, and no bypass. |
 | `Evidence.lean` | Per-system certificates and eval-soundness adapters. `CoherentCertificateBundle`. Derived `Certified`. `SafeIn` does not retarget `MB11`. |

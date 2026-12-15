@@ -80,6 +80,9 @@ edges:
 
   # ch07 — candidate process before bearer inference (MB1 → MB3)
   - provider: ch07
+    consumer: ch11
+    concepts: [boundary-discovery, capability]
+  - provider: ch07
     consumer: ch18
     concepts: [candidate-process, boundary-before-bearer]
 

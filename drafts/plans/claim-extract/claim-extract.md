@@ -150,7 +150,7 @@ Done for the lane: all scoped chapters have checker-clean JSONL; cross-chapter f
 
 Extract: `metadata/claim-extracts/ch01.jsonl`. Re-check after each prose edit.
 
-**Next (Ch. 7 review).** After the 2026-11-02 Ch. 1 stopping-rule revision, review `chapters/ch07-finding-boundary.tex` (and its extract when touched): Ch. 1 now establishes the rule in prose and points here for the score. Check that \(J(C)\), residual, and examples do not read as if Ch. 1 already delivered the argmax or the empirical dominance claim. Execution sketch: [`../spine/decision-boundary-and-capability-ceiling.md`](../spine/decision-boundary-and-capability-ceiling.md) Part A. Blind status re-derivation called Ch. 7 **working**; that is separate from this alignment pass.
+**Next (Ch. 7 review).** Prose split shipped: \(J(C)\) is discovery; Chapter 1 keeps the stopping rule; Step 6 is observational unless an intervention is present (`decision-boundary-and-capability-ceiling.md` Part A). There is no `ch07.jsonl` yet; extract when that file is opened. Blind status re-derivation called Ch. 7 **working**; that is separate from this alignment pass.
 
 **Finding (selection criterion).** Several operational forms remain (`ch01.024`, `ch01.029`, `ch01.034`, `ch01.044`, `ch01.087`, Ch. 7 `J(C)`). Ch. 1 states a stopping rule: keep the smallest enlargement that changes the predicted failure (`ch01.087`). Ch. 7 is canonical for \(J(C)\) and the boundary residual. Ranked candidates (`ch01.066`) are not computed by that rule.
 

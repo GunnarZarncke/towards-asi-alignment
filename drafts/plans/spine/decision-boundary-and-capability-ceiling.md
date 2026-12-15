@@ -1,8 +1,6 @@
 # Plan: Decision-relevant boundaries and a coherent capability ceiling
 
-Status: **sketched 2026-12-15; not started.** Lane: Spine. Claim-extract follows the Chapter 7 prose. Backtest Expectation 3 stays open.
-
-Local finite checks already separate the cases below (equal observational joints with different interventions; capability budgets `1, 2, 1` against cost `2`). This plan turns those checks into spine theorems and surgical prose. It does not start the edits.
+Status: **implemented 2026-12-15.** Lane: Spine. Claim-extract follows the Chapter 7 prose. Backtest Expectation 3 stays open.
 
 ## Order
 

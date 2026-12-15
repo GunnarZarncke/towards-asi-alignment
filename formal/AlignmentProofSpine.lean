@@ -6,6 +6,7 @@ import AlignmentProofSpine.AlignmentConstruction
 import AlignmentProofSpine.AlignmentRegime
 import AlignmentProofSpine.BridgeCruxes
 import AlignmentProofSpine.Chokepoint
+import AlignmentProofSpine.BoundaryDecision
 import AlignmentProofSpine.Defeaters
 import AlignmentProofSpine.Boundaries
 import AlignmentProofSpine.Capability
@@ -51,7 +52,8 @@ Alignment*. It re-exports the layered modules:
 | `BridgeCruxes`  | `MB1`/`MB3`/`MB5`/`MB6`/`MB7`/`MB9` as `Prop` cruxes; `CoreBridgeCruxes` → `BridgeAssumptions` | crosswalk |
 | `AlignmentConstruction` | `AlignmentTarget`, `TargetSort`, `Realizes`, `TargetRealizable`, `ConstructionCrux`, `CertifiedAsRealizing`; CEV factorization (no `MB8` bridge) | intro, 4, 33 |
 | `AlignmentRegime` | uninterpreted `DeploymentOk`; `Certification.AlignmentDeployment` consumes it (pause-or-recover ∨ certify+tolerance); `fin_pause_ok_not_certified`; no arrow to `Safe` | intro, 5, 14 |
-| `Chokepoint`    | ch43 adversarial-verifiability-up-to-κ definition; shared-chokepoint disjunctive-tolerance collapse theorem; worked `MB6a`/`MB6b` vs `MB8` instance | 43, 46 |
+| `Chokepoint`    | ch43 adversarial-verifiability-up-to-κ definition; through-ceiling vs pointwise vs growth; shared-chokepoint disjunctive-tolerance collapse theorem; worked `MB6a`/`MB6b` vs `MB8` instance | 43, 46 |
+| `BoundaryDecision` | observational agreement ⇏ control; discovery score ⇏ failure-changing enlargement; incomparable candidates unresolved | 1, 7 |
 | `Defeaters`     | systematic per-bridge defeater ledger for `MB1`–`MB11` (incl. `MB4a`) and misspec neighborhood signals; finite toys for nonstationary/`ModelClassMisspecified`/`MB4`/`MB4a`/`MB6b`/`MB8`/`MB10`/`MB11` | (crosswalk to `metadata/assumptions-ledger.md`) |
 | `Field/Finite/Nonrealizability` | off-class safety counterexample; ambiguity-set transfer; class certificate ⇏ deployment safety (no new `MB*`) | field misspec candidate |
 | `Field/Finite/RegretSafety` | zero-regret/wrong-loss and prefix-catastrophe counterexamples; conditional regret→harm transfer (no new `MB*`) | field regret candidate |
