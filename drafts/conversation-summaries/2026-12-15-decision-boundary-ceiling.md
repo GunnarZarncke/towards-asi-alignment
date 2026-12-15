@@ -27,4 +27,4 @@ Prompts: unresolved (paraphrase)
 `formal/AlignmentProofSpine/BoundaryDecision.lean`, `formal/AlignmentProofSpine/Chokepoint.lean`, `chapters/ch07-finding-boundary.tex`, `chapters/ch43-verifiability-and-ontology-adequacy.tex`
 
 ## Commits
-None.
+- `d233543278` Implement decision-boundary Lean spine and calibrate Ch. 7/43 prose.
