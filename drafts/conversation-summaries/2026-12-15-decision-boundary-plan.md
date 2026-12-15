@@ -23,4 +23,4 @@ Prompts: unresolved (paraphrase)
 `drafts/plans/spine/decision-boundary-and-capability-ceiling.md`
 
 ## Commits
-None.
+- `6d6b66ba5c` Add spine plan for decision boundaries and capability ceilings.
