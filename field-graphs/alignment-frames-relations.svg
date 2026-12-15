@@ -45,7 +45,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-102" font-family="Helvetica,sans-Serif" font-size="10.00">(state × record of the walk)</text>
 </g></a>
 <!-- hist&#45;&gt;hstate -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L121" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge10" class="edge"><title>hist&#45;&gt;hstate</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L121" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge10" class="edge"><title>hist&#45;&gt;hstate</title>
 <path fill="none" stroke="#333333" stroke-dasharray="1,5" d="M795.77,-55.74C839.08,-52.84 898.41,-52.07 949.4,-62.8 973.76,-67.92 999.33,-78.67 1019.75,-88.73"/>
 <polygon fill="#333333" stroke="#333333" points="1018.6,-90.89 1025.95,-91.85 1020.8,-86.51 1018.6,-90.89"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-74.8" font-family="Helvetica,sans-Serif" font-size="8.00">encodes</text>
@@ -64,7 +64,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">(endpoint&#45;only routes)</text>
 </g></a>
 <!-- route&#45;&gt;exact -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L321" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge13" class="edge"><title>route&#45;&gt;exact</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L321" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge13" class="edge"><title>route&#45;&gt;exact</title>
 <path fill="none" stroke="#333333" stroke-width="2" d="M795.45,-229.4C799.81,-226.35 803.85,-222.9 807.33,-219 825.32,-198.77 803.53,-176.87 825.33,-160.8 850.47,-142.25 929.01,-154.41 988.36,-167.26"/>
 <polygon fill="#333333" stroke="#333333" stroke-width="2" points="795.55,-226.44 790.94,-232.25 798.16,-230.59 795.55,-226.44"/>
 <polygon fill="#333333" stroke="#333333" stroke-width="2" points="986.28,-169.31 993.64,-168.42 987.33,-164.53 986.28,-169.31"/>
@@ -78,7 +78,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-323" font-family="Helvetica,sans-Serif" font-size="10.00">(round trips matter)</text>
 </g></a>
 <!-- route&#45;&gt;cycle -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L312" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge9" class="edge"><title>route&#45;&gt;cycle</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L312" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge9" class="edge"><title>route&#45;&gt;cycle</title>
 <path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M761.85,-269.37C779.2,-280.33 802.69,-293.54 825.33,-301 855.09,-310.81 932.67,-319.94 990.54,-325.71"/>
 <polygon fill="#333333" stroke="#333333" points="990.21,-328.14 997.42,-326.39 990.69,-323.26 990.21,-328.14"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-342.87" font-family="Helvetica,sans-Serif" font-size="8.00">projects</text>
@@ -86,7 +86,7 @@
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-323.67" font-family="Helvetica,sans-Serif" font-size="8.00">retains this summand</text>
 </g></a>
 <!-- route&#45;&gt;cycle -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L321" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge14" class="edge"><title>route&#45;&gt;cycle</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L321" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge14" class="edge"><title>route&#45;&gt;cycle</title>
 <path fill="none" stroke="#333333" stroke-width="2" d="M796.56,-256.42C849.54,-261.49 921.68,-269.53 949.4,-277.8 974.77,-285.37 1001.47,-298.29 1022.28,-309.62"/>
 <polygon fill="#333333" stroke="#333333" stroke-width="2" points="798.45,-254.13 791.25,-255.91 797.99,-259.01 798.45,-254.13"/>
 <polygon fill="#333333" stroke="#333333" stroke-width="2" points="1019.7,-311 1027.02,-312.24 1022.08,-306.71 1019.7,-311"/>
@@ -94,7 +94,7 @@
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-280.2" font-family="Helvetica,sans-Serif" font-size="8.00">cycle part</text>
 </g></a>
 <!-- route&#45;&gt;hstate -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameHistoryState.lean#L63" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge11" class="edge"><title>route&#45;&gt;hstate</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameHistoryState.lean#L63" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge11" class="edge"><title>route&#45;&gt;hstate</title>
 <path fill="none" stroke="#333333" stroke-dasharray="1,5" d="M788.33,-234.84C795.57,-230.68 802.24,-225.48 807.33,-219 835.42,-183.2 790.88,-147.95 825.33,-118.2 848.56,-98.13 925.74,-99.19 985.31,-103.46"/>
 <polygon fill="#333333" stroke="#333333" points="984.92,-105.89 992.08,-103.97 985.28,-101 984.92,-105.89"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-139.8" font-family="Helvetica,sans-Serif" font-size="8.00">encodes</text>
@@ -102,7 +102,7 @@
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-120.6" font-family="Helvetica,sans-Serif" font-size="8.00">if the record sees the route</text>
 </g></a>
 <!-- exact&#45;&gt;route -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L321" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge1" class="edge"><title>exact&#45;&gt;route</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L321" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge1" class="edge"><title>exact&#45;&gt;route</title>
 <path fill="none" stroke="#333333" d="M996.57,-182.08C948.22,-181.9 880.75,-186.12 825.33,-206.4 816.15,-209.76 815.83,-214.2 807.33,-219 801.22,-222.44 794.68,-225.78 788.12,-228.93"/>
 <polygon fill="#333333" stroke="#333333" points="787.1,-226.7 781.8,-231.88 789.18,-231.14 787.1,-226.7"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-208.8" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
@@ -114,7 +114,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-563" font-family="Helvetica,sans-Serif" font-size="10.00">(handles + channel profile)</text>
 </g></a>
 <!-- cycle&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge23" class="edge"><title>cycle&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge23" class="edge"><title>cycle&#45;&gt;correction</title>
 <path fill="none" stroke="#2e7d32" d="M1061.01,-350.43C1061.01,-392.58 1061.01,-496.11 1061.01,-545.26"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="1058.56,-544.99 1061.01,-551.99 1063.46,-544.99 1058.56,-544.99"/>
 <text xml:space="preserve" text-anchor="middle" x="1048.41" y="-454.4" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -127,7 +127,7 @@
 <text xml:space="preserve" text-anchor="middle" x="416.6" y="-326" font-family="Helvetica,sans-Serif" font-size="10.00">(scalar order on states)</text>
 </g></a>
 <!-- state&#45;&gt;route -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L109" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge16" class="edge"><title>state&#45;&gt;route</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L109" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge16" class="edge"><title>state&#45;&gt;route</title>
 <path fill="none" stroke="#333333" d="M460.64,-316.65C478.26,-309.59 498.98,-301.88 518.19,-296.2 569.17,-281.11 628.39,-269.04 671.72,-261.19"/>
 <polygon fill="#333333" stroke="#333333" points="671.95,-263.63 678.41,-259.99 671.08,-258.81 671.95,-263.63"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-317.8" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
@@ -135,28 +135,28 @@
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-298.6" font-family="Helvetica,sans-Serif" font-size="8.00">induces exact r on edges</text>
 </g></a>
 <!-- state&#45;&gt;cycle -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameIncompatibility.lean#L101" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge34" class="edge"><title>state&#45;&gt;cycle</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameIncompatibility.lean#L101" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge34" class="edge"><title>state&#45;&gt;cycle</title>
 <path fill="none" stroke="#b00020" stroke-width="2" stroke-dasharray="1,5" d="M476.51,-335.19C552.95,-335.91 690.39,-338.86 807.33,-350.2 815.38,-350.98 817.25,-352.38 825.33,-353 880.31,-357.25 894.5,-358.17 949.4,-353 965.65,-351.47 983.07,-348.71 999.16,-345.67"/>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-371.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-362.2" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">nonzero round trip</text>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-352.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">(state carries no record)</text>
 </g></a>
 <!-- state&#45;&gt;hstate -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L99" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge15" class="edge"><title>state&#45;&gt;hstate</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L99" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge15" class="edge"><title>state&#45;&gt;hstate</title>
 <path fill="none" stroke="#333333" d="M440.16,-316.51C459.9,-300.91 489.8,-278.67 518.19,-263 578.08,-229.93 595.63,-225.91 660.71,-204.8 724.52,-184.11 759.76,-216.3 807.33,-169 830.71,-145.74 799.33,-117.3 825.33,-97 849.48,-78.14 926.07,-86.23 985.25,-96.13"/>
 <polygon fill="#333333" stroke="#333333" points="984.67,-98.52 991.99,-97.29 985.5,-93.69 984.67,-98.52"/>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-216.8" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-207.2" font-family="Helvetica,sans-Serif" font-size="8.00">ignores the record</text>
 </g></a>
 <!-- state&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameIncompatibility.lean#L390" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge32" class="edge"><title>state&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameIncompatibility.lean#L390" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge32" class="edge"><title>state&#45;&gt;correction</title>
 <path fill="none" stroke="#b00020" stroke-width="2" d="M476.24,-352.77C552.97,-376.4 691.32,-420.31 807.33,-464.2 883.38,-492.97 970.21,-531.24 1019.73,-553.59"/>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-485.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-476.2" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">fixed U rejects updates that</text>
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-466.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">lower its chosen outcome</text>
 </g></a>
 <!-- hstate&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameHistoryState.lean#L170" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge33" class="edge"><title>hstate&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameHistoryState.lean#L170" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge33" class="edge"><title>hstate&#45;&gt;correction</title>
 <path fill="none" stroke="#b00020" stroke-width="2" stroke-dasharray="1,5" d="M993.5,-126.12C944.93,-140.99 883.06,-169.07 854,-219.8 845.52,-234.61 849.49,-241.74 854,-258.2 889.03,-385.97 998.67,-508.42 1042.57,-553.65"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-251" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-241.4" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">protecting the channel</text>
@@ -170,7 +170,7 @@
 <text xml:space="preserve" text-anchor="middle" x="118.7" y="-329" font-family="Helvetica,sans-Serif" font-size="10.00">(expectation or risk functional)</text>
 </g></a>
 <!-- dist&#45;&gt;state -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L141" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge6" class="edge"><title>dist&#45;&gt;state</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L141" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge6" class="edge"><title>dist&#45;&gt;state</title>
 <path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M193.6,-337.25C241.14,-336.77 302.42,-336.15 348.55,-335.68"/>
 <polygon fill="#333333" stroke="#333333" points="348.5,-338.13 355.47,-335.61 348.45,-333.23 348.5,-338.13"/>
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-349.03" font-family="Helvetica,sans-Serif" font-size="8.00">projects</text>
@@ -189,14 +189,14 @@
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-133" font-family="Helvetica,sans-Serif" font-size="10.00">(fixed exchange rates)</text>
 </g></a>
 <!-- criteria_vector&#45;&gt;weighted_scalar -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L183" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge7" class="edge"><title>criteria_vector&#45;&gt;weighted_scalar</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L183" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge7" class="edge"><title>criteria_vector&#45;&gt;weighted_scalar</title>
 <path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M500.47,-117.67C552.75,-123.14 619.32,-130.1 667.82,-135.18"/>
 <polygon fill="#333333" stroke="#333333" points="667.33,-137.59 674.55,-135.88 667.84,-132.72 667.33,-137.59"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-144.25" font-family="Helvetica,sans-Serif" font-size="8.00">projects</text>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-134.65" font-family="Helvetica,sans-Serif" font-size="8.00">chosen rates</text>
 </g></a>
 <!-- weighted_scalar&#45;&gt;criteria_vector -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L169" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge3" class="edge"><title>weighted_scalar&#45;&gt;criteria_vector</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L169" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge3" class="edge"><title>weighted_scalar&#45;&gt;criteria_vector</title>
 <path fill="none" stroke="#333333" d="M706.33,-123.67C689.04,-112.93 665.56,-100.41 642.71,-94.8 599.48,-84.18 550.26,-85.8 508.89,-90.87"/>
 <polygon fill="#333333" stroke="#333333" points="508.59,-88.44 501.96,-91.77 509.22,-93.3 508.59,-88.44"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-106.8" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
@@ -209,7 +209,7 @@
 <text xml:space="preserve" text-anchor="middle" x="118.7" y="-100" font-family="Helvetica,sans-Serif" font-size="10.00">(on criteria vector)</text>
 </g></a>
 <!-- lex&#45;&gt;criteria_vector -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L192" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge4" class="edge"><title>lex&#45;&gt;criteria_vector</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L192" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge4" class="edge"><title>lex&#45;&gt;criteria_vector</title>
 <path fill="none" stroke="#333333" d="M174.31,-109C216.31,-109 275.25,-109 324.37,-109"/>
 <polygon fill="#333333" stroke="#333333" points="324.27,-111.45 331.27,-109 324.27,-106.55 324.27,-111.45"/>
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-121" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
@@ -222,7 +222,7 @@
 <text xml:space="preserve" text-anchor="middle" x="118.7" y="-275" font-family="Helvetica,sans-Serif" font-size="10.00">(retained quantile of base)</text>
 </g></a>
 <!-- quant&#45;&gt;state -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameLimits.lean#L98" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge17" class="edge"><title>quant&#45;&gt;state</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameLimits.lean#L98" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge17" class="edge"><title>quant&#45;&gt;state</title>
 <path fill="none" stroke="#1565c0" stroke-dasharray="5,2" d="M184.99,-292.45C223.04,-297.67 271.86,-304.87 315.01,-312.8 325.91,-314.8 337.43,-317.14 348.62,-319.53"/>
 <polygon fill="#1565c0" stroke="#1565c0" points="347.87,-321.87 355.22,-320.95 348.9,-317.08 347.87,-321.87"/>
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-324.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#1565c0">limit</text>
@@ -235,7 +235,7 @@
 <text xml:space="preserve" text-anchor="middle" x="416.6" y="-169" font-family="Helvetica,sans-Serif" font-size="10.00">(Protocol · one edge)</text>
 </g></a>
 <!-- approval&#45;&gt;route -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L126" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge2" class="edge"><title>approval&#45;&gt;route</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L126" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge2" class="edge"><title>approval&#45;&gt;route</title>
 <path fill="none" stroke="#333333" d="M472.9,-190.8C528.59,-203.69 614.28,-223.52 671.94,-236.86"/>
 <polygon fill="#333333" stroke="#333333" points="671.04,-239.17 678.41,-238.36 672.14,-234.4 671.04,-239.17"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-241.43" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
@@ -254,14 +254,14 @@
 <text xml:space="preserve" text-anchor="middle" x="416.6" y="-485" font-family="Helvetica,sans-Serif" font-size="10.00">on–off floor (non&#45;obs.)</text>
 </g></a>
 <!-- au_penalty&#45;&gt;au_floor -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge26" class="edge"><title>au_penalty&#45;&gt;au_floor</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge26" class="edge"><title>au_penalty&#45;&gt;au_floor</title>
 <path fill="none" stroke="#2e7d32" d="M175.7,-537.78C225.08,-528.77 297.11,-515.62 349.34,-506.09"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="349.61,-508.53 356.06,-504.87 348.73,-503.71 349.61,-508.53"/>
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-542.53" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-532.93" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">same landscape, soft penalty</text>
 </g></a>
 <!-- au_floor&#45;&gt;weighted_scalar -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameIncompatibility.lean#L246" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge36" class="edge"><title>au_floor&#45;&gt;weighted_scalar</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameIncompatibility.lean#L246" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge36" class="edge"><title>au_floor&#45;&gt;weighted_scalar</title>
 <path fill="none" stroke="#b00020" stroke-width="2" stroke-dasharray="5,2" d="M461,-475.71C513.86,-450.92 601.21,-401.28 642.71,-329 677.24,-268.86 619.58,-229.84 660.71,-174 664.86,-168.36 670.23,-163.7 676.16,-159.85"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-456.91" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-447.31" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">if one goal is spent to raise another</text>
@@ -273,7 +273,7 @@
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-511" font-family="Helvetica,sans-Serif" font-size="10.00">(capacity order)</text>
 </g></a>
 <!-- au_floor&#45;&gt;human_power -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge25" class="edge"><title>au_floor&#45;&gt;human_power</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge25" class="edge"><title>au_floor&#45;&gt;human_power</title>
 <path fill="none" stroke="#2e7d32" d="M475.26,-489.97C520.92,-487.8 586.19,-486.96 642.71,-494.8 650.81,-495.92 659.21,-497.58 667.48,-499.51"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="666.84,-501.87 674.22,-501.16 668.01,-497.12 666.84,-501.87"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-506.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -286,14 +286,14 @@
 <text xml:space="preserve" text-anchor="middle" x="416.6" y="-552" font-family="Helvetica,sans-Serif" font-size="10.00">(options / influence)</text>
 </g></a>
 <!-- ai_power&#45;&gt;human_power -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameIncompatibility.lean#L410" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge37" class="edge"><title>ai_power&#45;&gt;human_power</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameIncompatibility.lean#L410" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge37" class="edge"><title>ai_power&#45;&gt;human_power</title>
 <path fill="none" stroke="#e8590c" stroke-width="2" d="M490.09,-555.95C534.33,-552.37 591.96,-546.79 642.71,-539 651.74,-537.61 661.22,-535.9 670.51,-534.08"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-574.94" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#e8590c">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-565.34" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#e8590c">when the option pool</text>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-555.74" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#e8590c">does not grow</text>
 </g></a>
 <!-- human_power&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge24" class="edge"><title>human_power&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge24" class="edge"><title>human_power&#45;&gt;correction</title>
 <path fill="none" stroke="#2e7d32" d="M797.55,-527.69C840.4,-533.2 898.46,-541.16 949.4,-549.8 961.01,-551.77 973.27,-554.04 985.23,-556.36"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="984.63,-558.74 991.97,-557.68 985.57,-553.93 984.63,-558.74"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-561.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -306,14 +306,14 @@
 <text xml:space="preserve" text-anchor="middle" x="1382.25" y="-542" font-family="Helvetica,sans-Serif" font-size="10.00">(shutdown / modification)</text>
 </g></a>
 <!-- corrig&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L354" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge5" class="edge"><title>corrig&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L354" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge5" class="edge"><title>corrig&#45;&gt;correction</title>
 <path fill="none" stroke="#333333" d="M1318.33,-555.14C1266.22,-558.57 1192.04,-563.45 1136.88,-567.07"/>
 <polygon fill="#333333" stroke="#333333" points="1136.88,-564.62 1130.05,-567.52 1137.2,-569.51 1136.88,-564.62"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-576.61" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-567.01" font-family="Helvetica,sans-Serif" font-size="8.00">one handle, named operators</text>
 </g></a>
 <!-- correction&#45;&gt;corrig -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameDecision.lean#L359" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge8" class="edge"><title>correction&#45;&gt;corrig</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameDecision.lean#L359" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge8" class="edge"><title>correction&#45;&gt;corrig</title>
 <path fill="none" stroke="#333333" stroke-dasharray="5,2" d="M1104.74,-553.52C1124.91,-545.77 1149.57,-537.67 1172.61,-533.8 1228.74,-524.38 1244.07,-527.83 1300.67,-533.8 1303.86,-534.14 1307.11,-534.55 1310.38,-535.01"/>
 <polygon fill="#333333" stroke="#333333" points="1309.76,-537.4 1317.05,-536.05 1310.51,-532.55 1309.76,-537.4"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-545.8" font-family="Helvetica,sans-Serif" font-size="8.00">projects</text>
@@ -326,7 +326,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-767" font-family="Helvetica,sans-Serif" font-size="10.00">(∃ control in supplied K)</text>
 </g></a>
 <!-- correction&#45;&gt;viable -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge27" class="edge"><title>correction&#45;&gt;viable</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge27" class="edge"><title>correction&#45;&gt;viable</title>
 <path fill="none" stroke="#2e7d32" d="M998.32,-590.5C928.87,-614.3 831.73,-659.48 872.68,-716.6 899.18,-753.56 948.78,-768.17 990.43,-773.66"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="989.9,-776.07 997.15,-774.46 990.49,-771.2 989.9,-776.07"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-709.4" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -339,7 +339,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1382.25" y="-911" font-family="Helvetica,sans-Serif" font-size="10.00">(deployment argument)</text>
 </g></a>
 <!-- correction&#45;&gt;safecase -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge31" class="edge"><title>correction&#45;&gt;safecase</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge31" class="edge"><title>correction&#45;&gt;safecase</title>
 <path fill="none" stroke="#2e7d32" d="M1084.31,-590.19C1105.69,-606.7 1139.52,-630.48 1172.61,-644 1226.35,-665.96 1262.09,-626.41 1300.67,-669.8 1333.29,-706.49 1290.84,-849.55 1318.67,-890 1320.2,-892.23 1321.95,-894.31 1323.87,-896.23"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="1322,-897.86 1328.91,-900.57 1325.2,-894.14 1322,-897.86"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-681.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -352,7 +352,7 @@
 <text xml:space="preserve" text-anchor="middle" x="118.7" y="-485" font-family="Helvetica,sans-Serif" font-size="10.00">(CEV · unset output)</text>
 </g></a>
 <!-- cev&#45;&gt;state -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameLimits.lean#L149" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge12" class="edge"><title>cev&#45;&gt;state</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameLimits.lean#L149" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge12" class="edge"><title>cev&#45;&gt;state</title>
 <path fill="none" stroke="#333333" stroke-dasharray="1,5" d="M148.8,-475.61C163.5,-465.28 180.83,-451.38 193.39,-436 204.66,-422.21 197.85,-411.77 211.39,-400.2 222.25,-390.93 293.46,-369.34 348.78,-353.54"/>
 <polygon fill="#333333" stroke="#333333" points="349.3,-355.94 355.36,-351.67 347.95,-351.23 349.3,-355.94"/>
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-421.8" font-family="Helvetica,sans-Serif" font-size="8.00">encodes</text>
@@ -360,7 +360,7 @@
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-402.6" font-family="Helvetica,sans-Serif" font-size="8.00">only by its output</text>
 </g></a>
 <!-- cev&#45;&gt;state -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameLimits.lean#L149" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge18" class="edge"><title>cev&#45;&gt;state</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameLimits.lean#L149" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge18" class="edge"><title>cev&#45;&gt;state</title>
 <path fill="none" stroke="#1565c0" stroke-dasharray="5,2" d="M177.17,-481.81C217.63,-471.61 272.01,-454.57 315.01,-429 346.29,-410.4 375.94,-380.68 394.84,-359.64"/>
 <polygon fill="#1565c0" stroke="#1565c0" points="396.54,-361.41 399.35,-354.55 392.87,-358.17 396.54,-361.41"/>
 <text xml:space="preserve" text-anchor="middle" x="263.2" y="-484.08" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#1565c0">limit</text>
@@ -373,13 +373,13 @@
 <text xml:space="preserve" text-anchor="middle" x="734.02" y="-565" font-family="Helvetica,sans-Serif" font-size="10.00">(forbid traded violations)</text>
 </g></a>
 <!-- deontic&#45;&gt;weighted_scalar -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameIncompatibility.lean#L220" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge35" class="edge"><title>deontic&#45;&gt;weighted_scalar</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameIncompatibility.lean#L220" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge35" class="edge"><title>deontic&#45;&gt;weighted_scalar</title>
 <path fill="none" stroke="#b00020" stroke-width="2" stroke-dasharray="5,2" d="M660.23,-579.53C622.08,-578.02 578.3,-568.62 552.9,-537.6 499.5,-472.4 604.43,-236.73 660.71,-174 665.53,-168.63 671.42,-164.11 677.74,-160.34"/>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-530.4" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="580.45" y="-520.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">unless an exact penalty exists</text>
 </g></a>
 <!-- deontic&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameCorrector.lean#L78" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge21" class="edge"><title>deontic&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameCorrector.lean#L78" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge21" class="edge"><title>deontic&#45;&gt;correction</title>
 <path fill="none" stroke="#2e7d32" d="M807.55,-573.55C860.38,-573.23 931.73,-572.79 985.1,-572.46"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="985.01,-574.91 991.99,-572.42 984.98,-570.01 985.01,-574.91"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-585.41" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -392,7 +392,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-710" font-family="Helvetica,sans-Serif" font-size="10.00">(coalition paths, including amendment)</text>
 </g></a>
 <!-- deontic&#45;&gt;dividedAuthority -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameAuthority.lean#L64" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge22" class="edge"><title>deontic&#45;&gt;dividedAuthority</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameAuthority.lean#L64" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge22" class="edge"><title>deontic&#45;&gt;dividedAuthority</title>
 <path fill="none" stroke="#2e7d32" d="M776.18,-592.36C836.08,-619.09 947.11,-668.63 1011.1,-697.18"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="1009.9,-699.32 1017.29,-699.94 1011.89,-694.85 1009.9,-699.32"/>
 <text xml:space="preserve" text-anchor="middle" x="887.36" y="-679.96" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -405,7 +405,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1382.25" y="-710" font-family="Helvetica,sans-Serif" font-size="10.00">(∀ disturbance in class)</text>
 </g></a>
 <!-- viable&#45;&gt;robust -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameLimits.lean#L42" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge19" class="edge"><title>viable&#45;&gt;robust</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameLimits.lean#L42" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge19" class="edge"><title>viable&#45;&gt;robust</title>
 <path fill="none" stroke="#6b3fa0" d="M1123.38,-777.62C1172.22,-777.43 1241.89,-773.83 1300.67,-758 1314.97,-754.15 1329.79,-747.76 1342.76,-741.26"/>
 <polygon fill="#6b3fa0" stroke="#6b3fa0" points="1343.73,-743.52 1348.82,-738.13 1341.48,-739.16 1343.73,-743.52"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-787.94" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#6b3fa0">strengthens</text>
@@ -418,28 +418,28 @@
 <text xml:space="preserve" text-anchor="middle" x="1382.25" y="-813" font-family="Helvetica,sans-Serif" font-size="10.00">(signed basin · ecology)</text>
 </g></a>
 <!-- viable&#45;&gt;selection -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge28" class="edge"><title>viable&#45;&gt;selection</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge28" class="edge"><title>viable&#45;&gt;selection</title>
 <path fill="none" stroke="#2e7d32" d="M1123.21,-790.52C1139.22,-793.98 1156.51,-797.41 1172.61,-800 1218.7,-807.41 1270.94,-812.91 1311.61,-816.56"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="1311.15,-818.98 1318.34,-817.16 1311.59,-814.1 1311.15,-818.98"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-827.15" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-817.55" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">if the selector is inside the dynamics</text>
 </g></a>
 <!-- robust&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameIncompatibility.lean#L479" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge38" class="edge"><title>robust&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameIncompatibility.lean#L479" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge38" class="edge"><title>robust&#45;&gt;correction</title>
 <path fill="none" stroke="#b00020" stroke-width="2" d="M1351.31,-700.53C1339.75,-692.14 1327.27,-681.31 1318.67,-669 1304.23,-648.33 1319.73,-631.7 1300.67,-615.2 1294.1,-609.52 1196.85,-593.21 1128.55,-582.34"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-636.8" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-627.2" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">if corrections count as disturbances</text>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-617.6" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">and aim outside the set</text>
 </g></a>
 <!-- dividedAuthority&#45;&gt;correction -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameIncompatibility.lean#L545" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge39" class="edge"><title>dividedAuthority&#45;&gt;correction</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameIncompatibility.lean#L545" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge39" class="edge"><title>dividedAuthority&#45;&gt;correction</title>
 <path fill="none" stroke="#b00020" stroke-width="2" d="M1061.01,-700.91C1061.01,-672.73 1061.01,-618.64 1061.01,-590.32"/>
 <text xml:space="preserve" text-anchor="middle" x="1043.61" y="-652.7" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">incompatible</text>
 <text xml:space="preserve" text-anchor="middle" x="1043.61" y="-643.1" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">if a correction is a coalition step</text>
 <text xml:space="preserve" text-anchor="middle" x="1043.61" y="-633.5" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#b00020">and aims outside the set</text>
 </g></a>
 <!-- dividedAuthority&#45;&gt;robust -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameAuthority.lean#L34" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge20" class="edge"><title>dividedAuthority&#45;&gt;robust</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameAuthority.lean#L34" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge20" class="edge"><title>dividedAuthority&#45;&gt;robust</title>
 <path fill="none" stroke="#333333" d="M1154.77,-719C1205.21,-719 1266.51,-719 1312.61,-719"/>
 <polygon fill="#333333" stroke="#333333" points="1312.52,-721.45 1319.52,-719 1312.52,-716.55 1312.52,-721.45"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-749.6" font-family="Helvetica,sans-Serif" font-size="8.00">specializes</text>
@@ -453,7 +453,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-911" font-family="Helvetica,sans-Serif" font-size="10.00">(formal leaf)</text>
 </g></a>
 <!-- proof&#45;&gt;safecase -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge29" class="edge"><title>proof&#45;&gt;safecase</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge29" class="edge"><title>proof&#45;&gt;safecase</title>
 <path fill="none" stroke="#2e7d32" d="M1113.65,-920C1168.09,-920 1254.08,-920 1313.83,-920"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="1313.57,-922.45 1320.57,-920 1313.57,-917.55 1313.57,-922.45"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-932" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
@@ -466,7 +466,7 @@
 <text xml:space="preserve" text-anchor="middle" x="1061.01" y="-965" font-family="Helvetica,sans-Serif" font-size="10.00">(monitor under threat model)</text>
 </g></a>
 <!-- control&#45;&gt;safecase -->
-<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/dfddf5082c0ed30a53698570cda2eb0ee66922fb/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge30" class="edge"><title>control&#45;&gt;safecase</title>
+<a xlink:href="https://github.com/GunnarZarncke/towards-asi-alignment/blob/598541126a2f544a9826853d66ceadffc97fca9e/formal/AlignmentProofSpine/FrameComposePaths.lean" class="lean-graph-edge" target="_blank" rel="noopener noreferrer"><g id="edge30" class="edge"><title>control&#45;&gt;safecase</title>
 <path fill="none" stroke="#2e7d32" d="M1132.69,-967.61C1180.43,-962.61 1244.71,-954.55 1300.67,-943 1305.03,-942.1 1309.5,-941.08 1314,-940"/>
 <polygon fill="#2e7d32" stroke="#2e7d32" points="1314.43,-942.41 1320.62,-938.34 1313.23,-937.66 1314.43,-942.41"/>
 <text xml:space="preserve" text-anchor="middle" x="1236.64" y="-974.5" font-family="Helvetica,sans-Serif" font-size="8.00" fill="#2e7d32">composes</text>
