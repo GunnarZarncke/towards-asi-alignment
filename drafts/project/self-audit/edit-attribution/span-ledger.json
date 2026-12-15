@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261215T002425.547Z",
+  "_as_of": "20261215T002634.759Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -2443,7 +2443,7 @@
     "prior": "AI"
   },
   "chapters/ch34-selection-environment.tex#6": {
-    "agent": 4,
+    "agent": 5,
     "file": "chapters/ch34-selection-environment.tex",
     "human": 0,
     "index": 6,

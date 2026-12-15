@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-15 (field-news quote fixes).
+Last updated: 2026-12-15 (W-6 in Chapter 34).
 
 ---
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-15:** **W-6 in Chapter 34** — Arena Elo × MASK honesty (n=24; honesty −0.105, accuracy +0.811) sits beside the GL-85 selectable-Goodhart null. Cross-section only. Log: `2026-12-15-ch34-w6.md`.
 
 **2026-12-15:** **Field-news quote fixes** — Anthropic risk report: intro boundary claim links to frontmatter; Ch. 42 thesis closing matches manuscript. Ban ASI card: Ch. 42 deployment list matches `ch42-safety-case.tex`. Log: `2026-12-15-field-news-quote-fixes.md`.
 
