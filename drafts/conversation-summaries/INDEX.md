@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-15 | **Field-news quote fixes** — Intro link, Ch. 42 thesis and ban-asi quotes aligned to manuscript. | [2026-12-15-field-news-quote-fixes.md](2026-12-15-field-news-quote-fixes.md) |
 | 2026-12-15 | **Successor audit calibration** — Removed the checklist-only MB10 shortcut; proved a record-cost threshold and its coverage limit. | [2026-12-15-successor-audit-calibration.md](2026-12-15-successor-audit-calibration.md) |
 | 2026-12-14 | **Divided authority on the criteria graph** — Specializes robust invariance; ban composes as the forbidden set; rigid conflict with correction. No edge to control or selection. | [2026-12-14-divided-authority-graph.md](2026-12-14-divided-authority-graph.md) |
 | 2026-12-14 | **Krier meme + OG check** — Field-news preview meme; `make check` gate for latest news `previewImage`; CI `build-og-images` fix. | [2026-12-14-krier-meme-og-check.md](2026-12-14-krier-meme-og-check.md) |

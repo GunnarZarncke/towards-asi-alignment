@@ -89,7 +89,7 @@ Those two sections can change a deployment.
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch42/">this project</a> · Ch. 42</p>
-<p>A safety case should help an evaluator decide whether to continue, restrict, pause, redesign, or refuse deployment. If the case cannot change a deployment decision, it is not a safety case. It is documentation.</p>
+<p>A safety case should help an evaluator decide whether to restrict, redesign, or refuse deployment. If the case cannot change a deployment decision, it is not a safety case. It is documentation.</p>
 </blockquote>
 
 The ending condition is a staffing and drafting finding. The training pause lifts when the Secretary says the Department is fully staffed and the rules are clear. It does not lift because a check showed that human judgment still changes the next model.

@@ -49,7 +49,7 @@ A candid lab report is valuable. But the question is whether anyone with authori
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapters/ch42/">this project</a> · Ch. 42 thesis</p>
-<p>A safety case for superintelligence alignment is not a certificate of solved alignment. It is a structured refusal test: a graph of claims, evidence, bridge assumptions, adversarial-verifiability labels, and stop conditions […] If any load-bearing leaf is unsupported, the root claim fails.</p>
+<p>A safety case for superintelligence alignment is not a certificate of solved alignment. It is a structured refusal test: a graph of claims, evidence, bridge assumptions, adversarial-verifiability labels, and stop conditions […] If any required piece of evidence is missing, the whole claim fails.</p>
 </blockquote>
 
 <blockquote class="src-quote src-quote--tsa">
@@ -316,7 +316,7 @@ If Model 2 is worth stealing because it is the best internal model, the relevant
 </blockquote>
 
 <blockquote class="src-quote src-quote--tsa">
-<p class="src-quote-attr"><a href="/cards/chapters/ch07/">this project</a> · Introduction, boundary claim</p>
+<p class="src-quote-attr"><a href="/cards/chapters/frontmatter/">this project</a> · Introduction, boundary claim</p>
 <p>The first alignment question is not what the system wants, but where the real optimizing system is. If the real optimizer is composite, distributed, or institutional, then model-level alignment can be locally successful and globally irrelevant.</p>
 </blockquote>
 
