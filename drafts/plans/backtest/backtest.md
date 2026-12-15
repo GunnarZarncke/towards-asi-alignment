@@ -13,7 +13,7 @@ Status: **W-17 recorded** (2026-08-31). H7 Moltbook MB7a **structure_stop** ([`b
 - [x] **W-15** — CIRISAgent stack C2 harness null P3 ([`backtest-phase5.md`](backtest-phase5.md))
 - [x] **W-16** — SCDB justice-centered geometry vs issueArea ([`backtest-c004-scotus.md`](backtest-c004-scotus.md))
 - [x] **W-17** — H7 Moltbook MB7a Tier A structure_stop ([`backtest-v2-moltbook-mb7a.md`](backtest-v2-moltbook-mb7a.md))
-- [ ] **Adversarial \(M\)** — Expectation 3: one host with stated \(\kappa^*\) where faking \(M\) costs more than surplus, **or** a named closure that no such \(M\) is available on frozen H1–H5 hosts ([`docs/METHODOLOGY.md`](../../../docs/METHODOLOGY.md) § Backtests; [`backtest-phase0.md`](backtest-phase0.md) Exp. 3)
+- [ ] **Adversarial \(M\)** — Expectation 3: one host with stated \(\kappa^*\) where faking \(M\) costs more than surplus, **or** a named closure that no such \(M\) is available on frozen H1–H5 hosts ([`docs/METHODOLOGY.md`](../../../docs/METHODOLOGY.md) § Backtests; [`backtest-phase0.md`](backtest-phase0.md) Exp. 3). The Chapter 43 predicate split ([`../spine/decision-boundary-and-capability-ceiling.md`](../spine/decision-boundary-and-capability-ceiling.md) Part B) does not close this.
 - [ ] **Independent reproduction** — outside team reruns frozen checkers on published fixtures (priority: W-12 MM raw, W-3 Linux join); log attempt or downgrade claim strength ([`docs/METHODOLOGY.md`](../../../docs/METHODOLOGY.md) M8)
 - [ ] **Backtest v2** — institutional correction channels + unpaid MB hosts; plan: [`backtest-v2.md`](backtest-v2.md); **H7 MB7a scored** W-17 ([`backtest-v2-moltbook-mb7a.md`](backtest-v2-moltbook-mb7a.md)); optional MB6 leaf / ET-5 annex
 

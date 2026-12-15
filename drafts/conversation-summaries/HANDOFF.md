@@ -2,11 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-15 (W-6 in Chapter 34).
+Last updated: 2026-12-15 (decision-boundary plan).
 
 ---
 
 ## Open work
+
+**Decision boundary, then capability ceiling:** Sketched, not started. Part A separates Chapter 7's discovery score from the Chapter 1 stopping rule and observational mutual information from control. Part B separates pointwise verifiability, a through-ceiling margin, and growth. [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Log: `2026-12-15-decision-boundary-plan.md`.
 
 **Knowledge export:** Draft pair `knowledge-export/tsa/2026-12-08_tsa_*` (funding delta, Hanson gate, field bets, blinding leak in LOG); not published. **Next:** `bin/kx publish tsa` when ready (connector vendored `b9189be` on host after EoS commit). Log: `2026-12-08-knowledge-export-draft-pulse.md`, `2026-12-08-sherwood-import-bubble-upgrade.md`.
 
