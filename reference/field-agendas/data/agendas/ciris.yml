@@ -81,7 +81,9 @@ reviewStatus: >-
   discovery](/cards/boundary-discovery/) counterexample is arm B1), integration and
   adversarial batteries under outside custody. ciris.ai publishes the tagged rc7 edition
   (from the tag, with hashes, since 2026-10-14) and carries N1 on its philosophy page; the
-  superalignment page still carries the storefront copy.
+  superalignment page still carries the storefront copy. CIRIS's [markets
+  view](https://cirisai.github.io/RATCHET/explorer/?view=markets) maps each registry
+  contract onto agent 3.0, with no YES/NO/OTHER branch and every stake unscored.
 manuscriptHooks:
   - "`experiments/TODO.md`"
   - "toy T-9 `boundary_decouple`"
@@ -108,3 +110,5 @@ links:
     url: https://agents.ciris.ai
   - label: "AISafety.com map"
     url: https://aisafety.com/map
+  - label: "Markets view"
+    url: https://cirisai.github.io/RATCHET/explorer/?view=markets

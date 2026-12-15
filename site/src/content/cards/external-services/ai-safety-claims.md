@@ -36,3 +36,5 @@ Bootstrap snapshot `snapshot-0` is tagged in the registry. Metaculus listing tex
 The current host is not independent of the book project; attempts by the book author or aintelope are not accepted until transfer.
 
 Market 14 is outside this registry (YES/NO only, platform-adjudicated from public documents). Markets 19–21 remain in the appendix until Phase 4.
+
+CIRIS publishes a [reading of these same contracts](https://cirisai.github.io/RATCHET/explorer/?view=markets). Resolution still uses the outcome files on this registry, and forecasts stay on the predictions hub.

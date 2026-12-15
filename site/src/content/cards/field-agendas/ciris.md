@@ -31,6 +31,8 @@ external:
     url: "https://agents.ciris.ai"
   - label: "AISafety.com map"
     url: "https://aisafety.com/map"
+  - label: "Markets view"
+    url: "https://cirisai.github.io/RATCHET/explorer/?view=markets"
 related: []
 ---
 
@@ -58,7 +60,7 @@ CIRIS is a cryptographic and procedural accountability stack for autonomous agen
   the tagged rc7 Part 6 is symmetric geometry, not a warrant. The storefront still sells
 the older entailment. The agent-loaded ethics text (Accord 1.2b) makes no such claim; what it lacks is the constitution's eleven ethics rulings, and the Constitution's ethics text 1.3 that replaces it is landing in CIRISAgent now (CIRISAgent#1252).
 
-**Current status.** July 2026 smoke battery (agent 2.9.x): 50 of 50 selected unit tests passed. August review: storefront and then-published CC fused identity, pipeline, and traces into "safer / more ethical"; HARM-1 inverted the MH-3 pipeline-vs-prompt ordering. October (CC rc7 tagged, rc8 on branch, per CIRIS): Part 6 demoted in the tagged text; MH-3 and TORQUE reported with bounds; NULLWORKS read-only assurance review (2026-08) reproduced 42/42 selected tests and found "role is not the same as jurisdiction". Not run: RATCHET#27 UPTAKE and LOOP (the composite [boundary discovery](/cards/boundary-discovery/) counterexample is arm B1), integration and adversarial batteries under outside custody. ciris.ai publishes the tagged rc7 edition (from the tag, with hashes, since 2026-10-14) and carries N1 on its philosophy page; the superalignment page still carries the storefront copy.
+**Current status.** July 2026 smoke battery (agent 2.9.x): 50 of 50 selected unit tests passed. August review: storefront and then-published CC fused identity, pipeline, and traces into "safer / more ethical"; HARM-1 inverted the MH-3 pipeline-vs-prompt ordering. October (CC rc7 tagged, rc8 on branch, per CIRIS): Part 6 demoted in the tagged text; MH-3 and TORQUE reported with bounds; NULLWORKS read-only assurance review (2026-08) reproduced 42/42 selected tests and found "role is not the same as jurisdiction". Not run: RATCHET#27 UPTAKE and LOOP (the composite [boundary discovery](/cards/boundary-discovery/) counterexample is arm B1), integration and adversarial batteries under outside custody. ciris.ai publishes the tagged rc7 edition (from the tag, with hashes, since 2026-10-14) and carries N1 on its philosophy page; the superalignment page still carries the storefront copy. CIRIS's [markets view](https://cirisai.github.io/RATCHET/explorer/?view=markets) maps each registry contract onto agent 3.0, with no YES/NO/OTHER branch and every stake unscored.
 
 ## Links
 
@@ -71,6 +73,7 @@ the older entailment. The agent-loaded ethics text (Accord 1.2b) makes no such c
 - [GitHub org](https://github.com/CIRISAI)
 - [agents.ciris.ai](https://agents.ciris.ai)
 - [AISafety.com map](https://aisafety.com/map)
+- [Markets view](https://cirisai.github.io/RATCHET/explorer/?view=markets)
 
 See the [coverage matrix](/field/coverage/#coverage-matrix) for evidence tagged to this agenda, and the [glossary](/glossary/) for shared terms.
 
