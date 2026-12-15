@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T01:29:06.532Z",
+  "generatedAt": "2026-12-15T19:23:24.523Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
   "description": "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
-  "entryCount": 456,
+  "entryCount": 457,
   "entries": [
     {
       "title": "$\\alpha$",
@@ -1141,6 +1141,12 @@
       "url": "/cards/concept/correction-channel-integrity/"
     },
     {
+      "title": "Corrigibility",
+      "type": "concept",
+      "summary": "Whether people can still correct an AI system (stop it, change it, retrain it) without the system working against them. Not all of alignment, but securing its preconditions (no manipulation of overseers, correctable successors, survival under selection) effectively requires all of it.",
+      "url": "/cards/concept/corrigibility/"
+    },
+    {
       "title": "Corrigibility handles",
       "type": "lens",
       "summary": "Shutdown / modification bits: cooperate with a corrective intervention despite default incentives to resist.",
@@ -1885,9 +1891,9 @@
       "url": "/cards/bridge/mb3-bearer-import/"
     },
     {
-      "title": "MB4 — Corrigibility",
+      "title": "MB4 — Corrigibility Under Manipulation",
       "type": "bridge",
-      "summary": "Corrigibility under manipulation: does correction preserve the correction process itself? Precise bet: correction-channel integrity requires an unmanipulated judge; MB4a types measured-path legitimacy separately.",
+      "summary": "The formalized core of corrigibility this project relies on (general explainer: Corrigibility concept card). Does correction preserve the correction process itself? Precise bet: correction-channel integrity requires an unmanipulated judge; MB4a types measured-path legitimacy separately.",
       "url": "/cards/bridge/mb4-correction-legitimacy/"
     },
     {
