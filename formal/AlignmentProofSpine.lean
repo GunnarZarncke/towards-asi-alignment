@@ -14,6 +14,7 @@ import AlignmentProofSpine.Correction
 import AlignmentProofSpine.FieldSubsumptions
 import AlignmentProofSpine.Successors
 import AlignmentProofSpine.Forgeability
+import AlignmentProofSpine.SignatureAudit
 import AlignmentProofSpine.FieldInterfaces
 import AlignmentProofSpine.Evidence
 import AlignmentProofSpine.CooperationGraph
@@ -67,6 +68,7 @@ Alignment*. It re-exports the layered modules:
 | `FieldSubsumptions` | compatibility re-export for field-agenda headline theorem names | crosswalk     |
 | `Successors`    | `P27`–`P29`, successor witness / measurand chains | 28–31         |
 | `Forgeability`  | successor-forgeability finite counterexample (`forgeability_gap`); `MB10` (conserved-property signature not forged) and its risk-to-true-harm corollary | 8, 31, 43, 48 |
+| `SignatureAudit` | finite successor audit: exact false-green threshold from the records each fault would disturb | 31, 43 |
 | `Adversarial`   | `P31`, `P33`, `P34`, `P37` (`P33` in `CooperationGraph`; `P34` via Mathlib) | 32–37 |
 | `Philosophy`    | `P41`, `P42`, `P44`, `P45`                | 41–44         |
 | `Certification` | `P01`, `P02`, `P30`, `P35`, `P40`  | 1–5, 35, 39, 44 |

@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-14 (divided authority on the criteria graph).
+Last updated: 2026-12-15 (successor audit calibration).
 
 ---
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-15:** **MB10 audit calibration** — A green checklist and arbitrary cost functions no longer imply a true-harm bound. Transition-specific bounds required; shared records and unseen faults modeled in `SignatureAudit.lean`. Real calibration and MB10 remain open. Log: `2026-12-15-successor-audit-calibration.md`.
 
 **2026-12-14:** **Divided authority on the criteria graph** — Guarantees node. Specializes robust invariance (unit control), composes with the non-compensatory ban as the forbidden set, rigid conflict with correction when the correcting step is a coalition move. No edge to control or selection. Layout stub and the invisible Guarantees–Warrants edges are removed; on graph a, Warrants sits above Guarantees. Graph b keeps an undrawn rank edge from state to the fixed-rate sum. Log: `2026-12-14-divided-authority-graph.md`.
 

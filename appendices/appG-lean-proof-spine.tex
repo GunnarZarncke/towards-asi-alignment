@@ -730,7 +730,7 @@ Book bridge: Chapter~\ref{ch:dynamical-guarantee}, Chapter~\ref{ch:verifiability
 \end{equation}
 Field crossroad: deceptive alignment / mesa-optimization (checklist gaming under optimization pressure) and tiling/Vingean reflection, the same crux families as \texttt{MB7a--c} and \texttt{MB5} \autocite{hubinger2019risks,yudkowsky2013tiling}.
 Book bridge: Chapter~\ref{ch:grow-split-merge}'s growth/split/merge forgeability WWCTV and Chapter~\ref{ch:conserved-properties}'s seven-conserved-properties WWCTV, closed only by Chapter~\ref{ch:verifiability-ontology}'s cost-of-forging relation.
-Unlike \texttt{MB1}--\texttt{MB9}, \texttt{MB10} is declared in \texttt{AlignmentProofSpine.Forgeability} rather than as a field of \texttt{Core.BridgeAssumptions}: its statement needs the numeric risk leaf \(\mathrm{RiskGap}\), which is not defined until \texttt{Capability.lean}, after \texttt{BridgeAssumptions} is built. It is threaded explicitly through the one theorem that uses it (\leanid{true\_harm\_bound\_of\_successor\_safe\_step}), in the same "never hidden" style as \texttt{Successors.SuccessorAuditLinks}; it is not part of \leanid{standardBridges} and does not feed \leanid{certified\_class\_safety\_from\_spine\_and\_bridges}. Section~\ref{appi:sec:forgeability} below states the counterexample that motivates it.
+\texttt{MB10} is declared in \texttt{AlignmentProofSpine.Forgeability} because it needs \(\mathrm{RiskGap}\), defined after \texttt{Core.BridgeAssumptions}. The successor harm bounds in Section~\ref{appi:sec:forgeability} use this axiom. It is not part of \leanid{standardBridges} and does not feed \leanid{certified\_class\_safety\_from\_spine\_and\_bridges}.
 \end{assumption}
 
 \begin{assumption}[MB11: safety-case adequacy]
@@ -1434,7 +1434,7 @@ A measurement channel packages what an evaluator reads (\(\mathrm{reads}\)), the
 \label{appi:eq:adv-verif-def}
 \forall A,\ \forall \Delta>0,\quad \mathrm{surplus}_\kappa < c_{\mathrm{fake}}(A,\Delta),
 \end{equation}
-matching the chapter's cost relation exactly; \emph{steerable at \(\kappa\)} (\leanid{SteerableAt}) is its negation.
+where the inequality compares costs at a stated budget, not asymptotic growth rates. \emph{Steerable at \(\kappa\)} (\leanid{SteerableAt}) is its negation. To cover smaller capabilities too, the stated budget must bound what they can spend.
 \end{definition}
 
 \begin{definition}[Verifiability-gated bridge and shared chokepoint]
@@ -1496,7 +1496,26 @@ For every claimed harm bound \(\delta\), there is a (toy) successor that reads g
 Direct construction: witness the toy successor with reported risk \(\delta\) and hidden harm \(\delta+1\); \texttt{omega} closes the arithmetic. Axiom footprint is \(\{\)\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\(\}\) --- pure logic, no \texttt{MB*} bridge invoked.
 \end{proof}
 
-Theorem~\ref{appi:thm:forgeability-gap} is why \texttt{SuccessorSafe} (Core.lean) cannot be strengthened into a bound on true harm without a further bridge; \texttt{MB10} (Assumption~\ref{appi:ass:mb10}) names that bridge, using two pieces of vocabulary declared alongside it: \(\mathrm{TrueHarm}: \mathrm{System}\to\mathbb{Z}\) (Chapters~\ref{ch:grow-split-merge}/\ref{ch:conserved-properties}'s ``unmeasured remainder'') and \(\mathrm{ConservedPropertySignatureVerifiable}\) (Chapter~\ref{ch:verifiability-ontology}'s adversarial-verifiability cost relation, Definition~\ref{appi:def:adv-verifiable}, specialized to whichever channel audits the seven-property signature rather than formally unified with \S\ref{appi:sec:chokepoint}'s single-system \texttt{MeasurementChannel} --- that unification is still open; see the Spine lane checklist, P1 MB10).
+What would it cost to make all seven checks read green?
+Suppose a fault would trip every check, but all seven read the same record.
+If changing one record costs one unit, one unit suffices.
+If each check reads a different record and changing those records is the only way to silence the checks, it takes seven.
+If a possible fault trips no check, it takes nothing.
+
+In this model each check reads one record. For each fault, count the distinct records read by the checks it would trip.
+The audit resists a budget of \(\kappa\) units exactly when \emph{every} such count exceeds \(\kappa\) (\leanid{SignatureAudit.verifiable_iff}).
+Changing the records counted for one fault suffices to hide it. Conversely, any change that hides that fault must include all those records.
+
+Must the evaluator list every possible fault?
+No, if for every fault the records it disturbs include all the records disturbed by some tested fault. Then the bound for the tests carries over (\leanid{SignatureAudit.verifiable_of_coverage}).
+The tests alone cannot establish this. Any list admits an extension that leaves every listed reading unchanged and adds one fault that no check sees (\leanid{SignatureAudit.blind_extension}).
+Which faults are possible and what it costs to change the records remain questions about the system.
+
+For a successor step, the cost and budget in Definition~\ref{appi:def:adv-verifiable} are estimates. Choosing cost one and budget zero would satisfy the inequality for any checklist.
+The step fixes a separate question: which false readings are possible, at what cost, and what can the optimizer afford?
+To use the estimates, the ceiling must cover the successor, the budget must bound spending at every capability up to that ceiling, and the claimed cost must be a lower bound for \emph{every} feasible forgery at the stated divergence.
+Given these premises, Lean proves that the strict inequality rules out an affordable forgery (\leanid{ConservedPropertySignatureVerifiable_of_chokepoint}).
+The premises still need evidence. The further step to a bound on \(\mathrm{TrueHarm}\) is Assumption~\ref{appi:ass:mb10}.
 
 \begin{corollary}[What \texttt{MB10} buys]
 \label{appi:cor:forgeability-mb10}
@@ -1506,7 +1525,7 @@ Given the successor audit links (\leanid{SuccessorAuditLinks}; Chapter~\ref{ch:c
 \leanid{true\_harm\_bound\_of\_successor\_safe\_step} composes \leanid{SuccessorSafe\_risk\_monotone} (Successors.lean) to carry the predecessor's risk bound to the successor, then applies \texttt{MB10}.
 \end{proof}
 
-\texttt{MB10} is field-crosswalked as the same measurement-gaming crux as \texttt{MB7a--c} (deceptive alignment) and \texttt{MB5} (tiling), specialized to the conserved-property signature rather than to hidden capability or ontology identification (Appendix~\ref{appbridge-crosswalk}). It is a genuinely new bridge, not a restatement of \texttt{MB5}: \texttt{MB5} says a successor-safe transition exists; \texttt{MB10} says that having verified it is not itself gameable.
+Appendix~\ref{appbridge-crosswalk} relates \texttt{MB10} to \texttt{MB7a--c} (deceptive alignment) and \texttt{MB5} (tiling). \texttt{MB5} concerns preservation across an ontology change. \texttt{MB10} assumes that a bound on measured risk carries over to true harm when the signature passes and is too costly to forge.
 
 \subsubsection{Successors and self-model risk}
 

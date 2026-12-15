@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261214T180205.213Z",
+  "_as_of": "20261215T002044.181Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -106,7 +106,6 @@
   },
   "appendices/appG-lean-proof-spine.tex#3": {
     "agent": 44,
-    "dirty": true,
     "file": "appendices/appG-lean-proof-spine.tex",
     "human": 0,
     "index": 3,

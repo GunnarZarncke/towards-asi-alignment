@@ -43,7 +43,11 @@ Four hypotheses are stated in later files because the statement uses a definitio
 * `MB10_conserved_property_signature_not_forged` uses `RiskGap` (`Forgeability.lean`, after `Capability.lean`).
 * `MB11_safety_case_adequacy` uses `CertifiedSafetyCase` (`Certification.lean`).
 
-A theorem that needs one of these takes it as an argument, so `#print axioms` still shows the dependency. `MB8_cev_process_convergence` is out of the structure for a different reason: the live certification path uses the alignment target in `AlignmentConstruction.lean`. The axiom remains so the comparison in `Chokepoint.lean` can still name it.
+Check the theorem signature for explicit hypotheses and `#print axioms` for global dependencies. For example, `true_harm_bound_of_successor_safe_step_via_chokepoint` takes the audit links and calibration as arguments and invokes the global `MB10` axiom.
+
+For `MB10`, distinguish a passing cost calculation from evidence about a successor. A caller can always make `ConservedPropertySignatureVerifiableUpTo` hold for a green checklist by supplying cost one and budget zero. The transition fixes `signatureThreat` independently (abstract data, no soundness law). `SignatureThreat.Calibrated` requires a ceiling covering the successor, an upper bound on available resources and a lower bound on the cost of **every** feasible false green through that ceiling. `ConservedPropertySignatureVerifiable_of_chokepoint` proves the transfer given those bounds. One affordable forgery, even at equality, blocks the gate. Neither calibration nor the final `MB10` implication to true harm is established for real systems.
+
+`MB8_cev_process_convergence` is out of the structure for a different reason: the live certification path uses the alignment target in `AlignmentConstruction.lean`. The axiom remains so the comparison in `Chokepoint.lean` can still name it.
 
 ### Other short names in the code
 
@@ -211,6 +215,7 @@ Manuscript cross-references: `\leanspine{kind}{node}{gloss}` in `metadata/preamb
 | `Correction.lean` | Scalar `CCI`, `CCICertificate`, `CorrectionPath`, `MB4a`, capture theorems, separations (shutdown, interruptibility, impact, quantilization, debate, amplification, latent readout do not yield correction-channel integrity). |
 | `Successors.lean` | `P27`–`P29`. Safe chains reduce to measurand chains via `SuccessorSafeChain.toMeasurandChain`. Audit links are the hypothesis record `SuccessorAuditLinks`. |
 | `Forgeability.lean` | `forgeability_gap`, `MB10`, `true_harm_bound_of_successor_safe_step`. |
+| `SignatureAudit.lean` | `SignatureAudit.verifiable_iff`: in a finite unit-cost model, each fault must trip checks reading more distinct records than the budget can change. Includes shared-record, missed-fault and calibration regressions. |
 | `Chokepoint.lean` | `AdversariallyVerifiableUpTo`, `SteerableAt`. A shared verification channel gives no independent failure tolerance (`sharedChokepoint_steerable_blocks_both_routes`); independent channels can diverge. |
 | `Defeaters.lean` | Per-hypothesis ways the antecedent fails, with finite toys for several of them. |
 | `FieldInterfaces.lean` | Book-facing interfaces: coverage evidence into `MB9`; regret evidence is not `RiskGap`; a positive measured-path certificate needs legitimacy, coverage, and no bypass. |

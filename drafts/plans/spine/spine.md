@@ -14,7 +14,8 @@ Align **drafted chapter formalism** with the **Lean dependency spine**: finite m
 
 ## Checklist
 
-- [ ] **P1 MB10** — non-enumerability prose (ch08/ch30/ch31/ch48); prove or type `ConservedPropertySignatureVerifiable_of_chokepoint`; optional audit-forgeability toy beyond `forgeability_gap`
+- [x] **P1 MB10 interface** — `ConservedPropertySignatureVerifiable_of_chokepoint` proved conditional on transition-specific calibration (`Forgeability.lean`); exact finite record-cost threshold in `SignatureAudit.lean`. No deployment calibration or MB10 discharge.
+- [ ] **P1 MB10 prose** — non-enumerability (ch08/ch30/ch31/ch48). The finite result assumes a specified fault set; it does not show that the set covers all routes.
 - [ ] **P1 Chokepoint** — optional rename gravestone identifiers; optional empirical note on `SharedInstrumentHypothesis` (Backtest may supply data)
 - [ ] **P2** — `Field/Finite/PredictorLoop.lean` (ch10 genesis path)
 - [x] **P2** — **MB6 signed gradient.** Live objects: `CorrectionSelectionGradient`, `CorrectionSupportingBasin` / `CorrectionSupportingBasinSys`, `MB6a_gradient_estimator_soundness`, `MB6b_correction_supporting_basin`. Unsigned `BasinShockRobust` (`abbrev BasinStableSys`) is not the MB6 consequent. Frozen `ε` is independent of the measured gradient. `LockedInBadBasin` kept as the negative. No covering tuple. Detail: [`../predictions/bridge-prediction-markets.md`](../predictions/bridge-prediction-markets.md) § MB6. Shipped 2026-09-18.

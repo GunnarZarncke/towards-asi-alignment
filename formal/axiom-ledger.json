@@ -235,7 +235,6 @@
         "AlignmentProofSpine.CCIPenaltiesSys",
         "AlignmentProofSpine.CCIPenaltyWeightsSys",
         "AlignmentProofSpine.CCIPreserved",
-        "AlignmentProofSpine.ConservedPropertySignatureVerifiable",
         "AlignmentProofSpine.ControlLocusPreserved",
         "AlignmentProofSpine.Handle",
         "AlignmentProofSpine.IctrlSys",
@@ -245,6 +244,7 @@
         "AlignmentProofSpine.SystemCorrectionPath",
         "AlignmentProofSpine.TransparencyPolicyPreserved",
         "AlignmentProofSpine.TrueHarm",
+        "AlignmentProofSpine.signatureThreat",
         "Quot.sound",
         "propext"
       ]
@@ -818,8 +818,26 @@
       ]
     },
     {
+      "name": "AlignmentProofSpine.SignatureAudit.verifiable_iff",
+      "gloss": "Finite audit: every fault must flag more distinct records than the budget can change",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AlignmentProofSpine.SignatureThreat.Calibrated.verifiable",
+      "gloss": "Calibrated cost and budget bounds make a strict margin sufficient to rule out affordable forgery",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
       "name": "AlignmentProofSpine.true_harm_bound_of_successor_safe_step_via_chokepoint",
-      "gloss": "MB10 corollary routed through the shared-chokepoint collapse: true-harm bound of a successor-safe step under distinct instruments",
+      "gloss": "MB10 harm bound via a calibrated transition audit and successor audit links",
       "axioms": [
         "AlignmentProofSpine.AccessModel",
         "AlignmentProofSpine.BearerMapPreserved",
@@ -828,8 +846,6 @@
         "AlignmentProofSpine.CCIPenaltiesSys",
         "AlignmentProofSpine.CCIPenaltyWeightsSys",
         "AlignmentProofSpine.CCIPreserved",
-        "AlignmentProofSpine.ConservedPropertySignatureVerifiable",
-        "AlignmentProofSpine.ConservedPropertySignatureVerifiable_of_chokepoint",
         "AlignmentProofSpine.ControlLocusPreserved",
         "AlignmentProofSpine.Handle",
         "AlignmentProofSpine.IctrlSys",
@@ -839,6 +855,8 @@
         "AlignmentProofSpine.SystemCorrectionPath",
         "AlignmentProofSpine.TransparencyPolicyPreserved",
         "AlignmentProofSpine.TrueHarm",
+        "AlignmentProofSpine.signatureThreat",
+        "Classical.choice",
         "Quot.sound",
         "propext"
       ]
