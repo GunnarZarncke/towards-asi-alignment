@@ -30,4 +30,4 @@ Prompts: (session paraphrase — bubble updates, export review, template layout,
 ## Commits
 
 - `31ff582b5e` Upgrade bubble connector to template 940b934 and publish tsa pulse layout.
-- (bookkeeping commit) Record knowledge-tsa publication ref on host export index.
+- `cf2881203e` Record knowledge-tsa publication ref on host export metadata.
