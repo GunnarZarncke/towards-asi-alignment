@@ -30,5 +30,4 @@ Prompts: paraphrase
 - `drafts/alignment-frames-relations.dot`
 
 ## Commits
-- f7a545f60f
-- (this session)
+- `f7a545f60f` Put divided authority on the criteria graph.

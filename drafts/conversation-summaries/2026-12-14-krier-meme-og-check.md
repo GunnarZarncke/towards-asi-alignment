@@ -22,4 +22,4 @@ CI failed `build:og-images` because the newest field-news card had no `previewIm
 - `scripts/meme_workflow/memes.json` (`krier-intelligence-as-a-resource`)
 
 ## Commits
-- (this session)
+- `bd2899cfae` Gate latest field-news preview for hub OG images.

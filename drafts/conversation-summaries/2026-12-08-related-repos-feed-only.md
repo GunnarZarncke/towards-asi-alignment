@@ -31,4 +31,4 @@ User ran `make check` (failed: missing `tsa-related-repos` markers on frozen `20
 
 ## Commits
 
-- (this session)
+- `d408fb1305` Keep sibling repo tables in feed artifact, not frozen SUMMARYs.

@@ -25,4 +25,4 @@ Convert root-level `papers/limited-Information-gain.tex` into the standard spin-
 - `papers/limited-information-gain/build.sh`
 
 ## Commits
-- (this session)
+- `8273c4e543` Add limited-information-gain spin-out with standard paper layout.

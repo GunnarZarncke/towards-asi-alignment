@@ -25,4 +25,4 @@ Prompts: (chat thread; no telemetry id in session)
 - `metadata/field-news/bodies/2026-09-ban-asi-act.md`
 
 ## Commits
-- (this session commit)
+- `73f19ae8df` Align field-news Ch. 42 and intro quotes with manuscript sources.
