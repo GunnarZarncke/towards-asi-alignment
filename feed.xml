@@ -5,8 +5,17 @@
     <link>https://towards-alignment.com/</link>
     <description>Manuscript releases and external AI safety incidents mapped to the companion site.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 GMT</lastBuildDate>
     <generator>towards-asi-alignment-site/build-feed.mjs</generator>
+    <item>
+      <title>[News] In the huggingface event, no agent was authorized to halt the run</title>
+      <link>https://towards-alignment.com/cards/news/field-news-humenansky-coordination-dec-2026/</link>
+      <guid isPermaLink="true">https://towards-alignment.com/cards/news/field-news-humenansky-coordination-dec-2026/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Agents objected. None could halt the run, raise an alert, or reach a human.</description>
+      <category>news</category>
+      <enclosure url="https://towards-alignment.com/figures/illustrations/web/ch13_bridges-of-information-and-construction.jpg" length="219458" type="image/jpeg" />
+    </item>
     <item>
       <title>[News] Who can change the release rule?</title>
       <link>https://towards-alignment.com/cards/news/field-news-krier-intelligence-as-a-resource-dec-2026/</link>

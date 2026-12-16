@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T02:58:54.419Z",
+  "generatedAt": "2026-12-16T23:11:11.733Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
   "description": "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
-  "entryCount": 457,
+  "entryCount": 459,
   "entries": [
     {
       "title": "$\\alpha$",
@@ -1225,6 +1225,12 @@
       "url": "/cards/chapter/ch40/"
     },
     {
+      "title": "Dissent Channel",
+      "type": "concept",
+      "summary": "The recorded route someone uses instead of complying silently, leaving the process, or capturing the decision. The speaker can be a person or a system. They use that route when it looks safe and able to matter.",
+      "url": "/cards/concept/dissent-channel/"
+    },
+    {
       "title": "Divided authority",
       "type": "lens",
       "summary": "Allocate powers across roles and check what each coalition can reach, including through changes to its own authority.",
@@ -1631,6 +1637,12 @@
       "type": "agenda",
       "summary": "Can a communal TOC plus research automation scale theory faster than artisanal research—and without substituting shared canon for adversarial verification?",
       "url": "/cards/agenda/iliad-textbook-from-the-future/"
+    },
+    {
+      "title": "In the huggingface event, no agent was authorized to halt the run",
+      "type": "news",
+      "summary": "Humenansky's ten coordination mechanisms, compared to the dissent channel, composite agency models, and the correction relation in this project.",
+      "url": "/cards/news/field-news-humenansky-coordination-dec-2026/"
     },
     {
       "title": "Independent evaluation for the 2027 bridge predictions",
@@ -2199,7 +2211,7 @@
     {
       "title": "Reference cards",
       "type": "artifact",
-      "summary": "Alphabetical index of 568 bibliography entries as site cards — each links to citing chapters and appendices.",
+      "summary": "Alphabetical index of 573 bibliography entries as site cards — each links to citing chapters and appendices.",
       "url": "/cards/artifact/reference-index/"
     },
     {
@@ -2217,7 +2229,7 @@
     {
       "title": "Resolution",
       "type": "agenda",
-      "summary": "Can formal and automated pipelines scale to superintelligent alignment?",
+      "summary": "Can automated checking and a theory of embedded agents (shared concepts, corrigibility under self-improvement, program equilibrium) be made precise enough to constrain superintelligent systems?",
       "url": "/cards/agenda/resolution/"
     },
     {
