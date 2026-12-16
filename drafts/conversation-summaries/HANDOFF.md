@@ -2,13 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-16 (incremental site sync / step stamps).
+Last updated: 2026-12-16 (close rogue-discovery hackathon slice on host handoff).
 
 ---
 
 ## Open work
 
-**Decision boundary, then capability ceiling:** Implemented. Chapter 7 discovery vs Chapter 1 stopping rule; Chapter 43 through-ceiling vs pointwise vs growth. Expectation 3 still open. [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Log: `2026-12-15-decision-boundary-ceiling.md`.
+**Decision boundary / capability ceiling (follow-up only):** Parts A and B shipped (`2026-12-15-decision-boundary-ceiling.md`). **Expectation 3** and host \(\kappa^*\) still open — [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Plan-only log: `2026-12-15-decision-boundary-plan.md` (closed).
 
 **Knowledge export:** Next pulse: rewrite `knowledge-export/tsa/SUMMARY.md` in place; append `CHANGELOG.md` when readers should notice a change. Connector vendored `940b934df3` (SUMMARY+CHANGELOG layout).
 
@@ -21,8 +21,6 @@ Last updated: 2026-12-16 (incremental site sync / step stamps).
 **Harmful agentic activity detection (plan, author decisions open):** Production detection of agent units and harm indicators from operator logs, for regulators who do not take the provider's roster. EU AI Safety Tools tender as the adjacent purchase that is not yet this shape. Funding card drafted in the plan, not added. Next: author answers plan §10. [`harmful-agency-detection.md`](../plans/harmful-agency-detection.md). Log: `2026-12-05-harmful-agency-detection-plan.md`.
 
 **Steering-structure detection (sketch, not scheduled):** Who steers an agent in an incident — observational fingerprints, interventions, sim/backtest, deferred. [`steering-structure.md`](../plans/steering-structure.md). First step named there: frozen GH Archive fingerprint backtest. Log: `2026-12-04-steering-structure-plan.md`.
-
-**rogue-discovery (Apart hackathon, sibling repo):** Track 3 weekend build — [`rogue-discovery/plans/weekend-execution.md`](https://github.com/GunnarZarncke/rogue-discovery/blob/main/plans/weekend-execution.md). AoE **2026-12-13 23:59**; execution not in this repo. Log: `2026-12-13-rogue-discovery-weekend-plan.md`.
 
 **V2 bridge dynamics (open question only):** How much harder a neighbor becomes when one bridge is partly worse — example, MB1 less precise by a stated amount, MB7 harder by how much. Not an experiment yet. [`embedded-v2.md`](../plans/construct/embedded-v2.md) § Open question. Log: `2026-12-03-bridge-dynamics-question.md`.
 
@@ -41,6 +39,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-16:** **rogue-discovery hackathon closed (sibling repo)** — Phases 1–4, prereg, frozen `steering-gap-v1.0.0` run; deliverable [ground-truth report](https://github.com/GunnarZarncke/rogue-discovery/blob/main/docs/Finding%20real-world%20ground%20truth%20for%20harmful%20AI%20agent%20activity.md). **No Apart submission.** Host log: `2026-12-13-rogue-discovery-weekend-plan.md`.
 
 **2026-12-16:** **P(doom | ASI_i) calculator** — Legible factor product, joint false-accept derivation, market copy, localStorage; scope and route formulas explicit; Hidden-route bound on adversarial only. Log: `2026-12-16-safety-case-factor-expand.md`.
 

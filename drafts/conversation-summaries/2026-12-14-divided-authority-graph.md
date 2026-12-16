@@ -22,7 +22,8 @@ Prompts: paraphrase
 - Control and selection stay related cards. They are not graph edges.
 
 ## Open / next
-- The step model still does not say which coalitions can force an outcome against an active defender.
+- None for this session (graph and proofs shipped in `f7a545f60f`).
+- Research follow-up (not scheduled): the step model still does not say which coalitions can force an outcome against an active defender.
 
 ## Key paths
 - `formal/AlignmentProofSpine/FrameAuthority.lean`

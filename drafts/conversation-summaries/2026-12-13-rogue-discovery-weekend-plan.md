@@ -24,15 +24,16 @@ Prompts: paraphrase-only (transcript `7b8129d5-007a-4068-ae6e-fc970d92a187`)
 
 ## Open / next
 
-- Execute [`rogue-discovery` weekend plan](https://github.com/GunnarZarncke/rogue-discovery/blob/main/plans/weekend-execution.md): early Apart submit → prereg freeze → `DATA_SOURCES.md` → code under `rogue_discovery/`.
-- Host anchor unchanged: [`drafts/plans/steering-structure.md`](../plans/steering-structure.md).
+- None on this host. Weekend work continued and **closed in the sibling repo** — no Apart hackathon submission.
 
 ## Key paths
 
-- Host: `drafts/plans/steering-structure.md`
-- Sibling: https://github.com/GunnarZarncke/rogue-discovery (`plans/weekend-execution.md`)
+- Host anchor: [`drafts/plans/steering-structure.md`](../plans/steering-structure.md)
+- Sibling report: [Finding real-world ground truth for harmful AI agent activity](https://github.com/GunnarZarncke/rogue-discovery/blob/main/docs/Finding%20real-world%20ground%20truth%20for%20harmful%20AI%20agent%20activity.md) (`rogue-discovery` log: `docs/conversation-summaries/2026-12-14-project-end.md`).
+- Plan: [`plans/weekend-execution.md`](https://github.com/GunnarZarncke/rogue-discovery/blob/main/plans/weekend-execution.md)
 
 ## Commits
 
-- rogue-discovery `afdea3b`, `881a0d7` — `plans/weekend-execution.md`, HANDOFF, session log.
-- TSA: uncommitted (session summary + HANDOFF line only).
+- rogue-discovery `afdea3b`, `881a0d7` — weekend plan, HANDOFF, session log.
+- rogue-discovery `d741ec3` — Close hackathon slice with ground-truth report and frozen structural run (no submission).
+- TSA: `290829cfc4` (summary tracked); host closure in the commit that closes this slice on HANDOFF.

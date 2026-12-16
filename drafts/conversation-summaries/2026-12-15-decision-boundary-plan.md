@@ -1,5 +1,7 @@
 # 2026-12-15 — Decision-boundary plan
 
+**Superseded for handoff:** [`2026-12-15-decision-boundary-ceiling.md`](2026-12-15-decision-boundary-ceiling.md) (Parts A and B implemented).
+
 kind: notes
 uptake: status
 
@@ -17,7 +19,7 @@ Prompts: unresolved (paraphrase)
 - Integer margin, not a real-valued infimum. A single \(\kappa^*\) needs monotone surplus or an explicit check of lower capabilities.
 
 ## Open / next
-- Implement Part A, then Part B, as separate commits when asked. No `System`/`Boundary` rewrite, no v2, no host \(\kappa^*\).
+- None — plan executed in `2026-12-15-decision-boundary-ceiling.md` (`d233543278`). Expectation 3 and host \(\kappa^*\) remain open in that log, not here.
 
 ## Key paths
 `drafts/plans/spine/decision-boundary-and-capability-ceiling.md`
