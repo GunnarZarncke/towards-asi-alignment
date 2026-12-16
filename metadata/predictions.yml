@@ -46,11 +46,11 @@ aggregation:
   title: "How these forecasts inform the safety case"
   appendixAnchor: "sec:appp-aggregation"
   blurb: >
-    Market prices forecast whether suitable artifacts exist by the AI 2027 deadline.
-    That is not P(doom) and only weakly informs it. Catastrophe despite a safety case, and
-    non-catastrophe despite a missing case, are also outside the markets. The odds
-    page below is a sensitivity calculator on one qualifying deployment attempt:
-    false-accept odds, then a separate consequence step.
+    Market prices forecast whether a qualifying artifact exists by the AI 2027 deadline.
+    They are proxies for components of a safety case, not P(doom | ASI_i).
+    The calculator takes component probabilities you type, the chance of deployment
+    without a case, and a false-accept model for doom despite a passing case.
+    Copy a YES share in only as an illustration. A price does not fill a field.
 
 graphPlaceholder:
   title: "Safety-case estimation"

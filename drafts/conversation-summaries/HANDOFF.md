@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-15 (bubble connector publish).
+Last updated: 2026-12-16 (safety-case factor expand).
 
 ---
 
@@ -41,6 +41,10 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-16:** **P(doom | ASI_i) calculator** — Legible factor product, joint false-accept derivation, market copy, localStorage; scope and route formulas explicit; Hidden-route bound on adversarial only. Log: `2026-12-16-safety-case-factor-expand.md`.
+
+**2026-12-16:** **Incremental site sync** — `./serve-site.sh` / `npm run sync` skip generate and sync steps whose inputs are unchanged, including the Lean-spine parse. `STEP_STAMP_FORCE=1` rebuilds. Log: `2026-12-16-serve-site-step-stamps.md`.
 
 **2026-12-15:** **TSA knowledge pulse published** — [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) `1d65c45304`; host `31ff582b5e`. `SUMMARY.md` + `CHANGELOG.md` layout; connector template `940b934df3`. Log: `2026-12-15-bubble-export-publish.md`.
 

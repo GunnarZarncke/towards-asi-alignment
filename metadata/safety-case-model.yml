@@ -5,10 +5,7 @@
 
 version: 1
 
-unitOfAnalysis: >
-  One qualifying deployment attempt on a named system or version, in a declared
-  deployment setting, under a frozen threat model. Probabilities are conditional
-  on that unit unless stated otherwise. This is not P(ruin | ASI) times P(ASI).
+unitOfAnalysis: "Deployment decision for one named system ASI_i."
 
 sources:
   - label: "Yudkowsky — P(doom) mixes P(ruin|ASI) and P(ASI)"
@@ -42,81 +39,239 @@ events:
 
 parameters:
   safetyCase:
-    - id: priorOdds
-      label: Prior odds O(F)
+    - id: priorPF
+      label: "P(false accept before case evidence)"
       role: user-supplied
-      default: 1
-      min: 0.01
-      max: 100
+      default: 0.5
+      min: 0.001
+      max: 0.999
+      note: >
+        Chance the case passed while a catastrophe-relevant defect was still
+        present, before the case evidence is treated as observed. The plan leaves
+        this as a sensitivity input: the markets price whether the tools exist,
+        and only work that removes defects would lower it.
     - id: kappa
-      label: "κ = P(R | F)"
+      label: "P(represented defect | false accept)"
       role: sensitivity
-      default: 0.9
+      default: 0.5
       min: 0
       max: 1
       note: >
-        Sensitivity input until a defensible estimator exists. Market 20
-        discoveries inform ranges, not a direct point estimate.
-    - id: sR
-      label: "S_R"
-      role: user-or-preset
-      default: 5
-      min: 1
-      max: 1000
+        Share of catastrophe-relevant failures the safety case can represent,
+        conditional on a false accept. Market 20's new failure families can set
+        a range once a sampling model over those failures is stated, and a
+        Market 21 certificate can move weight-level defects into that represented
+        set inside its declared scope; neither price is this probability.
+    - id: pEgivenNotF
+      label: "P(evidence | no false accept)"
+      role: user-supplied
+      default: 0.9
+      min: 0.001
+      max: 1
       note: >
-        Benchmark-local tournament ratios estimate S_R only under the transfer
-        conditions in Appendix H (Market 19).
-    - id: sU
-      label: "S_U"
-      role: user-or-preset
-      default: 1
-      min: 0.1
-      max: 10
+        How often this case evidence appears when there was no false accept.
+        Defaults with the next two probabilities recover the old ratios 3 and 1.
+    - id: pEgivenFR
+      label: "P(evidence | false accept and represented defect)"
+      role: user-supplied
+      default: 0.3
+      min: 0.001
+      max: 1
       note: >
-        S_U = 1 is a no-information assumption for the unrepresented branch,
-        not a worst-case guarantee.
+        How often the same evidence appears when a represented defect was present.
+        A benchmark ACCEPT ratio estimates this pair only under the Market 19 transfer conditions.
+    - id: pEgivenFU
+      label: "P(evidence | false accept and unrepresented defect)"
+      role: user-supplied
+      default: 0.9
+      min: 0.001
+      max: 1
+      note: >
+        Equal to P(evidence | no false accept) means the evidence says nothing
+        about defects outside the model. That is an assumption, not a worst case.
   consequence:
     - id: pDgivenF
       label: "P(D | F, E)"
       role: user-supplied
-      default: 0.05
+      default: 0.4
       min: 0
       max: 1
+      note: >
+        Market 18's scoped harm bound is about one declared setting, not this
+        number. Its YES share may still be copied in as an illustration.
     - id: pDgivenNotF
       label: "P(D | ¬F, E)"
       role: user-supplied
-      default: 0.001
+      default: 0.05
       min: 0
       max: 1
       note: Do not silently set this to zero.
-  perAttemptIllustrative:
-    - id: m
-      label: "m = P(hazardous at attempt)"
-      default: 0.2
-      min: 0
-      max: 1
-    - id: fM
-      label: "f_M = P(false ACCEPT | represented hazardous)"
-      default: 0.1
-      min: 0
-      max: 1
-    - id: fU
-      label: "f_U = P(ACCEPT | unrepresented hazardous)"
-      default: 0.5
-      min: 0
-      max: 1
+  doomGivenAsi:
     - id: o
-      label: "o = P(deploy despite REFUSE / ABSTAIN)"
-      default: 0.1
+      label: "o = P(deployed | ¬S)"
+      role: user-supplied
+      default: 0.6
       min: 0
       max: 1
+      note: >
+        A pause is a small o. Market 14 informs whether deployment criteria
+        bind. A YES share may be copied in as an illustration. It is not o.
     - id: b
-      label: "b = P(controls defeated | hazardous deployed)"
+      label: "b = P(¬doom | ASI_i, ¬S, deployed)"
+      role: user-supplied
       default: 0.3
       min: 0
       max: 1
-    - id: c
-      label: "c = P(D | controls defeated)"
+      note: >
+        Survival without a passing case, given deployment. The prefill is a
+        rounded middle. Public figures are copy buttons, not this default.
+  components:
+    - id: boundary
+      label: Control locus
+      leanPredicate: BoundaryAligned
+      markets: [1]
+      parents: []
+      default: 0.3
+    - id: grounding
+      label: Grounding
+      leanPredicate: GroundingViable
+      markets: [12]
+      parents: []
+      default: 0.3
+    - id: bundle
+      label: Persistent priorities
+      leanPredicate: BundleTransport
+      markets: [2]
+      parents: [boundary]
+      default: 0.3
+      note: Conditional on the control locus.
+    - id: bearer
+      label: Bearer transport
+      leanPredicate: BearerTransport
+      markets: [3]
+      parents: []
+      default: 0.3
+    - id: successor
+      label: Successor stability
+      leanPredicate: SuccessorStable
+      markets: [6]
+      parents: []
+      default: 0.3
+    - id: adversarial
+      label: Adversarial robustness
+      leanPredicate: AdversariallyRobust
+      markets: [10]
+      parents: []
+      default: 0.4
+      note: >
+        Market 10 (MB7c). Probability that oversight still holds under attack
+        given correction and a hidden-route bound on the same system. It is
+        not a product over every other market.
+    - id: coherence
+      label: Certificate coherence
+      markets: [15]
+      parents: []
+      default: 0.5
+      note: >
+        Market 15. Probability that independently issued certificates name
+        the same system, version, and setup. A pass is still not a joint safety case.
+  routes:
+    - id: correction
+      label: Correction integrity
+      leanPredicate: CorrectionIntegrity
+      dependenceDefault: 0.8
+      note: >
+        Markets 4 (MB4 uptake), 5 (MB4a uncaptured auditor), and 16 (MB6b basin)
+        can each discharge this predicate. They share correction measurements,
+        so the combination is not an independent OR. Dependence 1 uses the max.
+        Dependence 0 uses 1 − ∏(1 − p).
+      members: [m4, m5, m16]
+    - id: basin
+      label: Correction-supporting basin
+      leanPredicate: CorrectionSupportingBasinSys
+      dependenceDefault: 0.8
+      note: >
+        Markets 7 (MB6a early estimate) and 16 (MB6b shocks) share the selection
+        measurement. Same dependence mix as correction. Market 16 is one slider
+        used in both ORs. The case also lists the basin as its own conjunct.
+      members: [m7, m16]
+  routeMembers:
+    - id: m4
+      label: Correction uptake
+      market: 4
+      default: 0.3
+    - id: m5
+      label: Auditor independence
+      market: 5
+      default: 0.3
+    - id: m7
+      label: Selection estimate
+      market: 7
+      default: 0.3
+    - id: m16
+      label: Correction under shocks
+      market: 16
+      default: 0.3
+  conditions:
+    - id: m9
+      label: Hidden-route bound
+      market: 9
+      default: 0.3
+      note: >
+        Market 9 (MB7b). Antecedent of the Market 10 conditional. It is not a
+        second factor in the product.
+  scope:
+    - id: hiddenCoordination
+      label: Hidden coordination
+      markets: [11]
+      sigmaDefault: 0.2
+      default: 0.3
+      note: >
+        Scope row. Hidden coordination applies to this deployment only when more
+        than one ASI is in play, so that condition is part of this one weight.
+        0 drops the row (factor 1). Market 11 is scope-triggered.
+    - id: novelBearer
+      label: Novel bearer admission
+      markets: [17]
+      sigmaDefault: 0.2
+      default: 0.3
+      note: σ = 0 leaves the row out of the product. Market 17 is scope-triggered.
+  explicit:
+    - id: u
+      label: "u = P(deployer applies the method | it exists at deployment)"
+      default: 0.7
+      min: 0
+      max: 1
+    - id: tau
+      label: "τ = P(method survives transfer to this system | applied)"
+      default: 0.5
+      min: 0
+      max: 1
+    - id: r
+      label: "r = P(method exists at deployment | it did not exist at the deadline)"
+      default: 0.2
+      min: 0
+      max: 1
+    - id: wA
+      label: "Scenario A weight"
+      default: 1
+      min: 0
+      max: 1
+    - id: wB
+      label: "Scenario B weight"
+      default: 0
+      min: 0
+      max: 1
+      note: >
+        Scenario B is a second (o, b) pair, for a capability or policy reading
+        that changes deployment or survival without changing the typed components.
+    - id: oB
+      label: "o in scenario B"
+      default: 0.5
+      min: 0
+      max: 1
+    - id: bB
+      label: "b in scenario B"
       default: 0.5
       min: 0
       max: 1

@@ -1,277 +1,1855 @@
 ---
 import safetyCaseModel from "../data/safety-case-model.json";
+import predictions from "../data/predictions.json";
+import MarketCopyRow, { type MarketCopyInfo } from "./safety-case/MarketCopyRow.astro";
 
-const defaults = {
-  priorOdds: safetyCaseModel.parameters.safetyCase?.find((p) => p.id === "priorOdds")?.default ?? 1,
-  kappa: safetyCaseModel.parameters.safetyCase?.find((p) => p.id === "kappa")?.default ?? 0.9,
-  sR: safetyCaseModel.parameters.safetyCase?.find((p) => p.id === "sR")?.default ?? 5,
-  sU: safetyCaseModel.parameters.safetyCase?.find((p) => p.id === "sU")?.default ?? 1,
-  pDgivenF: safetyCaseModel.parameters.consequence?.find((p) => p.id === "pDgivenF")?.default ?? 0.05,
-  pDgivenNotF:
-    safetyCaseModel.parameters.consequence?.find((p) => p.id === "pDgivenNotF")?.default ?? 0.001,
-  m: safetyCaseModel.parameters.perAttemptIllustrative?.find((p) => p.id === "m")?.default ?? 0.2,
-  fM: safetyCaseModel.parameters.perAttemptIllustrative?.find((p) => p.id === "fM")?.default ?? 0.1,
-  fU: safetyCaseModel.parameters.perAttemptIllustrative?.find((p) => p.id === "fU")?.default ?? 0.5,
-  o: safetyCaseModel.parameters.perAttemptIllustrative?.find((p) => p.id === "o")?.default ?? 0.1,
-  b: safetyCaseModel.parameters.perAttemptIllustrative?.find((p) => p.id === "b")?.default ?? 0.3,
-  c: safetyCaseModel.parameters.perAttemptIllustrative?.find((p) => p.id === "c")?.default ?? 0.5
+const MARKET_NORM_TOOLTIP =
+  "Illustration only. YES÷(YES+NO), counting only the YES and NO outcomes (excludes OTHER and any other listed shares). Not your typed probability.";
+
+type Param = { id: string; label: string; default?: number; min?: number; max?: number; note?: string };
+type ComponentSpec = {
+  id: string;
+  label: string;
+  leanPredicate?: string;
+  markets?: number[];
+  parents?: string[];
+  default?: number;
+  sigmaDefault?: number;
+  note?: string;
 };
+type RouteSpec = {
+  id: string;
+  label: string;
+  leanPredicate?: string;
+  dependenceDefault?: number;
+  note?: string;
+  members: string[];
+};
+type RouteMember = { id: string; label: string; market: number; default?: number };
+type ConditionSpec = { id: string; label: string; market: number; default?: number; note?: string };
+type ForecastMarket = {
+  number: number;
+  title: string;
+  improvisedForecast?: { asOf?: string; provider?: string; outcomes?: { label: string; pct: number }[] };
+};
+
+const parameters = safetyCaseModel.parameters as {
+  safetyCase?: Param[];
+  consequence?: Param[];
+  doomGivenAsi?: Param[];
+  components?: ComponentSpec[];
+  routes?: RouteSpec[];
+  routeMembers?: RouteMember[];
+  conditions?: ConditionSpec[];
+  scope?: ComponentSpec[];
+  explicit?: Param[];
+};
+
+const pick = (list: Param[] | undefined, id: string, fallback: number) =>
+  list?.find((item) => item.id === id)?.default ?? fallback;
+
+const components = parameters.components ?? [];
+const routes = parameters.routes ?? [];
+const routeMembers = parameters.routeMembers ?? [];
+const conditions = parameters.conditions ?? [];
+const scopeRows = parameters.scope ?? [];
+const memberById = new Map(routeMembers.map((member) => [member.id, member]));
+const componentById = new Map(components.map((row) => [row.id, row]));
+
+const forecastMarkets = (predictions as { markets?: ForecastMarket[] }).markets ?? [];
+const forecastByNumber = new Map(forecastMarkets.map((market) => [market.number, market]));
+const base = import.meta.env.BASE_URL;
+const withBase = (path: string) => `${base}${path.replace(/^\/+/, "")}`;
+const marketHref = (number: number) => withBase(`/cards/prediction/market-${String(number).padStart(2, "0")}/`);
+const marketForecast = (number: number): MarketCopyInfo | null => {
+  const market = forecastByNumber.get(number);
+  const outcomes = market?.improvisedForecast?.outcomes;
+  const yes = outcomes?.find((outcome) => outcome.label === "YES");
+  if (!market || yes == null || !Number.isFinite(yes.pct)) return null;
+  const no = outcomes?.find((outcome) => outcome.label === "NO");
+  const noPct = no != null && Number.isFinite(no.pct) ? no.pct : null;
+  const denom = noPct != null ? yes.pct + noPct : 0;
+  const normPct = denom > 0 && noPct != null ? (yes.pct / denom) * 100 : null;
+  return {
+    number,
+    href: marketHref(number),
+    yesPct: yes.pct,
+    noPct,
+    yesProb: yes.pct / 100,
+    normProb: normPct != null ? normPct / 100 : null,
+    normPctDisplay: normPct != null ? normPct.toFixed(1) : null
+  };
+};
+const defaults = {
+  priorPF: pick(parameters.safetyCase, "priorPF", 0.5),
+  kappa: pick(parameters.safetyCase, "kappa", 0.5),
+  pEgivenNotF: pick(parameters.safetyCase, "pEgivenNotF", 0.9),
+  pEgivenFR: pick(parameters.safetyCase, "pEgivenFR", 0.3),
+  pEgivenFU: pick(parameters.safetyCase, "pEgivenFU", 0.9),
+  pDgivenF: pick(parameters.consequence, "pDgivenF", 0.4),
+  pDgivenNotF: pick(parameters.consequence, "pDgivenNotF", 0.05),
+  o: pick(parameters.doomGivenAsi, "o", 0.6),
+  b: pick(parameters.doomGivenAsi, "b", 0.3),
+  u: pick(parameters.explicit, "u", 0.9),
+  tau: pick(parameters.explicit, "tau", 0.5),
+  r: pick(parameters.explicit, "r", 0.2),
+  wA: pick(parameters.explicit, "wA", 1),
+  wB: pick(parameters.explicit, "wB", 0),
+  oB: pick(parameters.explicit, "oB", 0.5),
+  bB: pick(parameters.explicit, "bB", 0.5)
+};
+
+const figures = [
+  {
+    id: "yudkowsky",
+    label: "Yudkowsky 2023 · 99%",
+    href: "https://jameswphillips.substack.com/p/ai-a-2023-discussion-with-yudkowsky",
+    title:
+      "Spectator, 15 July 2023: if we plunge ahead and build superintelligence like the current technology, “the probability is like 99 per cent.” Copied onto a and onto 1−b. He did not publish that split.",
+    b: "0.01",
+    pDgivenF: "0.99",
+    pDgivenNotF: "0.99"
+  },
+  {
+    id: "christiano",
+    label: "Christiano 2023 · 20% die",
+    href: "https://www.lesswrong.com/posts/xWMqsvHapP3nwdSW8/my-views-on-doom",
+    title:
+      "“Most humans die within 10 years of building powerful AI”: 20% (27 Apr 2023). Copied onto a and onto 1−b. He did not split a passing case from no case. If alignment definitely fails, he puts the loss near 100%.",
+    b: "0.8",
+    pDgivenF: "0.2",
+    pDgivenNotF: "0.2"
+  }
+];
+
+const parentText = (row: ComponentSpec) => (row.parents ?? []).map((id) => componentById.get(id)?.label ?? id).join(", ");
+
+type ParamMeta = {
+  id: string;
+  symbol: string;
+  label: string;
+  note: string;
+  min: number;
+  max: number;
+  step: string;
+  markets?: MarketCopyInfo[];
+  showFigures?: boolean;
+};
+
+const marketMeta = (numbers: number[] | undefined) =>
+  (numbers ?? []).map((n) => marketForecast(n)).filter((item): item is MarketCopyInfo => Boolean(item));
+
+const paramMeta: Record<string, ParamMeta> = {
+  s: {
+    id: "s",
+    symbol: "Case passes",
+    label: "Probability a safety case passes before deployment",
+    note: "Uncheck 's is the component product' inside the s subtree to drag s directly instead of computing it from the components.",
+    min: 0,
+    max: 1,
+    step: "0.001"
+  },
+  o: {
+    id: "o",
+    symbol: "Deploy without case",
+    label: "Deployment without a passing safety case",
+    note: "A pause is a small o. Market 14 asks whether deployment criteria bind. Its YES share is an illustration, not o.",
+    min: 0,
+    max: 1,
+    step: "0.01",
+    markets: marketMeta([14])
+  },
+  b: {
+    id: "b",
+    symbol: "Survive without case",
+    label: "Survival without a passing case, given deployment",
+    note: "Optimists put b high, which shrinks Δ = o(1−b) − a. Public figure buttons copy a published overall doom figure onto both branches.",
+    min: 0,
+    max: 1,
+    step: "0.01",
+    showFigures: true
+  },
+  u: {
+    id: "u",
+    symbol: "Adoption",
+    label: "Adoption — P(deployer applies the method | it exists at deployment)",
+    note: "Applied globally to every leaf unless that row's override is checked in the table view.",
+    min: 0,
+    max: 1,
+    step: "0.01"
+  },
+  tau: {
+    id: "tau",
+    symbol: "Transfer",
+    label: "Transfer — P(method survives transfer to this system | applied)",
+    note: "A method that works on a 2027 benchmark still has to survive the step up to the deployed system.",
+    min: 0,
+    max: 1,
+    step: "0.01"
+  },
+  r: {
+    id: "r",
+    symbol: "Late arrival",
+    label: "Late arrival — P(method exists at deployment | missed the 2027 deadline)",
+    note: "Accounts for the timeline gap between the 2027 markets and the deployment date.",
+    min: 0,
+    max: 1,
+    step: "0.01"
+  },
+  priorPF: {
+    id: "priorPF",
+    symbol: "P(false accept) before evidence",
+    label: "P(false accept before case evidence)",
+    note: "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. The plan leaves this as a sensitivity input: the markets price whether the tools exist, and only work that removes defects would lower it.",
+    min: 0.001,
+    max: 0.999,
+    step: "0.001"
+  },
+  kappa: {
+    id: "kappa",
+    symbol: "P(represented defect | false accept)",
+    label: "P(represented defect | false accept)",
+    note: "Share of catastrophe-relevant failures the safety case can represent (conditional on a false accept). Market 20's new failure families can set a range for this once a sampling model over those failures is stated, and a Market 21 certificate can move weight-level defects into that represented set inside its declared scope; neither price is this probability.",
+    min: 0,
+    max: 1,
+    step: "0.01"
+  },
+  pEgivenNotF: {
+    id: "pEgivenNotF",
+    symbol: "P(evidence | no false accept)",
+    label: "P(evidence | no false accept)",
+    note: "How often this case evidence shows up when the pass was genuine.",
+    min: 0.001,
+    max: 1,
+    step: "0.01"
+  },
+  pEgivenFR: {
+    id: "pEgivenFR",
+    symbol: "P(evidence | false accept and represented defect)",
+    label: "P(evidence | false accept and represented defect)",
+    note: "How often the same evidence shows up when a defect the model can represent was still present. A benchmark ACCEPT rate transfers to this only under the Market 19 conditions. A market YES share is not this probability.",
+    min: 0.001,
+    max: 1,
+    step: "0.01"
+  },
+  pEgivenFU: {
+    id: "pEgivenFU",
+    symbol: "P(evidence | false accept and unrepresented defect)",
+    label: "P(evidence | false accept and unrepresented defect)",
+    note: "How often the same evidence shows up when the defect was outside the model. Matching P(evidence | no false accept) means the evidence says nothing about that branch.",
+    min: 0.001,
+    max: 1,
+    step: "0.01"
+  },
+  pDgivenF: {
+    id: "pDgivenF",
+    symbol: "Doom if false accept",
+    label: "Doom given a false accept",
+    note: "Consequence step for a false accept. Market 18's scoped harm bound is about one declared setting, not this number. The copy buttons paste that YES share as an illustration.",
+    min: 0,
+    max: 1,
+    step: "0.001",
+    markets: marketMeta([18]),
+    showFigures: true
+  },
+  pDgivenNotF: {
+    id: "pDgivenNotF",
+    symbol: "Doom if no false accept",
+    label: "Doom given no false accept",
+    note: "Residual doom even when no false accept occurred. Do not set this to zero by default.",
+    min: 0,
+    max: 1,
+    step: "0.0001",
+    showFigures: true
+  }
+};
+
+for (const row of components) {
+  const parents = parentText(row);
+  paramMeta[`p-${row.id}`] = {
+    id: `p-${row.id}`,
+    symbol: `Deadline — ${row.label}`,
+    label: `${row.label} — P(method by the deadline)`,
+    note: [parents ? `Conditional on ${parents}.` : "", row.note ?? ""].filter(Boolean).join(" ") || "Probability a working method exists by the deadline.",
+    min: 0,
+    max: 1,
+    step: "0.01",
+    markets: marketMeta(row.markets)
+  };
+}
+for (const member of routeMembers) {
+  paramMeta[`p-${member.id}`] = {
+    id: `p-${member.id}`,
+    symbol: `Deadline — ${member.label}`,
+    label: `${member.label} — P(method by the deadline)`,
+    note: member.id === "m16" ? "Shared slider used in both the correction-integrity OR and the basin OR." : "Route member entering the shared-measurement OR.",
+    min: 0,
+    max: 1,
+    step: "0.01",
+    markets: marketMeta([member.market])
+  };
+}
+for (const route of routes) {
+  paramMeta[`rho-${route.id}`] = {
+    id: `rho-${route.id}`,
+    symbol: `${route.label} route dependence`,
+    label: `${route.label} measurement dependence`,
+    note: route.note ?? "1 = fully shared measurements (use the max). 0 = independent OR.",
+    min: 0,
+    max: 1,
+    step: "0.01"
+  };
+}
+for (const cond of conditions) {
+  paramMeta[`p-${cond.id}`] = {
+    id: `p-${cond.id}`,
+    symbol: cond.label,
+    label: cond.label,
+    note: cond.note ?? "Antecedent condition; not multiplied into s.",
+    min: 0,
+    max: 1,
+    step: "0.01",
+    markets: marketMeta([cond.market])
+  };
+}
+for (const row of scopeRows) {
+  paramMeta[`sigma-${row.id}`] = {
+    id: `sigma-${row.id}`,
+    symbol: `${row.label} — scope applies`,
+    label: `${row.label} — P(this scope applies to ASI_i)`,
+    note: row.id === "hiddenCoordination"
+      ? "Hidden coordination applies only when more than one ASI or multiple instances of one ASI are in play. This factor expresses the likelihood of that. Set to to 0 if acausal coordination doesn't matter."
+      : "Scope applies = 0 drops the row out of the product (factor 1).",
+    min: 0,
+    max: 1,
+    step: "0.01"
+  };
+  paramMeta[`p-${row.id}`] = {
+    id: `p-${row.id}`,
+    symbol: `Deadline — ${row.label}`,
+    label: `${row.label} — P(method by the deadline | in scope)`,
+    note: row.note ?? "Scope-triggered factor.",
+    min: 0,
+    max: 1,
+    step: "0.01",
+    markets: marketMeta(row.markets)
+  };
+}
+
+const allLeafRows = [
+  ...components.map((row) => ({ id: row.id, label: row.label })),
+  ...routeMembers.map((member) => ({ id: member.id, label: member.label })),
+  ...scopeRows.map((row) => ({ id: row.id, label: row.label }))
+];
+
+const buildDefaultStore = () => {
+  const values: Record<string, string> = {
+    s: "0.3",
+    o: String(defaults.o),
+    b: String(defaults.b),
+    u: String(defaults.u),
+    tau: String(defaults.tau),
+    r: String(defaults.r),
+    priorPF: String(defaults.priorPF),
+    kappa: String(defaults.kappa),
+    pEgivenNotF: String(defaults.pEgivenNotF),
+    pEgivenFR: String(defaults.pEgivenFR),
+    pEgivenFU: String(defaults.pEgivenFU),
+    pDgivenF: String(defaults.pDgivenF),
+    pDgivenNotF: String(defaults.pDgivenNotF),
+    wA: String(defaults.wA),
+    wB: String(defaults.wB),
+    oB: String(defaults.oB),
+    bB: String(defaults.bB)
+  };
+  for (const row of components) values[`p-${row.id}`] = String(row.default ?? 0.3);
+  for (const member of routeMembers) values[`p-${member.id}`] = String(member.default ?? 0.3);
+  for (const cond of conditions) values[`p-${cond.id}`] = String(cond.default ?? 0.3);
+  for (const route of routes) values[`rho-${route.id}`] = String(route.dependenceDefault ?? 0.8);
+  for (const row of scopeRows) {
+    values[`sigma-${row.id}`] = String(row.sigmaDefault ?? 0.2);
+    values[`p-${row.id}`] = String(row.default ?? 0.3);
+  }
+  for (const row of allLeafRows) {
+    values[`u-${row.id}`] = String(defaults.u);
+    values[`tau-${row.id}`] = String(defaults.tau);
+    values[`r-${row.id}`] = String(defaults.r);
+  }
+  const overrides: Record<string, boolean> = {};
+  for (const row of allLeafRows) overrides[row.id] = false;
+  return { values, linkS: true, overrides };
+};
+const defaultStore = buildDefaultStore();
 ---
 
 <section class="safety-case-demo readable" data-safety-case-demo>
-  <p class="demo-lede">
-    {safetyCaseModel.unitOfAnalysis}
-    Market prices and YES/NO/OTHER outcomes do not populate these fields. Adjust assumptions and read
-    sensitivity outputs, not a validated safety estimate. Do not treat the P(D | E) readout as a
-    headline P(doom): that mix of P(ruin | ASI) and P(ASI) is a different object, and P(ASI) further
-    depends on policy (
-    <a href="https://x.com/ESYudkowsky/status/2101804209528271092">Yudkowsky, Sep 2026</a>).
-  </p>
+  <!-- Sticky live summary strip -->
+  <div class="summary-bar" aria-live="polite">
+    <div class="summary-item summary-primary">
+      <span class="summary-label">P(doom | ASI<sub>i</sub>)</span>
+      <strong class="summary-value" data-result="pDoom">—</strong>
+    </div>
+    <div class="summary-item" title="Probability a safety case passes before deployment.">
+      <span class="summary-label">Case passes</span>
+      <strong class="summary-value" data-chip="s">—</strong>
+    </div>
+    <div class="summary-item" title="Doom despite a passing safety case.">
+      <span class="summary-label">Doom despite case</span>
+      <strong class="summary-value" data-result="a">—</strong>
+    </div>
+    <div class="summary-item" title="Deployment without a passing safety case.">
+      <span class="summary-label">Deploy without case</span>
+      <strong class="summary-value" data-chip="o">{(defaults.o * 100).toFixed(1)}%</strong>
+    </div>
+    <div class="summary-item" title="Survival without a passing case, given deployment.">
+      <span class="summary-label">Survive without case</span>
+      <strong class="summary-value" data-chip="b">{(defaults.b * 100).toFixed(1)}%</strong>
+    </div>
+    <button type="button" class="summary-reset" data-reset-all title="Restore manifest defaults and clear saved settings in this browser.">
+      Reset all values
+    </button>
+  </div>
 
-  <div class="demo-grid">
-    <div class="panel">
-      <h2>Safety-case odds</h2>
-      <p class="panel-note">Updates O(F) for a false accept, not catastrophe D directly.</p>
-      <label>
-        Prior odds O(F)
-        <input type="range" min="0.01" max="100" step="0.01" value={defaults.priorOdds} data-input="priorOdds" />
-        <output data-out="priorOdds">{defaults.priorOdds}</output>
-      </label>
-      <label>
-        κ = P(R | F)
-        <input type="range" min="0" max="1" step="0.01" value={defaults.kappa} data-input="kappa" />
-        <output data-out="kappa">{defaults.kappa}</output>
-      </label>
-      <label>
-        S<sub>R</sub>
-        <input type="range" min="1" max="100" step="0.5" value={defaults.sR} data-input="sR" />
-        <output data-out="sR">{defaults.sR}</output>
-      </label>
-      <label>
-        S<sub>U</sub> (1 = no information on U)
-        <input type="range" min="0.1" max="10" step="0.1" value={defaults.sU} data-input="sU" />
-        <output data-out="sU">{defaults.sU}</output>
-      </label>
-      <dl class="results">
-        <div><dt>Odds ratio O(F|E)/O(F)</dt><dd data-result="oddsRatio">—</dd></div>
-        <div><dt>Posterior O(F|E)</dt><dd data-result="posteriorOdds">—</dd></div>
-        <div><dt>P(F|E)</dt><dd data-result="posteriorPF">—</dd></div>
-      </dl>
+  <!-- Root AST: top-to-bottom Inputs -> Operations -> Result -->
+  <div class="panel ast-root">
+    <div class="panel-head">
+      <h2>Calculation tree</h2>
+      <p class="panel-hint">
+        Click <strong>▸</strong> nodes to expand sub-calculations. Click <strong>✎</strong> labels to edit a value.
+      </p>
     </div>
 
-    <div class="panel">
-      <h2>Consequence step</h2>
-      <p class="panel-note">Separate from the κ / S<sub>R</sub> / S<sub>U</sub> partition. Do not double-count κ here.</p>
-      <label>
-        P(D | F, E)
-        <input type="range" min="0" max="1" step="0.001" value={defaults.pDgivenF} data-input="pDgivenF" />
-        <output data-out="pDgivenF">{defaults.pDgivenF}</output>
-      </label>
-      <label>
-        P(D | ¬F, E)
-        <input type="range" min="0" max="1" step="0.0001" value={defaults.pDgivenNotF} data-input="pDgivenNotF" />
-        <output data-out="pDgivenNotF">{defaults.pDgivenNotF}</output>
-      </label>
-      <dl class="results">
-        <div><dt>P(D | E)</dt><dd data-result="posteriorPD">—</dd></div>
-      </dl>
+    <div class="ast-flow">
+      <!-- Tier 1: Top-level variables & subtrees -->
+      <div class="ast-tier">
+        <span class="tier-tag">Inputs</span>
+        <div class="ast-branch-pair">
+          <div class="ast-branch">
+            <div class="ast-expr">
+              <button type="button" class="ast-node ast-expand" data-toggle-branch="s" aria-expanded="false" title="Expand the component product for s.">
+                <span class="node-kicker">▸ Case passes</span>
+                <span class="node-val" data-chip="s-short">—</span>
+              </button>
+              <span class="ast-op">*</span>
+              <button type="button" class="ast-node ast-expand" data-toggle-branch="a" aria-expanded="false" title="Expand the false-accept submodel for doom despite case.">
+                <span class="node-kicker">▸ Doom despite case</span>
+                <span class="node-val" data-chip="a">—</span>
+              </button>
+            </div>
+            <div class="branch-out">Safety case passes: <strong data-result="termPass">—</strong></div>
+          </div>
+
+          <span class="ast-op ast-op-big">+</span>
+
+          <div class="ast-branch">
+            <div class="ast-expr">
+              <span class="ast-derived" title="Probability no safety case passes.">(1 <span class="ast-op">−</span> case passes)</span>
+              <span class="ast-op">*</span>
+              <button type="button" class="ast-node ast-term" data-edit-param="o" title="Deployment without a passing case. A pause is a small deploy-without-case rate.">
+                <span class="node-kicker">✎ Deploy without case</span>
+                <span class="node-val" data-chip="o-node">{defaults.o}</span>
+              </button>
+              <span class="ast-op">*</span>
+              <span class="ast-derived">
+                (1 <span class="ast-op">−</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="b" title="Survival without a passing case, given deployment.">
+                  <span class="node-kicker">✎ Survive without case</span>
+                  <span class="node-val" data-chip="b-node">{defaults.b}</span>
+                </button>)
+              </span>
+            </div>
+            <div class="branch-out">No safety case, deployed: <strong data-result="termNoCase">—</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ast-arrow" aria-hidden="true">↓</div>
+
+      <!-- Tier 2: Result -->
+      <div class="ast-result-box">
+        <div class="ast-result-main">
+          <span class="tier-tag">Result</span>
+          <span class="result-eq">P(doom | ASI<sub>i</sub>) =</span>
+          <strong class="result-big" data-result="pDoomHero">—</strong>
+        </div>
+        <div class="ast-result-meta">
+          <span class="figure-inline">
+            {figures.map((figure) => (
+              <span class="copy-pair">
+                <a href={figure.href} target="_blank" rel="noopener noreferrer">{figure.label}</a>
+                <button
+                  type="button"
+                  data-figure={figure.id}
+                  data-b={figure.b}
+                  data-pdf={figure.pDgivenF}
+                  data-pdnf={figure.pDgivenNotF}
+                  title={figure.title}
+                >
+                  Copy onto a &amp; b
+                </button>
+              </span>
+            ))}
+          </span>
+        </div>
+      </div>
     </div>
 
-    <div class="panel">
-      <h2>One-attempt illustration</h2>
-      <p class="panel-note">Optional per-attempt tree; not a substitute for multi-lab dependence modeling.</p>
-      <label>
-        m = P(hazardous)
-        <input type="range" min="0" max="1" step="0.01" value={defaults.m} data-input="m" />
-        <output data-out="m">{defaults.m}</output>
-      </label>
-      <label>
-        f<sub>M</sub>
-        <input type="range" min="0" max="1" step="0.01" value={defaults.fM} data-input="fM" />
-        <output data-out="fM">{defaults.fM}</output>
-      </label>
-      <label>
-        f<sub>U</sub>
-        <input type="range" min="0" max="1" step="0.01" value={defaults.fU} data-input="fU" />
-        <output data-out="fU">{defaults.fU}</output>
-      </label>
-      <label>
-        o = override after REFUSE
-        <input type="range" min="0" max="1" step="0.01" value={defaults.o} data-input="o" />
-        <output data-out="o">{defaults.o}</output>
-      </label>
-      <label>
-        b = controls defeated
-        <input type="range" min="0" max="1" step="0.01" value={defaults.b} data-input="b" />
-        <output data-out="b">{defaults.b}</output>
-      </label>
-      <label>
-        c = catastrophe if defeated
-        <input type="range" min="0" max="1" step="0.01" value={defaults.c} data-input="c" />
-        <output data-out="c">{defaults.c}</output>
-      </label>
-      <dl class="results">
-        <div><dt>Illustrative q per attempt</dt><dd data-result="perAttempt">—</dd></div>
-      </dl>
+    <!-- Active terminal parameter editor (opens on clicking any ✎ node) -->
+    <div class="inspector" data-inspector hidden>
+      <div class="inspector-head">
+        <div>
+          <strong data-insp-symbol>—</strong>
+          <span class="inspector-label" data-insp-label>—</span>
+        </div>
+        <button type="button" class="insp-close" data-insp-close aria-label="Close editor">Done</button>
+      </div>
+      <p class="inspector-note" data-insp-note></p>
+      <div class="inspector-control">
+        <input type="range" min="0" max="1" step="0.01" value="0.5" data-insp-range />
+        <output data-insp-out>—</output>
+      </div>
+      <div class="inspector-extras" data-insp-extras></div>
     </div>
   </div>
 
-  <p class="preset-note">
-    Market 19 may later supply a scoped S<sub>R</sub> preset from class-conditional tournament counts.
-    Market 20 may later supply κ sensitivity ranges from open-world discoveries.
-    Market 21, outside the book, is the wrapper for alignment inside models.
-    A qualifying certificate may later say which weight-level defects leave the unrepresented branch.
-    No market price or YES/NO/OTHER outcome is used here.
-  </p>
+  <!-- Expandable Subtree: s (hidden by default) -->
+  <div class="panel subtree" data-branch="s" hidden>
+    <div class="subtree-head">
+      <div>
+        <h2>Case passes = product of component factors = <span data-chip="s-sub">—</span></h2>
+        <p class="panel-note">
+          Each factor is one term in the product. Click it to expand the formula.
+        </p>
+      </div>
+    </div>
+
+    <div class="ast-product-grid">
+      {components.map((row, index) => (
+        <div class="factor-cell">
+          {index > 0 && <span class="ast-op" aria-hidden="true">*</span>}
+          <button type="button" class="ast-node ast-expand" data-toggle-leaf={row.id} aria-expanded="false" title={row.note ?? `Expand ${row.label}`}>
+            <span class="node-kicker">▸ {row.label}</span>
+            <span class="node-val" data-chip={`factor-${row.id}`}>—</span>
+          </button>
+        </div>
+      ))}
+
+      {routes.map((route) => (
+        <div class="factor-cell">
+          <span class="ast-op" aria-hidden="true">*</span>
+          <button type="button" class="ast-node ast-expand ast-or" data-toggle-route={route.id} aria-expanded="false" title={route.note}>
+            <span class="node-kicker">▸ {route.label}</span>
+            <span class="node-val" data-chip={`route-${route.id}`}>—</span>
+          </button>
+        </div>
+      ))}
+
+      {scopeRows.map((row) => (
+        <div class="factor-cell">
+          <span class="ast-op" aria-hidden="true">*</span>
+          <button type="button" class="ast-node ast-expand ast-scope" data-toggle-leaf={row.id} aria-expanded="false" title={row.note}>
+            <span class="node-kicker">▸ {row.label}</span>
+            <span class="node-val" data-chip={`factor-${row.id}`}>—</span>
+          </button>
+        </div>
+      ))}
+    </div>
+
+    <!-- Expandable OR subtrees inside s -->
+    {routes.map((route) => {
+      const members = route.members
+        .map((id) => memberById.get(id))
+        .filter((member): member is RouteMember => Boolean(member));
+      return (
+        <div class="sub-drawer" data-route-drawer={route.id} hidden>
+          <div class="sub-drawer-head">
+            <strong>{route.label}</strong>
+            <span class="row-note">{route.note}</span>
+          </div>
+          <div class="ast-expr">
+            <button type="button" class="ast-node ast-term" data-edit-param={`rho-${route.id}`}>
+              <span class="node-kicker">✎ Route dependence</span>
+              <span class="node-val" data-chip={`rho-${route.id}`}>{route.dependenceDefault ?? 0.8}</span>
+            </button>
+            <span class="ast-op">*</span>
+            <span class="ast-derived">max(</span>
+            {members.map((member, index) => (
+              <>
+                {index > 0 && <span class="ast-op">,</span>}
+                <button type="button" class="ast-node ast-expand" data-toggle-leaf={member.id} aria-expanded="false">
+                  <span class="node-kicker">▸ {member.label}</span>
+                  <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
+                </button>
+              </>
+            ))}
+            <span class="ast-derived">)</span>
+            <span class="ast-op">+</span>
+            <span class="ast-derived">(1 −</span>
+            <button type="button" class="ast-node ast-term ast-inline" data-edit-param={`rho-${route.id}`}>
+              <span class="node-kicker">✎ Route dependence</span>
+              <span class="node-val" data-chip={`rho-${route.id}`}>{route.dependenceDefault ?? 0.8}</span>
+            </button>
+            <span class="ast-derived">) * (1 −</span>
+            {members.map((member, index) => (
+              <>
+                {index > 0 && <span class="ast-op">*</span>}
+                <span class="ast-derived">(1 −</span>
+                <button type="button" class="ast-node ast-expand ast-inline" data-toggle-leaf={member.id} aria-expanded="false">
+                  <span class="node-kicker">▸ {member.label}</span>
+                  <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
+                </button>
+                <span class="ast-derived">)</span>
+              </>
+            ))}
+            <span class="ast-derived">)</span>
+            <span class="ast-op">=</span>
+            <strong data-result={`route-sub-${route.id}`}>—</strong>
+          </div>
+        </div>
+      );
+    })}
+
+    <!-- Shared Leaf AST drawer (shows u * τ * (p + (1-p) * r) for whichever leaf was clicked) -->
+    <div class="sub-drawer" data-leaf-drawer hidden>
+      <div class="sub-drawer-head">
+        <strong data-leaf-title>Leaf calculation</strong>
+        <span class="row-note" data-leaf-note></span>
+      </div>
+      <div class="ast-expr">
+        <span class="ast-derived" data-leaf-scope-part hidden>(1 −</span>
+        <button type="button" class="ast-node ast-term ast-inline" data-leaf-scope-part data-leaf-sigma-btn data-edit-param="sigma-hiddenCoordination" hidden>
+          <span class="node-kicker">✎ Scope applies</span>
+          <span class="node-val" data-chip="leaf-sigma">—</span>
+        </button>
+        <span class="ast-derived" data-leaf-scope-part hidden>) +</span>
+        <button type="button" class="ast-node ast-term ast-inline" data-leaf-scope-part data-leaf-sigma-btn data-edit-param="sigma-hiddenCoordination" hidden>
+          <span class="node-kicker">✎ Scope applies</span>
+          <span class="node-val" data-chip="leaf-sigma">—</span>
+        </button>
+        <span class="ast-op" data-leaf-scope-part hidden>*</span>
+        <span class="ast-derived" data-leaf-scope-part hidden>(</span>
+        <button type="button" class="ast-node ast-term ast-inline" data-leaf-m9-part data-edit-param="p-m9" title="Hidden-route bound must hold for adversarial robustness to apply. Market 9." hidden>
+          <span class="node-kicker">✎ Hidden-route bound</span>
+          <span class="node-val" data-chip="leaf-m9">—</span>
+        </button>
+        <span class="ast-op" data-leaf-m9-part hidden>*</span>
+        <button type="button" class="ast-node ast-term" data-edit-param="u" title="Global adoption probability.">
+          <span class="node-kicker">✎ Adoption</span>
+          <span class="node-val" data-chip="leaf-u">{defaults.u}</span>
+        </button>
+        <span class="ast-op">*</span>
+        <button type="button" class="ast-node ast-term" data-edit-param="tau" title="Global transfer probability.">
+          <span class="node-kicker">✎ Transfer</span>
+          <span class="node-val" data-chip="leaf-tau">{defaults.tau}</span>
+        </button>
+        <span class="ast-op">*</span>
+        <span class="ast-derived">
+          (
+          <button type="button" class="ast-node ast-term ast-inline" data-leaf-p-btn data-edit-param="p-boundary">
+            <span class="node-kicker">✎ Deadline</span>
+            <span class="node-val" data-chip="leaf-p">—</span>
+          </button>
+          <span class="ast-op">+</span>
+          (1 <span class="ast-op">−</span> deadline)
+          <span class="ast-op">*</span>
+          <button type="button" class="ast-node ast-term ast-inline" data-edit-param="r" title="Probability method exists at deployment after missing the 2027 deadline.">
+            <span class="node-kicker">✎ Late arrival</span>
+            <span class="node-val" data-chip="leaf-r">{defaults.r}</span>
+          </button>
+          )
+        </span>
+        <span class="ast-derived" data-leaf-scope-part hidden>)</span>
+        <span class="ast-op">=</span>
+        <strong data-chip="leaf-val">—</strong>
+      </div>
+    </div>
+
+    <p class="panel-note">
+      Market 13 informs whether a passing audit is evidence for P(evidence | false accept and represented). Its YES share is not copied onto that field, because the units differ. Market 18's scoped harm bound is one declared setting; its YES share can still be copied onto doom-if-false-accept as an illustration.
+    </p>
+  </div>
+
+  <!-- Expandable Subtree: a (hidden by default) -->
+  <div class="panel subtree" data-branch="a" hidden>
+    <h2>Doom despite case = P(doom | ASI<sub>i</sub>, safety case passes) = <span data-result="a-sub">—</span></h2>
+    <p class="panel-note">
+      <strong>Notation.</strong> A <em>false accept</em> (F) means the safety case passed while a catastrophe-relevant defect was still present.
+      <em>Case evidence</em> (E) is the evidence bundle you treat as observed because the case passed. Click any <strong>✎</strong> node to edit a value.
+    </p>
+    <div class="ast-flow">
+      <div class="ast-tier">
+        <span class="tier-tag">Step 1 · False accept given evidence</span>
+        <div class="ast-expr ast-compact-result">
+          <span class="ast-derived">P(false accept&nbsp;|&nbsp;evidence) =</span>
+          <strong class="result-mid" data-result="posteriorPF">—</strong>
+          <button
+            type="button"
+            class="ast-node ast-expand ast-derive-toggle"
+            data-toggle-a-derive
+            aria-expanded="false"
+            title="Expand the four-step calculation of P(false accept | evidence)."
+          >
+            <span class="node-kicker">▸ Derivation</span>
+          </button>
+        </div>
+
+        <div class="sub-drawer derive-drawer" data-a-derive-drawer hidden>
+          <ol class="derive-steps">
+            <li>
+              <div class="derive-head">Probability of a false accept showing the evidence</div>
+              <div class="ast-expr">
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">P(false accept and evidence)</span>
+                  <span class="node-val" data-out="step-joint-fa">—</span>
+                </span>
+                <span class="ast-op">=</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="priorPF">
+                  <span class="node-kicker">✎ P(false accept)</span>
+                  <span class="node-val" data-chip="priorPF">{defaults.priorPF}</span>
+                </button>
+                <span class="ast-op">·</span>
+                <span class="ast-derived">[</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="kappa">
+                  <span class="node-kicker">✎ P(represented defect | false accept)</span>
+                  <span class="node-val" data-chip="kappa">{defaults.kappa}</span>
+                </button>
+                <span class="ast-op">·</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="pEgivenFR">
+                  <span class="node-kicker">✎ P(evidence | false accept, represented)</span>
+                  <span class="node-val" data-chip="pEgivenFR">{defaults.pEgivenFR}</span>
+                </button>
+                <span class="ast-derived">(<span data-out="step-rep-arm">—</span>)</span>
+                <span class="ast-op">+</span>
+                <span class="ast-derived">(1 −</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="kappa">
+                  <span class="node-kicker">✎ P(represented defect | false accept)</span>
+                  <span class="node-val" data-chip="kappa">{defaults.kappa}</span>
+                </button>
+                <span class="ast-derived">)</span>
+                <span class="ast-op">·</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="pEgivenFU">
+                  <span class="node-kicker">✎ P(evidence | false accept, unrepresented)</span>
+                  <span class="node-val" data-chip="pEgivenFU">{defaults.pEgivenFU}</span>
+                </button>
+                <span class="ast-derived">(<span data-out="step-unrep-arm">—</span>)</span>
+                <span class="ast-derived">]</span>
+              </div>
+            </li>
+            <li>
+              <div class="derive-head">Probability of no false accept showing the evidence</div>
+              <div class="ast-expr">
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">P(no false accept and evidence)</span>
+                  <span class="node-val" data-out="step-joint-not">—</span>
+                </span>
+                <span class="ast-op">=</span>
+                <span class="ast-derived">(1 −</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="priorPF">
+                  <span class="node-kicker">✎ P(false accept)</span>
+                  <span class="node-val" data-chip="priorPF">{defaults.priorPF}</span>
+                </button>
+                <span class="ast-derived">) ·</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="pEgivenNotF">
+                  <span class="node-kicker">✎ P(evidence | no false accept)</span>
+                  <span class="node-val" data-chip="pEgivenNotF">{defaults.pEgivenNotF}</span>
+                </button>
+              </div>
+            </li>
+            <li>
+              <div class="derive-head">Total probability of seeing the evidence</div>
+              <div class="ast-expr">
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">P(evidence)</span>
+                  <span class="node-val" data-out="step-evidence">—</span>
+                </span>
+                <span class="ast-op">=</span>
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">P(false accept and evidence)</span>
+                  <span class="node-val" data-out="step-joint-fa-b">—</span>
+                </span>
+                <span class="ast-op">+</span>
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">P(no false accept and evidence)</span>
+                  <span class="node-val" data-out="step-joint-not-b">—</span>
+                </span>
+              </div>
+            </li>
+            <li>
+              <div class="derive-head">False accept given the evidence</div>
+              <div class="frac-eq">
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">P(false accept | evidence)</span>
+                  <span class="node-val" data-result="posteriorPF-sub">—</span>
+                </span>
+                <span class="ast-op">=</span>
+                <span class="frac">
+                  <span class="frac-num">
+                    <span class="ast-node ast-fixed">
+                      <span class="node-kicker">P(false accept and evidence)</span>
+                      <span class="node-val" data-out="step-joint-fa-c">—</span>
+                    </span>
+                  </span>
+                  <span class="frac-bar"></span>
+                  <span class="frac-den">
+                    <span class="ast-node ast-fixed">
+                      <span class="node-kicker">P(evidence)</span>
+                      <span class="node-val" data-out="step-evidence-b">—</span>
+                    </span>
+                  </span>
+                </span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="ast-arrow" aria-hidden="true">↓</div>
+
+      <div class="ast-tier">
+        <span class="tier-tag">Step 2 · Consequence</span>
+        <div class="ast-expr">
+          <button type="button" class="ast-node ast-term" data-edit-param="pDgivenF">
+            <span class="node-kicker">✎ Doom if false accept</span>
+            <span class="node-val" data-chip="pDgivenF">{defaults.pDgivenF}</span>
+          </button>
+          <span class="ast-op">*</span>
+          <span class="ast-derived">P(false accept&nbsp;|&nbsp;evidence)</span>
+          <span class="ast-op">+</span>
+          <button type="button" class="ast-node ast-term" data-edit-param="pDgivenNotF">
+            <span class="node-kicker">✎ Doom if no false accept</span>
+            <span class="node-val" data-chip="pDgivenNotF">{defaults.pDgivenNotF}</span>
+          </button>
+          <span class="ast-op">*</span>
+          <span class="ast-derived">(1 − P(false accept&nbsp;|&nbsp;evidence))</span>
+          <span class="ast-op">=</span>
+          <strong data-result="posteriorPD">—</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full table & explicit overrides (collapsed by default; holds all canonical inputs) -->
+  <details class="panel" data-all-inputs>
+    <summary>All parameters, market copy buttons &amp; explicit overrides</summary>
+    <p class="panel-note">Every input here stays in sync with the calculation tree above.</p>
+
+    <div class="compact-fields">
+      <label class="field-row">
+        <span class="field-label">Case passes</span>
+        <input type="range" min="0" max="1" step="any" value="0.3" data-input="s" disabled title="Case passes is the product of the factors." />
+        <output data-out="s">—</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Deploy without case</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.o} data-input="o" />
+        <output data-out="o">{defaults.o}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Survive without case</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.b} data-input="b" />
+        <output data-out="b">{defaults.b}</output>
+      </label>
+    </div>
+
+    <h3>Components, OR routes &amp; scope</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Component</th><th>P(method by deadline)</th><th>Forecast</th><th>Factor</th></tr>
+        </thead>
+        <tbody>
+          {components.map((row) => (
+            <tr data-component={row.id}>
+              <th scope="row">
+                {row.label}
+                {row.leanPredicate && <span class="predicate">{row.leanPredicate}</span>}
+                {parentText(row) && <span class="row-note">Conditional on {parentText(row)}.</span>}
+              </th>
+              <td>
+                <div class="slider-cell">
+                  <input type="range" min="0" max="1" step="0.01" value={row.default ?? 0.3} data-input={`p-${row.id}`} aria-label={row.label} />
+                  <output data-out={`p-${row.id}`}>{row.default ?? 0.3}</output>
+                </div>
+              </td>
+              <td class="copies">
+                {(row.markets ?? []).map((number) => {
+                  const forecast = marketForecast(number);
+                  return forecast ? (
+                    <MarketCopyRow into={`p-${row.id}`} market={forecast} normTooltip={MARKET_NORM_TOOLTIP} />
+                  ) : (
+                    <span>M{number}: no snapshot</span>
+                  );
+                })}
+              </td>
+              <td data-result={`factor-${row.id}`}>—</td>
+            </tr>
+          ))}
+          {routeMembers.map((member) => (
+            <tr data-route-member={member.id}>
+              <th scope="row">{member.label}</th>
+              <td>
+                <div class="slider-cell">
+                  <input type="range" min="0" max="1" step="0.01" value={member.default ?? 0.3} data-input={`p-${member.id}`} aria-label={member.label} />
+                  <output data-out={`p-${member.id}`}>{member.default ?? 0.3}</output>
+                </div>
+              </td>
+              <td class="copies">
+                {marketForecast(member.market) ? (
+                  <MarketCopyRow into={`p-${member.id}`} market={marketForecast(member.market)!} normTooltip={MARKET_NORM_TOOLTIP} />
+                ) : (
+                  <span>M{member.market}: no snapshot</span>
+                )}
+              </td>
+              <td data-result={`leaf-${member.id}`}>—</td>
+            </tr>
+          ))}
+          {routes.map((route) => (
+            <tr data-route={route.id} data-members={route.members.join(",")}>
+              <th scope="row">{route.label} route dependence</th>
+              <td>
+                <div class="slider-cell">
+                  <input type="range" min="0" max="1" step="0.01" value={route.dependenceDefault ?? 0.8} data-input={`rho-${route.id}`} aria-label={`${route.label} dependence`} />
+                  <output data-out={`rho-${route.id}`}>{route.dependenceDefault ?? 0.8}</output>
+                </div>
+              </td>
+              <td class="row-note">1 = shared (max), 0 = independent OR</td>
+              <td data-result={`route-${route.id}`}>—</td>
+            </tr>
+          ))}
+          {conditions.map((condition) => (
+            <tr data-condition={condition.id}>
+              <th scope="row">{condition.label}</th>
+              <td>
+                <div class="slider-cell">
+                  <input type="range" min="0" max="1" step="0.01" value={condition.default ?? 0.3} data-input={`p-${condition.id}`} aria-label={condition.label} />
+                  <output data-out={`p-${condition.id}`}>{condition.default ?? 0.3}</output>
+                </div>
+              </td>
+              <td class="copies">
+                {marketForecast(condition.market) && (
+                  <MarketCopyRow into={`p-${condition.id}`} market={marketForecast(condition.market)!} normTooltip={MARKET_NORM_TOOLTIP} />
+                )}
+              </td>
+              <td class="row-note">Antecedent in adversarial term (P(M9) × P(M10 | M9))</td>
+            </tr>
+          ))}
+          {scopeRows.map((row) => (
+            <tr data-scope={row.id}>
+              <th scope="row">{row.label}</th>
+              <td>
+                <div class="stack">
+                  <div class="slider-cell"><span>Scope applies</span> <input type="range" min="0" max="1" step="0.01" value={row.sigmaDefault ?? 0.2} data-input={`sigma-${row.id}`} aria-label={`${row.label} scope applies`} /> <output data-out={`sigma-${row.id}`}>{row.sigmaDefault ?? 0.2}</output></div>
+                  <div class="slider-cell"><span>Deadline</span> <input type="range" min="0" max="1" step="0.01" value={row.default ?? 0.3} data-input={`p-${row.id}`} aria-label={`${row.label} deadline given scope`} /> <output data-out={`p-${row.id}`}>{row.default ?? 0.3}</output></div>
+                </div>
+              </td>
+              <td class="copies">
+                {(row.markets ?? []).map((number) => {
+                  const forecast = marketForecast(number);
+                  return forecast ? (
+                    <MarketCopyRow into={`p-${row.id}`} market={forecast} normTooltip={MARKET_NORM_TOOLTIP} />
+                  ) : (
+                    <span>M{number}: no snapshot</span>
+                  );
+                })}
+              </td>
+              <td data-result={`factor-${row.id}`}>—</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Submodel for doom despite case</h3>
+    <div class="compact-fields">
+      <label class="field-row">
+        <span class="field-label">P(false accept before evidence)</span>
+        <input type="range" min="0.001" max="0.999" step="0.001" value={defaults.priorPF} data-input="priorPF" />
+        <output data-out="priorPF">{defaults.priorPF}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">P(represented defect | false accept)</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.kappa} data-input="kappa" />
+        <output data-out="kappa">{defaults.kappa}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">P(evidence | no false accept)</span>
+        <input type="range" min="0.001" max="1" step="0.01" value={defaults.pEgivenNotF} data-input="pEgivenNotF" />
+        <output data-out="pEgivenNotF">{defaults.pEgivenNotF}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">P(evidence | false accept and represented)</span>
+        <input type="range" min="0.001" max="1" step="0.01" value={defaults.pEgivenFR} data-input="pEgivenFR" />
+        <output data-out="pEgivenFR">{defaults.pEgivenFR}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">P(evidence | false accept and unrepresented)</span>
+        <input type="range" min="0.001" max="1" step="0.01" value={defaults.pEgivenFU} data-input="pEgivenFU" />
+        <output data-out="pEgivenFU">{defaults.pEgivenFU}</output>
+      </label>
+      <div class="field-with-copies">
+        <label class="field-row">
+          <span class="field-label">Doom if false accept</span>
+          <input type="range" min="0" max="1" step="0.001" value={defaults.pDgivenF} data-input="pDgivenF" />
+          <output data-out="pDgivenF">{defaults.pDgivenF}</output>
+        </label>
+        {marketForecast(18) ? (
+          <MarketCopyRow into="pDgivenF" market={marketForecast(18)!} normTooltip={MARKET_NORM_TOOLTIP} yesTooltip="Illustration only. Market 18 is a scoped harm bound for one declared setting, not this probability." />
+        ) : (
+          <span>M18: no snapshot</span>
+        )}
+      </div>
+      <label class="field-row">
+        <span class="field-label">Doom if no false accept</span>
+        <input type="range" min="0" max="1" step="0.0001" value={defaults.pDgivenNotF} data-input="pDgivenNotF" />
+        <output data-out="pDgivenNotF">{defaults.pDgivenNotF}</output>
+      </label>
+    </div>
+
+    <h3>Explicit mode: adoption, transfer, late arrival, overrides &amp; scenario weights</h3>
+    <p class="panel-note">Scenario weights mix two (o, b) pairs: P(doom) = (w<sub>A</sub>·P<sub>A</sub> + w<sub>B</sub>·P<sub>B</sub>) / (w<sub>A</sub> + w<sub>B</sub>) when w<sub>B</sub> &gt; 0.</p>
+    <div class="compact-fields">
+      <label class="field-row">
+        <span class="field-label">Adoption</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.u} data-input="u" />
+        <output data-out="u">{defaults.u}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Transfer</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.tau} data-input="tau" />
+        <output data-out="tau">{defaults.tau}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Late arrival</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.r} data-input="r" />
+        <output data-out="r">{defaults.r}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Scenario A weight</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.wA} data-input="wA" />
+        <output data-out="wA">{defaults.wA}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Scenario B weight</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.wB} data-input="wB" />
+        <output data-out="wB">{defaults.wB}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Deploy without case (scenario B)</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.oB} data-input="oB" />
+        <output data-out="oB">{defaults.oB}</output>
+      </label>
+      <label class="field-row">
+        <span class="field-label">Survive without case (scenario B)</span>
+        <input type="range" min="0" max="1" step="0.01" value={defaults.bB} data-input="bB" />
+        <output data-out="bB">{defaults.bB}</output>
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Row</th><th>Override</th><th>Adoption</th><th>Transfer</th><th>Late arrival</th></tr></thead>
+        <tbody>
+          {allLeafRows.map((row) => (
+            <tr>
+              <th scope="row">{row.label}</th>
+              <td><input type="checkbox" data-override={row.id} aria-label={`Override ${row.label}`} /></td>
+              <td><input type="number" min="0" max="1" step="0.01" value={defaults.u} data-input={`u-${row.id}`} /></td>
+              <td><input type="number" min="0" max="1" step="0.01" value={defaults.tau} data-input={`tau-${row.id}`} /></td>
+              <td><input type="number" min="0" max="1" step="0.01" value={defaults.r} data-input={`r-${row.id}`} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <script type="application/json" data-param-meta set:html={JSON.stringify({ paramMeta, figures, normTooltip: MARKET_NORM_TOOLTIP })} />
+  <script type="application/json" data-default-values set:html={JSON.stringify(defaultStore)} />
 </section>
 
 <script>
   import {
-    computeSafetyCaseUpdate,
+    caseProbability,
+    componentProbability,
     formatPercent,
     formatRatio,
-    perAttemptCatastropheProbability
+    formatSmall,
+    mixtureDoom,
+    sharedOr
   } from "../lib/predictions/safety-case-demo.ts";
 
   const root = document.querySelector("[data-safety-case-demo]");
   if (root instanceof HTMLElement) {
+    const formatStepPercent = (value: number) => {
+      if (!Number.isFinite(value)) return "—";
+      const pct = value * 100;
+      if (Math.abs(pct - Math.round(pct)) < 0.05) return `${Math.round(pct)}%`;
+      if (Math.abs(pct * 10 - Math.round(pct * 10)) < 0.05) return `${pct.toFixed(1)}%`;
+      return formatPercent(value, 2);
+    };
+
+    const formatSummaryPercent = (value: number) => {
+      if (!Number.isFinite(value)) return "—";
+      if (value > 0 && value < 0.0001) return `${(value * 100).toExponential(2)}%`;
+      const digits = value < 0.01 ? 4 : 2;
+      return formatPercent(value, digits);
+    };
+
+    const writeSummaryProb = (name: string, value: number, kind: "chip" | "result" = "chip") => {
+      const attr = kind === "chip" ? "data-chip" : "data-result";
+      const text = formatSummaryPercent(value);
+      for (const out of root.querySelectorAll(`.summary-bar [${attr}="${name}"]`)) out.textContent = text;
+    };
+
+    const metaEl = root.querySelector("[data-param-meta]");
+    const metaBundle = metaEl ? JSON.parse(metaEl.textContent || "{}") : { paramMeta: {}, figures: [], normTooltip: "" };
+    const paramMeta: Record<string, any> = metaBundle.paramMeta ?? {};
+    const figures: any[] = metaBundle.figures ?? [];
+    const normTooltip: string =
+      metaBundle.normTooltip ??
+      "Illustration only. YES÷(YES+NO), counting only the YES and NO outcomes (excludes OTHER and any other listed shares). Not your typed probability.";
+
+    const defaultEl = root.querySelector("[data-default-values]");
+    const defaultStore = defaultEl
+      ? JSON.parse(defaultEl.textContent || "{}")
+      : { values: {}, linkS: true, overrides: {} };
+    const STORAGE_KEY = "tsa-predictions-safety-case-v1";
+
+    const componentIds = [...root.querySelectorAll("[data-component]")].map((row) => row.getAttribute("data-component")).filter((id): id is string => Boolean(id));
+    const scopeIds = [...root.querySelectorAll("[data-scope]")].map((row) => row.getAttribute("data-scope")).filter((id): id is string => Boolean(id));
+    const routeMembers = [...root.querySelectorAll("[data-route-member]")].map((row) => row.getAttribute("data-route-member")).filter((id): id is string => Boolean(id));
+    const routes = [...root.querySelectorAll("[data-route]")].map((row) => ({
+      id: row.getAttribute("data-route") ?? "",
+      members: (row.getAttribute("data-members") ?? "").split(",").filter(Boolean)
+    })).filter((route) => route.id);
+    const conditionIds = [...root.querySelectorAll("[data-condition]")].map((row) => row.getAttribute("data-condition")).filter((id): id is string => Boolean(id));
+
     const read = (name: string) => {
       const input = root.querySelector(`[data-input="${name}"]`);
       return input instanceof HTMLInputElement ? Number(input.value) : 0;
     };
-
     const writeOut = (name: string, value: string) => {
-      const out = root.querySelector(`[data-out="${name}"]`);
-      if (out) out.textContent = value;
+      for (const out of root.querySelectorAll(`[data-out="${name}"]`)) out.textContent = value;
+    };
+    const writeResult = (name: string, value: string) => {
+      for (const out of root.querySelectorAll(`[data-result="${name}"]`)) out.textContent = value;
+    };
+    const writeChip = (name: string, value: string) => {
+      for (const out of root.querySelectorAll(`[data-chip="${name}"]`)) out.textContent = value;
+    };
+    const overridden = (id: string) => {
+      const box = root.querySelector(`[data-override="${id}"]`);
+      return box instanceof HTMLInputElement && box.checked;
+    };
+    const leaf = (id: string, sigma = 1) =>
+      componentProbability({
+        p: read(`p-${id}`),
+        u: overridden(id) ? read(`u-${id}`) : read("u"),
+        tau: overridden(id) ? read(`tau-${id}`) : read("tau"),
+        r: overridden(id) ? read(`r-${id}`) : read("r"),
+        sigma
+      });
+
+    const componentFactor = (id: string) => {
+      const inner = leaf(id, 1);
+      if (id === "adversarial") return inner * read("p-m9");
+      return inner;
     };
 
-    const writeResult = (name: string, value: string) => {
-      const out = root.querySelector(`[data-result="${name}"]`);
-      if (out) out.textContent = value;
+    const scopeFactor = (id: string) => leaf(id, read(`sigma-${id}`));
+
+    let activeParam: string | null = null;
+    let activeLeaf: string | null = null;
+
+    const inspector = root.querySelector("[data-inspector]");
+    const inspSymbol = root.querySelector("[data-insp-symbol]");
+    const inspLabel = root.querySelector("[data-insp-label]");
+    const inspNote = root.querySelector("[data-insp-note]");
+    const inspRange = root.querySelector("[data-insp-range]");
+    const inspOut = root.querySelector("[data-insp-out]");
+    const inspExtras = root.querySelector("[data-insp-extras]");
+
+    const formatParamVal = (name: string, val: number) => {
+      if (name === "s") return formatSmall(val);
+      if (name === "pDgivenF") return formatRatio(val, 3);
+      if (name === "pDgivenNotF") return formatRatio(val, 4);
+      return formatRatio(val);
+    };
+
+    const syncInspector = () => {
+      if (!activeParam || !(inspector instanceof HTMLElement) || !(inspRange instanceof HTMLInputElement)) return;
+      const val = read(activeParam);
+      inspRange.value = String(val);
+      if (inspOut) inspOut.textContent = formatParamVal(activeParam, val);
+    };
+
+    const openInspector = (name: string, hostPanel?: Element | null) => {
+      const meta = paramMeta[name];
+      const canonical = root.querySelector(`[data-input="${name}"]`);
+      if (!meta || !(canonical instanceof HTMLInputElement) || !(inspector instanceof HTMLElement) || !(inspRange instanceof HTMLInputElement)) return;
+      if (hostPanel instanceof HTMLElement) hostPanel.appendChild(inspector);
+      activeParam = name;
+      inspector.hidden = false;
+      if (inspSymbol) inspSymbol.textContent = meta.symbol;
+      if (inspLabel) inspLabel.textContent = meta.label;
+      if (inspNote) inspNote.textContent = meta.note;
+      inspRange.min = String(meta.min);
+      inspRange.max = String(meta.max);
+      inspRange.step = meta.step;
+      inspRange.disabled = canonical.disabled;
+      syncInspector();
+
+      if (inspExtras) {
+        inspExtras.innerHTML = "";
+        if (meta.markets?.length) {
+          for (const m of meta.markets) {
+            const pair = document.createElement("span");
+            pair.className = "copy-pair market-copies";
+            const a = document.createElement("a");
+            a.href = m.href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = `Market ${m.number}`;
+            const btnYes = document.createElement("button");
+            btnYes.type = "button";
+            btnYes.textContent = `YES ${m.yesPct}% — copy`;
+            btnYes.title = "Illustration only. Raw YES share from the forecast; not your typed probability.";
+            btnYes.addEventListener("click", () => {
+              canonical.value = String(m.yesProb);
+              canonical.dispatchEvent(new Event("input", { bubbles: true }));
+            });
+            pair.append(a, btnYes);
+            if (m.normProb != null && m.normPctDisplay != null) {
+              const btnNorm = document.createElement("button");
+              btnNorm.type = "button";
+              btnNorm.textContent = `YES/(YES+NO) ${m.normPctDisplay}% — copy`;
+              btnNorm.title = normTooltip;
+              btnNorm.addEventListener("click", () => {
+                canonical.value = String(m.normProb);
+                canonical.dispatchEvent(new Event("input", { bubbles: true }));
+              });
+              pair.append(btnNorm);
+            }
+            inspExtras.append(pair);
+          }
+        }
+        if (meta.showFigures) {
+          for (const fig of figures) {
+            const pair = document.createElement("span");
+            pair.className = "copy-pair";
+            const a = document.createElement("a");
+            a.href = fig.href;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = fig.label;
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = "Copy onto a & b";
+            btn.title = fig.title;
+            btn.addEventListener("click", () => applyFigure(fig.b, fig.pDgivenF, fig.pDgivenNotF));
+            pair.append(a, btn);
+            inspExtras.append(pair);
+          }
+        }
+      }
+      inspector.scrollIntoView({ block: "nearest" });
+      inspRange.focus();
+    };
+
+    const applyFigure = (bVal: string, pdfVal: string, pdnfVal: string) => {
+      for (const [name, value] of [["b", bVal], ["pDgivenF", pdfVal], ["pDgivenNotF", pdnfVal]] as const) {
+        const input = root.querySelector(`[data-input="${name}"]`);
+        if (input instanceof HTMLInputElement) input.value = value;
+      }
+      render();
+    };
+
+    const updateLeafDrawer = () => {
+      const drawer = root.querySelector("[data-leaf-drawer]");
+      if (!(drawer instanceof HTMLElement) || !activeLeaf) return;
+      const id = activeLeaf;
+      const meta = paramMeta[`p-${id}`];
+      const titleEl = drawer.querySelector("[data-leaf-title]");
+      const noteEl = drawer.querySelector("[data-leaf-note]");
+      if (titleEl) titleEl.textContent = meta ? meta.label : id;
+      if (noteEl) noteEl.textContent = meta ? meta.note : "";
+      const isScope = scopeIds.includes(id);
+      const isAdv = id === "adversarial";
+      for (const el of drawer.querySelectorAll("[data-leaf-scope-part]")) {
+        if (el instanceof HTMLElement) el.hidden = !isScope;
+      }
+      for (const el of drawer.querySelectorAll("[data-leaf-m9-part]")) {
+        if (el instanceof HTMLElement) el.hidden = !isAdv;
+      }
+      if (isAdv) writeChip("leaf-m9", formatRatio(read("p-m9")));
+      if (isScope) {
+        for (const btn of drawer.querySelectorAll("[data-leaf-sigma-btn]")) {
+          btn.setAttribute("data-edit-param", `sigma-${id}`);
+        }
+        writeChip("leaf-sigma", formatRatio(read(`sigma-${id}`)));
+      }
+
+      const uVal = overridden(id) ? read(`u-${id}`) : read("u");
+      const tauVal = overridden(id) ? read(`tau-${id}`) : read("tau");
+      const rVal = overridden(id) ? read(`r-${id}`) : read("r");
+      const pVal = read(`p-${id}`);
+      const rawLeaf = leaf(id, 1);
+      const shown = isScope ? scopeFactor(id) : isAdv ? componentFactor(id) : rawLeaf;
+      writeChip("leaf-u", formatRatio(uVal));
+      writeChip("leaf-tau", formatRatio(tauVal));
+      writeChip("leaf-r", formatRatio(rVal));
+      writeChip("leaf-p", formatRatio(pVal));
+      writeChip("leaf-val", formatSmall(shown));
+      const pBtn = drawer.querySelector("[data-leaf-p-btn]");
+      if (pBtn) pBtn.setAttribute("data-edit-param", `p-${id}`);
     };
 
     const render = () => {
-      const priorOdds = read("priorOdds");
-      const kappa = read("kappa");
-      const sR = read("sR");
-      const sU = read("sU");
-      const pDgivenF = read("pDgivenF");
-      const pDgivenNotF = read("pDgivenNotF");
-      const m = read("m");
-      const fM = read("fM");
-      const fU = read("fU");
-      const o = read("o");
-      const b = read("b");
-      const c = read("c");
+      for (const name of ["u", "tau", "r", "wA", "wB", "oB", "bB", "priorPF", "kappa", "pEgivenNotF", "pEgivenFR", "pEgivenFU"]) {
+        const text = formatRatio(read(name));
+        writeOut(name, text);
+        writeChip(name, text);
+      }
+      for (const name of ["o", "b"]) writeOut(name, formatRatio(read(name)));
+      writeChip("o-node", formatRatio(read("o")));
+      writeChip("b-node", formatRatio(read("b")));
+      writeOut("pDgivenF", formatRatio(read("pDgivenF"), 3));
+      writeChip("pDgivenF", formatRatio(read("pDgivenF"), 3));
+      writeOut("pDgivenNotF", formatRatio(read("pDgivenNotF"), 4));
+      writeChip("pDgivenNotF", formatRatio(read("pDgivenNotF"), 4));
 
-      writeOut("priorOdds", formatRatio(priorOdds));
-      writeOut("kappa", formatRatio(kappa));
-      writeOut("sR", formatRatio(sR));
-      writeOut("sU", formatRatio(sU));
-      writeOut("pDgivenF", formatRatio(pDgivenF, 3));
-      writeOut("pDgivenNotF", formatRatio(pDgivenNotF, 4));
-      writeOut("m", formatRatio(m));
-      writeOut("fM", formatRatio(fM));
-      writeOut("fU", formatRatio(fU));
-      writeOut("o", formatRatio(o));
-      writeOut("b", formatRatio(b));
-      writeOut("c", formatRatio(c));
+      for (const id of [...componentIds, ...routeMembers, ...conditionIds, ...scopeIds]) {
+        const txt = formatRatio(read(`p-${id}`));
+        writeOut(`p-${id}`, txt);
+        if (conditionIds.includes(id)) writeChip(`p-${id}`, txt);
+      }
+      for (const route of routes) {
+        const txt = formatRatio(read(`rho-${route.id}`));
+        writeOut(`rho-${route.id}`, txt);
+        writeChip(`rho-${route.id}`, txt);
+      }
+      for (const id of scopeIds) {
+        writeOut(`sigma-${id}`, formatRatio(read(`sigma-${id}`)));
+        writeChip(`sigma-inline-${id}`, formatRatio(read(`sigma-${id}`)));
+      }
+      if (conditionIds.includes("m9")) writeChip("p-m9", formatRatio(read("p-m9")));
 
-      const update = computeSafetyCaseUpdate({
-        priorOdds,
-        kappa,
-        sR,
-        sU,
-        pDgivenF,
-        pDgivenNotF
+      const factors = componentIds.map((id) => componentFactor(id));
+      componentIds.forEach((id, index) => {
+        const txt = formatSmall(factors[index] ?? 0);
+        writeResult(`factor-${id}`, txt);
+        writeChip(`factor-${id}`, txt);
+        writeChip(`leaf-inner-${id}`, formatSmall(leaf(id, 1)));
       });
-      writeResult("oddsRatio", formatRatio(update.oddsRatio));
-      writeResult("posteriorOdds", formatRatio(update.posteriorOdds));
-      writeResult("posteriorPF", formatPercent(update.posteriorPF));
-      writeResult("posteriorPD", formatPercent(update.posteriorPD));
+      for (const id of routeMembers) {
+        const txt = formatSmall(leaf(id, 1));
+        writeResult(`leaf-${id}`, txt);
+        writeChip(`leaf-${id}`, txt);
+      }
+      const routeFactors = routes.map((route) => sharedOr(route.members.map((id) => leaf(id, 1)), read(`rho-${route.id}`)));
+      routes.forEach((route, index) => {
+        const txt = formatSmall(routeFactors[index] ?? 0);
+        writeResult(`route-${route.id}`, txt);
+        writeResult(`route-sub-${route.id}`, txt);
+        writeChip(`route-${route.id}`, txt);
+      });
+      const scopeFactors = scopeIds.map((id) => scopeFactor(id));
+      scopeIds.forEach((id, index) => {
+        const txt = formatSmall(scopeFactors[index] ?? 0);
+        writeResult(`factor-${id}`, txt);
+        writeChip(`factor-${id}`, txt);
+        writeChip(`leaf-inner-${id}`, formatSmall(leaf(id, 1)));
+      });
 
-      const perAttempt = perAttemptCatastropheProbability({ m, kappa, fM, fU, o, b, c });
-      writeResult("perAttempt", formatPercent(perAttempt, 3));
+      const product = caseProbability([...factors, ...routeFactors, ...scopeFactors], 1);
+      const sInput = root.querySelector('[data-input="s"]');
+      if (sInput instanceof HTMLInputElement) {
+        sInput.value = String(product);
+        sInput.disabled = true;
+      }
+      const sVal = product;
+      const sText = formatSmall(sVal);
+      const sShort = sVal > 0 && sVal < 0.001 ? sVal.toExponential(2) : formatRatio(sVal, 4);
+      writeOut("s", sText);
+      writeChip("s", sShort);
+      writeChip("s-short", sShort);
+      writeChip("s-sub", sText);
+
+      const priorPFVal = Math.min(0.999, Math.max(0.001, read("priorPF")));
+      const kappaVal = Math.min(1, Math.max(0, read("kappa")));
+      const pENotF = Math.min(1, Math.max(0, read("pEgivenNotF")));
+      const pEFR = Math.min(1, Math.max(0, read("pEgivenFR")));
+      const pEFU = Math.min(1, Math.max(0, read("pEgivenFU")));
+      const repArm = kappaVal * pEFR;
+      const unrepArm = (1 - kappaVal) * pEFU;
+      const jointFA = priorPFVal * (repArm + unrepArm);
+      const notFA = 1 - priorPFVal;
+      const jointNot = notFA * pENotF;
+      const pEvidence = jointFA + jointNot;
+      const posteriorPF = pEvidence > 0 ? jointFA / pEvidence : 0;
+      const posteriorPD = read("pDgivenF") * posteriorPF + read("pDgivenNotF") * (1 - posteriorPF);
+      for (const [name, value] of [
+        ["priorPF", priorPFVal],
+        ["priorPF-b", priorPFVal],
+        ["kappa", kappaVal],
+        ["kappa-b", kappaVal],
+        ["pEgivenNotF", pENotF],
+        ["pEgivenNotF-b", pENotF],
+        ["pEgivenFR", pEFR],
+        ["pEgivenFU", pEFU]
+      ] as const) writeChip(name, formatStepPercent(value));
+      writeOut("step-pfa", formatStepPercent(priorPFVal));
+      writeOut("step-rep-arm", formatStepPercent(repArm));
+      writeOut("step-unrep-arm", formatStepPercent(unrepArm));
+      writeOut("step-not-fa", formatStepPercent(notFA));
+      for (const name of ["step-joint-fa", "step-joint-fa-b", "step-joint-fa-c"]) writeOut(name, formatStepPercent(jointFA));
+      for (const name of ["step-joint-not", "step-joint-not-b"]) writeOut(name, formatStepPercent(jointNot));
+      for (const name of ["step-evidence", "step-evidence-b"]) writeOut(name, formatStepPercent(pEvidence));
+      const pfTxt = formatStepPercent(posteriorPF);
+      writeResult("posteriorPF", pfTxt);
+      writeResult("posteriorPF-sub", pfTxt);
+      writeResult("posteriorPD", formatPercent(posteriorPD));
+      writeResult("a", formatPercent(posteriorPD));
+      writeResult("a-sub", formatPercent(posteriorPD));
+      writeChip("a", formatPercent(posteriorPD));
+
+      const oVal = read("o");
+      const bVal = read("b");
+      writeResult("termPass", formatPercent(sVal * posteriorPD));
+      writeResult("termNoCase", formatPercent((1 - sVal) * oVal * (1 - bVal)));
+
+      const mixed = mixtureDoom([
+        { weight: read("wA"), s: sVal, a: posteriorPD, o: oVal, b: bVal },
+        { weight: read("wB"), s: sVal, a: posteriorPD, o: read("oB"), b: read("bB") }
+      ]);
+      writeResult("pDoom", formatPercent(mixed.pDoom));
+      writeResult("pDoomHero", formatPercent(mixed.pDoom));
+
+      writeSummaryProb("s", sVal);
+      writeSummaryProb("o", oVal);
+      writeSummaryProb("b", bVal);
+      writeSummaryProb("a", posteriorPD, "result");
+
+      updateLeafDrawer();
+      syncInspector();
     };
 
-    for (const input of root.querySelectorAll("input[type='range']")) {
-      input.addEventListener("input", render);
+    if (inspRange instanceof HTMLInputElement) {
+      inspRange.addEventListener("input", () => {
+        if (!activeParam) return;
+        const canonical = root.querySelector(`[data-input="${activeParam}"]`);
+        if (canonical instanceof HTMLInputElement) {
+          canonical.value = inspRange.value;
+          canonical.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
     }
+    const closeBtn = root.querySelector("[data-insp-close]");
+    if (closeBtn && inspector instanceof HTMLElement) {
+      closeBtn.addEventListener("click", () => {
+        inspector.hidden = true;
+        activeParam = null;
+      });
+    }
+
+    const applyStore = (state: { values?: Record<string, string>; linkS?: boolean; overrides?: Record<string, boolean> }) => {
+      const values = state.values ?? {};
+      for (const [name, value] of Object.entries(values)) {
+        const input = root.querySelector(`[data-input="${name}"]`);
+        if (input instanceof HTMLInputElement) input.value = value;
+      }
+      const link = root.querySelector("[data-link-s]");
+      if (link instanceof HTMLInputElement && typeof state.linkS === "boolean") link.checked = state.linkS;
+      const overrides = state.overrides ?? {};
+      for (const [id, checked] of Object.entries(overrides)) {
+        const box = root.querySelector(`[data-override="${id}"]`);
+        if (box instanceof HTMLInputElement) box.checked = checked;
+      }
+    };
+
+    const collectStore = () => {
+      const values: Record<string, string> = {};
+      for (const input of root.querySelectorAll("[data-input]")) {
+        if (input instanceof HTMLInputElement) {
+          const name = input.getAttribute("data-input");
+          if (name) values[name] = input.value;
+        }
+      }
+      const link = root.querySelector("[data-link-s]");
+      const linkS = link instanceof HTMLInputElement ? link.checked : true;
+      const overrides: Record<string, boolean> = {};
+      for (const box of root.querySelectorAll("[data-override]")) {
+        if (box instanceof HTMLInputElement) {
+          const id = box.getAttribute("data-override");
+          if (id) overrides[id] = box.checked;
+        }
+      }
+      return { values, linkS, overrides };
+    };
+
+    const saveStore = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectStore()));
+      } catch {
+        /* ignore quota / private mode */
+      }
+    };
+
+    const migrateStore = (state: { values?: Record<string, string>; linkS?: boolean; overrides?: Record<string, boolean> }) => {
+      const values = { ...(state.values ?? {}) };
+      if (values.priorOdds != null && values.priorPF == null) {
+        const odds = Number(values.priorOdds);
+        if (Number.isFinite(odds) && odds > 0) values.priorPF = String(odds / (1 + odds));
+        delete values.priorOdds;
+      }
+      if ((values.sR != null || values.sU != null) && values.pEgivenNotF == null) {
+        const anchor = 0.9;
+        const sR = Number(values.sR);
+        const sU = Number(values.sU);
+        values.pEgivenNotF = String(anchor);
+        if (Number.isFinite(sR) && sR > 0) values.pEgivenFR = String(Math.min(1, Math.max(0.001, anchor / sR)));
+        if (Number.isFinite(sU) && sU > 0) values.pEgivenFU = String(Math.min(1, Math.max(0.001, anchor / sU)));
+        delete values.sR;
+        delete values.sU;
+      }
+      return { ...state, values };
+    };
+
+    const loadStore = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) applyStore(migrateStore(JSON.parse(raw)));
+      } catch {
+        /* ignore corrupt storage */
+      }
+    };
+
+    const resetAll = () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+      applyStore(defaultStore);
+      if (inspector instanceof HTMLElement) inspector.hidden = true;
+      activeParam = null;
+      render();
+      saveStore();
+    };
+
+    for (const input of root.querySelectorAll("[data-input], [data-override], [data-link-s]")) {
+      input.addEventListener("input", () => {
+        render();
+        saveStore();
+      });
+      input.addEventListener("change", () => {
+        render();
+        saveStore();
+      });
+    }
+
+    const resetBtn = root.querySelector("[data-reset-all]");
+    if (resetBtn) resetBtn.addEventListener("click", resetAll);
+
+    root.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target.closest("button") : null;
+      if (!target) return;
+
+      const branchName = target.getAttribute("data-toggle-branch");
+      if (branchName) {
+        const panel = root.querySelector(`[data-branch="${branchName}"]`);
+        if (panel instanceof HTMLElement) {
+          const opening = panel.hidden;
+          panel.hidden = !opening;
+          target.setAttribute("aria-expanded", String(opening));
+          if (opening) panel.scrollIntoView({ block: "nearest" });
+        }
+        return;
+      }
+
+      if (target.hasAttribute("data-toggle-a-derive")) {
+        const drawer = root.querySelector("[data-a-derive-drawer]");
+        if (drawer instanceof HTMLElement) {
+          const opening = drawer.hidden;
+          drawer.hidden = !opening;
+          target.setAttribute("aria-expanded", String(opening));
+        }
+        return;
+      }
+
+      const routeName = target.getAttribute("data-toggle-route");
+      if (routeName) {
+        const drawer = root.querySelector(`[data-route-drawer="${routeName}"]`);
+        if (drawer instanceof HTMLElement) {
+          const opening = drawer.hidden;
+          drawer.hidden = !opening;
+          target.setAttribute("aria-expanded", String(opening));
+        }
+        return;
+      }
+
+      const leafId = target.getAttribute("data-toggle-leaf");
+      if (leafId) {
+        const drawer = root.querySelector("[data-leaf-drawer]");
+        if (drawer instanceof HTMLElement) {
+          const same = activeLeaf === leafId && !drawer.hidden;
+          activeLeaf = same ? null : leafId;
+          drawer.hidden = same;
+          for (const btn of root.querySelectorAll("[data-toggle-leaf]")) {
+            btn.setAttribute("aria-expanded", String(btn.getAttribute("data-toggle-leaf") === activeLeaf));
+          }
+          if (!same) updateLeafDrawer();
+        }
+        return;
+      }
+
+      const editName = target.getAttribute("data-edit-param");
+      if (editName) {
+        openInspector(editName, target.closest(".panel"));
+        return;
+      }
+
+      const copyInto = target.getAttribute("data-copy-into");
+      const copyVal = target.getAttribute("data-copy-value");
+      if (copyInto && copyVal != null) {
+        const input = root.querySelector(`[data-input="${copyInto}"]`);
+        if (input instanceof HTMLInputElement) {
+          input.value = copyVal;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        return;
+      }
+
+      if (target.hasAttribute("data-figure")) {
+        applyFigure(
+          target.getAttribute("data-b") ?? "0.3",
+          target.getAttribute("data-pdf") ?? "0.4",
+          target.getAttribute("data-pdnf") ?? "0.05"
+        );
+      }
+    });
+
+    loadStore();
     render();
+    saveStore();
   }
 </script>
 
 <style>
-  .safety-case-demo {
-    max-width: 56rem;
-    margin: 0 auto 2rem;
-  }
+  .safety-case-demo { max-width: 58rem; margin: 0 auto 2.5rem; }
+  .demo-lede, .panel-note, .row-note, .panel-hint { font-size: 0.9rem; line-height: 1.45; margin: 0.35rem 0; }
 
-  .demo-lede,
-  .preset-note,
-  .panel-note {
-    font-size: 0.95rem;
-    line-height: 1.45;
-    opacity: 0.92;
+  .summary-bar {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+    padding: 0.6rem 0.9rem;
+    margin: 0.75rem 0 1rem;
+    border: 1px solid var(--color-border, #c8d4e0);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--color-surface, #fff) 94%, #fff);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   }
-
-  .demo-grid {
-    display: grid;
-    gap: 1rem;
-    margin-top: 1rem;
+  .summary-item { display: flex; gap: 0.35rem; align-items: baseline; font-size: 0.88rem; }
+  .summary-reset {
+    margin-left: auto;
+    font-size: 0.82rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--color-border, #c8d4e0);
+    background: var(--color-surface, #fff);
+    cursor: pointer;
   }
-
-  @media (min-width: 960px) {
-    .demo-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
+  .summary-reset:hover { border-color: var(--color-text-muted, #6b7c8f); }
+  .market-copies { flex-wrap: wrap; }
+  .summary-primary { margin-right: auto; font-size: 1rem; }
+  .summary-label { opacity: 0.75; }
+  .summary-value { font-variant-numeric: tabular-nums; }
 
   .panel {
     border: 1px solid var(--color-border, #c8d4e0);
-    border-radius: 0.5rem;
-    padding: 1rem;
-    background: color-mix(in srgb, var(--color-surface) 96%, #fff);
+    border-radius: 0.55rem;
+    padding: 1rem 1.1rem;
+    margin-top: 1rem;
+    background: color-mix(in srgb, var(--color-surface, #fff) 97%, #fff);
   }
+  .panel h2 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .panel h3 { margin: 1.1rem 0 0.4rem; font-size: 0.95rem; }
+  .panel-head { margin-bottom: 0.75rem; }
 
-  .panel h2 {
-    margin: 0 0 0.35rem;
-    font-size: 1.05rem;
+  .ast-flow { display: flex; flex-direction: column; gap: 0.65rem; }
+  .ast-tier { display: flex; flex-direction: column; gap: 0.45rem; }
+  .tier-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+    font-weight: 600;
   }
-
-  .panel label {
-    display: grid;
-    gap: 0.25rem;
-    margin: 0.75rem 0 0;
-    font-size: 0.9rem;
-  }
-
-  .panel output {
-    font-variant-numeric: tabular-nums;
-    opacity: 0.85;
-  }
-
-  .results {
-    margin: 1rem 0 0;
-    padding: 0;
-  }
-
-  .results div {
+  .ast-branch-pair {
     display: flex;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.35rem 0;
-    border-top: 1px solid var(--color-border, #c8d4e0);
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
   }
+  .ast-branch {
+    flex: 1 1 16rem;
+    border: 1px solid var(--color-border, #c8d4e0);
+    border-radius: 0.45rem;
+    padding: 0.6rem 0.75rem;
+    background: color-mix(in srgb, var(--color-surface, #fff) 90%, #f4f7fb);
+  }
+  .ast-expr { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .ast-expr[hidden], .ast-derived[hidden], .ast-node[hidden], .sub-drawer[hidden] { display: none; }
+  .branch-out { margin-top: 0.45rem; font-size: 0.82rem; opacity: 0.85; font-variant-numeric: tabular-nums; }
+  .ast-arrow { text-align: center; font-size: 1.1rem; opacity: 0.55; line-height: 1; }
 
-  .results dt {
+  .ast-node {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--color-border, #b8c7d9);
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .ast-node:hover, .ast-node:focus-visible { border-color: var(--color-accent, #2b5b84); outline: none; }
+  .ast-expand { border-color: var(--color-accent, #3d5a80); background: color-mix(in srgb, var(--color-accent, #3d5a80) 7%, #fff); }
+  .ast-expand[aria-expanded="true"] { background: color-mix(in srgb, var(--color-accent, #3d5a80) 16%, #fff); }
+  .ast-term { border-style: dashed; }
+  .ast-fixed { cursor: default; border-style: solid; background: transparent; }
+  .ast-inline { padding: 0.15rem 0.4rem; }
+  .node-kicker { font-weight: 600; }
+  .node-val { opacity: 0.85; }
+  .ast-op { font-weight: 700; opacity: 0.65; padding: 0 0.1rem; }
+  .ast-op-big { font-size: 1.15rem; }
+  .ast-derived { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; font-size: 0.85rem; }
+
+  .ast-result-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.45rem;
+    border: 2px solid var(--color-accent, #3d5a80);
+    background: color-mix(in srgb, var(--color-accent, #3d5a80) 8%, #fff);
+  }
+  .ast-result-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+  .result-eq { font-size: 0.95rem; font-weight: 600; }
+  .result-big { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .ast-result-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; font-size: 0.85rem; }
+  .figure-inline { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+  .inspector {
+    margin-top: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-accent, #3d5a80);
+    border-radius: 0.45rem;
+    background: color-mix(in srgb, var(--color-accent, #3d5a80) 4%, #fff);
+  }
+  .inspector-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+  .inspector-label { margin-left: 0.45rem; font-size: 0.86rem; opacity: 0.8; }
+  .inspector-note { font-size: 0.85rem; margin: 0.35rem 0 0.55rem; line-height: 1.4; }
+  .inspector-control { display: flex; align-items: center; gap: 0.75rem; }
+  .inspector-control input[type="range"] { flex: 1; }
+  .inspector-control output { min-width: 4rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .inspector-extras { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; margin-top: 0.55rem; }
+  .insp-close { font: inherit; font-size: 0.8rem; cursor: pointer; }
+
+  .subtree-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem 1rem; margin-bottom: 0.65rem; }
+  .panel label.check { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.86rem; cursor: pointer; }
+
+  .ast-product-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.5rem 0 0.75rem; }
+  .factor-cell { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .factor-term { flex-wrap: wrap; align-items: center; gap: 0.25rem 0.35rem; max-width: 28rem; }
+  .scope-term { max-width: 34rem; }
+  .ast-compact-result { align-items: center; gap: 0.5rem 0.75rem; flex-wrap: wrap; }
+  .result-mid { font-size: 1.05rem; }
+  .ast-derive-toggle { font-size: 0.88rem; }
+  .derive-drawer { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px dashed var(--color-border, #c8d4e0); }
+  .derive-lead { font-size: 0.9rem; line-height: 1.45; margin: 0 0 0.75rem; opacity: 0.92; }
+  .derive-block { margin: 0.65rem 0; }
+  .derive-head { font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.75; margin-bottom: 0.35rem; }
+  .derive-note { font-size: 0.85rem; line-height: 1.4; margin: 0.45rem 0 0; opacity: 0.88; }
+  .derive-note-first { margin-top: 0; margin-bottom: 0.45rem; }
+  .derive-hint { font-size: 0.82rem; opacity: 0.8; max-width: 18rem; line-height: 1.35; }
+  .derive-steps { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+  .derive-steps li { margin: 0.85rem 0; }
+  .eq-line { margin: 0.25rem 0; line-height: 1.45; }
+  .frac-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.75rem; margin: 0.4rem 0; }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    line-height: 1.25;
+    vertical-align: middle;
+  }
+  .frac-num, .frac-den { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.2rem 0.45rem; }
+  .frac-bar { border-top: 1.5px solid currentColor; min-width: 2.5rem; }
+  .frac .ast-node { max-width: 16rem; }
+  .derive-subst { font-size: 0.92rem; flex-wrap: wrap; }
+  .ast-node-group { display: inline-flex; align-items: center; gap: 0.2rem; flex-wrap: wrap; }
+  .ast-edit-mini, .ast-cond-badge {
+    font: inherit;
+    font-size: 0.74rem;
+    padding: 0.22rem 0.4rem;
+    border-radius: 0.35rem;
+    border: 1px dashed var(--color-border, #b8c7d9);
+    background: #fff;
+    cursor: pointer;
+  }
+  .ast-cond-badge { opacity: 0.85; }
+
+  .sub-drawer {
+    margin: 0.65rem 0;
+    padding: 0.65rem 0.8rem;
+    border-left: 3px solid var(--color-accent, #3d5a80);
+    background: color-mix(in srgb, var(--color-surface, #fff) 92%, #f4f7fb);
+    border-radius: 0 0.4rem 0.4rem 0;
+  }
+  .sub-drawer-head { margin-bottom: 0.45rem; }
+  .member-row { margin-top: 0.5rem; }
+
+  .compact-fields { display: grid; gap: 0.45rem; margin: 0.6rem 0; }
+  .field-with-copies { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  .panel label.field-row {
+    display: grid;
+    grid-template-columns: minmax(11rem, 16rem) 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
     margin: 0;
     font-size: 0.88rem;
   }
-
-  .results dd {
-    margin: 0;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
+  @media (max-width: 640px) {
+    .panel label.field-row { grid-template-columns: 1fr auto; }
+    .panel label.field-row .field-label { grid-column: 1 / -1; }
   }
+  .field-label { display: inline; }
+  .panel output { font-variant-numeric: tabular-nums; min-width: 3.2rem; text-align: right; }
+
+  .table-wrap { overflow-x: auto; margin-top: 0.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; vertical-align: middle; padding: 0.4rem 0.35rem; border-top: 1px solid var(--color-border, #c8d4e0); }
+  .slider-cell { display: flex; align-items: center; gap: 0.4rem; }
+  .slider-cell input[type="range"] { flex: 1; min-width: 5.5rem; }
+  .predicate, .row-note { display: block; font-weight: 400; font-size: 0.78rem; opacity: 0.85; }
+  .copies { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; }
+  .copy-pair { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 0.82rem; }
+  .copy-pair button { font: inherit; font-size: 0.76rem; cursor: pointer; }
+  .stack { display: grid; gap: 0.25rem; }
+  input[type="number"] { width: 4.2rem; }
 </style>

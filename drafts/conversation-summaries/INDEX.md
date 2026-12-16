@@ -6,6 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-16 | **P(doom \| ASI_i) calculator** — Factor product UI, false-accept joints, market copy, explicit scope/route formulas. | [2026-12-16-safety-case-factor-expand.md](2026-12-16-safety-case-factor-expand.md) |
+| 2026-12-16 | **Incremental site sync** — serve-site skips generate and sync steps, including the Lean-spine parse, when inputs are unchanged. | [2026-12-16-serve-site-step-stamps.md](2026-12-16-serve-site-step-stamps.md) |
 | 2026-12-15 | **Bubble export publish** — Template `940b934`, SUMMARY+CHANGELOG; `knowledge-tsa` `1d65c45304`. | [2026-12-15-bubble-export-publish.md](2026-12-15-bubble-export-publish.md) |
 | 2026-12-15 | **Corrigibility concept card** — Accessible explainer with six readings and the funding link; MB4 retitled "Corrigibility Under Manipulation" with a scope note. | [2026-12-15-corrigibility-concept-card.md](2026-12-15-corrigibility-concept-card.md) |
 | 2026-12-15 | **Decision boundary and capability ceiling** — Lean + Ch. 7/43 prose; informal **ch07→ch11** reading edge; Expectation 3 open. | [2026-12-15-decision-boundary-ceiling.md](2026-12-15-decision-boundary-ceiling.md) |

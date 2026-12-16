@@ -1,0 +1,47 @@
+---
+export type MarketCopyInfo = {
+  number: number;
+  href: string;
+  yesPct: number;
+  noPct: number | null;
+  yesProb: number;
+  normProb: number | null;
+  normPctDisplay: string | null;
+};
+
+interface Props {
+  into: string;
+  market: MarketCopyInfo;
+  normTooltip: string;
+  yesTooltip?: string;
+}
+
+const {
+  into,
+  market,
+  normTooltip,
+  yesTooltip = "Illustration only. Raw YES share from the forecast; not your typed probability."
+} = Astro.props;
+---
+
+<span class="copy-pair market-copies">
+  <a href={market.href} target="_blank" rel="noopener noreferrer">M{market.number}</a>
+  <button
+    type="button"
+    data-copy-into={into}
+    data-copy-value={String(market.yesProb)}
+    title={yesTooltip}
+  >
+    YES {market.yesPct}% — copy
+  </button>
+  {market.normProb != null && market.normPctDisplay != null && (
+    <button
+      type="button"
+      data-copy-into={into}
+      data-copy-value={String(market.normProb)}
+      title={normTooltip}
+    >
+      YES/(YES+NO) {market.normPctDisplay}% — copy
+    </button>
+  )}
+</span>

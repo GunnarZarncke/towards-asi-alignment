@@ -9,16 +9,18 @@ const appendixFullHref = bookFullHref(base, "appP");
 ---
 
 <SiteLayout
-  title="Safety-case odds"
-  description="User-supplied assumptions for a false-accept odds update and a separate consequence step. Not a validated catastrophe estimate."
+  title="P(doom | ASI_i)"
+  description="User-supplied P(doom | ASI_i) for one system: component probabilities, deployment without a case, and a false-accept submodel. Not a forecast from market prices."
 >
   <section class="hero">
     <p class="eyebrow">Predictions · Phase 3</p>
-    <h1>Safety-case odds</h1>
+    <h1>P(doom | ASI<sub>i</sub>)</h1>
     <p class="lede">
-      Explore how explicit assumptions about a false accept, coverage, evidence the case can use, and
-      consequences combine for one qualifying deployment attempt. This is P(D | this attempt, E),
-      not P(ruin | ASI) times P(ASI), and not a forecast from market prices.
+      One superintelligent AI system "i" at its deployment decision. Will it work?
+      This calculator decomposes the question into propabilities that can be forecasted and those that are everybody's best guess.
+      The former are mainly variables are whether the subproblems of alignment can be solved and combinet into a safety case.
+      The latter are whether this captures the problem and whether it will cause catastrophe if not.
+      Plug in values from the markets and your own estimates. Prefilled with middle-ish values. 
     </p>
     <div class="button-row">
       <a class="button" href={withBase("/predictions/")}>Back to predictions</a>
