@@ -28,4 +28,4 @@ Prompts: (paraphrase-only — no telemetry id in session)
 - `appendices/appP-bridge-predictions.tex` (`sec:appp-m1`)
 
 ## Commits
-- (this session commit pending)
+- `1f42ad9f27` Crosswalk Tomasev distributional AGI paper into manuscript and field matrix.

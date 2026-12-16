@@ -1,6 +1,6 @@
 # tsa — SUMMARY
 
-**Last updated:** 2026-12-15 (published to [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) `1d65c45304`; host `Source-Commit` `31ff582b5e`).
+**Last updated:** 2026-12-17 (see [CHANGELOG.md](CHANGELOG.md) for publication stamp).
 
 Rewrite this file in place as the current pulse. Reader notices go in [CHANGELOG.md](CHANGELOG.md); git history keeps every edition.
 
@@ -29,6 +29,13 @@ Rollup since the last **published** edition (`2026-12-05_tsa_SUMMARY.md`; host `
 - [Who can change the release rule?](https://towards-alignment.com/cards/news/field-news-krier-intelligence-as-a-resource-dec-2026/) - field news
 - [*The Information-Limited Gain of Adaptive AI Control*](https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/papers/limited-information-gain/limited-information-gain.pdf) - spin out paper.
 - [P(doom | ASI) calculator](https://towards-alignment.com/predictions/safety-case/) - updated improved calculator.
+
+## Shipped (16–17 Dec)
+
+- [Dissent channel](https://towards-alignment.com/cards/concept/dissent-channel/) — Ch. 25 home for the recorded route (contest, flag, whistleblowing as instances); glossary + chapter pointers; MB4a Dietz weak-swarm note.
+- [In the huggingface event, no agent was authorized to halt the run](https://towards-alignment.com/cards/news/field-news-humenansky-coordination-dec-2026/) — Humenansky coordination mechanisms vs TSA correction, agency, and multi-agent coupling.
+- **Distributional AGI Safety (Tomasev et al.)** — manuscript and field-matrix crosswalk (prior spec vs Market 1; Ch. 13 governor capture).
+- [Resolution](https://towards-alignment.com/cards/agenda/resolution/) — field-map update for the Dec 2026 agent-foundations thread (automation, condensation, basin work separated).
 
 ---
 

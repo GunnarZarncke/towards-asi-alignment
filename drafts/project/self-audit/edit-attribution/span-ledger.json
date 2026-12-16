@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261216T230054.172Z",
+  "_as_of": "20261216T230618.413Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -2540,11 +2540,10 @@
   },
   "chapters/ch35-multi-agent-strategic-coupling.tex#3": {
     "agent": 6,
-    "dirty": true,
     "file": "chapters/ch35-multi-agent-strategic-coupling.tex",
     "human": 5,
     "index": 3,
-    "key": "AI",
+    "key": "GZ+AI",
     "prior": "AI"
   },
   "chapters/ch36-parasites-correction-system.tex#11": {
