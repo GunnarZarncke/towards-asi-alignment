@@ -26,7 +26,7 @@ Prompts: paraphrase-only
 - `metadata/safety-case-model.yml`
 
 ## Commits
-- `8558221cb5` Improve the P(doom | ASI_i) safety-case calculator for legibility and structure.
+- `ab1ac835df` Improve the P(doom | ASI_i) safety-case calculator for legibility and structure.
 
 ## Verification
 - `cd site && npx astro build` → exit 0, `1255 page(s) built`
