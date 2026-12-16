@@ -16,6 +16,7 @@ related:
   - subsumption-selection-basin
   - subsumption-low-impact
   - subsumption-quantilization
+  - dissent-channel
 external:
   - label: Corrigibility (Soares, Fallenstein, Yudkowsky, Armstrong 2015)
     url: https://intelligence.org/files/Corrigibility.pdf
@@ -58,7 +59,9 @@ Corrigibility also includes readings that are more specialized and map to narrow
 9. **Oversight preservation and correction that bites.** **[TSA formal · relates to LW]** Does legitimate correction actually change later behavior in time, and do operators keep usable handles? This project's form is [correction-channel integrity](/cards/concept/correction-channel-integrity/). The [Christiano Corrigibility](/cards/concept/subsumption-corrigibility/) projection is the dynamical cousin on the tag's "help overseers stay in control" line. [Control protocol](/cards/lens/control-protocol/) is the agenda for when corrigibility is already in doubt, not the tag definition.
 
 
-This project's larger form of corrigibility is [correction-channel integrity](/cards/concept/correction-channel-integrity/): a legitimate correction actually changes what the system does later, in time to matter, even when someone has reasons to fake it. 
+This project's larger form of corrigibility is [correction-channel integrity](/cards/concept/correction-channel-integrity/): a legitimate correction actually changes what the system does later, in time to matter, even when someone has reasons to fake it.
+
+A [dissent channel](/cards/concept/dissent-channel/) is the recorded route a person or a system uses instead of complying silently, leaving, or capturing the decision. Contest, whistleblowing, and a training flag are instances of that route, not extra aspects of corrigibility. 
 
 ### Questions to ask about a corrigibility claim
 

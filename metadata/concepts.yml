@@ -402,6 +402,28 @@ concepts:
     glossaryTerms:
       - term: Corrigibility
         definition: 'Whether people can still correct an AI system without it working against them. Primary aspects are shutdown, non-manipulation (MB4), and selection (MB6); this project''s precise form is correction-channel integrity.'
+  - slug: dissent-channel
+    kind: concept
+    title: Dissent Channel
+    status: framework
+    summary: 'The recorded route someone uses instead of complying silently, leaving the process, or capturing the decision. The speaker can be a person or a system. They use that route when it looks safe and able to matter.'
+    decision: 'When a report, contest, flag, or whistleblowing claim is offered as evidence of corrigibility, ask whether the hearer is independent of the party the report is about, whether the report is on a record that distinguishes it from influence, and whether using the route is rewarded rather than punished.'
+    evidence: Evidence would include a recorded objection that reached someone who could act, whether later behavior changed, and whether alternative routes (silence, exit, capture) remained cheaper.
+    bookChapters:
+      - ch13
+      - ch14
+      - ch25
+      - ch26
+      - ch29
+      - ch32
+      - ch36
+      - appC
+    bookLabels:
+      - sec:dissent-channel
+    body: bodies/dissent-channel.md
+    glossaryTerms:
+      - term: Dissent channel
+        definition: 'Recorded route someone uses instead of complying silently, leaving the process, or capturing the decision. Speaker may be a person or a system. Hearer must not be the party under report, or influence on the hearer must be in the record. Formal home: **ch25** (`sec:dissent-channel`). Contest, whistleblowing, and a training flag are instances, not separate concepts.'
   - slug: dynamical-guarantee
     kind: concept
     title: The Dynamical Guarantee

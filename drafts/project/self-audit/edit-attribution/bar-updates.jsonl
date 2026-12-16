@@ -106,3 +106,4 @@
 {"ts": "2026-12-07T21:54:04Z", "file": "chapters/ch13-coordination-bottleneck.tex", "span": "chapters/ch13-coordination-bottleneck.tex#9", "from": "AI", "to": "GZ+AI", "human_lines": 1, "agent_lines": 2}
 {"ts": "2026-12-15T01:17:00Z", "file": "chapters/ch43-verifiability-and-ontology-adequacy.tex", "span": "chapters/ch43-verifiability-and-ontology-adequacy.tex#8", "from": "GZ+AI", "to": "AI", "human_lines": 0, "agent_lines": 5}
 {"ts": "2026-12-16T20:51:10Z", "file": "appendices/appP-bridge-predictions.tex", "span": "appendices/appP-bridge-predictions.tex#6", "from": "AI", "to": "GZ+AI", "human_lines": 2, "agent_lines": 62}
+{"ts": "2026-12-16T21:40:34Z", "file": "chapters/ch25-correction-causal-channel.tex", "span": "chapters/ch25-correction-causal-channel.tex#20", "from": "AI", "to": "GZ+AI", "human_lines": 1, "agent_lines": 41}

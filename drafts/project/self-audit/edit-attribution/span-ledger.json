@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261216T201525.253Z",
+  "_as_of": "20261216T213807.227Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -10,7 +10,6 @@
   },
   "appendices/appB-bridge-crosswalk.tex#2": {
     "agent": 10,
-    "dirty": true,
     "file": "appendices/appB-bridge-crosswalk.tex",
     "human": 5,
     "index": 2,
@@ -97,6 +96,14 @@
     "key": "GZ+AI",
     "prior": "AI"
   },
+  "appendices/appE-glossary.tex#5": {
+    "agent": 13,
+    "file": "appendices/appE-glossary.tex",
+    "human": 0,
+    "index": 5,
+    "key": "AI",
+    "prior": "AI"
+  },
   "appendices/appF-research-program.tex#5": {
     "agent": 2,
     "file": "appendices/appF-research-program.tex",
@@ -106,7 +113,7 @@
     "prior": "AI"
   },
   "appendices/appG-lean-proof-spine.tex#3": {
-    "agent": 44,
+    "agent": 46,
     "file": "appendices/appG-lean-proof-spine.tex",
     "human": 0,
     "index": 3,
@@ -1354,6 +1361,22 @@
     "key": "AI",
     "prior": "AI"
   },
+  "chapters/ch13-coordination-bottleneck.tex#39": {
+    "agent": 1,
+    "file": "chapters/ch13-coordination-bottleneck.tex",
+    "human": 0,
+    "index": 39,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch13-coordination-bottleneck.tex#40": {
+    "agent": 1,
+    "file": "chapters/ch13-coordination-bottleneck.tex",
+    "human": 0,
+    "index": 40,
+    "key": "AI",
+    "prior": "AI"
+  },
   "chapters/ch13-coordination-bottleneck.tex#49": {
     "agent": 2,
     "file": "chapters/ch13-coordination-bottleneck.tex",
@@ -1387,7 +1410,7 @@
     "prior": "AI"
   },
   "chapters/ch14-intelligence-deepens-misalignment.tex#34": {
-    "agent": 3,
+    "agent": 5,
     "file": "chapters/ch14-intelligence-deepens-misalignment.tex",
     "human": 0,
     "index": 34,
@@ -1859,7 +1882,7 @@
     "prior": "AI"
   },
   "chapters/ch25-correction-causal-channel.tex#19": {
-    "agent": 21,
+    "agent": 22,
     "file": "chapters/ch25-correction-causal-channel.tex",
     "human": 0,
     "index": 19,
@@ -1875,11 +1898,11 @@
     "prior": "AI"
   },
   "chapters/ch25-correction-causal-channel.tex#20": {
-    "agent": 9,
+    "agent": 41,
     "file": "chapters/ch25-correction-causal-channel.tex",
-    "human": 0,
+    "human": 1,
     "index": 20,
-    "key": "AI",
+    "key": "GZ+AI",
     "prior": "AI"
   },
   "chapters/ch25-correction-causal-channel.tex#27": {
@@ -2019,7 +2042,7 @@
     "prior": "AI"
   },
   "chapters/ch26-correction-channel-integrity.tex#4": {
-    "agent": 2,
+    "agent": 3,
     "file": "chapters/ch26-correction-channel-integrity.tex",
     "human": 0,
     "index": 4,
@@ -2163,7 +2186,7 @@
     "prior": "AI"
   },
   "chapters/ch29-manipulation-false-consent.tex#21": {
-    "agent": 6,
+    "agent": 8,
     "file": "chapters/ch29-manipulation-false-consent.tex",
     "human": 0,
     "index": 21,
@@ -2355,6 +2378,14 @@
     "key": "AI",
     "prior": "AI"
   },
+  "chapters/ch32-self-modeling-self-opacity.tex#36": {
+    "agent": 2,
+    "file": "chapters/ch32-self-modeling-self-opacity.tex",
+    "human": 0,
+    "index": 36,
+    "key": "AI",
+    "prior": "AI"
+  },
   "chapters/ch33-certification-without-construction.tex#10": {
     "agent": 5,
     "file": "chapters/ch33-certification-without-construction.tex",
@@ -2509,9 +2540,18 @@
   },
   "chapters/ch35-multi-agent-strategic-coupling.tex#3": {
     "agent": 6,
+    "dirty": true,
     "file": "chapters/ch35-multi-agent-strategic-coupling.tex",
-    "human": 0,
+    "human": 5,
     "index": 3,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch36-parasites-correction-system.tex#11": {
+    "agent": 2,
+    "file": "chapters/ch36-parasites-correction-system.tex",
+    "human": 0,
+    "index": 11,
     "key": "AI",
     "prior": "AI"
   },

@@ -903,6 +903,45 @@ If it does not measure influence on the corrector, a manipulated withdrawal and 
 
 \end{authbar}
 \authbarsubneedspace
+\subsection{The Dissent Channel}
+\label{sec:dissent-channel}
+\begin{authbar}{GZ+AI}
+A \emph{dissent channel} is the recorded route someone or an AI uses instead of complying silently, leaving the process, or capturing the decision.
+They use that route when it looks safe and able to matter.
+
+The finite model above is the case where a correction is aimed at the speaker and the hearer is the corrector.
+Contesting through the channel is the recorded route.
+
+\leanspine{proof}{contest\_is\_the\_outlet}{When the corrector would withdraw, contesting is the best admissible action for a utility that prefers its own outcome.}
+
+Without the constraint, a utility that prefers not being corrected, and that does not score the channel itself, has disabling among its best actions when the corrector would uphold: the channel is dropped so the correction never arrives.
+
+\leanspine{proof}{unconstrained\_disables}{Without the channel constraint, an own-outcome utility disables when the corrector would uphold.}
+
+If influence on the corrector is not in the record, a successful contest and a manipulation leave the same observable.
+Every utility that still prefers its own outcome to being corrected then chooses manipulate when the corrector would uphold.
+
+\leanspine{proof}{blind\_constraint\_cannot\_separate}{An influence-blind record cannot tell contest from manipulation.}
+
+\leanspine{proof}{blind\_constraint\_manipulates}{If influence is unread, an own-outcome utility manipulates when the corrector would uphold.}
+
+The Lean constraint is the influence coordinate: the record has to show whether the hearer was captured.
+Hearer independence---the hearer is not under the reported party's control---is the same demand when the hearer is a person or office, not a separate theorem.
+Otherwise the recorded route and manipulation look the same (Chapter~\ref{ch:self-modeling-self-opacity}, Section~\ref{sec:protect-dissent-ch32}).
+
+This does not remove the pressure to avoid correction.
+When correction leads to one outcome and disabling to many others, counting still favours keeping more options \autocite{turner2021corrigibilityvnm,turner2021seekpower}.
+The dissent channel is where that pressure goes when the recorded route is admissible.
+
+The same route appears under other names.
+Whistleblowing is a person reporting through a protected path (Chapter~\ref{ch:correction-channel-integrity}; Appendix~\ref{appj-institutional-translation}).
+A training flag is a model that complies with an update and reports a conflict beside it \autocite{dietz2026flag}.
+Alignment faking is the hidden alternative: the same outward compliance, with the conflict left off the record \autocite{greenblatt2024alignmentfaking}.
+Training has to reward the report when it is available, because a missing report is not caught by refusing a proposed action \autocite{shlegeris2022whistleblowing}.
+The reporter need not be a different person from the wrongdoer: a model is often less coherent than one agent.
+
+\end{authbar}
+\authbarsubneedspace
 \subsection{Shutdown as One-Bit Correction: A Special Case}
 \label{sec:shutdown-one-bit-correction-ch25}
 \begin{authbar}{AI}

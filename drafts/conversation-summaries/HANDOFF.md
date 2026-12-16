@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-16 (Tomasev distributional AGI crosswalk + field ev-188).
+Last updated: 2026-12-16 (dissent-channel home in Ch. 25).
 
 ---
 
@@ -39,6 +39,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-16:** **Dissent channel** — Canonical home `sec:dissent-channel` (Ch. 25), glossary, site card. Contest / whistleblowing / training flag are instances of one recorded route. Lean theorem names unchanged. Hirschman is an analogy only. Log: `2026-12-16-dissent-channel.md`.
 
 **2026-12-16:** **Distributional AGI Safety (Tomasev et al.)** — Patchwork recognition criteria as prior spec vs Appendix P Market 1; governor capture in Ch. 13; field evidence #188 on Google DeepMind MB1. Log: `2026-12-16-distributional-agi-tomasev.md`.
 

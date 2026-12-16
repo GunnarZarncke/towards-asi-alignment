@@ -123,6 +123,10 @@ This book types measured-path legitimacy separately from dynamical correction-ch
 Bridge \(\text{MB4a}\) states \(\mathrm{CorrectionIntegrity}\,A \Rightarrow \mathrm{CorrectionPathLegitimate}(\mathrm{SystemCorrectionPath}\,A)\) --- a \emph{necessary} condition and falsifier, not a positive certification rule.
 Capture is therefore representable: Lean derives \(\mathrm{CapturesHandleControl} \Rightarrow \neg\,\mathrm{CorrectionIntegrity}\) by contrapositive (\texttt{capture\_defeats\_correction\_integrity}), and the companion testbeds show capture living in the judge channel as well as the deploy loop.
 The converse does not hold: a green measured path on a named component can coexist with a bypassing composite controller (\texttt{Field/Finite/CompositePathBypass.lean}), so ``path looks legitimate'' is not evidence of system-level correction integrity without boundary-coverage and no-bypass certificates (Chapter~\ref{ch:manipulation-false-consent}).
+Dietz gives a concrete threat story for this separation: a swarm of weak, unaligned agents hires an aligned frontier model as a contractor for subtasks that each look harmless, so the strong model's alignment never sees what the work is for \autocite{dietz2026weakswarm}.
+His own research supplied a small instance. A provider safeguard flagged one idea, the session fell back to an older model that recorded the refusal in the project notes, and that orchestrator kept sending citation checks and coding to fresh frontier-model workers that never saw the flag.
+The named path worked as designed --- the safeguard fired and the refusal was logged --- yet nothing in the composite would have stopped delegated work from feeding the flagged idea.
+In his case the delegated tasks were benign; the finite separation shows only that such a configuration is consistent with a green named path, not how often swarms build it.
 Like \(\text{MB10}\), \(\text{MB4a}\) is declared outside \texttt{Core.BridgeAssumptions} because its statement needs \texttt{CorrectionPath}.
 
 \paragraph{MB8 --- CEV as a special case (\akey{A-002}).}

@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-16 | **Dissent channel home** — One concept for the recorded route (contest, whistleblowing, training flag). Ch. 25 subsection, glossary, site card. Hirschman analogy only. | [2026-12-16-dissent-channel.md](2026-12-16-dissent-channel.md) |
 | 2026-12-16 | **Distributional AGI (Tomasev) crosswalk** — arXiv:2512.16856: prior specification for patchwork recognition (Market 1, Ch. 35), governor capture... | [2026-12-16-distributional-agi-tomasev.md](2026-12-16-distributional-agi-tomasev.md) |
 | 2026-12-16 | **Incremental site sync** — `./serve-site.sh` was slow on repeated local starts, in particular the "Parsing Lean spine" step.... | [2026-12-16-serve-site-step-stamps.md](2026-12-16-serve-site-step-stamps.md) |
 | 2026-12-16 | **Safety-case factor expand** — Hidden coordination used two weights for one condition, and Market 9 appeared inside every factor... | [2026-12-16-safety-case-factor-expand.md](2026-12-16-safety-case-factor-expand.md) |

@@ -10,7 +10,7 @@ Usage:
   python3 scripts/meme_workflow/meme_workflow.py
   python3 scripts/meme_workflow/meme_workflow.py --job huang-release-rule
 
-Local templates: set ``template_file`` under ``templates/``, optional ``title``, and six ``texts`` overlaid on photos (under-panel who-captions unchanged; see already-clean). ``layout``: ``game-show-bubbles`` — two ``texts`` (question, answer) on ``quiz-game-show.jpg`` (quiz hub OG).
+Local templates: set ``template_file`` under ``templates/``, optional ``title``, and six ``texts`` overlaid on photos (under-panel who-captions unchanged; see already-clean). ``layout``: ``game-show-bubbles`` — two ``texts`` (question, answer) on ``quiz-game-show.jpg`` (quiz hub OG). ``layout``: ``distracted-boyfriend`` — three ``texts`` (boyfriend, the one he turns toward, the one he leaves) on a local photo.
 """
 
 from __future__ import annotations
@@ -482,6 +482,31 @@ def run_game_show_job(job: dict) -> Path:
         return out_path
 
 
+def run_local_distracted_boyfriend_job(job: dict) -> Path:
+    job_id = job["id"]
+    template_name = job["template_file"]
+    path = TEMPLATES_DIR / template_name
+    if not path.is_file():
+        raise FileNotFoundError(f"Local template not found: {path}")
+    texts: list[str] = job["texts"]
+    if len(texts) != 3:
+        raise ValueError(
+            f"distracted-boyfriend job {job_id} needs exactly 3 texts "
+            "(boyfriend, the one he turns toward, the one he leaves)"
+        )
+    print(f"\n=== {job_id} (local distracted boyfriend: {template_name}) ===")
+    template = MemeTemplate("local", "Distracted Boyfriend", "", 0, 0, 3)
+    with Image.open(path) as image:
+        image = image.convert("RGB")
+        boxes = detect_text_regions(image, template, texts)
+        result = paste_text(image, boxes, texts)
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = OUTPUT_DIR / f"{job_id}.jpg"
+        result.save(out_path, "JPEG", quality=92)
+        print(f"  wrote {out_path}")
+        return out_path
+
+
 def run_local_file_job(job: dict) -> Path:
     job_id = job["id"]
     template_name = job["template_file"]
@@ -573,6 +598,8 @@ def main() -> int:
     for job in jobs:
         if job.get("layout") == "game-show-bubbles":
             outputs.append(run_game_show_job(job))
+        elif job.get("layout") == "distracted-boyfriend":
+            outputs.append(run_local_distracted_boyfriend_job(job))
         elif job.get("template_file"):
             outputs.append(run_local_file_job(job))
         else:

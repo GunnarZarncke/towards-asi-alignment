@@ -11,6 +11,7 @@ related:
   - "lenses/corrigibility"
   - "lenses/existential-viability"
   - "lenses/lenses-and-frameworks"
+  - "dissent-channel"
   - "field-agendas/christiano-lineage"
   - "field-agendas/miri"
 external:
@@ -43,3 +44,5 @@ A [correction-channel integrity](/cards/concept/correction-channel-integrity/) p
 TSA’s object is a relation among a legitimate correcting process, the target’s update mechanism, handles, causal reach, timeliness, anti-capture, and persistence through successors. A [CCI](/cards/concept/correction-channel-integrity/) profile measures those coordinates. [Viability](/cards/lens/existential-viability/) is not a second target: a correction-supporting set is supplied first.
 
 Christiano’s broad basin is a cousin, informal. [Soares-style handles](/cards/lens/corrigibility/) specialize this relation; they are not substitutes.
+
+A [dissent channel](/cards/concept/dissent-channel/) is the recorded route through this relation: contest, whistleblowing, or a training flag, rather than disable or capture.

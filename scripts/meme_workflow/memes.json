@@ -116,6 +116,16 @@
     "texts": ["AI labs", "RSI", "deploy control"]
   },
   {
+    "id": "dissent-channel-voice",
+    "template_file": "distracted-boyfriend-voice-dissent.jpg",
+    "layout": "distracted-boyfriend",
+    "texts": [
+      "AI",
+      "voice dissent",
+      "eval pressure"
+    ]
+  },
+  {
     "id": "quiz-hub-og",
     "template_file": "quiz-game-show.jpg",
     "layout": "game-show-bubbles",
