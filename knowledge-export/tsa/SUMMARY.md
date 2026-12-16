@@ -1,6 +1,6 @@
 # tsa — SUMMARY
 
-**Last updated:** 2026-12-17 (see [CHANGELOG.md](CHANGELOG.md) for publication stamp).
+**Last updated:** 2026-12-17 (published to [knowledge-tsa](https://github.com/GunnarZarncke/knowledge-tsa) `05baf4b2a5`; host `Source-Commit` `c5c50e01b4`).
 
 Rewrite this file in place as the current pulse. Reader notices go in [CHANGELOG.md](CHANGELOG.md); git history keeps every edition.
 

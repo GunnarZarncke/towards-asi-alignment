@@ -41,3 +41,9 @@ Bubble Connector / CIRIS harness sketch (three-way collaboration, discussion onl
 **Distributional AGI Safety (Tomasev et al.)** — patchwork recognition criteria vs Appendix P Market 1; governor-capture pointer in Ch. 13; DeepMind MB1 field evidence #188.
 
 **Field map — Resolution** — agent-foundations thread (automation vs condensation vs basin work) on the [Resolution](https://towards-alignment.com/cards/agenda/resolution/) agenda card and evidence catalog.
+
+---
+
+2026-12-17 — *published*
+
+`knowledge-tsa` `05baf4b2a503359fd3b3fbaa72516c26f407ec58`; host `Source-Commit` `c5c50e01b4`.
