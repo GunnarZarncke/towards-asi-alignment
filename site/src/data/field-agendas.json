@@ -1189,6 +1189,12 @@
               "ids": [
                 133
               ]
+            },
+            {
+              "type": "P",
+              "ids": [
+                188
+              ]
             }
           ],
           "MB2": [],
@@ -5510,6 +5516,22 @@
         {
           "label": "CC 1.13.2 (rc8)",
           "url": "https://github.com/CIRISAI/CIRISConstitution/blob/rc8/constitution/part_1_foundation.md"
+        }
+      ],
+      "direction": "unclear"
+    },
+    {
+      "id": 188,
+      "agenda": "Google DeepMind",
+      "bridges": [
+        "MB1"
+      ],
+      "type": "P",
+      "evidence": "Patchwork AGI recognition criteria (coalition task frontiers, novel inter-agent collaborations, high-bandwidth interaction subgraphs) and virtual sandbox-economy defence-in-depth; prior specification for distributed control monitoring, not intervention-backed certificates",
+      "sources": [
+        {
+          "label": "Tomasev et al. 2025",
+          "url": "https://arxiv.org/abs/2512.16856"
         }
       ],
       "direction": "unclear"

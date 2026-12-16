@@ -16,6 +16,8 @@ external:
     url: "https://arxiv.org/abs/2208.08345"
   - label: "Leike et al. 2018 — Scalable agent oversight"
     url: "https://arxiv.org/abs/1811.07871"
+  - label: "Tomasev et al. 2025 — Distributional AGI Safety"
+    url: "https://arxiv.org/abs/2512.16856"
 related:
   - "lenses/control-protocol"
   - "lenses/quantilizer"
@@ -50,6 +52,7 @@ Google DeepMind integrates safety research into a large capabilities org, produc
 - [DeepMind Safety Research blog](https://deepmind.google/blog/)
 - [Discovering Agents](https://arxiv.org/abs/2208.08345)
 - [Leike et al. 2018 — Scalable agent oversight](https://arxiv.org/abs/1811.07871)
+- [Tomasev et al. 2025 — Distributional AGI Safety](https://arxiv.org/abs/2512.16856)
 
 ## Map clustering
 

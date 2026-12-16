@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-16 (close rogue-discovery hackathon slice on host handoff).
+Last updated: 2026-12-16 (Tomasev distributional AGI crosswalk + field ev-188).
 
 ---
 
@@ -39,6 +39,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-16:** **Distributional AGI Safety (Tomasev et al.)** — Patchwork recognition criteria as prior spec vs Appendix P Market 1; governor capture in Ch. 13; field evidence #188 on Google DeepMind MB1. Log: `2026-12-16-distributional-agi-tomasev.md`.
 
 **2026-12-16:** **rogue-discovery hackathon closed (sibling repo)** — Phases 1–4, prereg, frozen `steering-gap-v1.0.0` run; deliverable [ground-truth report](https://github.com/GunnarZarncke/rogue-discovery/blob/main/docs/Finding%20real-world%20ground%20truth%20for%20harmful%20AI%20agent%20activity.md). **No Apart submission.** Host log: `2026-12-13-rogue-discovery-weekend-plan.md`.
 

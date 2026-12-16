@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261216T025501.349Z",
+  "_as_of": "20261216T201525.253Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -9,7 +9,8 @@
     "prior": "AI"
   },
   "appendices/appB-bridge-crosswalk.tex#2": {
-    "agent": 6,
+    "agent": 10,
+    "dirty": true,
     "file": "appendices/appB-bridge-crosswalk.tex",
     "human": 5,
     "index": 2,
@@ -489,11 +490,11 @@
     "prior": "GZ+AI"
   },
   "appendices/appP-bridge-predictions.tex#6": {
-    "agent": 61,
+    "agent": 62,
     "file": "appendices/appP-bridge-predictions.tex",
-    "human": 0,
+    "human": 2,
     "index": 6,
-    "key": "AI",
+    "key": "GZ+AI",
     "prior": "AI"
   },
   "appendices/appP-bridge-predictions.tex#7": {
@@ -1326,6 +1327,22 @@
     "file": "chapters/ch13-coordination-bottleneck.tex",
     "human": 0,
     "index": 2,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch13-coordination-bottleneck.tex#20": {
+    "agent": 1,
+    "file": "chapters/ch13-coordination-bottleneck.tex",
+    "human": 0,
+    "index": 20,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch13-coordination-bottleneck.tex#31": {
+    "agent": 1,
+    "file": "chapters/ch13-coordination-bottleneck.tex",
+    "human": 0,
+    "index": 31,
     "key": "AI",
     "prior": "AI"
   },
@@ -2491,7 +2508,7 @@
     "prior": "AI"
   },
   "chapters/ch35-multi-agent-strategic-coupling.tex#3": {
-    "agent": 4,
+    "agent": 6,
     "file": "chapters/ch35-multi-agent-strategic-coupling.tex",
     "human": 0,
     "index": 3,
