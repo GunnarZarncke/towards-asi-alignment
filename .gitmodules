@@ -6,3 +6,7 @@
 	path = knowledge-import/SherwoodMoore/sherwood
 	url = git@github.com:SherwoodMoore/knowledge.git
 	branch = main
+[submodule "knowledge-import/FlorianDietz/research"]
+	path = knowledge-import/FlorianDietz/research
+	url = git@github.com:FlorianDietz/knowledge-research.git
+	branch = main
