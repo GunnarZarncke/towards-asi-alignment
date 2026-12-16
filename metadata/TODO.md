@@ -75,7 +75,7 @@ Plan: [`drafts/plans/construct/construct.md`](../drafts/plans/construct/construc
 One queue; pick up when trigger fires.
 
 - [ ] **Turner Reward≠OT follow-up post** — when full post appears; ch21 `% TODO[citation]:`.
-- [ ] **Humenansky field-news (consider)** — [How Human Coordination in Adversarial Digital Environments Could Inform Multi-Agent System Design](https://www.lesswrong.com/posts/exXESodSGqxbDjGke/how-human-coordination-in-adversarial-digital-environments) (16 Dec 2026). If written, place the ten mechanisms on the lens graph and on adversarial / selection / multi-agent pressures. Consideration, not a publish commitment. After dissent-channel rework.
+- [x] **Humenansky field-news** — Card `field-news-humenansky-coordination-dec-2026`. Matched escalation, course correction, and monitoring to the dissent channel; consensus to Ch. 35; rules to Ch. 36; nested stack to the Krier card. No new concepts for the other mechanisms.
 - [ ] **MacKinlay *Agency WTF*** — when published; bib + glossary homograph.
 - [ ] **Chris Pang boundary ontology** — author call; ch06–07 or `open-problems.md`.
 - [ ] **Citation review queue** — complete in-body cites; Part III ch12/ch13 thin; leftover keys from `2026-06-30-deep-research-top10-citations.md`; App C sector empirics (consent decrees, coordinated effects, incident reporting).

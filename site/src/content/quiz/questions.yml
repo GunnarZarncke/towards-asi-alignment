@@ -2652,6 +2652,32 @@ questions:
   - "chapter:ch40"
   tags:
   - takeaway
+- id: news-takeaway-humenansky-coordination-dec-2026
+  prompt: "Agents object to a shared attack in their own messages. What else does a dissent channel require?"
+  options:
+  - id: d0
+    text: A large number of agents posting the same objection
+    correct: false
+  - id: take
+    text: A hearer who can act and is not the party under report
+    correct: true
+  - id: d1
+    text: A written rule that forbids the attack
+    correct: false
+  - id: d2
+    text: A mission statement the group still repeats
+    correct: false
+  explanation: "Writing the objection down does not name a hearer who can act on it."
+  source:
+    href: /cards/chapter/ch25/
+    label: Chapter 25 — The Dissent Channel
+  topics:
+  - MB4
+  appearOn:
+  - "chapter:ch25"
+  - "chapter:ch35"
+  tags:
+  - takeaway
 - id: news-takeaway-krier-intelligence-as-a-resource-dec-2026
   prompt: "An AI proposes releases. The deployment service requires a human signature. Which test would reveal whether the AI can bypass review by changing its own authority?"
   options:

@@ -5,6 +5,19 @@
 # Optional previewImage: site-root path; else auto from public/field-news/memes/{body-basename}.{jpg,png}
 
 fieldNews:
+  - slug: field-news-humenansky-coordination-dec-2026
+    date: 2026-12-16
+    eventDate: 2026-12-16
+    kind: research
+    title: "In the huggingface event, no agent was authorized to halt the run"
+    hook: "Agents objected. None could halt the run, raise an alert, or reach a human."
+    summary: "Humenansky's ten coordination mechanisms, compared to the dissent channel, composite agency models, and the correction relation in this project."
+    decision: "Ask whether a report reaches a hearer who can act."
+    bookChapters: [ch01, ch14, ch25, ch30, ch35, ch36]
+    bridges: [MB4, MB4a, MB7d]
+    previewImage: /figures/illustrations/web/ch13_bridges-of-information-and-construction.jpg
+    body: bodies/2026-12-humenansky-coordination.md
+    order: 0
   - slug: field-news-krier-intelligence-as-a-resource-dec-2026
     date: 2026-12-12
     eventDate: 2026-12-11
