@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-16 | **Resolution agent-foundations evidence** — Threads note on the agenda card. Condensation and the basin critique on the Resolution row; factored spaces and Cartesian frames on MIRI. No paper yet for trust theorems or social norms. | [2026-12-16-resolution-agent-foundations.md](2026-12-16-resolution-agent-foundations.md) |
 | 2026-12-16 | **Humenansky coordination news** — Quote card matching her mechanisms to the dissent channel, Ch. 35, and Ch. 36. Meme stays on the concept card. | [2026-12-16-humenansky-field-news.md](2026-12-16-humenansky-field-news.md) |
 | 2026-12-16 | **Dissent channel home** — One concept for the recorded route (contest, whistleblowing, training flag). Ch. 25 subsection, glossary, site card. Hirschman analogy only. | [2026-12-16-dissent-channel.md](2026-12-16-dissent-channel.md) |
 | 2026-12-16 | **Distributional AGI (Tomasev) crosswalk** — arXiv:2512.16856: prior specification for patchwork recognition (Market 1, Ch. 35), governor capture... | [2026-12-16-distributional-agi-tomasev.md](2026-12-16-distributional-agi-tomasev.md) |

@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-16 (Humenansky coordination news card).
+Last updated: 2026-12-16 (Resolution agent-foundations evidence).
 
 ---
 
@@ -39,6 +39,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-16:** **Resolution agent-foundations evidence** — Agenda card cites the 16 Dec threads note. Catalog: condensation (189, MB2), corrigibility-basin critique (190, MB4/MB6). Factored spaces (191) and Cartesian frames (192) on the MIRI row. Trust theorems and social norms have no paper; MB7d stays empty. Log: `2026-12-16-resolution-agent-foundations.md`.
 
 **2026-12-16:** **Humenansky coordination news** — Quote card `field-news-humenansky-coordination-dec-2026`. Dissent channel, Ch. 35, Ch. 36, Krier card. Distracted-boyfriend meme not used. Log: `2026-12-16-humenansky-field-news.md`.
 

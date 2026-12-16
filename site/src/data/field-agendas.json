@@ -631,10 +631,14 @@
     {
       "slug": "resolution",
       "title": "Resolution",
-      "summary": "Can formal and automated pipelines scale to superintelligent alignment?",
+      "summary": "Can automated checking and a theory of embedded agents (shared concepts, corrigibility under self-improvement, program equilibrium) be made precise enough to constrain superintelligent systems?",
       "bookBridges": [
         "MB1",
+        "MB2",
+        "MB4",
         "MB5",
+        "MB6",
+        "MB7d",
         "MB9",
         "MB11"
       ],
@@ -723,6 +727,13 @@
               "ids": [
                 1,
                 2
+              ]
+            },
+            {
+              "type": "T",
+              "ids": [
+                191,
+                192
               ]
             }
           ],
@@ -1385,9 +1396,23 @@
               ]
             }
           ],
-          "MB2": [],
+          "MB2": [
+            {
+              "type": "T",
+              "ids": [
+                189
+              ]
+            }
+          ],
           "MB3": [],
-          "MB4": [],
+          "MB4": [
+            {
+              "type": "C",
+              "ids": [
+                190
+              ]
+            }
+          ],
           "MB4a": [],
           "MB5": [
             {
@@ -1397,7 +1422,14 @@
               ]
             }
           ],
-          "MB6": [],
+          "MB6": [
+            {
+              "type": "C",
+              "ids": [
+                190
+              ]
+            }
+          ],
           "MB7": [],
           "MB7d": [],
           "MB9": [
@@ -5535,6 +5567,79 @@
         }
       ],
       "direction": "unclear"
+    },
+    {
+      "id": 189,
+      "agenda": "Resolution",
+      "bridges": [
+        "MB2"
+      ],
+      "type": "T",
+      "evidence": "Condensation: latent-variable models with reconstruction and ordered Markov properties are approximately isomorphic (shared concepts across perspectives)",
+      "sources": [
+        {
+          "label": "Eisenstat 2025",
+          "url": "https://openreview.net/pdf?id=HwKFJ3odui"
+        },
+        {
+          "label": "Demski 2025 — Condensation",
+          "url": "https://www.lesswrong.com/posts/BstHXPgQyfeNnLjjp/condensation"
+        }
+      ],
+      "direction": "support",
+      "weight": 2
+    },
+    {
+      "id": 190,
+      "agenda": "Resolution",
+      "bridges": [
+        "MB4",
+        "MB6"
+      ],
+      "type": "C",
+      "evidence": "The corrigibility basin of attraction is a misleading gloss: iteration on visible failures does not underwrite corrigibility across the later distribution shift",
+      "sources": [
+        {
+          "label": "Gillen 2025",
+          "url": "https://www.lesswrong.com/posts/oLbpfPkdtcknABvvw/the-corrigibility-basin-of-attraction-is-a-misleading-gloss"
+        }
+      ],
+      "direction": "challenge",
+      "weight": 1
+    },
+    {
+      "id": 191,
+      "agenda": "MIRI",
+      "bridges": [
+        "MB1"
+      ],
+      "type": "T",
+      "evidence": "Factored space models: structural independence is sound and complete for variables that are deterministic functions of one another, including macro-level abstractions",
+      "sources": [
+        {
+          "label": "Garrabrant et al. 2024",
+          "url": "https://arxiv.org/abs/2412.02579"
+        }
+      ],
+      "direction": "support",
+      "weight": 2
+    },
+    {
+      "id": 192,
+      "agenda": "MIRI",
+      "bridges": [
+        "MB1"
+      ],
+      "type": "T",
+      "evidence": "Cartesian frames: a choice of agent/environment cut as a factorization of possible worlds, rather than a fixed Cartesian boundary",
+      "sources": [
+        {
+          "label": "Garrabrant, Herrmann, and Lopez-Wild 2021",
+          "url": "https://arxiv.org/abs/2109.10996"
+        }
+      ],
+      "direction": "support",
+      "weight": 1
     }
   ],
   "clustering": [

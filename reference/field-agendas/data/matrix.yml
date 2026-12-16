@@ -20,6 +20,10 @@ rows:
           ids:
             - 1
             - 2
+        - type: T
+          ids:
+            - 191
+            - 192
       MB2:
         - type: C
           ids:
@@ -415,15 +419,24 @@ rows:
         - type: O
           ids:
             - 39
-      MB2: []
+      MB2:
+        - type: T
+          ids:
+            - 189
       MB3: []
-      MB4: []
+      MB4:
+        - type: C
+          ids:
+            - 190
       MB4a: []
       MB5:
         - type: O
           ids:
             - 39
-      MB6: []
+      MB6:
+        - type: C
+          ids:
+            - 190
       MB7: []
       MB7d: []
       MB8: []
