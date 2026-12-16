@@ -123,6 +123,8 @@ cd site && npm ci && npm run build
 
 `npm run sync` (and `prebuild`) runs `../scripts/generate_manuscript_tex.sh` first so gitignored build-time `.tex` fragments exist before chapter sync resolves `\label`/`\ref` targets (e.g. `tab:appi-axiom-budget` in Appendix G).
 
+Sync and generate skip a step when its input files are byte-for-byte unchanged and the step's outputs are already on disk. That includes the Lean-spine parse inside the symbol census, the chapter conversion, graph renders, and (for `./serve-site.sh`) the local sitemap build. Stamps live in gitignored `.cache/`. `STEP_STAMP_FORCE=1` rebuilds every step. A fresh CI checkout has no stamps, so it still runs the full chain. Individual `npm run sync:*` scripts still run immediately; only `npm run sync` is incremental.
+
 See [`site/README.md`](../site/README.md). Chapter sync maps `\authbar{…}` keys to optional heading chips (Notes panel toggle; see Preface authorship note).
 
 ## Repository map

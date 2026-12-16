@@ -52,6 +52,9 @@ metadata/concept-graph/*.svg
 # Git worktrees (local inspection clones)
 .worktrees/
 
+# Step stamps and the Lean-parse cache (scripts/step_stamp.py)
+.cache/
+
 # Python
 .venv/
 .venv-test/

@@ -33,7 +33,7 @@ Manual equivalent:
 ```bash
 cd site
 npm install
-npm run sync   # runs generate_manuscript_tex.sh, then syncs chapters/cards
+npm run sync   # generate + chapter/card sync; skips steps whose inputs are unchanged
 npm run dev
 ```
 

@@ -18,10 +18,13 @@ Serve the Astro companion site and print the local URL.
   --preview   Build site/dist/ first, then serve a production-like preview
   --port PORT Port number (default: 4321)
 
+Steps whose inputs are unchanged are skipped. STEP_STAMP_FORCE=1 rebuilds them.
+
 Examples:
   $(basename "$0")
   $(basename "$0") --preview
   PORT=3000 $(basename "$0")
+  STEP_STAMP_FORCE=1 $(basename "$0")
 EOF
 }
 
@@ -104,5 +107,13 @@ if [[ "$MODE" == "preview" ]]; then
 fi
 
 npm run sync
-npm run build:local-sitemap
+python3 "$REPO_ROOT/scripts/step_stamp.py" run local-sitemap \
+  --input site/src \
+  --input site/astro.config.mjs \
+  --input site/package.json \
+  --input site/package-lock.json \
+  --output site/public/sitemap-0.xml \
+  --output site/public/sitemap-index.xml \
+  --cwd "$SITE_DIR" \
+  -- npm run build:local-sitemap
 exec npx astro dev --port "$PORT" --host 127.0.0.1

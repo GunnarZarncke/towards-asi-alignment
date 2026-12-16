@@ -4,7 +4,7 @@ Action → follow-up rules for common repo changes. Extracted from session logs 
 
 **Always:** run `make check` before push. Use `.venv/bin/python` or wrapper scripts — bare macOS `python3` lacks PyYAML (`docs/BUILD.md`).
 
-**Site-visible changes:** `cd site && npm run sync` (full chain) or the narrower `sync:*` scripts listed below. Never `npm install` from repo root.
+**Site-visible changes:** `cd site && npm run sync` (skips steps whose inputs are unchanged; `STEP_STAMP_FORCE=1` rebuilds all) or the narrower `sync:*` scripts listed below, which always run. Never `npm install` from repo root.
 
 **Deep docs (do not duplicate here):** [`docs/BUILD.md`](BUILD.md) · [`docs/MANUSCRIPT.md`](MANUSCRIPT.md) · [`site/README.md`](../site/README.md) · [`references/README.md`](../references/README.md) · [`metadata/symbol-census/README.md`](../metadata/symbol-census/README.md) · [`INSTRUCTIONS.md`](../INSTRUCTIONS.md) · [`AGENTS.md`](../AGENTS.md)
 

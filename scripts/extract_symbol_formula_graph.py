@@ -13,6 +13,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import re
 import sys
 import textwrap
@@ -313,6 +315,76 @@ def parse_lean_files(lean_dir: Path) -> tuple[list[LeanDecl], dict[str, set[str]
         )
 
     return decls, file_imports
+
+
+LEAN_PARSE_CACHE = ROOT / ".cache" / "lean-parse.json"
+LEAN_PARSE_NOTE = "lean-parse-v1"
+
+
+def load_or_parse_lean_spine(lean_dir: Path) -> tuple[list[LeanDecl], dict[str, set[str]], bool]:
+    """Parse the spine, or reuse ``.cache/lean-parse.json`` when the .lean bytes are unchanged.
+
+    Returns ``(decls, file_imports, cached)``.
+    """
+    digest = None
+    try:
+        from step_stamp import Spec, fingerprint as stamp_fingerprint
+
+        digest = stamp_fingerprint(
+            Spec(
+                name="lean-parse",
+                inputs=["formal/AlignmentProofSpine", "scripts/extract_symbol_formula_graph.py"],
+                note=LEAN_PARSE_NOTE,
+            )
+        ).digest
+    except Exception:
+        digest = None
+
+    force = os.environ.get("STEP_STAMP_FORCE") == "1"
+    if digest and not force and LEAN_PARSE_CACHE.is_file():
+        try:
+            payload = json.loads(LEAN_PARSE_CACHE.read_text(encoding="utf-8"))
+            if payload.get("digest") == digest:
+                decls = [
+                    LeanDecl(
+                        name=row["name"],
+                        kind=row["kind"],
+                        file=row["file"],
+                        line_start=row["line_start"],
+                        line_end=row["line_end"],
+                        body=row["body"],
+                        uses=set(row["uses"]),
+                    )
+                    for row in payload["decls"]
+                ]
+                file_imports = {key: set(value) for key, value in payload["file_imports"].items()}
+                return decls, file_imports, True
+        except (OSError, json.JSONDecodeError, KeyError, TypeError):
+            pass
+
+    decls, file_imports = parse_lean_files(lean_dir)
+    if digest:
+        LEAN_PARSE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "digest": digest,
+            "decls": [
+                {
+                    "name": decl.name,
+                    "kind": decl.kind,
+                    "file": decl.file,
+                    "line_start": decl.line_start,
+                    "line_end": decl.line_end,
+                    "body": decl.body,
+                    "uses": sorted(decl.uses),
+                }
+                for decl in decls
+            ],
+            "file_imports": {key: sorted(value) for key, value in file_imports.items()},
+        }
+        tmp = LEAN_PARSE_CACHE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(payload), encoding="utf-8")
+        tmp.replace(LEAN_PARSE_CACHE)
+    return decls, file_imports, False
 
 
 RANGE_SPLIT = re.compile(r"^(.*?)--(.*)$")
@@ -2314,10 +2386,16 @@ def main() -> None:
     # chapter/section granularity), so chains look artificially short and no
     # Lean node ever appears, even though Lean's import/proof-term graph is
     # far deeper.
-    print("Parsing Lean spine...")
-    decls, file_imports = parse_lean_files(LEAN_DIR)
+    decls, file_imports, lean_cached = load_or_parse_lean_spine(LEAN_DIR)
     leanspine_refs = parse_leanspine_refs(paths)
-    print(f"  {len(decls)} Lean declarations across {len(file_imports)} files")
+    if lean_cached:
+        print(
+            f"Parsing Lean spine... unchanged, cached "
+            f"({len(decls)} declarations across {len(file_imports)} files)"
+        )
+    else:
+        print("Parsing Lean spine...")
+        print(f"  {len(decls)} Lean declarations across {len(file_imports)} files")
     print(f"  {len(leanspine_refs)} \\leanspine{{}} crosswalk anchors in manuscript")
 
     lean_dot = build_lean_dot(decls, file_imports)
