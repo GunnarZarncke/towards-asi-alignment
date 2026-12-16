@@ -44,6 +44,6 @@ The [RSI card](/cards/field-news-dwarkesh-rsi-alignment-gap-nov-2026/) left capa
 <p>A system that cannot act externally may still create successors by becoming the template from which future systems are trained.</p>
 </blockquote>
 
-That template is the internal model. The next training run copies it.
+Even if the internal model can't act harmfully externally, it may still have an effect via the successors it creates.
 
 **Read more in:** [Ch. 30, *Successor Creation as the Central Alignment Test*](/cards/chapter/ch30/); [Ch. 27, *Correction Channels under Adversarial Pressure*](/cards/chapter/ch27/); [Ch. 39, *Passive Observation Is Not Enough*](/cards/chapter/ch39/); and [Ch. 42, *A Safety Case for Superintelligence Alignment*](/cards/chapter/ch42/).

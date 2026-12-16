@@ -64,7 +64,7 @@ It is incompatible with a large class of [correction](/cards/lens/correction-rel
 <p>A correction signal changes the system for the right reason, through a pathway whose authority, meaning, and causal effect are preserved.</p>
 </blockquote>
 
-And what if the release is the next model?
+What if the release is the next model?
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch30/">this project</a> · Ch. 30, Successor Creation as the Central Alignment Test</p>
