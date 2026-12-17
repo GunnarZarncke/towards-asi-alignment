@@ -92,11 +92,7 @@ const defaults = {
   b: pick(parameters.doomGivenAsi, "b", 0.3),
   u: pick(parameters.explicit, "u", 0.9),
   tau: pick(parameters.explicit, "tau", 0.5),
-  r: pick(parameters.explicit, "r", 0.2),
-  wA: pick(parameters.explicit, "wA", 1),
-  wB: pick(parameters.explicit, "wB", 0),
-  oB: pick(parameters.explicit, "oB", 0.5),
-  bB: pick(parameters.explicit, "bB", 0.5)
+  r: pick(parameters.explicit, "r", 0.2)
 };
 
 const figures = [
@@ -144,7 +140,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "s",
     symbol: "Case passes",
     label: "Probability a safety case passes before deployment",
-    note: "Uncheck 's is the component product' inside the s subtree to drag s directly instead of computing it from the components.",
+    note: "Product of the component factors in the Case passes subtree.",
     min: 0,
     max: 1,
     step: "0.001"
@@ -153,7 +149,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "o",
     symbol: "Deploy without case",
     label: "Deployment without a passing safety case",
-    note: "A pause is a small o. Market 14 asks whether deployment criteria bind. Its YES share is an illustration, not o.",
+    note: "Market 14 asks whether deployment criteria bind. THis gives only a first approximation of this value. A pause would suggest that the value is small. ",
     min: 0,
     max: 1,
     step: "0.01",
@@ -163,7 +159,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "b",
     symbol: "Survive without case",
     label: "Survival without a passing case, given deployment",
-    note: "Optimists put b high, which shrinks Δ = o(1−b) − a. Public figure buttons copy a published overall doom figure onto both branches.",
+    note: "no doom despite no favorable safety case (the system turns out to be harmless despite there being no complete safety case).",
     min: 0,
     max: 1,
     step: "0.01",
@@ -173,7 +169,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "u",
     symbol: "Adoption",
     label: "Adoption — P(deployer applies the method | it exists at deployment)",
-    note: "Applied globally to every leaf unless that row's override is checked in the table view.",
+    note: "A discovered method is actually adopted for the safety case. Note: Applied globally to every factor unless that row's override is checked in the table view.",
     min: 0,
     max: 1,
     step: "0.01"
@@ -200,7 +196,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "priorPF",
     symbol: "P(false accept) before evidence",
     label: "P(false accept before case evidence)",
-    note: "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. The plan leaves this as a sensitivity input: the markets price whether the tools exist, and only work that removes defects would lower it.",
+    note: "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. Markets can price whether the tools exist, and only work that removes defects would lower it.",
     min: 0.001,
     max: 0.999,
     step: "0.001"
@@ -209,7 +205,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "kappa",
     symbol: "P(represented defect | false accept)",
     label: "P(represented defect | false accept)",
-    note: "Share of catastrophe-relevant failures the safety case can represent (conditional on a false accept). Market 20's new failure families can set a range for this once a sampling model over those failures is stated, and a Market 21 certificate can move weight-level defects into that represented set inside its declared scope; neither price is this probability.",
+    note: "Share of catastrophe-relevant failures the safety case can represent (conditional on a false accept). This can be estimated by markets on challenges to find new failure families and estimate their contribution to the safety case.",
     min: 0,
     max: 1,
     step: "0.01"
@@ -227,7 +223,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "pEgivenFR",
     symbol: "P(evidence | false accept and represented defect)",
     label: "P(evidence | false accept and represented defect)",
-    note: "How often the same evidence shows up when a defect the model can represent was still present. A benchmark ACCEPT rate transfers to this only under the Market 19 conditions. A market YES share is not this probability.",
+    note: "How often the same evidence shows up when a defect the model can represent was still present. A market can estimate this via adversarial challenges.",
     min: 0.001,
     max: 1,
     step: "0.01"
@@ -245,7 +241,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "pDgivenF",
     symbol: "Doom if false accept",
     label: "Doom given a false accept",
-    note: "Consequence step for a false accept. Market 18's scoped harm bound is about one declared setting, not this number. The copy buttons paste that YES share as an illustration.",
+    note: "Consequence step for a false accept. Market 18's scoped harm bound is one first step to approximate this.",
     min: 0,
     max: 1,
     step: "0.001",
@@ -282,7 +278,7 @@ for (const member of routeMembers) {
     id: `p-${member.id}`,
     symbol: `Deadline — ${member.label}`,
     label: `${member.label} — P(method by the deadline)`,
-    note: member.id === "m16" ? "Shared slider used in both the correction-integrity OR and the basin OR." : "Route member entering the shared-measurement OR.",
+    note: "Route member entering the correction-integrity OR.",
     min: 0,
     max: 1,
     step: "0.01",
@@ -356,11 +352,7 @@ const buildDefaultStore = () => {
     pEgivenFR: String(defaults.pEgivenFR),
     pEgivenFU: String(defaults.pEgivenFU),
     pDgivenF: String(defaults.pDgivenF),
-    pDgivenNotF: String(defaults.pDgivenNotF),
-    wA: String(defaults.wA),
-    wB: String(defaults.wB),
-    oB: String(defaults.oB),
-    bB: String(defaults.bB)
+    pDgivenNotF: String(defaults.pDgivenNotF)
   };
   for (const row of components) values[`p-${row.id}`] = String(row.default ?? 0.3);
   for (const member of routeMembers) values[`p-${member.id}`] = String(member.default ?? 0.3);
@@ -377,7 +369,7 @@ const buildDefaultStore = () => {
   }
   const overrides: Record<string, boolean> = {};
   for (const row of allLeafRows) overrides[row.id] = false;
-  return { values, linkS: true, overrides };
+  return { values, overrides };
 };
 const defaultStore = buildDefaultStore();
 ---
@@ -519,6 +511,7 @@ const defaultStore = buildDefaultStore();
         <h2>Case passes = product of component factors = <span data-chip="s-sub">—</span></h2>
         <p class="panel-note">
           Each factor is one term in the product. Click it to expand the formula.
+          Market 7 and the correction-supporting basin conjunct are omitted here (population-level; only if you aggregate over multiple systems).
         </p>
       </div>
     </div>
@@ -663,10 +656,6 @@ const defaultStore = buildDefaultStore();
         <strong data-chip="leaf-val">—</strong>
       </div>
     </div>
-
-    <p class="panel-note">
-      Market 13 informs whether a passing audit is evidence for P(evidence | false accept and represented). Its YES share is not copied onto that field, because the units differ. Market 18's scoped harm bound is one declared setting; its YES share can still be copied onto doom-if-false-accept as an illustration.
-    </p>
   </div>
 
   <!-- Expandable Subtree: a (hidden by default) -->
@@ -1005,8 +994,7 @@ const defaultStore = buildDefaultStore();
       </label>
     </div>
 
-    <h3>Explicit mode: adoption, transfer, late arrival, overrides &amp; scenario weights</h3>
-    <p class="panel-note">Scenario weights mix two (o, b) pairs: P(doom) = (w<sub>A</sub>·P<sub>A</sub> + w<sub>B</sub>·P<sub>B</sub>) / (w<sub>A</sub> + w<sub>B</sub>) when w<sub>B</sub> &gt; 0.</p>
+    <h3>Explicit mode: adoption, transfer, late arrival &amp; per-row overrides</h3>
     <div class="compact-fields">
       <label class="field-row">
         <span class="field-label">Adoption</span>
@@ -1022,26 +1010,6 @@ const defaultStore = buildDefaultStore();
         <span class="field-label">Late arrival</span>
         <input type="range" min="0" max="1" step="0.01" value={defaults.r} data-input="r" />
         <output data-out="r">{defaults.r}</output>
-      </label>
-      <label class="field-row">
-        <span class="field-label">Scenario A weight</span>
-        <input type="range" min="0" max="1" step="0.01" value={defaults.wA} data-input="wA" />
-        <output data-out="wA">{defaults.wA}</output>
-      </label>
-      <label class="field-row">
-        <span class="field-label">Scenario B weight</span>
-        <input type="range" min="0" max="1" step="0.01" value={defaults.wB} data-input="wB" />
-        <output data-out="wB">{defaults.wB}</output>
-      </label>
-      <label class="field-row">
-        <span class="field-label">Deploy without case (scenario B)</span>
-        <input type="range" min="0" max="1" step="0.01" value={defaults.oB} data-input="oB" />
-        <output data-out="oB">{defaults.oB}</output>
-      </label>
-      <label class="field-row">
-        <span class="field-label">Survive without case (scenario B)</span>
-        <input type="range" min="0" max="1" step="0.01" value={defaults.bB} data-input="bB" />
-        <output data-out="bB">{defaults.bB}</output>
       </label>
     </div>
 
@@ -1074,7 +1042,7 @@ const defaultStore = buildDefaultStore();
     formatPercent,
     formatRatio,
     formatSmall,
-    mixtureDoom,
+    doomGivenAsi,
     sharedOr
   } from "../lib/predictions/safety-case-demo.ts";
 
@@ -1112,7 +1080,7 @@ const defaultStore = buildDefaultStore();
     const defaultEl = root.querySelector("[data-default-values]");
     const defaultStore = defaultEl
       ? JSON.parse(defaultEl.textContent || "{}")
-      : { values: {}, linkS: true, overrides: {} };
+      : { values: {}, overrides: {} };
     const STORAGE_KEY = "tsa-predictions-safety-case-v1";
 
     const componentIds = [...root.querySelectorAll("[data-component]")].map((row) => row.getAttribute("data-component")).filter((id): id is string => Boolean(id));
@@ -1305,7 +1273,7 @@ const defaultStore = buildDefaultStore();
     };
 
     const render = () => {
-      for (const name of ["u", "tau", "r", "wA", "wB", "oB", "bB", "priorPF", "kappa", "pEgivenNotF", "pEgivenFR", "pEgivenFU"]) {
+      for (const name of ["u", "tau", "r", "priorPF", "kappa", "pEgivenNotF", "pEgivenFR", "pEgivenFU"]) {
         const text = formatRatio(read(name));
         writeOut(name, text);
         writeChip(name, text);
@@ -1418,12 +1386,9 @@ const defaultStore = buildDefaultStore();
       writeResult("termPass", formatPercent(sVal * posteriorPD));
       writeResult("termNoCase", formatPercent((1 - sVal) * oVal * (1 - bVal)));
 
-      const mixed = mixtureDoom([
-        { weight: read("wA"), s: sVal, a: posteriorPD, o: oVal, b: bVal },
-        { weight: read("wB"), s: sVal, a: posteriorPD, o: read("oB"), b: read("bB") }
-      ]);
-      writeResult("pDoom", formatPercent(mixed.pDoom));
-      writeResult("pDoomHero", formatPercent(mixed.pDoom));
+      const { pDoom } = doomGivenAsi({ s: sVal, a: posteriorPD, o: oVal, b: bVal });
+      writeResult("pDoom", formatPercent(pDoom));
+      writeResult("pDoomHero", formatPercent(pDoom));
 
       writeSummaryProb("s", sVal);
       writeSummaryProb("o", oVal);
@@ -1452,14 +1417,12 @@ const defaultStore = buildDefaultStore();
       });
     }
 
-    const applyStore = (state: { values?: Record<string, string>; linkS?: boolean; overrides?: Record<string, boolean> }) => {
+    const applyStore = (state: { values?: Record<string, string>; overrides?: Record<string, boolean> }) => {
       const values = state.values ?? {};
       for (const [name, value] of Object.entries(values)) {
         const input = root.querySelector(`[data-input="${name}"]`);
         if (input instanceof HTMLInputElement) input.value = value;
       }
-      const link = root.querySelector("[data-link-s]");
-      if (link instanceof HTMLInputElement && typeof state.linkS === "boolean") link.checked = state.linkS;
       const overrides = state.overrides ?? {};
       for (const [id, checked] of Object.entries(overrides)) {
         const box = root.querySelector(`[data-override="${id}"]`);
@@ -1475,8 +1438,6 @@ const defaultStore = buildDefaultStore();
           if (name) values[name] = input.value;
         }
       }
-      const link = root.querySelector("[data-link-s]");
-      const linkS = link instanceof HTMLInputElement ? link.checked : true;
       const overrides: Record<string, boolean> = {};
       for (const box of root.querySelectorAll("[data-override]")) {
         if (box instanceof HTMLInputElement) {
@@ -1484,7 +1445,7 @@ const defaultStore = buildDefaultStore();
           if (id) overrides[id] = box.checked;
         }
       }
-      return { values, linkS, overrides };
+      return { values, overrides };
     };
 
     const saveStore = () => {
@@ -1495,8 +1456,9 @@ const defaultStore = buildDefaultStore();
       }
     };
 
-    const migrateStore = (state: { values?: Record<string, string>; linkS?: boolean; overrides?: Record<string, boolean> }) => {
+    const migrateStore = (state: { values?: Record<string, string>; overrides?: Record<string, boolean> }) => {
       const values = { ...(state.values ?? {}) };
+      for (const key of ["wA", "wB", "oB", "bB", "p-m7", "rho-basin"]) delete values[key];
       if (values.priorOdds != null && values.priorPF == null) {
         const odds = Number(values.priorOdds);
         if (Number.isFinite(odds) && odds > 0) values.priorPF = String(odds / (1 + odds));
@@ -1537,7 +1499,7 @@ const defaultStore = buildDefaultStore();
       saveStore();
     };
 
-    for (const input of root.querySelectorAll("[data-input], [data-override], [data-link-s]")) {
+    for (const input of root.querySelectorAll("[data-input], [data-override]")) {
       input.addEventListener("input", () => {
         render();
         saveStore();

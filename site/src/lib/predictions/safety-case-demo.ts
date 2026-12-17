@@ -105,22 +105,6 @@ export function doomGivenAsi(input: DoomGivenAsiInputs): DoomGivenAsiOutputs {
   return { pDoom, delta };
 }
 
-export function mixtureDoom(
-  scenarios: (DoomGivenAsiInputs & { weight: number })[]
-): DoomGivenAsiOutputs {
-  const usable = scenarios.filter((scenario) => Number.isFinite(scenario.weight) && scenario.weight > 0);
-  const weight = usable.reduce((acc, scenario) => acc + scenario.weight, 0);
-  if (weight <= 0) return { pDoom: Number.NaN, delta: Number.NaN };
-  let pDoom = 0;
-  let delta = 0;
-  for (const scenario of usable) {
-    const one = doomGivenAsi(scenario);
-    pDoom += (scenario.weight / weight) * one.pDoom;
-    delta += (scenario.weight / weight) * one.delta;
-  }
-  return { pDoom, delta };
-}
-
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }

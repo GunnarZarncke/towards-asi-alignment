@@ -32,7 +32,7 @@
         "default": 0.5,
         "min": 0.001,
         "max": 0.999,
-        "note": "Chance the case passed while a catastrophe-relevant defect was still present, before the case evidence is treated as observed. The plan leaves this as a sensitivity input: the markets price whether the tools exist, and only work that removes defects would lower it.\n"
+        "note": "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. Markets can price whether the tools exist, and only work that removes defects would lower it.\n"
       },
       {
         "id": "kappa",
@@ -41,7 +41,7 @@
         "default": 0.5,
         "min": 0,
         "max": 1,
-        "note": "Share of catastrophe-relevant failures the safety case can represent, conditional on a false accept. Market 20's new failure families can set a range once a sampling model over those failures is stated, and a Market 21 certificate can move weight-level defects into that represented set inside its declared scope; neither price is this probability.\n"
+        "note": "Share of catastrophe-relevant failures the safety case can represent (conditional on a false accept). This can be estimated by markets on challenges to find new failure families and estimate their contribution to the safety case.\n"
       },
       {
         "id": "pEgivenNotF",
@@ -59,7 +59,7 @@
         "default": 0.3,
         "min": 0.001,
         "max": 1,
-        "note": "How often the same evidence appears when a represented defect was present. A benchmark ACCEPT ratio estimates this pair only under the Market 19 transfer conditions.\n"
+        "note": "How often the same evidence shows up when a defect the model can represent was still present. A market can estimate this via adversarial challenges.\n"
       },
       {
         "id": "pEgivenFU",
@@ -193,21 +193,10 @@
         "label": "Correction integrity",
         "leanPredicate": "CorrectionIntegrity",
         "dependenceDefault": 0.8,
-        "note": "Markets 4 (MB4 uptake), 5 (MB4a uncaptured auditor), and 16 (MB6b basin) can each discharge this predicate. They share correction measurements, so the combination is not an independent OR. Dependence 1 uses the max. Dependence 0 uses 1 − ∏(1 − p).\n",
+        "note": "Markets 4 (MB4 uptake), 5 (MB4a uncaptured auditor), and 16 (MB6b shocks) can each discharge this predicate. They share correction measurements, so the combination is not an independent OR. Dependence 1 uses the max. Dependence 0 uses 1 − ∏(1 − p).\n",
         "members": [
           "m4",
           "m5",
-          "m16"
-        ]
-      },
-      {
-        "id": "basin",
-        "label": "Correction-supporting basin",
-        "leanPredicate": "CorrectionSupportingBasinSys",
-        "dependenceDefault": 0.8,
-        "note": "Markets 7 (MB6a early estimate) and 16 (MB6b shocks) share the selection measurement. Same dependence mix as correction. Market 16 is one slider used in both ORs. The case also lists the basin as its own conjunct.\n",
-        "members": [
-          "m7",
           "m16"
         ]
       }
@@ -223,12 +212,6 @@
         "id": "m5",
         "label": "Auditor independence",
         "market": 5,
-        "default": 0.3
-      },
-      {
-        "id": "m7",
-        "label": "Selection estimate",
-        "market": 7,
         "default": 0.3
       },
       {
@@ -288,35 +271,6 @@
         "id": "r",
         "label": "r = P(method exists at deployment | it did not exist at the deadline)",
         "default": 0.2,
-        "min": 0,
-        "max": 1
-      },
-      {
-        "id": "wA",
-        "label": "Scenario A weight",
-        "default": 1,
-        "min": 0,
-        "max": 1
-      },
-      {
-        "id": "wB",
-        "label": "Scenario B weight",
-        "default": 0,
-        "min": 0,
-        "max": 1,
-        "note": "Scenario B is a second (o, b) pair, for a capability or policy reading that changes deployment or survival without changing the typed components.\n"
-      },
-      {
-        "id": "oB",
-        "label": "o in scenario B",
-        "default": 0.5,
-        "min": 0,
-        "max": 1
-      },
-      {
-        "id": "bB",
-        "label": "b in scenario B",
-        "default": 0.5,
         "min": 0,
         "max": 1
       }

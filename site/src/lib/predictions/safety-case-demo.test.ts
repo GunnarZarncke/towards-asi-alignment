@@ -6,7 +6,6 @@ import {
   sharedOr,
   computeSafetyCaseUpdate,
   doomGivenAsi,
-  mixtureDoom,
   oddsToProbability,
   safetyCaseOddsRatio
 } from "./safety-case-demo.ts";
@@ -72,11 +71,3 @@ test("sharedOr is max when measurements are fully shared and the independent OR 
   assert.ok(mixed < 1 - 0.8 * 0.5);
 });
 
-test("mixtureDoom weights two scenarios and ignores a zero weight", () => {
-  const mixed = mixtureDoom([
-    { weight: 1, s: 1, a: 0, o: 1, b: 0 },
-    { weight: 1, s: 0, a: 0, o: 1, b: 0 },
-    { weight: 0, s: 0, a: 1, o: 1, b: 0 }
-  ]);
-  assert.equal(mixed.pDoom, 0.5);
-});
