@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-17 | Lens and bridge synthesis, standalone Lean checks | [2026-12-17-lens-bridge.md](2026-12-17-lens-bridge.md) |
 | 2026-12-17 | **Safety-case calculator scope** — Omit Market 7 and the basin OR from the single-`ASI_i` product; remove scenario weights; `doomGivenAsi` only. | [2026-12-17-safety-case-calculator-scope.md](2026-12-17-safety-case-calculator-scope.md) |
 | 2026-12-17 | **Intention grounding note** — Raw draft from a Hallgren conversation: sharing networks carry intention in the edges; value grounds from instrumental proxies down to expected well-being; Goodhart as grounding failure. | [2026-12-17-intention-grounding-note.md](2026-12-17-intention-grounding-note.md) |
 | 2026-12-16 | **Resolution agent-foundations evidence** — Threads note on the agenda card. Condensation and the basin critique on the Resolution row; factored spaces and Cartesian frames on MIRI. No paper yet for trust theorems or social norms. | [2026-12-16-resolution-agent-foundations.md](2026-12-16-resolution-agent-foundations.md) |
