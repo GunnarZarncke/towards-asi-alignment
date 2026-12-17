@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T23:16:02.436Z",
+  "generatedAt": "2026-12-17T02:52:33.117Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
   "description": "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
