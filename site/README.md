@@ -24,7 +24,7 @@ Or from the repo root:
 ./serve-site.sh
 ```
 
-The script stops any previous local Astro server, syncs content, starts the dev server, and prints the URL (default: **http://localhost:4321/**). Example chapter: **http://localhost:4321/book/ch06/**.
+The script stops any previous local Astro server, syncs content, starts a **metadata watcher** (re-runs incremental `npm run sync` when you edit field news, predictions, chapters, memes, etc.), starts the dev server, and prints the URL (default: **http://localhost:4321/**). Use `./serve-site.sh --no-watch-sync` to turn the watcher off. Example chapter: **http://localhost:4321/book/ch06/**.
 
 Local dev and production both use site root `/` (custom domain **https://towards-alignment.com/**).
 

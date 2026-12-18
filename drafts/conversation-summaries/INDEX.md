@@ -6,6 +6,8 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-18 | **serve-site watch-sync** — Metadata watcher triggers incremental `npm run sync` during local dev. | [2026-12-18-serve-site-watch-sync.md](2026-12-18-serve-site-watch-sync.md) |
+| 2026-12-18 | **Rhode Island declarations by subproblem** — Exhibit testimony on how labs handle Appendix P markets, with matching Sharma and @wilhelmscreamin commentary. | [2026-12-18-ri-declarations-by-subproblem.md](2026-12-18-ri-declarations-by-subproblem.md) |
 | 2026-12-17 | **Safety-case calculator scope** — Omit Market 7 and the basin OR from the single-`ASI_i` product; remove scenario weights; `doomGivenAsi` only. | [2026-12-17-safety-case-calculator-scope.md](2026-12-17-safety-case-calculator-scope.md) |
 | 2026-12-17 | **Intention grounding note** — Raw draft from a Hallgren conversation: sharing networks carry intention in the edges; value grounds from instrumental proxies down to expected well-being; Goodhart as grounding failure. | [2026-12-17-intention-grounding-note.md](2026-12-17-intention-grounding-note.md) |
 | 2026-12-16 | **Resolution agent-foundations evidence** — Threads note on the agenda card. Condensation and the basin critique on the Resolution row; factored spaces and Cartesian frames on MIRI. No paper yet for trust theorems or social norms. | [2026-12-16-resolution-agent-foundations.md](2026-12-16-resolution-agent-foundations.md) |
@@ -19,14 +21,12 @@
 | 2026-12-15 | **Decision-boundary plan** — Write a plan for the two review findings: decision-relevant boundary selection, then a coherent c... | [2026-12-15-decision-boundary-plan.md](2026-12-15-decision-boundary-plan.md) |
 | 2026-12-15 | **Decision boundary and capability ceiling** — Implement the complete plan in `drafts/plans/spine/decision-boundary-and-capability-ceiling.md`. | [2026-12-15-decision-boundary-ceiling.md](2026-12-15-decision-boundary-ceiling.md) |
 | 2026-12-15 | **Corrigibility concept card** — The main corrigibility card on the site was the MB4 bridge card, which is hard to read. Add an ac... | [2026-12-15-corrigibility-concept-card.md](2026-12-15-corrigibility-concept-card.md) |
-| 2026-12-15 | **W-6 in Chapter 34** — Add the frozen Arena Elo × MASK selector result to the Goodhart section of Chapter 34. | [2026-12-15-ch34-w6.md](2026-12-15-ch34-w6.md) |
 | 2026-12-15 | **Bubble connector upgrade and tsa publish** — Refresh Observatory/Sherwood imports; draft and review `knowledge-export/tsa` pulse; upgrade bubb... | [2026-12-15-bubble-export-publish.md](2026-12-15-bubble-export-publish.md) |
 | 2026-12-14 | **Krier meme and field-news OG check** — CI failed `build:og-images` because the newest field-news card had no `previewImage`; user asked ... | [2026-12-14-krier-meme-og-check.md](2026-12-14-krier-meme-og-check.md) |
 | 2026-12-14 | **Divided authority on the criteria graph** — Place divided authority on the lenses graph: determine the missing edges, prove them in the exist... | [2026-12-14-divided-authority-graph.md](2026-12-14-divided-authority-graph.md) |
 | 2026-12-13 | **rogue-discovery weekend plan (Apart hackathon)** — Agent Attribution Hackathon (Apart, 2026-12-11–13): plan next steps for sibling repo **rogue-disc... | [2026-12-13-rogue-discovery-weekend-plan.md](2026-12-13-rogue-discovery-weekend-plan.md) |
 | 2026-12-13 | **Limited-information-gain spin-out paper** — Convert root-level `papers/limited-Information-gain.tex` into the standard spin-out folder layout... | [2026-12-13-limited-information-gain-paper.md](2026-12-13-limited-information-gain-paper.md) |
 | 2026-12-13 | **Florian bubble-dev (import reverted)** — Add Florian Dietz’s `knowledge-bubble-dev` feed; assess what it adds; keep TSA out of connector-d... | [2026-12-13-florian-bubble-dev-session.md](2026-12-13-florian-bubble-dev-session.md) |
-| 2026-12-12 | **Krier news** — Connect Krier and Drexler to TSA in a quote-led field news card. | [2026-12-12-krier-news.md](2026-12-12-krier-news.md) |
 
 ## Archive by month
 

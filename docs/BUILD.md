@@ -111,7 +111,8 @@ See [`formal/README.md`](../formal/README.md) and [`formal/LeanProofSpineImpleme
 From repo root (recommended — installs `site/node_modules` if missing):
 
 ```bash
-./serve-site.sh              # dev server
+./serve-site.sh              # dev server (incremental sync on metadata edits)
+./serve-site.sh --no-watch-sync   # dev without the metadata watcher
 ./serve-site.sh --preview    # production-like preview
 ```
 

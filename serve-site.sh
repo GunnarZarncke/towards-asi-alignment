@@ -8,24 +8,40 @@ fi
 SITE_DIR="$REPO_ROOT/site"
 PORT="${PORT:-4321}"
 MODE="dev"
+WATCH_SYNC=1
+WATCH_SYNC_PID=""
 
 usage() {
   cat <<EOF
-Usage: $(basename "$0") [--preview] [--port PORT]
+Usage: $(basename "$0") [--preview] [--no-watch-sync] [--port PORT]
 
 Serve the Astro companion site and print the local URL.
 
-  --preview   Build site/dist/ first, then serve a production-like preview
-  --port PORT Port number (default: 4321)
+  --preview        Build site/dist/ first, then serve a production-like preview
+  --no-watch-sync  Dev only: do not re-run incremental npm run sync on metadata edits
+  --port PORT      Port number (default: 4321)
+
+Dev mode runs npm run sync once at start, then watches repo inputs and syncs again
+when they change (field news, predictions, chapters, memes, etc.). Astro hot-reloads
+generated cards without restarting this script.
 
 Steps whose inputs are unchanged are skipped. STEP_STAMP_FORCE=1 rebuilds them.
 
 Examples:
   $(basename "$0")
   $(basename "$0") --preview
+  $(basename "$0") --no-watch-sync
   PORT=3000 $(basename "$0")
   STEP_STAMP_FORCE=1 $(basename "$0")
 EOF
+}
+
+stop_watch_sync() {
+  if [[ -n "${WATCH_SYNC_PID}" ]] && kill -0 "${WATCH_SYNC_PID}" 2>/dev/null; then
+    kill "${WATCH_SYNC_PID}" 2>/dev/null || true
+    wait "${WATCH_SYNC_PID}" 2>/dev/null || true
+  fi
+  WATCH_SYNC_PID=""
 }
 
 stop_previous_serves() {
@@ -37,6 +53,7 @@ stop_previous_serves() {
     fi
   done
   pkill -f "${SITE_DIR}.*astro (dev|preview)" 2>/dev/null || true
+  pkill -f "scripts/watch-metadata-sync.mjs" 2>/dev/null || true
   sleep 0.2
 }
 
@@ -44,6 +61,14 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --preview)
       MODE="preview"
+      shift
+      ;;
+    --no-watch-sync)
+      WATCH_SYNC=0
+      shift
+      ;;
+    --watch-sync)
+      WATCH_SYNC=1
       shift
       ;;
     --port)
@@ -80,6 +105,7 @@ stop_previous_serves
 # shellcheck source=scripts/demo-backends.sh
 source "$REPO_ROOT/scripts/demo-backends.sh"
 cleanup() {
+  stop_watch_sync
   stop_demo_backends
 }
 trap cleanup EXIT INT TERM
@@ -107,6 +133,13 @@ if [[ "$MODE" == "preview" ]]; then
 fi
 
 npm run sync
+
+if [[ "$WATCH_SYNC" == "1" ]]; then
+  echo "Watch-sync: metadata edits trigger incremental npm run sync (--no-watch-sync to disable)."
+  node scripts/watch-metadata-sync.mjs &
+  WATCH_SYNC_PID=$!
+fi
+
 python3 "$REPO_ROOT/scripts/step_stamp.py" run local-sitemap \
   --input site/src \
   --input site/astro.config.mjs \

@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-17 (Safety-case calculator scope).
+Last updated: 2026-12-18 (serve-site watch-sync; RI declarations site work uncommitted in follow-on commits).
 
 ---
 
@@ -39,6 +39,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-18:** **serve-site watch-sync** — Dev `./serve-site.sh` re-runs incremental `npm run sync` on metadata edits (`--no-watch-sync` to disable). Log: `2026-12-18-serve-site-watch-sync.md`.
 
 **2026-12-17:** **P(doom | ASI_i) calculator scope** — Dropped scenario A/B mix and population-level Market 7 + correction-supporting-basin OR from the single-system UI; manifest comments document re-enable for multi-ASI aggregation. Log: `2026-12-17-safety-case-calculator-scope.md`.
 
