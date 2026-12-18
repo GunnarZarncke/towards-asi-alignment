@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-18 (RI declarations field news; prediction overlays follow in next commit).
+Last updated: 2026-12-18 (RI declarations field news + Appendix P market testimony overlays).
 
 ---
 
@@ -43,6 +43,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 **2026-12-18:** **serve-site watch-sync** — Dev `./serve-site.sh` re-runs incremental `npm run sync` on metadata edits (`--no-watch-sync` to disable). Log: `2026-12-18-serve-site-watch-sync.md`.
 
 **2026-12-18:** **Rhode Island declarations field news** — `field-news-ri-declarations-dec-2026` with per-market testimony, TSA quotes, expectation/reality meme; extract `context/extracts/ri-openai-declarations-by-subproblem.md`. Logs: `2026-12-18-ri-declarations-by-subproblem.md`, `2026-12-18-ri-declarations-news-cards.md`.
+
+**2026-12-18:** **RI testimony on prediction market cards** — `metadata/predictions/ri-lab-testimony/` merged into Appendix P market cards via `sync-predictions.mjs`. Log: `2026-12-18-ri-prediction-market-testimony.md`.
 
 **2026-12-17:** **P(doom | ASI_i) calculator scope** — Dropped scenario A/B mix and population-level Market 7 + correction-supporting-basin OR from the single-system UI; manifest comments document re-enable for multi-ASI aggregation. Log: `2026-12-17-safety-case-calculator-scope.md`.
 

@@ -407,6 +407,7 @@ step(
   ["node", "scripts/sync-predictions.mjs"],
   [
     "metadata/predictions.yml",
+    "metadata/predictions/ri-lab-testimony",
     "appendices",
     "tables",
     "references",

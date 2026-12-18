@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-18 | **RI testimony on market cards** — Overlays on Appendix P prediction cards; sync-predictions merge. | [2026-12-18-ri-prediction-market-testimony.md](2026-12-18-ri-prediction-market-testimony.md) |
 | 2026-12-18 | **RI declarations field news** — Sworn testimony grouped by Appendix P market, meme, links to prediction cards. | [2026-12-18-ri-declarations-news-cards.md](2026-12-18-ri-declarations-news-cards.md) |
 | 2026-12-18 | **serve-site watch-sync** — Metadata watcher triggers incremental `npm run sync` during local dev. | [2026-12-18-serve-site-watch-sync.md](2026-12-18-serve-site-watch-sync.md) |
 | 2026-12-18 | **Rhode Island declarations by subproblem** — Exhibit testimony grouped onto Appendix P markets (working extract). | [2026-12-18-ri-declarations-by-subproblem.md](2026-12-18-ri-declarations-by-subproblem.md) |
@@ -21,7 +22,6 @@
 | 2026-12-15 | **Field-news quote fixes** — Audit field-news `src-quote` blockquotes against sources; then fix three manuscript attribution i... | [2026-12-15-field-news-quote-fixes.md](2026-12-15-field-news-quote-fixes.md) |
 | 2026-12-15 | **Decision-boundary plan** — Write a plan for the two review findings: decision-relevant boundary selection, then a coherent c... | [2026-12-15-decision-boundary-plan.md](2026-12-15-decision-boundary-plan.md) |
 | 2026-12-15 | **Decision boundary and capability ceiling** — Implement the complete plan in `drafts/plans/spine/decision-boundary-and-capability-ceiling.md`. | [2026-12-15-decision-boundary-ceiling.md](2026-12-15-decision-boundary-ceiling.md) |
-| 2026-12-15 | **Corrigibility concept card** — The main corrigibility card on the site was the MB4 bridge card, which is hard to read. Add an ac... | [2026-12-15-corrigibility-concept-card.md](2026-12-15-corrigibility-concept-card.md) |
 | 2026-12-15 | **Bubble connector upgrade and tsa publish** — Refresh Observatory/Sherwood imports; draft and review `knowledge-export/tsa` pulse; upgrade bubb... | [2026-12-15-bubble-export-publish.md](2026-12-15-bubble-export-publish.md) |
 | 2026-12-14 | **Divided authority on the criteria graph** — Place divided authority on the lenses graph: determine the missing edges, prove them in the exist... | [2026-12-14-divided-authority-graph.md](2026-12-14-divided-authority-graph.md) |
 | 2026-12-13 | **rogue-discovery weekend plan (Apart hackathon)** — Agent Attribution Hackathon (Apart, 2026-12-11–13): plan next steps for sibling repo **rogue-disc... | [2026-12-13-rogue-discovery-weekend-plan.md](2026-12-13-rogue-discovery-weekend-plan.md) |

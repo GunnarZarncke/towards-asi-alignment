@@ -26,6 +26,7 @@ const appendixPath = path.join(repoRoot, "appendices", "appP-bridge-predictions.
 const outputDir = path.join(siteRoot, "src", "data");
 const outputPath = path.join(outputDir, "predictions.json");
 const predictionCardsDir = path.join(siteRoot, "src", "content", "cards", "predictions");
+const riLabTestimonyDir = path.join(repoRoot, "metadata", "predictions", "ri-lab-testimony");
 
 const APPENDIX_H_FULL = bookFullPublicHref("", "appP");
 const FUNDING_CARD = "/cards/funding/prediction-evaluation-program/";
@@ -485,7 +486,28 @@ function registryContractUrl(market, registrySite) {
   return `${registrySite.replace(/\/$/, "")}/markets/${market.id}/v${market.contractVersion}/`;
 }
 
-function marketCardMarkdown(market, extracted, bridgeCardSlugs, registry) {
+function stripOptionalFrontmatter(markdown) {
+  const trimmed = markdown.trim();
+  if (!trimmed.startsWith("---")) return trimmed;
+  const end = trimmed.indexOf("\n---", 3);
+  if (end === -1) return trimmed;
+  return trimmed.slice(end + 4).trim();
+}
+
+async function loadRiLabTestimony(marketNumber) {
+  const filePath = path.join(
+    riLabTestimonyDir,
+    `market-${String(marketNumber).padStart(2, "0")}.md`
+  );
+  try {
+    const raw = await readFile(filePath, "utf8");
+    return stripOptionalFrontmatter(raw);
+  } catch {
+    return "";
+  }
+}
+
+function marketCardMarkdown(market, extracted, bridgeCardSlugs, registry, labTestimony = "") {
   const tsaTitle = catalogTitle(market);
   const longTitle = catalogLongTitle(market, extracted);
   const listingShortTitle = (extracted.title || market.metaculusShortTitle || "").trim();
@@ -540,6 +562,10 @@ function marketCardMarkdown(market, extracted, bridgeCardSlugs, registry) {
   if (extracted.priorTest) {
     assertPlainCardText(`market ${market.number} closest work`, extracted.priorTest);
     bodyParts.push("## Closest existing work", "", extracted.priorTest, "");
+  }
+  if (labTestimony) {
+    assertPlainCardText(`market ${market.number} RI lab testimony`, labTestimony);
+    bodyParts.push(labTestimony, "");
   }
   if (isYesNoMarket(market)) {
     bodyParts.push(
@@ -849,7 +875,14 @@ for (const market of markets) {
   const section = sectionByNumber.get(market.number);
   const box = section ? extractPredictionBox(section.body, convertCtx) : {};
   const priorTest = section ? extractPriorTest(section.body, convertCtx) : "";
-  const md = marketCardMarkdown(market, { ...box, priorTest }, bridgeCardSlugs, registry);
+  const labTestimony = await loadRiLabTestimony(market.number);
+  const md = marketCardMarkdown(
+    market,
+    { ...box, priorTest },
+    bridgeCardSlugs,
+    registry,
+    labTestimony
+  );
   await writeFile(path.join(predictionCardsDir, `${market.id}.md`), md, "utf8");
   cardCount += 1;
 }
