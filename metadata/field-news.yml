@@ -5,6 +5,38 @@
 # Optional previewImage: site-root path; else auto from public/field-news/memes/{body-basename}.{jpg,png}
 
 fieldNews:
+  - slug: field-news-ri-declarations-dec-2026
+    date: 2026-12-16
+    eventDate: 2026-12-16
+    kind: policy
+    title: "Rhode Island v. OpenAI: sworn lab testimony on AI safety"
+    hook: "Former staff filed declarations on how labs handle control, audits, and release bars."
+    summary: "Kentucky CID declarations in the Rhode Island AG suit. Excerpts informing the state of how AI labs address AI safety subproblems."
+    decision: "Treat sworn testimony as field evidence for predicting progress on AI safety subproblems."
+    bookChapters:
+      - ch07
+      - ch14
+      - ch25
+      - ch26
+      - ch28
+      - ch30
+      - ch36
+      - ch39
+      - ch40
+      - appP
+    bridges:
+      - MB1
+      - MB4
+      - MB4a
+      - MB5
+      - MB6a
+      - MB6b
+      - MB7
+      - MB9
+      - MB10
+    previewImage: /field-news/memes/2026-12-ri-declarations.jpg
+    body: bodies/2026-12-ri-declarations.md
+    order: 0
   - slug: field-news-humenansky-coordination-dec-2026
     date: 2026-12-16
     eventDate: 2026-12-16

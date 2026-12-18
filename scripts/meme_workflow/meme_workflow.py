@@ -10,7 +10,7 @@ Usage:
   python3 scripts/meme_workflow/meme_workflow.py
   python3 scripts/meme_workflow/meme_workflow.py --job huang-release-rule
 
-Local templates: set ``template_file`` under ``templates/``, optional ``title``, and six ``texts`` overlaid on photos (under-panel who-captions unchanged; see already-clean). ``layout``: ``game-show-bubbles`` — two ``texts`` (question, answer) on ``quiz-game-show.jpg`` (quiz hub OG). ``layout``: ``distracted-boyfriend`` — three ``texts`` (boyfriend, the one he turns toward, the one he leaves) on a local photo.
+Local templates: set ``template_file`` under ``templates/``, optional ``title``, and six ``texts`` overlaid on photos (under-panel who-captions unchanged; see already-clean). ``layout``: ``game-show-bubbles`` — two ``texts`` (question, answer) on ``quiz-game-show.jpg`` (quiz hub OG). ``layout``: ``distracted-boyfriend`` — three ``texts`` (boyfriend, the one he turns toward, the one he leaves) on a local photo. ``layout``: ``expectation-reality`` — two ``texts`` on the left white panels of ``expectation-reality.jpg``.
 """
 
 from __future__ import annotations
@@ -449,6 +449,57 @@ GAME_SHOW_BUBBLE_RELS: tuple[tuple[float, float, float, float], ...] = (
     (0.54, 0.07, 0.38, 0.22),
 )
 
+# Expectation / reality two-panel meme (text on left, face on right).
+EXPECTATION_REALITY_PANEL_RELS: tuple[tuple[float, float, float, float], ...] = (
+    (0.03, 0.04, 0.46, 0.44),
+    (0.03, 0.52, 0.46, 0.44),
+)
+
+
+def prepare_expectation_reality_template(image: Image.Image) -> Image.Image:
+    """Cover baked-in Expectation / Reality labels on the left panels."""
+    out = image.copy()
+    draw = ImageDraw.Draw(out)
+    w, h = out.size
+    for rx, ry, rw, rh in EXPECTATION_REALITY_PANEL_RELS:
+        draw.rectangle(
+            (int(rx * w), int(ry * h), int((rx + rw) * w), int((ry + rh) * h)),
+            fill=(255, 255, 255),
+        )
+    return out
+
+
+def run_expectation_reality_job(job: dict) -> Path:
+    job_id = job["id"]
+    template_name = job["template_file"]
+    path = TEMPLATES_DIR / template_name
+    if not path.is_file():
+        raise FileNotFoundError(f"Local template not found: {path}")
+    texts: list[str] = job["texts"]
+    if len(texts) != 2:
+        raise ValueError(f"expectation-reality job {job_id} needs exactly 2 texts (expectation, reality)")
+    print(f"\n=== {job_id} (expectation vs reality: {template_name}) ===")
+    with Image.open(path) as image:
+        image = prepare_expectation_reality_template(image.convert("RGB"))
+        boxes = _norm_boxes(image.width, image.height, list(EXPECTATION_REALITY_PANEL_RELS))
+        print(f"  [2/3] detected {len(boxes)} caption panel(s) ({image.width}x{image.height})")
+        for i, box in enumerate(boxes, start=1):
+            print(f"        box {i}: x={box.x} y={box.y} w={box.w} h={box.h}")
+        result = paste_text(
+            image,
+            boxes,
+            texts,
+            fill="black",
+            stroke_fill="white",
+            stroke_width=0,
+            max_size=20,
+        )
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        out_path = OUTPUT_DIR / f"{job_id}.jpg"
+        result.save(out_path, "JPEG", quality=92)
+        print(f"  wrote {out_path}")
+        return out_path
+
 
 def run_game_show_job(job: dict) -> Path:
     job_id = job["id"]
@@ -598,6 +649,8 @@ def main() -> int:
     for job in jobs:
         if job.get("layout") == "game-show-bubbles":
             outputs.append(run_game_show_job(job))
+        elif job.get("layout") == "expectation-reality":
+            outputs.append(run_expectation_reality_job(job))
         elif job.get("layout") == "distracted-boyfriend":
             outputs.append(run_local_distracted_boyfriend_job(job))
         elif job.get("template_file"):

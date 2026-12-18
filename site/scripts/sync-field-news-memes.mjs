@@ -73,6 +73,10 @@ const MEMES = [
   {
     src: "scripts/meme_workflow/output/krier-intelligence-as-a-resource.jpg",
     dest: "field-news/memes/2026-12-krier-intelligence-as-a-resource.jpg"
+  },
+  {
+    src: "scripts/meme_workflow/output/ri-declarations-bobby-pins.jpg",
+    dest: "field-news/memes/2026-12-ri-declarations.jpg"
   }
 ];
 

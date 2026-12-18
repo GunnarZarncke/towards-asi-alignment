@@ -2652,6 +2652,32 @@ questions:
   - "chapter:ch40"
   tags:
   - takeaway
+- id: news-takeaway-ri-declarations-dec-2026
+  prompt: "Sworn declarations describe lab practice but the defendants have not answered in court. How should that affect an Appendix P forecast?"
+  options:
+  - id: take
+    text: Use it as field evidence for pricing; resolution still needs a qualifying artifact under the registry contract
+    correct: true
+  - id: d0
+    text: Resolve relevant markets NO because the testimony contradicts the labs’ public claims
+    correct: false
+  - id: d1
+    text: Ignore it until a judge rules the declarations admitted and credited
+    correct: false
+  - id: d2
+    text: Resolve YES on Markets about audits because third parties were mentioned
+    correct: false
+  explanation: "Testimony under penalty of perjury is evidence about current practice; it is not a court finding and does not meet adversarial evaluation bars by itself."
+  source:
+    href: /cards/appendix/appp/
+    label: Appendix P — Bridge prediction markets
+  topics:
+  - MB4a
+  appearOn:
+  - "chapter:ch30"
+  - "chapter:ch36"
+  tags:
+  - takeaway
 - id: news-takeaway-humenansky-coordination-dec-2026
   prompt: "Agents object to a shared attack in their own messages. What else does a dissent channel require?"
   options:

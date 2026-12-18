@@ -133,5 +133,14 @@
       "A chatbot can pass a green safety eval. What does that still fail to settle?",
       "Whether the eval was about the loop that will actually act in deployment"
     ]
+  },
+  {
+    "id": "ri-declarations-bobby-pins",
+    "template_file": "expectation-reality.jpg",
+    "layout": "expectation-reality",
+    "texts": [
+      "AI labs are using advanced alignment methods",
+      "\"held together with bobby pins and duct tape\""
+    ]
   }
 ]
