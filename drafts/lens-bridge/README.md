@@ -1,5 +1,7 @@
 # Which distinctions must survive correction?
 
+[Physical grounding and stability plan](PHYSICAL-MODELING-PLAN.md)
+
 [Continuation proofs, symmetry breaking and Lean–prose review](CONTINUATION.md)
 
 A review team approves a release. Its backup reviewer changes before the first appeal. The old review may still describe the primary reviewer perfectly. What warrants relying on it now?

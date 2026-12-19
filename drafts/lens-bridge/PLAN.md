@@ -1,5 +1,7 @@
 # Lens and bridge research plan
 
+[Physical grounding and stability plan](PHYSICAL-MODELING-PLAN.md)
+
 The first pass established representation limits, typed the grid, and checked a standalone continuation model against Core. This plan tests whether those results compose with TSA's deployment and successor claims. The unit of analysis is a particular exercised action after a particular change, with its process, scope, operator, evidence and remaining time identified. Keep spine edits deferred during these tests. A signature mismatch or failed implication should produce a specific proposed theorem change, with a counterexample and downstream consumers.
 
 ## 1. Inventory the assumptions at the world interface
