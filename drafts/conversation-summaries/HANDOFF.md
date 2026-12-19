@@ -8,7 +8,7 @@ Last updated: 2026-12-17 (Safety-case calculator scope).
 
 ## Open work
 
-- [Lens and bridge synthesis](../lens-bridge/README.md) — Branch experiment only. Test review renewal after authority change before considering any spine edits.
+- [Continuation review](../lens-bridge/CONTINUATION.md) — Test joint handover and deadline resets. No spine change.
 
 **Decision boundary / capability ceiling (follow-up only):** Parts A and B shipped (`2026-12-15-decision-boundary-ceiling.md`). **Expectation 3** and host \(\kappa^*\) still open — [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Plan-only log: `2026-12-15-decision-boundary-plan.md` (closed).
 

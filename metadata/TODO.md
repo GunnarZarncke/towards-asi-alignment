@@ -1,5 +1,7 @@
 # Project TODO
 
+- [Lens draft](../drafts/lens-bridge/CONTINUATION.md) — Test joint evidence for envelope transport and recovery after delegation before considering new bridges.
+
 Cross-cutting tasks. **Chapter-local work stays in the `.tex` file** (or `drafts/chapter-notes/`).
 
 Run `make todos` for inline `[STUB]`, `TODO`, and `FIXME` markers in chapters.

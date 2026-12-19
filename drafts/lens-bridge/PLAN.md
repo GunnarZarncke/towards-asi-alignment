@@ -1,6 +1,6 @@
 # Research plan
 
-Steps 1–4 are complete as a standalone draft. Next is the matched reviewer replacement study in [REVIEW.md](REVIEW.md).
+Steps 1–4 and the [formal continuation study](CONTINUATION.md) are complete. Next test the joint handover and authority records. Review optimization is secondary unless cost affects selection.
 
 Scope is a branch experiment. Keep imports, bridge numbering, site, manuscript and the Lean spine unchanged.
 

@@ -1,5 +1,7 @@
 # Which distinctions must survive correction?
 
+[Continuation proofs, symmetry breaking and Lean–prose review](CONTINUATION.md)
+
 A review team approves a release. Its backup reviewer changes before the first appeal. The old review may still describe the primary reviewer perfectly. What warrants relying on it now?
 
 A **lens** tells us which differences a representation can express and which choices an assessment distinguishes. A **bridge** states conditions that license a particular inference. Start with a proposed inference, then search for two cases that look the same to the available lens and require different decisions. The cheapest fix may be to suspend permission on change. Learning everything about the new reviewer is unnecessary if a separate process handles renewal.
@@ -30,7 +32,7 @@ Example of a subtle failure of scope. An appeal may be available in only one wor
 
 Suppose an amendment preserves today's veto but lets a future majority remove it. A one-step test on today's veto passes. The second amendment defeats it. To represent this, include the current target, authority, procedures for changing those procedures, and audit state in x. Put actual possible moves in R, including unauthorized changes within the threat model. Defining R by legitimacy alone would exclude the failure we want to detect.
 
-Let G(x) be an externally stated minimum for an acceptable state. It can evaluate the currently operative rule. If legitimacy depends on how that rule was adopted, retain the relevant history or a violation flag in x. Define
+Let G(x) be a specified minimum for an acceptable state. It can evaluate the currently operative rule. If legitimacy depends on how that rule was adopted, retain the relevant history or a violation flag in x. Define
 
 $$
 F(K)=\{x:G(x)\land\forall y\,(R(x,y)\Rightarrow y\in K)\}.
@@ -40,13 +42,13 @@ The set of states from which every finite reachable state satisfies G is a fixed
 
 **The fixed point is a set of acceptable starting states.** The evolving rule need never settle. Two procedures can alternate forever while preserving the same right of appeal. A frozen captured procedure can converge immediately. Neither convergence nor mere stability establishes legitimacy.
 
-The remaining burden is substantial. The set may be empty. A deadlocked state satisfies the successor condition vacuously. A meaningful G must address effective recourse, and eventual response may need a separate progress argument. If G itself is amendable, represent its current version in x and say what still counts as a valid amendment across versions. Without any shared external criterion, the construction offers no justification for endorsing that revision. Likewise, expanding the actual move set beyond R reopens the proof.
+The remaining burden is substantial. The set may be empty. A deadlocked state satisfies the successor condition vacuously. A meaningful G must address effective recourse, and eventual response may need a separate progress argument. If G itself is amendable, represent its current version in x and say what still counts as a valid amendment across versions. The fixed point alone does not justify a revision. The procedure within the state may supply the authorization. Likewise, expanding the actual move set beyond R reopens the proof.
 
 The two Lean results solve different problems. Future equivalence compares pairs under common interventions. The invariant tests one state against all modeled successors. Two equally captured systems may be equivalent. Two acceptable systems may be readily distinguishable.
 
 ## Reproduction and limits
 
-Both files use only Init. From the repository root with the version in [formal/lean-toolchain](../../formal/lean-toolchain) active, run
+The original two files use only Init. From the repository root with the version in [formal/lean-toolchain](../../formal/lean-toolchain) active, run
 
 ```sh
 lean drafts/lens-bridge/Synthesis.lean
