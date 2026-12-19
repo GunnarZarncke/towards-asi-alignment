@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-19 | Physical model proofs | [2026-12-19-physical-proofs.md](2026-12-19-physical-proofs.md) |
 | 2026-12-19 | Physical grounding and stability plan | [2026-12-19-physical-grounding.md](2026-12-19-physical-grounding.md) |
 | 2026-12-19 | Lens and bridge interaction plan | [2026-12-19-interaction-plan.md](2026-12-19-interaction-plan.md) |
 | 2026-12-19 | Correction and authorized revision | [2026-12-19-continuation.md](2026-12-19-continuation.md) |

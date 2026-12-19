@@ -9,7 +9,7 @@ Last updated: 2026-12-17 (Safety-case calculator scope).
 ## Open work
 
 - [Lens and bridge plan](../lens-bridge/PLAN.md) — Audit assumptions through the joint handover case, including intervention refinement, review feasibility and vector constraints.
-- [Physical modeling plan](../lens-bridge/PHYSICAL-MODELING-PLAN.md) — Model a shared disturbance through construction, then check risk transfer and recovery.
+- [Physical modeling plan](../lens-bridge/PHYSICAL-MODELING-PLAN.md) — Finite model checked. Establish actual coupling, explicit construction schedules, and post-entry retention.
 
 **Decision boundary / capability ceiling (follow-up only):** Parts A and B shipped (`2026-12-15-decision-boundary-ceiling.md`). **Expectation 3** and host \(\kappa^*\) still open — [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Plan-only log: `2026-12-15-decision-boundary-plan.md` (closed).
 

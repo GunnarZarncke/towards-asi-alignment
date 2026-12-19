@@ -2,6 +2,29 @@
 
 The first target is a finite joint handover with delayed signals, imperfect observations, shared disturbances and physical construction. Ask whether the participants can keep the probability of irreversible harm below a scoped budget or recover to a region with stable recourse. The system can fail. The model should say how a failure gets into the bound and when the bound stops applying.
 
+## Checked first model
+
+[PhysicalModel.lean](PhysicalModel.lean) uses Lean 4.28.0 and Std. From the repository root run
+
+```sh
+lean drafts/lens-bridge/PhysicalModel.lean
+```
+
+| Result | Scope of the proof |
+|---|---|
+| `tooLate` | Each listed route has a summed lower bound. Impossibility follows for correction issued after the common start time if the route family covers all actual arrivals. |
+| `hiddenChoice` | Two identical observations induce the same distribution over mutually exclusive successful actions. At least one success probability is at most one half. |
+| `jointFailureBound`, `sharedShock`, `sharedIsLaw` | The joint failure mass is at most either marginal. Two valid laws keep the marginals fixed and attain p and p² respectively. The shared event also suppresses notification. |
+| `riskTransfer` | One finite coupling transfers the model risk plus the probability of scope escape. The joint law, its interpretation as the actual marginals and the harm implication are supplied. |
+| `handoverHarm`, `pendingTail`, `recoveryBasin` | Per-history bounds yield h/(h+q) for harm by any finite horizon, a geometric pending tail and a lower bound on recovery. Pending successors can carry the full history. The proof uses no independence between rounds. |
+| `physicalBasin`, `physicalRecovery25` | In a timed example, a pending round constructs shared wiring and advances the clock. A shared shock can disable two fallback routes and hide the notice. With the toy laws, probability of harm by any horizon is at most 1/201 and the probability of recovery by round 25 is at least 99%. |
+| `persistentBlindSpot` | A 20% initial recovery chance can coexist with 80% pending probability forever. A failed trial in the example reveals a persistent fault. |
+| `stableModesUnstableSwitching` | Both fixed modes clear the state in two steps. The alternating sequence grows as 4ⁿ. |
+| `commonDrift`, `scoreTail`, `geometricDecay` | A common drift condition gives the finite-horizon expected-score bound and a bound on probability above a threshold. With zero disturbance the geometric factor decays to zero. The quantitative proofs work at arbitrary finite horizons. |
+| `survivalBound` | Geometric survival upper bound for any finite exposure count given the conditional-hazard recurrence. Counting exposures and establishing the recurrence are inputs. |
+
+The numerical handover models confirmation as a timely successful signal, an armed local timeout and the availability of at least one route. It treats round outcomes as a finite joint event and post-resolution states as absorbing for the first-exit computation. The hazards are test inputs. Neither the toy transition nor the general mass proof establishes that a real notice witnesses recourse, that the timeout remains powered, or that each wiring changes according to the stated timing and dependency model. The checked recovery bound describes entry, and the draft has no retention claim about the concrete recovered state. Infinite-horizon interpretations of the finite bounds require a consistent process and the appropriate limit argument.
+
 ## 1. What this establishes about grounding and embeddedness
 
 An interface proof has two grounding obligations. **Semantic grounding** identifies concrete referents and says what would count as successful correction, damage or recovery. **Causal grounding** justifies the modeled response to actions on those referents, including actions that alter the apparatus used to observe or intervene. Agreement on passive traces is compatible with disagreement after a handover. For instance, an indicator can track a switch perfectly while an alternative power source still lets the machine run. Test the switch together with the actual cessation criterion.
@@ -42,10 +65,10 @@ Risk, legitimacy and stability need a common carrier. A locally successful polic
 
 | Stage | Deliverable | What would force a revision |
 |---|---|---|
-| A. Finite model | Lean model of timed local actions, shared effects and topology changes. Concrete referents, allowed scheduler knowledge, first harm and recovery are named. | Hidden-state action choices, instant feedback, omitted construction states or stale certificates that remain usable by definition. |
-| B. Separations | Paired histories with the same passive audit but different intervention responses, and the same marginal metrics but different joint harm. Include a monitor that fails with the two fallbacks. | Lens already distinguishes the pair, or the allegedly physical transition violates the declared constraints. |
-| C. Transfer | Finite coupling or probability domination proof plus an assumption table for every quantity. Test correlation, missed scope escape and confidence about calibration separately. | Independent marginal certificates cannot bound joint exposure. A scope escape consumes the risk budget before the planned operation. |
-| D. Stability | A checked bounded-recovery or basin result. Compare mandatory recovery, indefinite delegation and legitimately authorized permanent transfer. | Safety at each step permits indefinite delay, or recovery provably relies on observations or resources the actors lack. |
+| A. Finite model | Checked toy kernel. Next make policy observations, each in-flight signal and intermediate construction step explicit. Tie confirmation to a recourse test and quantify over declared schedulers. | Hidden-state action choices, instant feedback, omitted construction states or stale certificates that remain usable by definition. |
+| B. Separations | Checked same-marginal joint effects and hidden-choice examples. Next hold a concrete TSA audit fixed across distinct intervention histories and test which existing field sees the difference. | Lens already distinguishes the pair, or the allegedly physical transition violates the declared constraints. |
+| C. Transfer | Checked the finite coupling implication. Next instantiate it with a concrete and abstract handover and defend bounds on missed scope escape and calibration error. | Independent marginal certificates cannot bound joint exposure. A scope escape consumes the risk budget before the planned operation. |
+| D. Stability | Checked entry, drift and survival bounds and switching and persistence separations. Next add post-entry retention and compare mandatory recovery, indefinite delegation and legitimately authorized permanent transfer. | Safety at each step permits indefinite delay, or recovery provably relies on observations or resources the actors lack. |
 | E. TSA interfaces | Compare conclusions with MB1, MB9, MB4/4a, MB5 and MB6. Use physical counterexamples to test the seven conserved fields and joint vector CCI constraints. | Existing premises are too weak or refer to different carriers, histories or permissions. Record the exact adapter, new evidence obligation or proposed theorem change. |
 
 Estimate or bound channel delays, interference, shared failure modes, review capacity and detection latency using measurements, physical constraints or justified conservative bounds. Include interventions and topology changes in evidence collection. Record the tested operating range. Where empirical data cannot constrain a parameter, report sensitivity and the break-even bound needed for the claim. Move beyond finite models only when a specific missing effect or proof obligation requires it.
