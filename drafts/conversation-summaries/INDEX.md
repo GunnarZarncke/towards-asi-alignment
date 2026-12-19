@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-19 | Lens and bridge interaction plan | [2026-12-19-interaction-plan.md](2026-12-19-interaction-plan.md) |
 | 2026-12-19 | Correction and authorized revision | [2026-12-19-continuation.md](2026-12-19-continuation.md) |
 | 2026-12-17 | Lens and bridge synthesis, standalone Lean checks | [2026-12-17-lens-bridge.md](2026-12-17-lens-bridge.md) |
 | 2026-12-17 | **Safety-case calculator scope** — Omit Market 7 and the basin OR from the single-`ASI_i` product; remove scenario weights; `doomGivenAsi` only. | [2026-12-17-safety-case-calculator-scope.md](2026-12-17-safety-case-calculator-scope.md) |
