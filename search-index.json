@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T02:52:33.117Z",
+  "generatedAt": "2026-12-21T11:49:03.459Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
   "description": "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
-  "entryCount": 459,
+  "entryCount": 460,
   "entries": [
     {
       "title": "$\\alpha$",
@@ -2211,7 +2211,7 @@
     {
       "title": "Reference cards",
       "type": "artifact",
-      "summary": "Alphabetical index of 573 bibliography entries as site cards — each links to citing chapters and appendices.",
+      "summary": "Alphabetical index of 574 bibliography entries as site cards — each links to citing chapters and appendices.",
       "url": "/cards/artifact/reference-index/"
     },
     {
@@ -2231,6 +2231,12 @@
       "type": "agenda",
       "summary": "Can automated checking and a theory of embedded agents (shared concepts, corrigibility under self-improvement, program equilibrium) be made precise enough to constrain superintelligent systems?",
       "url": "/cards/agenda/resolution/"
+    },
+    {
+      "title": "Rhode Island v. OpenAI: sworn lab testimony on AI safety",
+      "type": "news",
+      "summary": "Kentucky CID declarations in the Rhode Island AG suit. Excerpts informing the state of how AI labs address AI safety subproblems.",
+      "url": "/cards/news/field-news-ri-declarations-dec-2026/"
     },
     {
       "title": "Robust invariance",

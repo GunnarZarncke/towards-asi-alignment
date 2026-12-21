@@ -8,6 +8,15 @@
     <lastBuildDate>Wed, 16 Dec 2026 12:00:00 GMT</lastBuildDate>
     <generator>towards-asi-alignment-site/build-feed.mjs</generator>
     <item>
+      <title>[News] Rhode Island v. OpenAI: sworn lab testimony on AI safety</title>
+      <link>https://towards-alignment.com/cards/news/field-news-ri-declarations-dec-2026/</link>
+      <guid isPermaLink="true">https://towards-alignment.com/cards/news/field-news-ri-declarations-dec-2026/</guid>
+      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Former staff filed declarations on how labs handle control, audits, and release bars.</description>
+      <category>news</category>
+      <enclosure url="https://towards-alignment.com/field-news/memes/2026-12-ri-declarations.jpg" length="30719" type="image/jpeg" />
+    </item>
+    <item>
       <title>[News] In the huggingface event, no agent was authorized to halt the run</title>
       <link>https://towards-alignment.com/cards/news/field-news-humenansky-coordination-dec-2026/</link>
       <guid isPermaLink="true">https://towards-alignment.com/cards/news/field-news-humenansky-coordination-dec-2026/</guid>
