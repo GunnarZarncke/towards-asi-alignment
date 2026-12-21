@@ -30,4 +30,4 @@ Prompts: `7c6d3d2c-184f-461b-b67c-36a4f3f154e8`, `1a968ccd-17cc-41a4-b908-d93a10
 
 ## Commits
 
-- `6a5e3d58d8` — Cite latent quasi-agents in Ch. 7 boundary scaling.
+- `ab80fea71c` — Cite latent quasi-agents in Ch. 7 boundary scaling.

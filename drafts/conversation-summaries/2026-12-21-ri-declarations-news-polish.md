@@ -19,4 +19,4 @@ User follow-ups on `field-news-ri-declarations-dec-2026`: smaller in-page meme, 
 
 ## Commits
 
-- (this session) RI declarations field news polish.
+- `1aea0d9c64` — Polish RI declarations field news card layout.
