@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-21 (RI declarations field news polish).
+Last updated: 2026-12-21 (latent agency cite in Ch. 7).
 
 ---
 
@@ -39,6 +39,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-21:** **Latent agency in Ch. 7** — Witkowski et al. quasi-agent hypothesis cited under Wrong Scale as a smaller-than-chatbot candidate. Log: `2026-12-21-latent-agency-ch07.md`.
 
 **2026-12-18:** **serve-site watch-sync** — Dev `./serve-site.sh` re-runs incremental `npm run sync` on metadata edits (`--no-watch-sync` to disable). Log: `2026-12-18-serve-site-watch-sync.md`.
 

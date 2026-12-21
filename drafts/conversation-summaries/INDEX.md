@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-21 | **Latent agency in Ch. 7** — Quasi-agent hypothesis cited under Wrong Scale. | [2026-12-21-latent-agency-ch07.md](2026-12-21-latent-agency-ch07.md) |
 | 2026-12-21 | **RI declarations news polish** — Linked market headings, meme size, Markets 14/18 sections. | [2026-12-21-ri-declarations-news-polish.md](2026-12-21-ri-declarations-news-polish.md) |
 | 2026-12-18 | **RI testimony on market cards** — Overlays on Appendix P prediction cards; sync-predictions merge. | [2026-12-18-ri-prediction-market-testimony.md](2026-12-18-ri-prediction-market-testimony.md) |
 | 2026-12-18 | **RI declarations field news** — Sworn testimony grouped by Appendix P market, meme, links to prediction cards. | [2026-12-18-ri-declarations-news-cards.md](2026-12-18-ri-declarations-news-cards.md) |

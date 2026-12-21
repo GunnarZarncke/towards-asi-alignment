@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261221T112722.444Z",
+  "_as_of": "20261221T113859.740Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 7,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -936,8 +936,16 @@
     "key": "GZ",
     "prior": "GZ"
   },
+  "chapters/ch07-finding-boundary.tex#29": {
+    "agent": 6,
+    "file": "chapters/ch07-finding-boundary.tex",
+    "human": 0,
+    "index": 29,
+    "key": "GZ+AI",
+    "prior": "GZ+AI"
+  },
   "chapters/ch07-finding-boundary.tex#3": {
-    "agent": 0,
+    "agent": 12,
     "file": "chapters/ch07-finding-boundary.tex",
     "human": 60,
     "index": 3,
@@ -969,7 +977,7 @@
     "prior": "GZ+AI"
   },
   "chapters/ch07-finding-boundary.tex#37": {
-    "agent": 14,
+    "agent": 28,
     "file": "chapters/ch07-finding-boundary.tex",
     "human": 0,
     "index": 37,
@@ -981,6 +989,14 @@
     "file": "chapters/ch07-finding-boundary.tex",
     "human": 0,
     "index": 47,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch07-finding-boundary.tex#48": {
+    "agent": 2,
+    "file": "chapters/ch07-finding-boundary.tex",
+    "human": 0,
+    "index": 48,
     "key": "AI",
     "prior": "AI"
   },
