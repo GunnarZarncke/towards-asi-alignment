@@ -473,6 +473,11 @@ code {
   color: var(--color-muted);
 }
 
+.content-card :global(.book-figure--meme-narrow img) {
+  max-width: min(50vw, 28rem);
+  width: 100%;
+}
+
 .content-card :global(.katex-display) {
   overflow-x: auto;
   overflow-y: hidden;

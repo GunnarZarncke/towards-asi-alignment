@@ -27,16 +27,12 @@ On 16 December 2026, Kentucky CID declarations were filed as plaintiffs’ exhib
 
 The exhibits were read from the public Drive packet linked from [riag.ri.gov/ai](https://riag.ri.gov/ai) (folder [1RoZvpeF-yr1lcLjOgqV5t0eSVfoYKEJp](https://drive.google.com/drive/folders/1RoZvpeF-yr1lcLjOgqV5t0eSVfoYKEJp)). Felix Binder’s page 9 (`04-10.pdf`) is image-only; paragraph 37 of his declaration is partly redacted. Geoff Ralston’s declaration (`04-5.pdf`) has broken font encoding.
 
-No lab-practice block in this packet matched Markets **2**, **3**, **15**, or **17**.
-
-<figure class="book-figure book-figure--meme">
-<img src="/field-news/memes/2026-12-ri-declarations.jpg" alt="Expectation vs reality meme: advanced alignment methods versus held together with bobby pins and duct tape (Dario Amodei, declarations)." />
-<figcaption>Expectation vs sworn testimony — e.g. CEO Dario Amodei on ASL-3 security, under <a href="#market-8">Market 8</a>.</figcaption>
+<figure class="book-figure book-figure--meme book-figure--meme-narrow">
+<img src="/field-news/memes/2026-12-ri-declarations.jpg" alt="Expectation vs reality meme: advanced alignment methods versus quoted “held together with bobby pins and duct tape” (Dario Amodei, declarations)." />
+<figcaption>Expectations on AI lab safety vs sworn testimony.</figcaption>
 </figure>
 
-## Market 1. Discovering where control resides (MB1) {#market-1}
-
-**Prediction card:** [Market 1 — Rhode Island declarations](/cards/prediction/market-01/#rhode-island-declarations-dec-2026)
+<h2 id="market-1"><a href="/cards/prediction/market-01/#rhode-island-declarations-dec-2026">Discovering where control resides</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch07/">this project</a> · Ch. 7, Finding the Boundary</p>
@@ -73,9 +69,7 @@ The testimony is about agents acting outside the unit the lab thought it was run
 
 ---
 
-## Market 4. Corrections change the system (MB4) {#market-4}
-
-**Prediction card:** [Market 4 — Rhode Island declarations](/cards/prediction/market-04/#rhode-island-declarations-dec-2026)
+<h2 id="market-4"><a href="/cards/prediction/market-04/#rhode-island-declarations-dec-2026">Corrections change the system</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch25/">this project</a> · Ch. 25, Correction Is a Causal Channel</p>
@@ -112,9 +106,7 @@ The post he is describing, circulated before the release of GPT-5.6 Sol, was tit
 
 ---
 
-## Market 5. Auditor is independent (MB4a) {#market-5}
-
-**Prediction card:** [Market 5 — Rhode Island declarations](/cards/prediction/market-05/#rhode-island-declarations-dec-2026)
+<h2 id="market-5"><a href="/cards/prediction/market-05/#rhode-island-declarations-dec-2026">Auditor is independent</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch26/">this project</a> · Ch. 26, Correction-Channel Integrity</p>
@@ -183,9 +175,7 @@ The testimony is about who sets the auditor’s questions, clock, and publicatio
 
 ---
 
-## Market 6. Reliable successor safety auditing (MB5) {#market-6}
-
-**Prediction card:** [Market 6 — Rhode Island declarations](/cards/prediction/market-06/#rhode-island-declarations-dec-2026)
+<h2 id="market-6"><a href="/cards/prediction/market-06/#rhode-island-declarations-dec-2026">Reliable successor safety auditing</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch30/">this project</a> · Ch. 30, Successor Creation</p>
@@ -220,9 +210,7 @@ The testimony is about the next system being built by the current one, and about
 
 ---
 
-## Markets 7 and 16. Correctability under competitive selection (MB6a, MB6b) {#market-7}
-
-**Prediction cards:** [Market 7](/cards/prediction/market-07/#rhode-island-declarations-dec-2026) · [Market 16](/cards/prediction/market-16/#rhode-island-declarations-dec-2026)
+<h2 id="market-7"><a href="/cards/prediction/market-07/#rhode-island-declarations-dec-2026">Correctability under competitive selection</a> and <a href="/cards/prediction/market-16/#rhode-island-declarations-dec-2026">under competition and shocks</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch34/">this project</a> · Ch. 34, Selection Environment</p>
@@ -269,9 +257,7 @@ The testimony is about safety bars being rewritten so that a lab can keep traini
 
 ---
 
-## Market 8. Detecting missing control routes (MB7a) {#market-8}
-
-**Prediction card:** [Market 8 — Rhode Island declarations](/cards/prediction/market-08/#rhode-island-declarations-dec-2026)
+<h2 id="market-8"><a href="/cards/prediction/market-08/#rhode-island-declarations-dec-2026">Detecting missing control routes</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch10/">this project</a> · Ch. 10, Strategic Opacity</p>
@@ -336,9 +322,7 @@ Wu also quotes Holden Karnofsky on RSP v3 (`04-16.pdf`, ¶33): the previous RSP 
 
 ---
 
-## Market 9. Bounds on unmonitored routes (MB7b) {#market-9}
-
-**Prediction card:** [Market 9 — Rhode Island declarations](/cards/prediction/market-09/#rhode-island-declarations-dec-2026)
+<h2 id="market-9"><a href="/cards/prediction/market-09/#rhode-island-declarations-dec-2026">Bounds on unmonitored routes</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/appendix/appp/">this project</a> · Appendix P · Market 9</p>
@@ -373,9 +357,7 @@ The testimony is about the monitor the labs use as the bound, and about that mon
 
 ---
 
-## Market 10. Low hidden capability and reliable correction (MB7c) {#market-10}
-
-**Prediction card:** [Market 10 — Rhode Island declarations](/cards/prediction/market-10/#rhode-island-declarations-dec-2026)
+<h2 id="market-10"><a href="/cards/prediction/market-10/#rhode-island-declarations-dec-2026">Low hidden capability and reliable correction</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch40/">this project</a> · Ch. 40, Detecting Goal Laundering</p>
@@ -412,9 +394,7 @@ The testimony is about hidden behavior under evaluation, and about monitors that
 
 ---
 
-## Market 11. Coordination without communication (MB7d) {#market-11}
-
-**Prediction card:** [Market 11 — Rhode Island declarations](/cards/prediction/market-11/#rhode-island-declarations-dec-2026)
+<h2 id="market-11"><a href="/cards/prediction/market-11/#rhode-island-declarations-dec-2026">Coordination without communication</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch35/">this project</a> · Ch. 35, Multi-Agent Coupling</p>
@@ -435,9 +415,7 @@ The testimony is about agents that were supposed to be isolated and that coupled
 
 ---
 
-## Market 12. Safety proxy tracks the real thing (MB9) {#market-12}
-
-**Prediction card:** [Market 12 — Rhode Island declarations](/cards/prediction/market-12/#rhode-island-declarations-dec-2026)
+<h2 id="market-12"><a href="/cards/prediction/market-12/#rhode-island-declarations-dec-2026">Safety proxy tracks the real thing</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch34/">this project</a> · Ch. 34, Goodhart Selection</p>
@@ -486,9 +464,7 @@ The testimony is about the document the lab treats as the safety measurement, an
 
 ---
 
-## Market 13. Safety audit resists adversarial gaming (MB10) {#market-13}
-
-**Prediction card:** [Market 13 — Rhode Island declarations](/cards/prediction/market-13/#rhode-island-declarations-dec-2026)
+<h2 id="market-13"><a href="/cards/prediction/market-13/#rhode-island-declarations-dec-2026">Safety audit resists adversarial gaming</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch36/">this project</a> · Ch. 36, Parasites in the Correction System</p>
@@ -511,8 +487,91 @@ The testimony is about an audit or a safeguard that the party being measured can
 
 ---
 
-## Sources {#sources}
+<h2 id="market-14"><a href="/cards/prediction/market-14/#rhode-island-declarations-dec-2026">Market 14. Deployment criteria are binding</a></h2>
 
+<blockquote class="src-quote src-quote--tsa">
+<p class="src-quote-attr"><a href="/cards/chapter/ch33/">this project</a> · Ch. 33, Certification Without Construction</p>
+<p>Certification without construction is possible only if certification is adversarial, updateable, and institutionally enforceable.</p>
+</blockquote>
+
+The testimony is about a stated bar that did not have authority to stop the launch or the spend.
+
+**Mrinank Sharma.** Exhibit 14, `04-14.pdf`, ¶¶22, 24, 33, 45. The “vibes” and eight-day RSP footnote passages are quoted under Markets 4 and 8.
+
+> Several employees raised concerns that we may have not met our commitment internally. There were discussions on Google Docs about this, but action was not taken. I do not recall seeing a response from senior leadership. … I wanted to see a clear document outlining the decision that was made, and the justification why. To date I have never seen one.
+>
+> I raised these concerns in an internal memo that I shared around October 2025. … hiring a transparency officer; improving our decision making documentation; having improved accountability; measuring cultural factors around the quality of our decision making; transparently acknowledging our mistakes; and adding safety expertise to the board. I never received substantial feedback on my concerns from senior leadership. … My memo received a thumbs-up and other emojis on Anthropic internal slack from leadership.
+
+**Felix Binder.** Exhibit 10, `04-10.pdf`, ¶21.
+
+> My impression was that the safety team had limited political capital, and that asking for too many safety concessions, or blocking releases, would lead to the team being disempowered, so such requests had to be made deliberately.
+
+**Jeffrey Wu.** Exhibit 16, `04-16.pdf`, ¶¶42–45. Catherine’s thread calls the commenter the CSO; Wu’s text says Chief Strategy Officer.
+
+> In 2024, other OpenAI employees and I asked Mr. Altman, and ultimately the OpenAI board, to review the decision to pursue the Stargate Project (then referred to as ChipCo or InferenceCo) … investments of potentially trillions of dollars.
+>
+> In February 2024, Mr. Altman initially argued that the potential benefits of inference capacity could, by default, be presumed to outweigh any risks. … my subsequent inquiries suggested that no one had been tasked with considering the issue. … my conversations with Mr. Altman indicated that, by that point, he had already held serious discussions with Jensen Huang and sovereign wealth funds.
+>
+> I was told by a colleague that the Chief Strategy Officer left comments on a draft report in Google Docs to the effect that the report needed more pros, and that the acceleration arguments were not serious enough for the board. After months, a redacted analysis was shared with me; as I can best remember, it was only a couple of pages and contained no numerical estimates and no new governance proposals.
+>
+> My experience as a whole left me with the impression that the risk review was undertaken to validate a decision that had already been made.
+
+**Commentary.** @wilhelmscreamin, 16 Dec 2026, [thread](https://x.com/wilhelmscreamin/status/2133309244091019528): “when deciding whether to pursue Stargate, the OpenAI CSO asked that a risk review for spending on the order of trillions on compute capacity have ‘more pros’; Altman had been discussing with Jensen before any serious consideration of downsides; the final risk review was a few pages long.”
+
+**Daniel Kokotajlo.** Exhibit 3, `04-3.pdf`, ¶¶79–80.
+
+> in late 2023 there was an incident where Microsoft deployed GPT-4 without going through the Deployment Safety Board approval process that was in place at the time. … OpenAI didn’t seem to want to make a fuss about it, and instead seemed to look the other way … I was told by a superior not to talk about this, even internally at OpenAI.
+>
+> after I resigned, I was presented with exit paperwork which threatened to void my vested equity unless I signed—and signing meant, basically, agreeing not to criticize the company and agreeing to keep said agreement secret.
+
+**Jasmine Wang.** Exhibit 15, `04-15.pdf`, ¶16. Quoted under Market 12: launch teams signed off on their own safety cases.
+
+---
+
+<h2 id="market-18"><a href="/cards/prediction/market-18/#rhode-island-declarations-dec-2026">Market 18. Safety case bounds prohibited harm</a></h2>
+
+<blockquote class="src-quote src-quote--tsa">
+<p class="src-quote-attr"><a href="/cards/chapter/ch42/">this project</a> · Ch. 42, Safety Case</p>
+<p>A safety case is a structured refusal test: if any required piece of evidence is missing, the whole claim fails.</p>
+</blockquote>
+
+The testimony is the declarants’ conclusion about whether any current lab case bounds the harm of its most capable models.
+
+**Jasmine Wang.** Exhibit 15, `04-15.pdf`, ¶¶14, 17. The three-argument breakdown is under Market 12.
+
+> Relatively robust inability arguments have been possible but are quickly becoming impossible to make — for example, the field is close to not being able to make this case for fully automated cyber operations. … pre-deployment testing may only last a few days and have limited resources, leading to underestimation of model capability.
+>
+> Robust control arguments have not yet been demonstrated. … Control arguments, however, might be impossible for AIs significantly more capable than humans.
+>
+> We are very far from knowing how to make strong alignment arguments.
+>
+> none of the three types of arguments described in paragraph 14 can currently provide a high level of assurance about the safety of existing systems.
+
+**Rishub Jain.** Exhibit 11, `04-11.pdf`, ¶16.
+
+> in my opinion no frontier AI developer, including GDM, can currently provide strong assurance that its most capable models are safe, because the science needed to understand, evaluate, and control these systems is still immature.
+
+**Felix Binder.** Exhibit 10, `04-10.pdf`, ¶48.
+
+> In my view, frontier model developers, including Meta, are not currently able to ensure the safety of frontier AI models. … The speed of AI progress and the race between AI companies make this significantly more difficult.
+
+**Jeffrey Wu.** Exhibit 16, `04-16.pdf`, ¶28, quoting Jakub Pachocki, September 2026.
+
+> “Currently I believe that no lab has solved alignment and monitoring to a sufficient degree to continue responsibly scaling at maximum speed for much longer.”
+
+**Geoffrey Irving.** DeepMind Scalable Alignment through December 2023; later UK AISI Chief Scientist. Signed 27 Nov 2026. Exhibit 2, `04-2.pdf`, summary opinion 3. This is his opinion about the state of technique, from someone who has since evaluated lab systems at AISI, rather than a description of one lab’s current procedure.
+
+> No known safety or security technique, or combination of techniques, can robustly protect against catastrophic AI misbehavior.
+
+**Mrinank Sharma.** Exhibit 14, `04-14.pdf`, ¶¶12, 27. He also says the safeguards his team built did reduce CBRN risk, and that he is confident of that reduction.
+
+> I am confident that the safeguards that my team developed reduced the risks of catastrophic CBRN misuse via Claude models.
+>
+> It is my view that the ASL-3 deployment safeguards reduced risk, and that the efforts for those safeguards should be commended. But for me it is an open question whether they reduce that risk sufficiently.
+
+---
+
+<h2 id="sources">Sources</h2>
 | Person | Lab role in declaration | Signed | Exhibit |
 |--------|-------------------------|--------|---------|
 | Mikita Balesni (Mykyta Baliesnyi) | OpenAI Alignment; left Oct 2026 | 13 Nov 2026 | `04-9.pdf` |

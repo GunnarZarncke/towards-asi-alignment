@@ -492,7 +492,7 @@ def run_expectation_reality_job(job: dict) -> Path:
             fill="black",
             stroke_fill="white",
             stroke_width=0,
-            max_size=20,
+            max_size=16,
         )
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         out_path = OUTPUT_DIR / f"{job_id}.jpg"

@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-18 (RI declarations field news + Appendix P market testimony overlays).
+Last updated: 2026-12-21 (RI declarations field news polish).
 
 ---
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ## Recently shipped
 
 **2026-12-18:** **serve-site watch-sync** — Dev `./serve-site.sh` re-runs incremental `npm run sync` on metadata edits (`--no-watch-sync` to disable). Log: `2026-12-18-serve-site-watch-sync.md`.
+
+**2026-12-21:** **RI declarations field news polish** — Linked market headings, HTML anchors, narrow meme, Markets 14/18 sections; regen meme with quoted duct-tape line. Log: `2026-12-21-ri-declarations-news-polish.md`.
 
 **2026-12-18:** **Rhode Island declarations field news** — `field-news-ri-declarations-dec-2026` with per-market testimony, TSA quotes, expectation/reality meme; extract `context/extracts/ri-openai-declarations-by-subproblem.md`. Logs: `2026-12-18-ri-declarations-by-subproblem.md`, `2026-12-18-ri-declarations-news-cards.md`.
 
