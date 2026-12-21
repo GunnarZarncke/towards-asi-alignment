@@ -1,6 +1,6 @@
 # LW wiki tags — TSA differentiations
 
-Status: **catalog + alternative phrasings** (2026-11-05). Live edits already on [corrigibility](https://www.lesswrong.com/w/corrigibility-1) and [embedded agency](https://www.lesswrong.com/w/embedded-agency). Companion to App P (`appendices/appP-bridge-predictions.tex`) and App B. Not scheduled. Sibling: quoting wiki *into* the book is [`lw-wiki-chapter-quotes.md`](lw-wiki-chapter-quotes.md).
+Status: **catalog + alternative phrasings** (2026-11-05). Live edits already on [corrigibility](https://www.lesswrong.com/w/corrigibility-1) and [embedded agency](https://www.lesswrong.com/w/embedded-agency). Companion to App P (`appendices/appP-bridge-predictions.tex`) and App B. Not scheduled. Sibling: quoting wiki *into* the book (applied) — [`../attic/lw-wiki-chapter-quotes.md`](../attic/lw-wiki-chapter-quotes.md).
 
 **Why.** Arbital folded into the [LessWrong wiki](https://www.lesswrong.com/w). Genuine cuts that live in App B / App P should be offered *there* as improvements to existing tags, not as a TSA overlay wiki.
 

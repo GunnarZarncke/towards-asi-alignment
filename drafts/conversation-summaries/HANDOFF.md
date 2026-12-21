@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-21 (latent agency cite in Ch. 7).
+Last updated: 2026-12-21 (robotics / embodied cognition cite-clean; closed lane plans → `drafts/plans/attic/`).
 
 ---
 
@@ -18,6 +18,8 @@ Last updated: 2026-12-21 (latent agency cite in Ch. 7).
 
 **Growth / integration regimes (v2 variant, author decisions):** Classify construction parts by regime before Families B/E; optional organic family and integration backtests. [`growth-integration-v2.md`](../plans/construct/growth-integration-v2.md). Log: `2026-12-07-growth-integration-v2.md`.
 
+**Robotics / embodied cognition (2.0 plan, author decisions):** Literature briefing mapped onto existing chapters and Construct families. Embodiment as coupling constraints. Cite-clean and bib intake done; no manuscript insert yet. Not v1. Author note: short-term aintelope funding via robot maintenance constraints, not benchmaxing; dual use unchanged. [`robotics-embodied-v2.md`](../plans/construct/robotics-embodied-v2.md). Log: `2026-12-21-robotics-embodied-v2-plan.md`.
+
 **Harmful agentic activity detection (plan, author decisions open):** Production detection of agent units and harm indicators from operator logs, for regulators who do not take the provider's roster. EU AI Safety Tools tender as the adjacent purchase that is not yet this shape. Funding card drafted in the plan, not added. Next: author answers plan §10. [`harmful-agency-detection.md`](../plans/harmful-agency-detection.md). Log: `2026-12-05-harmful-agency-detection-plan.md`.
 
 **Steering-structure detection (sketch, not scheduled):** Who steers an agent in an incident — observational fingerprints, interventions, sim/backtest, deferred. [`steering-structure.md`](../plans/steering-structure.md). First step named there: frozen GH Archive fingerprint backtest. Log: `2026-12-04-steering-structure-plan.md`.
@@ -30,7 +32,7 @@ Last updated: 2026-12-21 (latent agency cite in Ch. 7).
 
 **Canonical list:** [`metadata/TODO.md`](../../metadata/TODO.md) — lanes, boards, sizes, gates. Do not duplicate here.
 
-**Active lanes:** [`backtest.md`](../plans/backtest/backtest.md) · [`field.md`](../plans/field/field.md) · [`spine.md`](../plans/spine/spine.md) · [`construct.md`](../plans/construct/construct.md) · [`claim-extract.md`](../plans/claim-extract/claim-extract.md) — checklists in each file. Claim-extract: **Ch. 1** stopping rule and **Ch. 7** discovery score shipped in prose; **Ch. 7** `jsonl` still optional. Ch. 5 when author asks. Logs: `2026-10-16-ch01-claim-extract.md`, `2026-10-20-ch01-claim-extract-author-decisions.md`, `2026-12-15-decision-boundary-ceiling.md`. 2.0 coupled-system reading: [`embedded-v2.md`](../plans/construct/embedded-v2.md). Reader contracts: [`bridge-first-use.md`](../plans/spine/bridge-first-use.md) · front-door vocabulary policy in `INSTRUCTIONS.md` §2 (Voice lane closed; plan in `drafts/attic/voice-plan.md`). Bridge 2027 markets: [`bridge-prediction-markets.md`](../plans/predictions/bridge-prediction-markets.md) (`0.4`) · [`prediction-interface.md`](../plans/predictions/prediction-interface.md) · [`assurance-risk-modelling.md`](../plans/predictions/assurance-risk-modelling.md) (Phase 3 shipped; three-way YES/NO/OTHER; **next:** [`eval-registry-split.md`](../plans/predictions/eval-registry-split.md) — catalog 1–13 & 15–18 point to versioned registry pages; `snapshotTag: snapshot-0` pinned (claims repo `3563a88`); Market 14 full box; Markets 19–21 full appendix boxes until Phase 4; **next:** Metaculus listing, independent host transfer, Zenodo; workbench `aintelope/ai-safety-claims-workbench`); then Phase 4.
+**Active lanes:** [`backtest.md`](../plans/backtest/backtest.md) · [`field.md`](../plans/field/field.md) · [`spine.md`](../plans/spine/spine.md) · [`construct.md`](../plans/construct/construct.md) · [`claim-extract.md`](../plans/claim-extract/claim-extract.md) — checklists in each file. Claim-extract: **Ch. 1** stopping rule and **Ch. 7** discovery score shipped in prose; **Ch. 7** `jsonl` still optional. Ch. 5 when author asks. Logs: `2026-10-16-ch01-claim-extract.md`, `2026-10-20-ch01-claim-extract-author-decisions.md`, `2026-12-15-decision-boundary-ceiling.md`. 2.0 coupled-system reading: [`embedded-v2.md`](../plans/construct/embedded-v2.md). Reader contracts: [`bridge-first-use.md`](../plans/attic/bridge-first-use.md) (closed) · front-door vocabulary policy in `INSTRUCTIONS.md` §2 (Voice lane closed; plan in `drafts/attic/voice-plan.md`). Bridge 2027 markets: [`bridge-prediction-markets.md`](../plans/predictions/bridge-prediction-markets.md) (`0.4`) · [`prediction-interface.md`](../plans/predictions/prediction-interface.md) · [`assurance-risk-modelling.md`](../plans/predictions/assurance-risk-modelling.md) (Phase 3 shipped; three-way YES/NO/OTHER; **next:** [`eval-registry-split.md`](../plans/predictions/eval-registry-split.md) — catalog 1–13 & 15–18 point to versioned registry pages; `snapshotTag: snapshot-0` pinned (claims repo `3563a88`); Market 14 full box; Markets 19–21 full appendix boxes until Phase 4; **next:** Metaculus listing, independent host transfer, Zenodo; workbench `aintelope/ai-safety-claims-workbench`); then Phase 4.
 
 Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic/`.
 
@@ -39,6 +41,10 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-21:** **Robotics / embodied cognition cite-clean** — Tokens stripped; selected references verified; bib keys and `\bibsummary` lines added; no manuscript insert. Log: `2026-12-21-robotics-embodied-v2-plan.md`.
+
+**2026-12-21:** **Robotics / embodied cognition 2.0 plan** — Coupling-constraint briefing mapped onto existing chapters; cite-clean first; not v1. Log: `2026-12-21-robotics-embodied-v2-plan.md`.
 
 **2026-12-21:** **Latent agency in Ch. 7** — Witkowski et al. quasi-agent hypothesis cited under Wrong Scale as a smaller-than-chatbot candidate. Log: `2026-12-21-latent-agency-ch07.md`.
 
@@ -216,7 +222,7 @@ Per-session detail lives in [INDEX.md](INDEX.md) (15 newest in root) and [archiv
 
 **2026-11-02:** FutureSearch Markets 1 & 4 snapshots; self-audit instruments (§3.1, §3.8, §3.16 stop on ch15); section-vintage packet; Ch. 1 stopping rule; blind status re-derivation; sandboxed sub-agent MCP + `BLINDING.md`; self-audit 2026-10; parenting ↔ alignment translation + `FrameDisclosure.lean`.
 
-**2026-10-22 – 2026-10-26:** Alignment-frame inventory and spinout paper; lens cards and clickable frame map; frame relations in Lean; Turner/Soares integration (chapter patches + [`spine/turner-soares-integration.md`](../plans/spine/turner-soares-integration.md)); bare vs record-carrying state; frame edge classes and `check_frame_graph.py`.
+**2026-10-22 – 2026-10-26:** Alignment-frame inventory and spinout paper; lens cards and clickable frame map; frame relations in Lean; Turner/Soares integration (chapter patches + [`turner-soares-integration.md`](../plans/attic/turner-soares-integration.md)); bare vs record-carrying state; frame edge classes and `check_frame_graph.py`.
 
 **2026-10-13 – 2026-10-21:** Last Safety Review implementation lane (engine, 3D UI, campaigns plan); PostHog on site/game/demos; Replit unified demos; predictions hub and registry split scaffolding; eval-registry / Appendix P contract work (see Oct archive index).
 

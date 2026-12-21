@@ -147,7 +147,7 @@ After host transfer:
 
 ## Open questions for the author (before any contract is frozen)
 
-Settled: the questions the contracts first listed (Market 1 floor and denominators, adversarial effort, toy versus constructed systems, "previously unseen"; Market 4 persistence, episode floor, per-case bars) are in the chapters, the boxes, and the contracts; see [`chapter-gaps-from-contracts.md`](chapter-gaps-from-contracts.md) G1–G7.
+Settled: the questions the contracts first listed (Market 1 floor and denominators, adversarial effort, toy versus constructed systems, "previously unseen"; Market 4 persistence, episode floor, per-case bars) are in the chapters, the boxes, and the contracts; see [`../attic/chapter-gaps-from-contracts.md`](../attic/chapter-gaps-from-contracts.md) G1–G7.
 
 Settled (2026-10-07 author picks; registry text in `ai-safety-claims/shared-rules/common-v1.yaml` and Market 1 contract). These rules are **fixed for this contract version**. Later versions, if any, go through the usual community process for new contract versions; that is not an open question now.
 

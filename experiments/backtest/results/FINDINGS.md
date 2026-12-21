@@ -459,5 +459,5 @@ yes — stop treating discursive `E_agent` merge alone as a coalition pass on th
 - `experiments/backtest/fixtures/h7-moltbook-mb7a-v1.json`
 - `experiments/backtest/fixtures/h7-moltbook-mb7a-v1.preregistration.json`
 - `drafts/plans/backtest/backtest-v2-moltbook-mb7a.md`
-- `drafts/plans/backtest/backtest-v2-moltbook-inventory.md`
+- `drafts/plans/attic/backtest-v2-moltbook-inventory.md`
 - https://huggingface.co/datasets/jscmp4/Moltbook

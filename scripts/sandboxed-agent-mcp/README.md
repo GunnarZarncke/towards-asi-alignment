@@ -9,7 +9,7 @@ server spawns a **child subprocess** with the matching auth env — no OpenRoute
 or OpenAI vars in `mcp.json`.
 
 Decisions (2026-11): location `scripts/sandboxed-agent-mcp`, Python, Tier 1.
-Design notes: [`drafts/plans/backtest/sandboxed-agent-mcp.md`](../../drafts/plans/backtest/sandboxed-agent-mcp.md).
+Design notes: [`drafts/plans/attic/sandboxed-agent-mcp.md`](../../drafts/plans/attic/sandboxed-agent-mcp.md).
 
 ## Requirements
 

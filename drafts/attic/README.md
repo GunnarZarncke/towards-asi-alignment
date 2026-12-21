@@ -1,6 +1,6 @@
 # Draft attic
 
-Completed or superseded drafting material lives here for provenance, **not as active instructions**. Do not execute closed plans.
+Completed or superseded drafting material lives here for provenance, **not as active instructions**. Do not execute closed plans. Closed **lane** plans from `drafts/plans/` live in [`../plans/attic/`](../plans/attic/).
 
 - Institutional crosswalk → Appendix C.
 - Epigraph candidate pool → spent (all chapters have epigraphs).

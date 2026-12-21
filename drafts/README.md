@@ -9,14 +9,14 @@ Working notes, lane plans, and agent handoff — not manuscript canon. Git histo
 | Resume agent work | [`conversation-summaries/HANDOFF.md`](conversation-summaries/HANDOFF.md) → [`metadata/TODO.md`](../metadata/TODO.md) |
 | LLM blinding (TSA sims and Porter) | [`practical-llm-blinding-protocol.md`](practical-llm-blinding-protocol.md) |
 | Lane checklists | [`plans/README.md`](plans/README.md) |
-| Closed / superseded plans | [`attic/`](attic/) |
+| Closed lane plans | [`plans/attic/`](plans/attic/) · other superseded material | [`attic/`](attic/) |
 
 ## Top-level folders
 
 | Folder | Contents |
 |--------|----------|
 | [`predictions/`](predictions/) | Bridge prediction market criteria, prior-art scan, source docx — hub: [`predictions/README.md`](predictions/README.md) |
-| [`plans/`](plans/) | Active lane checklists (backtest, field, spine, construct, predictions, …) |
+| [`plans/`](plans/) | Active lane checklists; closed lane plans in [`plans/attic/`](plans/attic/) |
 | [`project/`](project/) | Claim spine, shipping-velocity baseline, alternative decomposition (reference), project consistency review, `ch46` correction table |
 | [`ontology/`](ontology/) | Ngo critique, source list, per-source reviews |
 | [`editorial/`](editorial/) | Eq-chain guidance, glossary demotion audit, hostile review, ch34 regime note |

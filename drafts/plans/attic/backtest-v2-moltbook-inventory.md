@@ -1,6 +1,6 @@
 # Backtest v2 — Step 0 inventory: Moltbook public traces
 
-**Status:** inventory + **MB7a scored** 2026-08-31 (W-17 structure_stop) — see [`backtest-v2-moltbook-mb7a.md`](backtest-v2-moltbook-mb7a.md). Parent: [`backtest-v2.md`](backtest-v2.md).
+**Status:** inventory + **MB7a scored** 2026-08-31 (W-17 structure_stop) — see [`backtest-v2-moltbook-mb7a.md`](../backtest/backtest-v2-moltbook-mb7a.md). Parent: [`backtest-v2.md`](../backtest/backtest-v2.md).
 
 **Claim strength:** data-availability and join-feasibility only. Does not discharge any `MB*` bridge.
 

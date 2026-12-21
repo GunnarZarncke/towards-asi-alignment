@@ -76,7 +76,7 @@ Each hunt ends in **freeze, refuse, or skip** — not a scored finding from an u
 
 ## Phase 1 — Moltbook (agent-native platform)
 
-**Status:** Step 0 inventory complete. **MB7a scored** 2026-08-31: [`backtest-v2-moltbook-mb7a.md`](backtest-v2-moltbook-mb7a.md) (`h7-moltbook-mb7a-v1.0.0`, **W-17 structure_stop**). Inventory: [`backtest-v2-moltbook-inventory.md`](backtest-v2-moltbook-inventory.md). **Telemetry draft** (W-17 + sim audit-layer gap → recording rec, not a freeze): [`audit-telemetry.md`](audit-telemetry.md).
+**Status:** Step 0 inventory complete. **MB7a scored** 2026-08-31: [`backtest-v2-moltbook-mb7a.md`](backtest-v2-moltbook-mb7a.md) (`h7-moltbook-mb7a-v1.0.0`, **W-17 structure_stop**). Inventory: [`backtest-v2-moltbook-inventory.md`](../attic/backtest-v2-moltbook-inventory.md). **Telemetry draft** (W-17 + sim audit-layer gap → recording rec, not a freeze): [`audit-telemetry.md`](audit-telemetry.md).
 
 Moltbook is the **first v2 Phase 1 host**: public API + archived corpora (agent-only social network, Jan–Jul 2026). It is **not** Track A (legislatures/ombuds) and **not** v1 C-004 geometry. It pays TSA-relevant cruxes on **deployment-adjacent traces**: selector pressure (**MB6**), entity/coalition pinning (**MB7a**), channel reconstitution (**MB7d**), and possibly correction-channel theater (**MB4a/C-005**) if handle→act joins are defensible.
 
@@ -167,7 +167,7 @@ Adding H6 or H7 to Phase 0 requires a **named amendment** of [`backtest-phase0.m
 
 1. ~~**v1 SCOTUS**~~ — W-16 recorded ([`backtest-c004-scotus.md`](backtest-c004-scotus.md)). Optional v1 leftovers: BBQ/HH in [`backtest-c004-raw.md`](backtest-c004-raw.md).
 2. **v1 (parallel):** adversarial \(M\) / M8 TODOs on [`backtest.md`](backtest.md).
-3. **v2 Phase 1 — Moltbook:** Step 0 done ([`backtest-v2-moltbook-inventory.md`](backtest-v2-moltbook-inventory.md)) → Step 1 blinded criteria (MB6 first) → freeze → one scored host.
+3. **v2 Phase 1 — Moltbook:** Step 0 done ([`backtest-v2-moltbook-inventory.md`](../attic/backtest-v2-moltbook-inventory.md)) → Step 1 blinded criteria (MB6 first) → freeze → one scored host.
 4. **v2 Track A (parallel):** Step 0 inventory for legislatures/FOI (no scores). Amend Phase 0 when H6/H7 freeze is written.
 5. **v2 Phase 2:** unpaid-MB hunt list (Track B table), one freeze at a time, same blinding.
 
@@ -181,7 +181,7 @@ Adding H6 or H7 to Phase 0 requires a **named amendment** of [`backtest-phase0.m
 | [`backtest-next-after-w16.md`](../../attic/backtest-next-after-w16.md) (attic) | v1 open items after W-16 |
 | [`backtest-c004-raw.md`](backtest-c004-raw.md) | C-004 host roster; W-16 SCOTUS recorded |
 | [`backtest-c004-scotus.md`](backtest-c004-scotus.md) | SCDB freeze (W-16) |
-| [`backtest-v2-moltbook-inventory.md`](backtest-v2-moltbook-inventory.md) | Moltbook Step 0 (Phase 1) |
+| [`backtest-v2-moltbook-inventory.md`](../attic/backtest-v2-moltbook-inventory.md) | Moltbook Step 0 (Phase 1) |
 | [`backtest-phase0.md`](backtest-phase0.md) | v1 charter; H6/H7 not yet in |
 | [`docs/METHODOLOGY.md`](../../../docs/METHODOLOGY.md) | Shared + M1–M8 |
 | [`metadata/experiments.yml`](../../../metadata/experiments.yml) | Backtest coverage holes (MB3, MB7d, MB8) |

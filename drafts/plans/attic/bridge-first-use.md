@@ -2,7 +2,7 @@
 
 Status: **implemented** (2026-09-01). Manuscript + `\leanspine` placement. Lean modules unchanged.
 
-**Lanes:** Voice (when the word is allowed) · Spine (home-chapter tags). Pointers: [`voice-plan.md`](../../attic/voice-plan.md) (closed), [`spine.md`](spine.md).
+**Lanes:** Voice (when the word is allowed) · Spine (home-chapter tags). Pointers: [`voice-plan.md`](../../attic/voice-plan.md) (closed), [`spine.md`](../spine/spine.md).
 
 **Non-goals:** Discharge any `MB*` on real systems; retitle Appendix B; site/quiz sync (follow-on); adding `\leanspine` in every chapter that mentions a load.
 
