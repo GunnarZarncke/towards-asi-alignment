@@ -6,7 +6,9 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-21 | **Robotics and embodied cognition 2.0 plan** — Create a plan to integrate `drafts/robotics-emboddied-cognition-and-tsa.md` into TSA v2. Then add... | [2026-12-21-robotics-embodied-v2-plan.md](2026-12-21-robotics-embodied-v2-plan.md) |
 | 2026-12-21 | **RI declarations field news polish** — User follow-ups on `field-news-ri-declarations-dec-2026`: smaller in-page meme, quoted reality-pa... | [2026-12-21-ri-declarations-news-polish.md](2026-12-21-ri-declarations-news-polish.md) |
+| 2026-12-21 | **Closed lane plans to plans/attic** — User: move closed plans to an attic/ folder. | [2026-12-21-plans-attic.md](2026-12-21-plans-attic.md) |
 | 2026-12-21 | **Latent agency cite in Ch. 7** — Add Witkowski et al., *Latent Agency in Large Language Models* as a special case of agent discove... | [2026-12-21-latent-agency-ch07.md](2026-12-21-latent-agency-ch07.md) |
 | 2026-12-18 | **2026-12-18-serve-site-watch-sync** — - User: regenerate site cards on metadata edits during local dev without restart. | [2026-12-18-serve-site-watch-sync.md](2026-12-18-serve-site-watch-sync.md) |
 | 2026-12-18 | **2026-12-18-ri-prediction-market-testimony** — - User: per-market field evidence + sworn testimony sections on prediction cards, sourced from RI... | [2026-12-18-ri-prediction-market-testimony.md](2026-12-18-ri-prediction-market-testimony.md) |
@@ -19,12 +21,10 @@
 | 2026-12-16 | **Resolution agent-foundations evidence** — Cite the Resolution agent-foundations threads note on the agenda card, and update the field-overv... | [2026-12-16-resolution-agent-foundations.md](2026-12-16-resolution-agent-foundations.md) |
 | 2026-12-16 | **Import FlorianDietz/research feed** — Import the knowledge feed at https://github.com/FlorianDietz/knowledge-research. | [2026-12-16-import-floriandietz-research.md](2026-12-16-import-floriandietz-research.md) |
 | 2026-12-16 | **Humenansky field news** — News card for Humenansky's coordination post. Quotes from the post, sources she cites, and TSA. M... | [2026-12-16-humenansky-field-news.md](2026-12-16-humenansky-field-news.md) |
-| 2026-12-16 | **Distributional AGI (Tomasev) crosswalk** — User asked whether arXiv:2512.16856 (*Distributional AGI Safety*) matters for TSA; then to cite r... | [2026-12-16-distributional-agi-tomasev.md](2026-12-16-distributional-agi-tomasev.md) |
-| 2026-12-16 | **Dissent channel home** — Give whistleblowing, a training flag, and the contest outlet one manuscript home, one glossary en... | [2026-12-16-dissent-channel.md](2026-12-16-dissent-channel.md) |
 
 ## Archive by month
 
-- **2026-12** (42): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
+- **2026-12** (57): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
 - **2026-11** (47): [2026-11-INDEX.md](archive/2026-11-INDEX.md)
 - **2026-10** (119): [2026-10-INDEX.md](archive/2026-10-INDEX.md)
 - **2026-09** (101): [2026-09-INDEX.md](archive/2026-09-INDEX.md)
