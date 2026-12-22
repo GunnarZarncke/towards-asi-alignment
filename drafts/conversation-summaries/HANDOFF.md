@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-22 (safety-case `deadlineNote` manifest + calculator inspector).
+Last updated: 2026-12-22 (MB4a on Spine III Lean diagram).
 
 ---
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-22:** **MB4a on Spine III diagram** — Dashed `MB4a` bridge node beside `MB4` in `03-correction-successors.dot`; edges to P24 (ValidRef/CCI validity) and FSHUT (CI ⇒ channel ⇒ shutdown); PNG regenerated. Log: `2026-12-22-lean-spine-mb4a-diagram.md`.
 
 **2026-12-22:** **Safety-case deadline inspector copy** — Hand-written `deadlineNote` per component/OR member/scope row in `metadata/safety-case-model.yml`; site calculator reads it for deadline `p` sliders (not expand-button tooltips). Log: `2026-12-22-safety-case-deadline-notes.md`.
 
