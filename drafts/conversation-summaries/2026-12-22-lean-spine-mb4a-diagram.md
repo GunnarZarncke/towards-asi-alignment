@@ -23,4 +23,4 @@ User asked where MB4a appears on spine diagrams, how it connects logically to dr
 - `formal/AlignmentProofSpine/Correction.lean` (`MB4a_measured_path_legitimacy`)
 
 ## Commits
-- (pending) Add MB4a to Spine III Lean proof diagram.
+- `edb174e23d` Add MB4a to Spine III Lean proof diagram.
