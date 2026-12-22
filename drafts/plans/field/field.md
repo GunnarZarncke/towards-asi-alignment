@@ -123,10 +123,12 @@ Notes derived from [aisafetyagendas.com] related to field structure and [./const
 3. **Lean field-local pass** — only where a finite model or interface record is missing (P1 MB4 homograph, P1 MB9 grounding interface, P2 ELK separation already partial).
 4. **Manuscript WWCTV** — forward refs for MB10 noun, MB6 Demski homograph, MB9 conservativity vs GSAI completeness.
 5. **Evidence catalog audit** — verify bridge tags on ev rows match noun intent (especially MB7 vs MB10).
+6. **Coverage matrix v2** — additional columns MB4b, MB7a–c + retag pass; preliminary inventory in [`../construct/embedded-v2.md`](../construct/embedded-v2.md) § Coverage matrix v2.
 
 ## Checklist
 
 - [ ] Field crux divergence — inventory → App B notes → field-local Lean (no new `MB*`)
+- [ ] Coverage matrix v2 (MB4b, MB7a–c columns; `evidence.yml` retag; MB8 column policy) — [`../construct/embedded-v2.md`](../construct/embedded-v2.md) § Coverage matrix v2
 - [x] Ngo reverse column — site card [What this map misses](../../../site/src/content/cards/what-tsa-fails-to-represent.md) (2026-09-08): grant-then-residual, two paragraphs per agenda. YAML-per-agenda field and App B disclaimer still optional; not the 2026-08-25 ontology-homograph section.
 - [ ] MB7a–c optional field-standard noun aliases (keep MB7 split)
 - [ ] App B vs merged field-agenda row names (secondary prose)

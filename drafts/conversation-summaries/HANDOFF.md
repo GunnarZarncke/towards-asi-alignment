@@ -2,11 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-22 (AND routes are product-only; no ρ slider).
+Last updated: 2026-12-22 (field matrix v2 TODO for MB4b + MB7a–c).
 
 ---
 
 ## Open work
+
+**Field coverage matrix v2 (planned):** Add columns MB4b, MB7a–c and retag `evidence.yml`; findings table in [`embedded-v2.md`](../plans/construct/embedded-v2.md). Tracked in `metadata/TODO.md`.
 
 **Correction integrity grain (author review):** Lean, calculator, and manuscript calibration drafted. `CorrectionIntegrity` is a per-system `def`; `MB4a` is a theorem; population integrity and basin recovery are in `Population.lean`. Calculator: Markets 4 and 5 as an AND (product of member leaves); Goodhart Selection as a scope-gated AND of Markets 7 and 16 (product inside the scope gate). No route-dependence control. Next: author review of the manuscript. [`correction-integrity-grain.md`](../plans/spine/correction-integrity-grain.md). Log: `2026-12-22-correction-integrity-grain.md`.
 

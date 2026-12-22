@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-22 | **Field matrix v2 TODO** — Cursory evidence pass for MB4b/MB7a–c; v2 plan TODO with findings table; commit. | [2026-12-22-field-matrix-v2-todo.md](2026-12-22-field-matrix-v2-todo.md) |
 | 2026-12-22 | **AND routes product-only** — Remove route-dependence ρ from the safety-case calculator; AND factors multiply member leaves only. | [2026-12-22-and-dependence-default.md](2026-12-22-and-dependence-default.md) |
 | 2026-12-22 | **Safety-case component deadline notes** — User asked that each P(safety case) component deadline description mention the relevant market (b... | [2026-12-22-safety-case-deadline-notes.md](2026-12-22-safety-case-deadline-notes.md) |
 | 2026-12-22 | **Predictions v2 pending citation keys** — Run `make check` (citations failed on seven draft-only keys); park internal keys for safety-case ... | [2026-12-22-predictions-v2-pending-citations.md](2026-12-22-predictions-v2-pending-citations.md) |

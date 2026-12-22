@@ -156,7 +156,7 @@ A structural tag is not a showing that stop authority actually fires.
 
 ## Presentation (not the matrix)
 
-Leave [`matrix.yml`](../../../reference/field-agendas/data/matrix.yml) as the evidential catalog.
+Leave [`matrix.yml`](../../../reference/field-agendas/data/matrix.yml) as the evidential catalog **until** the coverage-matrix v2 pass below ships.
 
 New / updated surfaces for construction and convergence:
 
@@ -164,6 +164,23 @@ New / updated surfaces for construction and convergence:
 2. Specify/construct instance cards (already).
 3. Roster **fieldConstruction** on agenda cards (this pass).
 4. Later: a construction/convergence panel that lists structural orgs and \(D_{\mathrm{joint}}\) conditions — still not matrix paint.
+
+### Coverage matrix v2 — additional columns (TODO)
+
+- [ ] **Field coverage matrix v2 (M, 2.0 / Field lane).** Add matrix columns for spine sub-bridges that today have Lean + [`bridges.yml`](../../../reference/field-agendas/data/bridges.yml) nouns but **no** column in [`matrix.yml`](../../../reference/field-agendas/data/matrix.yml): **MB4b** (path coverage), **MB7a** (access-model soundness), **MB7b** (filter coverage), **MB7c** (bounded hidden capability → adversarial robustness). Retag [`evidence.yml`](../../../reference/field-agendas/data/evidence.yml) rows (primary tag per row; keep **MB7** only where the whole inner-alignment bundle is the honest claim). Regenerate cells via existing sync; update legend + hub copy (`matrixColumn` flags). Coordinate with [`../field/field.md`](../field/field.md) evidence-catalog audit. **Do not** treat structural `fieldConstruction` as matrix paint.
+
+**Preliminary findings (2026-12-22 cursory pass):**
+
+| Bridge | In `matrix.yml` today | Tagged rows in `evidence.yml` | Substance (rolled into parent tags) |
+|--------|----------------------|------------------------------|-------------------------------------|
+| **MB4b** | no (`matrixColumn: false`) | **0** direct | Non-negligible latent: AI Control unmonitored channels; control-measures / infra catalogs (Redwood); CIRIS RATCHET LOOP planted-bypass families — often tagged **MB4**, **MB4a**, or **MB1** (#11, #186, #106). |
+| **MB7a** | no | **0** direct | Embedded-agency / boundary access (MIRI **MB1**+#7, CIRIS Verify #105); GSA-style access + world-model walls (Safeguarded AI). Lean graph: MB1 → MB7a. |
+| **MB7b** | no | **0** direct | Debate, amplification, scalable oversight, ELK simulator-vs-translator (Christiano/CHAI/Anthropic **MB7** #18–23, #943; Engels oversight scaling #169); TSA ELK/debate separations #97. |
+| **MB7c** | no | **0** direct | Largest bucket: hidden productive BIQ / A-009 (#96), alignment faking (#13), scheming/sandbagging (Apollo #173), monitor/protocol collapse under known protocol (Redwood #172), METR monitoring — all currently **MB7** only. |
+
+**Listed columns (unchanged policy question):** All 13 current columns have at least one populated agenda×cell. **MB7** aggregate: 56 evidence rows, 17 agendas. **MB8** remains a gravestone bridge (`matrixColumn: false` in `bridges.yml`) but still has a legacy matrix column — resolve in the same pass (drop column vs retag-only).
+
+**Empty cells (`—`)** still mean no catalog entry, not “field silent.”
 
 ## Attractor: manuscript carries it; paper optional
 
@@ -176,6 +193,7 @@ New / updated surfaces for construction and convergence:
 | **Now** | Decisions in this file; lifecycle cycle on the field hub; roster types; grain map | none |
 | **Before other 2.0 chapter prose** | Frame of the target: correction possibility, with viability as the shape of the guarantee; later chapters that mix frames get revised; multi-frame reading uses TSA as the running example. Not this file’s cycle claim | [`construct.md`](construct.md) § Frame of the target |
 | **P1** | 2.0 claim wording in construct plan / Part XI outline only; reverse-column note uses roster types | not v1 intro |
+| **P1 (Field)** | Coverage matrix v2: MB4b + MB7a–c columns; `evidence.yml` retag pass (see § Coverage matrix v2) | `make check`; field matrix tests; no double-count in site cell renderer |
 | **Lean 2.0** | MB6 then MB11 context-relative; no covering tuple; no new axiom to `Safe` | author; still no `Safe` bypass |
 | **Certificate layer (v1)** | Per-system certs onto unary predicates — **not** Lean 2.0 | [`../predictions/prediction-interface.md`](../predictions/prediction-interface.md) |
 | **Paper** | Optional research-ecology spin-out **after** manuscript/Lean homes are named | construct |
