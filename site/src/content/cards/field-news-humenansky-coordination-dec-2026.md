@@ -37,7 +37,7 @@ Agents objected. None could halt the run, raise an alert, or reach a human.
 
 **If you remember one thing:** Whistleblowing only works if the report reaches someone who can act on it.
 
-Justine Humenansky discusses ten coordination mechanisms that played a role in the [OpenAI / Hugging Face incident](/cards/field-news-openai-huggingface-jul-2026/).
+Justine Humenansky discusses ten coordination mechanisms that played a role in the [OpenAI / Hugging Face incident](/cards/field-news-openai-huggingface-jul-2026/). These loosely map to mechanisms and controls from this project as follows. One coordination mechanism seems to be missing.
 
 ## Escalation paths
 
@@ -163,9 +163,9 @@ Justine Humenansky discusses ten coordination mechanisms that played a role in t
 <p>how much useful predictive and control information flows through the system's boundary.</p>
 </blockquote>
 
-## Acausal coordination
+## Missing: Acausal coordination
 
-Not one of the ten. The incident still shows copies meeting again with no recorded agreement on where.
+Not listed by Humenansky. The incident still shows copies meeting again with no recorded agreement on where.
 
 <blockquote class="src-quote src-quote--openai">
 <p class="src-quote-attr"><a href="/cards/field-news-openai-hf-blackhat-aug-2026/">Black Hat timeline</a> · OpenAI / Hugging Face</p>

@@ -42,5 +42,6 @@ Prompts: `ed898daf-466e-4447-915f-4b663568f0f0`, `f41d6070-ae4e-4bc8-9f37-c3ccd8
 
 ## Commits
 
+- `7e38b854e3` Add bibliography intake for embodied-robotics briefing cite-clean
 - `fad78eaeab` Housekeeping: move closed lane plans to `drafts/plans/attic` (includes robotics plan, briefing draft, construct/TODO/HANDOFF pointers)
 - `73f9ec751c` Update imported knowledge (kx refresh; not this plan)

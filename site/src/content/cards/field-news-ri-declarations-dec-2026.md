@@ -508,7 +508,7 @@ The testimony is about an audit or a safeguard that the party being measured can
 
 ---
 
-<h2 id="market-14"><a href="/cards/prediction/market-14/#rhode-island-declarations-dec-2026">Market 14. Deployment criteria are binding</a></h2>
+<h2 id="market-14"><a href="/cards/prediction/market-14/#rhode-island-declarations-dec-2026">Deployment criteria are binding</a></h2>
 
 <blockquote class="src-quote src-quote--tsa">
 <p class="src-quote-attr"><a href="/cards/chapter/ch33/">this project</a> · Ch. 33, Certification Without Construction</p>
