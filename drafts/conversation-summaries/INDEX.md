@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-21 | **Safety-case derivation uses A_R and A_U** — Appendix H, the site, and the calculator now multiply relative accept rates `A_R` and `A_U`, with plausible-value ranges and what a market could estimate, without naming unpublished Markets 19–21. | [2026-12-21-safety-case-sr-su-derivation.md](2026-12-21-safety-case-sr-su-derivation.md) |
 | 2026-12-21 | **Robotics and embodied cognition 2.0 plan** — Create a plan to integrate `drafts/robotics-emboddied-cognition-and-tsa.md` into TSA v2. Then add... | [2026-12-21-robotics-embodied-v2-plan.md](2026-12-21-robotics-embodied-v2-plan.md) |
 | 2026-12-21 | **RI declarations field news polish** — User follow-ups on `field-news-ri-declarations-dec-2026`: smaller in-page meme, quoted reality-pa... | [2026-12-21-ri-declarations-news-polish.md](2026-12-21-ri-declarations-news-polish.md) |
 | 2026-12-21 | **Closed lane plans to plans/attic** — User: move closed plans to an attic/ folder. | [2026-12-21-plans-attic.md](2026-12-21-plans-attic.md) |

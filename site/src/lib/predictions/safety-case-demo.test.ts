@@ -10,14 +10,14 @@ import {
   safetyCaseOddsRatio
 } from "./safety-case-demo.ts";
 
-test("safetyCaseOddsRatio with S_U=1 reduces to (1-kappa)+kappa/S_R", () => {
+test("safetyCaseOddsRatio with A_U=1 reduces to (1-kappa)+kappa*A_R", () => {
   const kappa = 0.9;
-  const sR = 10;
-  assert.equal(safetyCaseOddsRatio(kappa, sR, 1), (1 - kappa) + kappa / sR);
+  const aR = 0.1;
+  assert.equal(safetyCaseOddsRatio(kappa, aR, 1), (1 - kappa) + kappa * aR);
 });
 
-test("perfect S_R still leaves 1-kappa odds multiplier under S_U=1", () => {
-  const ratio = safetyCaseOddsRatio(0.9, 1e9, 1);
+test("perfect A_R still leaves 1-kappa odds multiplier under A_U=1", () => {
+  const ratio = safetyCaseOddsRatio(0.9, 0, 1);
   assert.ok(Math.abs(ratio - 0.1) < 1e-6);
 });
 
@@ -25,8 +25,8 @@ test("computeSafetyCaseUpdate separates consequence layer", () => {
   const out = computeSafetyCaseUpdate({
     priorOdds: 1,
     kappa: 0.5,
-    sR: 2,
-    sU: 1,
+    aR: 0.5,
+    aU: 1,
     pDgivenF: 0.2,
     pDgivenNotF: 0.01
   });

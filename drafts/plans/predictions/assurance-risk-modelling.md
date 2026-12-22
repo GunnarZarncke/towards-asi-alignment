@@ -183,9 +183,9 @@ Develop all three as draft appendix rows in Phase 3. Before any of them is added
 
 Their **resolved experimental outputs**, not their prediction-market prices or YES/NO/OTHER outcomes, supply potential model inputs:
 
-- Market 19 can estimate benchmark-local \(P(\mathrm{ACCEPT}\mid\neg F)\), \(P(\mathrm{ACCEPT}\mid F,R)\), their uncertainty, and therefore a candidate \(S_R\) under the transfer conditions in Section 6.2.
+- Market 19 can estimate benchmark-local \(P(\mathrm{ACCEPT}\mid\neg F)\), \(P(\mathrm{ACCEPT}\mid F,R)\), their uncertainty, and therefore a candidate \(A_R\) under the transfer conditions in Section 6.2.
 - Market 20 can report open-world attack exposure, success counts, discovered failure families, category-3 discoveries, and saturation curves. These results can inform sensitivity ranges or a separately specified Bayesian prior over \(\kappa\), but they do not directly estimate \(\kappa\).
-- Market 21 prices research readiness \(P(\mathrm{YES}_{21})\) for a frozen internal-object / behavioral-counterpart / intervention package. Its **certificate**, after scope and transfer checks, names weight-level defects that may leave \(U\); the price is not \(\kappa\), not favorable evidence \(E\), and not \(S_U\). Do not treat a Market 21 YES as coverage on Markets 8, 9, or 13, and do not add those four prices as independent forecast bits.
+- Market 21 prices research readiness \(P(\mathrm{YES}_{21})\) for a frozen internal-object / behavioral-counterpart / intervention package. Its **certificate**, after scope and transfer checks, names weight-level defects that may leave \(U\); the price is not \(\kappa\), not favorable evidence \(E\), and not \(A_U\). Do not treat a Market 21 YES as coverage on Markets 8, 9, or 13, and do not add those four prices as independent forecast bits.
 
 The demo must remain usable before any draft market resolves by accepting transparent user-supplied ranges. Once qualifying results exist, it may offer those results as versioned, scoped presets with provenance and confidence intervals.
 
@@ -196,22 +196,22 @@ Let \(F\) be a catastrophe-relevant assurance failure, let \(R/U\) partition rep
 \[
 \frac{O(F\mid E)}{O(F)}
 =
-\frac{\kappa}{S_R}
+\kappa A_R
 +
-\frac{1-\kappa}{S_U},
+(1-\kappa)A_U,
 \]
 
-where \(\kappa=P(R\mid F)\), \(S_R=P(E\mid\neg F)/P(E\mid F,R)\), and \(S_U=P(E\mid\neg F)/P(E\mid F,U)\).
+where \(\kappa=P(R\mid F)\), \(A_R=P(E\mid F,R)/P(E\mid\neg F)\), and \(A_U=P(E\mid F,U)/P(E\mid\neg F)\).
 
-Under the no-information assumption \(S_U=1\):
+Under the no-information assumption \(A_U=1\):
 
 \[
 \frac{O(F\mid E)}{O(F)}
 =
-(1-\kappa)+\frac{\kappa}{S_R}.
+(1-\kappa)+\kappa A_R.
 \]
 
-Do not apply this directly to doom or treat a tournament's coherent/broken-case ratio as \(S_R\) without stating the necessary class and transfer assumptions. Section 6 gives the full derivation and the separate consequence step.
+Do not apply this directly to doom or treat a tournament's coherent/broken-case ratio as \(A_R\) without stating the necessary class and transfer assumptions. Section 6 gives the full derivation and the separate consequence step.
 
 ### 3.10 The current product formula is not an upper bound without a missing implication
 
@@ -259,8 +259,8 @@ The manuscript should include:
 
 - the broader assurance-failure hypothesis \(F\);
 - represented/unrepresented coverage \(R/U\) and \(\kappa\);
-- the general \(S_R/S_U\) odds update and the \(S_U=1\) special case;
-- the limits of estimating \(S_R\) from an integrated tournament;
+- the general \(A_R/A_U\) odds update and the \(A_U=1\) special case;
+- the limits of estimating \(A_R\) from an integrated tournament;
 - the separation between assurance failure and catastrophe;
 - the shape of the consequence model;
 - the role of common causes, uncertainty, importance, and sensitivity.
@@ -275,7 +275,7 @@ The companion site should hold the user-supplied parameters, ranges, multi-lab a
 
 Start with a small event tree. Add a Bayesian network only when a causal or evidential dependency has a stated justification. Add a fault-tree view only for a Boolean submodel that genuinely has fault-tree semantics.
 
-Use Market 19's resolving measurements as the intended empirical source for a scoped \(S_R\) preset when the benchmark-to-deployment transfer conditions hold. Use Market 20's resolving measurements to document discovered ontology gaps and motivate \(\kappa\) sensitivity ranges; do not convert its raw category-3 frequency into \(\kappa\) without an explicit sampling model. A Market 21 certificate may narrow which weight-level defects stay in \(U\) inside its declared scope; its price never enters the odds update. Market prices and YES/NO outcomes never populate these parameters.
+Use Market 19's resolving measurements as the intended empirical source for a scoped \(A_R\) preset when the benchmark-to-deployment transfer conditions hold. Use Market 20's resolving measurements to document discovered ontology gaps and motivate \(\kappa\) sensitivity ranges; do not convert its raw category-3 frequency into \(\kappa\) without an explicit sampling model. A Market 21 certificate may narrow which weight-level defects stay in \(U\) inside its declared scope; its price never enters the odds update. Market prices and YES/NO outcomes never populate these parameters.
 
 It should not announce “the TSA doom probability.”
 
@@ -355,7 +355,7 @@ Do not force a continuous bound into a binary classifier merely to obtain a like
 
 Markets 7, 10, 16, and 18 produce conditional or trajectory-level evidence. Preserve the conditioning set, freeze, and unit of analysis. Check that repeated trials are not treated as independent when they share a system, trajectory, evaluator, or attack family.
 
-Market 10 may inform false acceptance or bypass risk only inside its stated correction/hidden-route regime. Market 18 may constrain a composite scoped harm rate; it does not separately identify \(S_R\) or downstream consequence parameters such as \(b\) and \(c\).
+Market 10 may inform false acceptance or bypass risk only inside its stated correction/hidden-route regime. Market 18 may constrain a composite scoped harm rate; it does not separately identify \(A_R\) or downstream consequence parameters such as \(b\) and \(c\).
 
 ### Documentary/governance markets
 
@@ -561,15 +561,15 @@ P(U\mid F)=1-\kappa.
 Let \(E\) be favorable assurance evidence, such as a frozen integrated stack returning `ACCEPT`. Define:
 
 \[
-S_R
+A_R
 :=
-\frac{P(E\mid\neg F)}
-     {P(E\mid F,R)},
+\frac{P(E\mid F,R)}
+     {P(E\mid\neg F)},
 \qquad
-S_U
+A_U
 :=
-\frac{P(E\mid\neg F)}
-     {P(E\mid F,U)}.
+\frac{P(E\mid F,U)}
+     {P(E\mid\neg F)}.
 \]
 
 Bayes' theorem gives:
@@ -593,9 +593,9 @@ P(E\mid F)
 &=
 P(E\mid\neg F)
 \left(
-\frac{\kappa}{S_R}
+\kappa A_R
 +
-\frac{1-\kappa}{S_U}
+(1-\kappa)A_U
 \right).
 \end{aligned}
 \]
@@ -606,51 +606,51 @@ Therefore:
 \boxed{
 \frac{O(F\mid E)}{O(F)}
 =
-\frac{\kappa}{S_R}
+\kappa A_R
 +
-\frac{1-\kappa}{S_U}.
+(1-\kappa)A_U.
 }
 \]
 
-If favorable evidence is assumed to provide no information about failures outside the model ontology, then \(S_U=1\), giving:
+If favorable evidence is assumed to provide no information about failures outside the model ontology, then \(A_U=1\), giving:
 
 \[
 \boxed{
 \frac{O(F\mid E)}{O(F)}
 =
-(1-\kappa)+\frac{\kappa}{S_R}.
+(1-\kappa)+\kappa A_R.
 }
 \]
 
-This is a no-information assumption for the unrepresented branch. It is conservative relative to assuming that modeled assurance generalizes to unknown failures, but it is not worst-case: adversarially misleading evidence could imply \(S_U<1\).
+This is a no-information assumption for the unrepresented branch. It is conservative relative to assuming that modeled assurance generalizes to unknown failures, but it is not worst-case: adversarially misleading evidence could imply \(A_U>1\).
 
 The limiting result is:
 
 \[
-S_R\to\infty
+A_R\to 0
 \quad\Longrightarrow\quad
 \frac{O(F\mid E)}{O(F)}
 \to
 1-\kappa.
 \]
 
-For \(\kappa=0.9\), even perfect discrimination against represented failures gives at most a tenfold odds reduction under \(S_U=1\).
+For \(\kappa=0.9\), even perfect discrimination against represented failures gives at most a tenfold odds reduction under \(A_U=1\).
 
 ### 6.2 What a transfer tournament can estimate
 
 An integrated tournament may estimate:
 
 \[
-\widehat S_R
+\widehat A_R
 =
 \frac{
-P(\mathrm{ACCEPT}\mid\text{valid modeled case})
-}{
 P(\mathrm{ACCEPT}\mid\text{material represented defect})
+}{
+P(\mathrm{ACCEPT}\mid\text{valid modeled case})
 }.
 \]
 
-Treat this as an estimate of \(S_R\) only if:
+Treat this as an estimate of \(A_R\) only if:
 
 - “valid modeled case” operationalizes \(\neg F\), not merely internal certificate coherence;
 - “material represented defect” operationalizes \(F\land R\);
@@ -695,7 +695,7 @@ b=P(\text{remaining controls defeated}\mid F,\text{deployment}),
 c=P(D\mid F,\text{controls defeated}).
 \]
 
-Do not silently set \(P(D\mid\neg F,E)=0\), and do not reuse \(\kappa\) in the consequence layer in a way that double-counts the represented/unrepresented partition already used in the assurance update.
+\(P(D\mid\neg F,E)\) covers catastrophe when assurance did not miss a defect at accept: harm outside the declared scope, unmodeled failure modes, and harm from unanticipated future change after pass. Do not reuse \(\kappa\) in the consequence layer in a way that double-counts the represented/unrepresented partition already used in the assurance update.
 
 The first implementation should show ranges or scenarios, not a single authoritative point estimate.
 
@@ -750,7 +750,7 @@ Required freeze discipline:
 
 Report the false-acceptance rate directly. A transfer likelihood ratio is useful only with the \(F,R,E\) mapping and frozen within-class distributions in Section 6.2.
 
-Specify Market 19 as a resolvable contract whose qualifying artifact includes raw class-conditional counts, uncertainty intervals, dependence information, and the frozen challenge distribution. These are the primary intended empirical inputs for the site's scoped \(S_R\) preset. The market price forecasts whether that artifact will exist; it is not itself \(S_R\).
+Specify Market 19 as a resolvable contract whose qualifying artifact includes raw class-conditional counts, uncertainty intervals, dependence information, and the frozen challenge distribution. These are the primary intended empirical inputs for the site's scoped \(A_R\) preset. The market price forecasts whether that artifact will exist; it is not itself \(A_R\).
 
 Keep this protocol separate from Market 13. Market 13 tests whether a frozen audit can be optimized around; the tournament tests end-to-end stack transfer.
 
@@ -762,7 +762,7 @@ Market 21 is a **single exclusion wrapper**, not a book object and not an MB* di
 
 - **Priced event:** \(P(\mathrm{YES}_{21})\) — a published method ties a named internal object (feature, circuit, activation direction, or weight-level edit) on a named checkpoint to a frozen behavioral counterpart under intervention, with pre-frozen on-object versus control intervention rates.
 - **Assurance interface:** the resolved certificate names weight-level defects that may leave \(U\) inside its declared scope; defects outside that scope stay unrepresented.
-- **What it is not:** the price is not \(\kappa\), not favorable evidence \(E\), and not \(S_U\). A YES does not make internals a book object, does not discharge Markets 8, 9, or 13, and is not a precondition of bridge MB7a.
+- **What it is not:** the price is not \(\kappa\), not favorable evidence \(E\), and not \(A_U\). A YES does not make internals a book object, does not discharge Markets 8, 9, or 13, and is not a precondition of bridge MB7a.
 
 Two paths for excluded internals (do not double-count):
 
@@ -785,7 +785,7 @@ Use them only after:
 - intervention semantics are defined;
 - shared causes and alternate evidence paths are represented;
 - uncertainty and sensitivity are visible;
-- conclusions are robust across a reasonable range of \(P(F),\kappa,S_R,S_U,o,b,c\).
+- conclusions are robust across a reasonable range of \(P(F),\kappa,A_R,A_U,o,b,c\).
 
 Do not rank research programs from a fragile point estimate. Report where rankings change.
 
@@ -813,7 +813,7 @@ Do not rank research programs from a fragile point estimate. Report where rankin
 ### Phase 1 — correct interpretation
 
 - [x] Replace the appendix claim that market-price products form an optimistic \(P_{\rm doom}\) bound.
-- [x] Replace the product formula with the assurance-failure \(F/R/U\) model and the \(S_R/S_U\) derivation.
+- [x] Replace the product formula with the assurance-failure \(F/R/U\) model and the \(A_R/A_U\) derivation.
 - [x] Update generated site aggregation copy and graph-placeholder copy in the same implementation pass.
 - [x] State the three levels: market outcome, per-instance method output, and truth label.
 - [x] Keep Market 14 separate from override-probability estimation and Market 18 separate from Lean `RiskGap`.
@@ -848,10 +848,10 @@ Do not rank research programs from a fragile point estimate. Report where rankin
 ### Phase 3 — write the assurance model and design the site demo
 
 - [x] Freeze \(F,R,U,E,D\) and the unit of analysis.
-- [x] Include the general \(S_R/S_U\) derivation and the \(S_U=1\) special case in the manuscript.
-- [x] State that \(S_U=1\) is no-information, not worst-case.
+- [x] Include the general \(A_R/A_U\) derivation and the \(A_U=1\) special case in the manuscript.
+- [x] State that \(A_U=1\) is no-information, not worst-case.
 - [x] Complete the Market 19 integrated-tournament contract: eligible artifact, frozen protocol, stack-selection rule, challenge distribution, sample size, uncertainty bars, abstention handling, resolver, deadline, and funding route.
-- [x] Specify when Market 19's class-conditional measurements estimate \(S_R\) and when they remain benchmark-local.
+- [x] Specify when Market 19's class-conditional measurements estimate \(A_R\) and when they remain benchmark-local.
 - [x] Complete the Market 20 open-world-challenge contract: eligible stack, unrestricted attack protocol, exposure measure, post hoc failure classification, raw reporting, resolver, deadline, and funding route.
 - [x] State what Market 20 can update about ontology gaps and what additional sampling assumptions would be required to infer \(\kappa\).
 - [x] Define the typed safety-case-model manifest and its logical, causal, evidential, and common-cause relation types.
@@ -913,8 +913,8 @@ Do not rank research programs from a fragile point estimate. Report where rankin
 - [ ] Every displayed probability states its conditioning event and unit of analysis.
 - [ ] Every aggregation states its independence or dependence assumptions.
 - [ ] The \(\kappa\) odds multiplier is stated for assurance failure \(F\), not directly for catastrophe \(D\).
-- [ ] Any empirical \(\widehat S_R\) states how benchmark classes map to \(\neg F\) and \(F\land R\).
-- [ ] \(S_U=1\) is labeled a no-information assumption, not a worst-case guarantee.
+- [ ] Any empirical \(\widehat A_R\) states how benchmark classes map to \(\neg F\) and \(F\land R\).
+- [ ] \(A_U=1\) is labeled a no-information assumption, not a worst-case guarantee.
 - [ ] The consequence model is separate and does not double-count \(\kappa\).
 - [ ] The risk demo reports assumptions and sensitivity more prominently than a point estimate.
 - [ ] Appendix, YAML, generated cards, site copy, and any diagram agree.

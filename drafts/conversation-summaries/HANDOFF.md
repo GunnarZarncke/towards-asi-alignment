@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-21 (robotics / embodied cognition cite-clean; closed lane plans → `drafts/plans/attic/`).
+Last updated: 2026-12-22 (safety-case calculator: `A_R`/`A_U`, consequence copy presets, parameter notes; robotics cite-clean).
 
 ---
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-22:** **Safety-case calculator and Appendix H assurance layer** — Relative accept rates `A_R`/`A_U`; doom-despite-case UI derivation only; result-line figure presets (Yudkowsky, Christiano, Optimists); substantive notes for `P(D|¬F,E)` and `κ`; no unpublished market names in calculator copy. Log: `2026-12-21-safety-case-sr-su-derivation.md`.
 
 **2026-12-21:** **Robotics / embodied cognition cite-clean** — Tokens stripped; selected references verified; bib keys and `\bibsummary` lines added; no manuscript insert. Log: `2026-12-21-robotics-embodied-v2-plan.md`.
 

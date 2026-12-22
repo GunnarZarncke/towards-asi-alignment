@@ -32,43 +32,34 @@
         "default": 0.5,
         "min": 0.001,
         "max": 0.999,
-        "note": "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. Markets can price whether the tools exist, and only work that removes defects would lower it.\n"
+        "note": "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. Markets can price whether the tools exist, and only work that removes defects would lower it. Conservative 0.70–0.85: a passing case can still be assembled from incomplete methods. The default 0.50 is a midpoint with no argument. Optimistic 0.25–0.40 needs defect-removing work that catalog prices do not establish.\n"
       },
       {
         "id": "kappa",
-        "label": "P(represented defect | false accept)",
+        "label": "P(represented | false accept)",
         "role": "sensitivity",
         "default": 0.5,
         "min": 0,
         "max": 1,
-        "note": "Share of catastrophe-relevant failures the safety case can represent (conditional on a false accept). This can be estimated by markets on challenges to find new failure families and estimate their contribution to the safety case.\n"
+        "note": "Share of catastrophe-relevant assurance failures in the represented branch R, conditional on a false accept F (κ = P(R | F)). The default is 0.50; there is currently no quantified, evidence-backed way in this project to defend a different value. Values above 0.50 would need positive evidence that critical failure modes are covered by case. Values below 0.50 would need a argument why substantial weight would remain outside of that scope. A published open-world challenge could document such finding. A tournament that labels failure units against known families could inform this quantity.\n"
       },
       {
-        "id": "pEgivenNotF",
-        "label": "P(evidence | no false accept)",
-        "role": "user-supplied",
-        "default": 0.9,
-        "min": 0.001,
-        "max": 1,
-        "note": "How often this case evidence appears when there was no false accept. Defaults with the next two probabilities recover the old ratios 3 and 1.\n"
+        "id": "aR",
+        "label": "A_R — fraction of represented-failure cases accepted ÷ fraction of clean cases accepted",
+        "role": "user-or-preset",
+        "default": 0.333333,
+        "min": 0,
+        "max": 10,
+        "note": "How often the stack accepts a case with a defect the case claims to catch, relative to a clean case. Conservative about 0.25–0.50, looser than the nearest anchor of at most 0.0625; the default used is 0.33. That anchor is a transferred tournament bar: at least 80 of 100 clean cases accepted and at most 5 of 100 represented-failure cases accepted. A market could estimate A_R from a frozen tournament that scores hidden clean cases and represented-failure cases, as the represented-failure accepted fraction divided by the clean accepted fraction. The rates still have to transfer to the deployment setting.\n"
       },
       {
-        "id": "pEgivenFR",
-        "label": "P(evidence | false accept and represented defect)",
-        "role": "user-supplied",
-        "default": 0.3,
-        "min": 0.001,
-        "max": 1,
-        "note": "How often the same evidence shows up when a defect the model can represent was still present. A market can estimate this via adversarial challenges.\n"
-      },
-      {
-        "id": "pEgivenFU",
-        "label": "P(evidence | false accept and unrepresented defect)",
-        "role": "user-supplied",
-        "default": 0.9,
-        "min": 0.001,
-        "max": 1,
-        "note": "Equal to P(evidence | no false accept) means the evidence says nothing about defects outside the model. That is an assumption, not a worst case.\n"
+        "id": "aU",
+        "label": "A_U — fraction of unrepresented-failure cases accepted ÷ fraction of clean cases accepted",
+        "role": "user-or-preset",
+        "default": 1,
+        "min": 0,
+        "max": 10,
+        "note": "Same comparison for defects outside the model. Default 1: clean cases and unrepresented failures are accepted equally often, so the evidence says nothing about that branch. Conservative is 1 or above, because a defect outside the model can look as clean as a genuine pass, or cleaner. Optimistic below 1 needs a stated spillover argument. A market could estimate this the same way as A_R if it also scores failures from families the case never listed, or reruns previously unlisted finds after the stack is frozen. Until that class exists, 1 is an assumption, not a worst case.\n"
       }
     ],
     "consequence": [
@@ -88,7 +79,7 @@
         "default": 0.05,
         "min": 0,
         "max": 1,
-        "note": "Do not silently set this to zero."
+        "note": "Catastrophe when no false accept occurred at pass: harm outside the declared deployment setting or scope the case frozen; harm from failure modes the safety case never modeled; and harm from unanticipated change after pass (capability gain, successors, ontology shift, multi-agent coupling, and similar paths the frozen graph did not enumerate). Market 18 bounds prohibited outcomes inside one declared setting; it is not this parameter.\n"
       }
     ],
     "doomGivenAsi": [
@@ -439,7 +430,7 @@
       "label": "Integrated transfer tournament",
       "outputClass": "structural-validation",
       "catalogPhase": 3,
-      "producesPreset": "sR"
+      "producesPreset": "aR"
     },
     {
       "id": "m20",
@@ -530,7 +521,7 @@
       "from": "m19",
       "to": "safetyCaseUpdate",
       "type": "evidential",
-      "justification": "Class-conditional ACCEPT rates may inform S_R only when valid modeled cases operationalize ¬F and material represented defects operationalize F∧R, with frozen transfer to the deployment setting.\n"
+      "justification": "Class-conditional ACCEPT rates may inform A_R only when valid modeled cases operationalize ¬F and material represented defects operationalize F∧R, with frozen transfer to the deployment setting.\n"
     },
     {
       "from": "m20",
@@ -607,7 +598,7 @@
   ],
   "presets": {
     "note": "Market prices and YES/NO outcomes never populate these fields. Presets may be added only from qualifying resolved tournament or challenge artifacts.\n",
-    "sR": [],
+    "aR": [],
     "kappaRanges": []
   },
   "sources": [

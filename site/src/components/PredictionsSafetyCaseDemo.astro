@@ -83,9 +83,8 @@ const marketForecast = (number: number): MarketCopyInfo | null => {
 const defaults = {
   priorPF: pick(parameters.safetyCase, "priorPF", 0.5),
   kappa: pick(parameters.safetyCase, "kappa", 0.5),
-  pEgivenNotF: pick(parameters.safetyCase, "pEgivenNotF", 0.9),
-  pEgivenFR: pick(parameters.safetyCase, "pEgivenFR", 0.3),
-  pEgivenFU: pick(parameters.safetyCase, "pEgivenFU", 0.9),
+  aR: pick(parameters.safetyCase, "aR", 1 / 3),
+  aU: pick(parameters.safetyCase, "aU", 1),
   pDgivenF: pick(parameters.consequence, "pDgivenF", 0.4),
   pDgivenNotF: pick(parameters.consequence, "pDgivenNotF", 0.05),
   o: pick(parameters.doomGivenAsi, "o", 0.6),
@@ -101,7 +100,7 @@ const figures = [
     label: "Yudkowsky 2023 · 99%",
     href: "https://jameswphillips.substack.com/p/ai-a-2023-discussion-with-yudkowsky",
     title:
-      "Spectator, 15 July 2023: if we plunge ahead and build superintelligence like the current technology, “the probability is like 99 per cent.” Copied onto a and onto 1−b. He did not publish that split.",
+      "Spectator, 15 July 2023: if we plunge ahead and build superintelligence like the current technology, “the probability is like 99 per cent.” He did not publish a split between a passing case and no case.",
     b: "0.01",
     pDgivenF: "0.99",
     pDgivenNotF: "0.99"
@@ -111,10 +110,20 @@ const figures = [
     label: "Christiano 2023 · 20% die",
     href: "https://www.lesswrong.com/posts/xWMqsvHapP3nwdSW8/my-views-on-doom",
     title:
-      "“Most humans die within 10 years of building powerful AI”: 20% (27 Apr 2023). Copied onto a and onto 1−b. He did not split a passing case from no case. If alignment definitely fails, he puts the loss near 100%.",
+      "“Most humans die within 10 years of building powerful AI”: 20% (27 Apr 2023). He did not split a passing case from no case. If alignment definitely fails, he puts the loss near 100%.",
     b: "0.8",
     pDgivenF: "0.2",
     pDgivenNotF: "0.2"
+  },
+  {
+    id: "optimists",
+    label: "Optimists · 10%",
+    title:
+      "Illustrative optimistic branch rates: 10% doom on both consequence paths and on the no-case branch (b = 1 − 0.10). Copy on the result line also sets Deploy without case to 40% as a Market 14 illustration.",
+    b: "0.9",
+    pDgivenF: "0.1",
+    pDgivenNotF: "0.1",
+    o: "0.4"
   }
 ];
 
@@ -159,7 +168,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "b",
     symbol: "Survive without case",
     label: "Survival without a passing case, given deployment",
-    note: "no doom despite no favorable safety case (the system turns out to be harmless despite there being no complete safety case).",
+    note: "Chance of no catastrophe when deployment happens without a passing safety case. The formula uses 1 − b as the doom rate on that branch. Published figures such as Yudkowsky’s 99% and Christiano’s 20% are doom rates, the same kind of number as a (doom despite a passing case). They did not publish a separate survival figure, and they did not split a passing case from no case. Copy therefore writes 1 − that rate here, so the no-case branch carries the same doom rate: 99% becomes 0.01, and 20% becomes 0.80.",
     min: 0,
     max: 1,
     step: "0.01",
@@ -196,46 +205,37 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "priorPF",
     symbol: "P(false accept) before evidence",
     label: "P(false accept before case evidence)",
-    note: "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. Markets can price whether the tools exist, and only work that removes defects would lower it.",
+    note: "Chance the case passed while a catastrophe-relevant defect was still present, before treating the case evidence as observed. Markets can price whether the tools exist, and only work that removes defects would lower it. Conservative 0.70–0.85: a passing case can still be assembled from incomplete methods. The default 0.50 is a midpoint with no argument. Optimistic 0.25–0.40 needs defect-removing work that catalog prices do not establish.",
     min: 0.001,
     max: 0.999,
     step: "0.001"
   },
   kappa: {
     id: "kappa",
-    symbol: "P(represented defect | false accept)",
-    label: "P(represented defect | false accept)",
-    note: "Share of catastrophe-relevant failures the safety case can represent (conditional on a false accept). This can be estimated by markets on challenges to find new failure families and estimate their contribution to the safety case.",
+    symbol: "P(represented | false accept)",
+    label: "P(represented | false accept)",
+    note: "Share of catastrophe-relevant assurance failures in the represented branch R, conditional on a false accept F (κ = P(R | F)). The default is 0.50; there is currently no quantified, evidence-backed way in this project to defend a different value. Values above 0.50 would need positive evidence that critical failure modes are covered by case. Values below 0.50 would need a argument why substantial weight would remain outside of that scope. A published open-world challenge could document such finding. A tournament that labels failure units against known families could inform this quantity.",
     min: 0,
     max: 1,
     step: "0.01"
   },
-  pEgivenNotF: {
-    id: "pEgivenNotF",
-    symbol: "P(evidence | no false accept)",
-    label: "P(evidence | no false accept)",
-    note: "How often this case evidence shows up when the pass was genuine.",
-    min: 0.001,
-    max: 1,
-    step: "0.01"
+  aR: {
+    id: "aR",
+    symbol: "A_R — represented accepted ÷ clean accepted",
+    label: "A_R — fraction of represented-failure cases accepted ÷ fraction of clean cases accepted",
+    note: "How often the stack accepts a case with a defect the case claims to catch, relative to a clean case. Conservative about 0.25–0.50, looser than the nearest anchor of at most 0.0625; the default is 0.33. That anchor is a transferred tournament bar: at least 80 of 100 clean cases accepted and at most 5 of 100 represented-failure cases accepted. A market could estimate A_R from a frozen tournament that scores hidden clean cases and represented-failure cases, as the represented-failure accepted fraction divided by the clean accepted fraction. The rates still have to transfer to the deployment setting.",
+    min: 0,
+    max: 10,
+    step: "0.0001"
   },
-  pEgivenFR: {
-    id: "pEgivenFR",
-    symbol: "P(evidence | false accept and represented defect)",
-    label: "P(evidence | false accept and represented defect)",
-    note: "How often the same evidence shows up when a defect the model can represent was still present. A market can estimate this via adversarial challenges.",
-    min: 0.001,
-    max: 1,
-    step: "0.01"
-  },
-  pEgivenFU: {
-    id: "pEgivenFU",
-    symbol: "P(evidence | false accept and unrepresented defect)",
-    label: "P(evidence | false accept and unrepresented defect)",
-    note: "How often the same evidence shows up when the defect was outside the model. Matching P(evidence | no false accept) means the evidence says nothing about that branch.",
-    min: 0.001,
-    max: 1,
-    step: "0.01"
+  aU: {
+    id: "aU",
+    symbol: "A_U — unrepresented accepted ÷ clean accepted",
+    label: "A_U — fraction of unrepresented-failure cases accepted ÷ fraction of clean cases accepted",
+    note: "Same comparison for defects outside the model. Default 1: clean cases and unrepresented failures are accepted equally often, so the evidence says nothing about that branch. Conservative is 1 or above, because a defect outside the model can look as clean as a genuine pass, or cleaner. Optimistic below 1 needs a stated spillover argument. A market could estimate this the same way as A_R if it also scores failures from families the case never listed, or reruns previously unlisted finds after the stack is frozen. Until that class exists, 1 is an assumption, not a worst case.",
+    min: 0,
+    max: 10,
+    step: "0.0001"
   },
   pDgivenF: {
     id: "pDgivenF",
@@ -252,7 +252,7 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "pDgivenNotF",
     symbol: "Doom if no false accept",
     label: "Doom given no false accept",
-    note: "Residual doom even when no false accept occurred. Do not set this to zero by default.",
+    note: "Catastrophe when no false accept occurred when passing, for example, harm outside the declared deployment setting, from failure modes the safety case never modeled, or from unanticipated change after pass. Market 18 gives only a first approximation via the declared setting.",
     min: 0,
     max: 1,
     step: "0.0001",
@@ -348,9 +348,8 @@ const buildDefaultStore = () => {
     r: String(defaults.r),
     priorPF: String(defaults.priorPF),
     kappa: String(defaults.kappa),
-    pEgivenNotF: String(defaults.pEgivenNotF),
-    pEgivenFR: String(defaults.pEgivenFR),
-    pEgivenFU: String(defaults.pEgivenFU),
+    aR: String(defaults.aR),
+    aU: String(defaults.aU),
     pDgivenF: String(defaults.pDgivenF),
     pDgivenNotF: String(defaults.pDgivenNotF)
   };
@@ -468,16 +467,22 @@ const defaultStore = buildDefaultStore();
           <span class="figure-inline">
             {figures.map((figure) => (
               <span class="copy-pair">
-                <a href={figure.href} target="_blank" rel="noopener noreferrer">{figure.label}</a>
+                {"href" in figure && figure.href ? (
+                  <a href={figure.href} target="_blank" rel="noopener noreferrer">{figure.label}</a>
+                ) : (
+                  <span class="figure-label">{figure.label}</span>
+                )}
                 <button
                   type="button"
                   data-figure={figure.id}
+                  data-figure-preset
                   data-b={figure.b}
                   data-pdf={figure.pDgivenF}
                   data-pdnf={figure.pDgivenNotF}
+                  {...figure.o != null ? { "data-o": figure.o } : {}}
                   title={figure.title}
                 >
-                  Copy onto a &amp; b
+                  Copy
                 </button>
               </span>
             ))}
@@ -661,10 +666,6 @@ const defaultStore = buildDefaultStore();
   <!-- Expandable Subtree: a (hidden by default) -->
   <div class="panel subtree" data-branch="a" hidden>
     <h2>Doom despite case = P(doom | ASI<sub>i</sub>, safety case passes) = <span data-result="a-sub">—</span></h2>
-    <p class="panel-note">
-      <strong>Notation.</strong> A <em>false accept</em> (F) means the safety case passed while a catastrophe-relevant defect was still present.
-      <em>Case evidence</em> (E) is the evidence bundle you treat as observed because the case passed. Click any <strong>✎</strong> node to edit a value.
-    </p>
     <div class="ast-flow">
       <div class="ast-tier">
         <span class="tier-tag">Step 1 · False accept given evidence</span>
@@ -683,12 +684,49 @@ const defaultStore = buildDefaultStore();
         </div>
 
         <div class="sub-drawer derive-drawer" data-a-derive-drawer hidden>
+          <p class="derive-note derive-note-first">
+            The clean-case accepted fraction cancels, so only the two accepted-fraction comparisons remain.
+            A relative accept rate of 1 means “accepted as often as a clean case.”
+          </p>
           <ol class="derive-steps">
             <li>
-              <div class="derive-head">Probability of a false accept showing the evidence</div>
+              <div class="derive-head">Relative accept rate if a defect remains</div>
               <div class="ast-expr">
                 <span class="ast-node ast-fixed">
-                  <span class="node-kicker">P(false accept and evidence)</span>
+                  <span class="node-kicker">false-accept cases accepted, relative to clean cases</span>
+                  <span class="node-val" data-out="step-mix">—</span>
+                </span>
+                <span class="ast-op">=</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="kappa">
+                  <span class="node-kicker">✎ P(represented | false accept)</span>
+                  <span class="node-val" data-chip="kappa">{defaults.kappa}</span>
+                </button>
+                <span class="ast-op">·</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="aR">
+                  <span class="node-kicker">✎ A<sub>R</sub> · represented accepted ÷ clean accepted</span>
+                  <span class="node-val" data-chip="aR">{defaults.aR}</span>
+                </button>
+                <span class="ast-derived">(<span data-out="step-rep-arm">—</span>)</span>
+                <span class="ast-op">+</span>
+                <span class="ast-derived">(1 −</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="kappa">
+                  <span class="node-kicker">✎ P(represented | false accept)</span>
+                  <span class="node-val" data-chip="kappa">{defaults.kappa}</span>
+                </button>
+                <span class="ast-derived">)</span>
+                <span class="ast-op">·</span>
+                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="aU">
+                  <span class="node-kicker">✎ A<sub>U</sub> · unrepresented accepted ÷ clean accepted</span>
+                  <span class="node-val" data-chip="aU">{defaults.aU}</span>
+                </button>
+                <span class="ast-derived">(<span data-out="step-unrep-arm">—</span>)</span>
+              </div>
+            </li>
+            <li>
+              <div class="derive-head">Relative accept rate for false-accept cases</div>
+              <div class="ast-expr">
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">false accept and evidence, relative to clean cases</span>
                   <span class="node-val" data-out="step-joint-fa">—</span>
                 </span>
                 <span class="ast-op">=</span>
@@ -697,70 +735,31 @@ const defaultStore = buildDefaultStore();
                   <span class="node-val" data-chip="priorPF">{defaults.priorPF}</span>
                 </button>
                 <span class="ast-op">·</span>
-                <span class="ast-derived">[</span>
-                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="kappa">
-                  <span class="node-kicker">✎ P(represented defect | false accept)</span>
-                  <span class="node-val" data-chip="kappa">{defaults.kappa}</span>
-                </button>
-                <span class="ast-op">·</span>
-                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="pEgivenFR">
-                  <span class="node-kicker">✎ P(evidence | false accept, represented)</span>
-                  <span class="node-val" data-chip="pEgivenFR">{defaults.pEgivenFR}</span>
-                </button>
-                <span class="ast-derived">(<span data-out="step-rep-arm">—</span>)</span>
-                <span class="ast-op">+</span>
-                <span class="ast-derived">(1 −</span>
-                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="kappa">
-                  <span class="node-kicker">✎ P(represented defect | false accept)</span>
-                  <span class="node-val" data-chip="kappa">{defaults.kappa}</span>
-                </button>
-                <span class="ast-derived">)</span>
-                <span class="ast-op">·</span>
-                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="pEgivenFU">
-                  <span class="node-kicker">✎ P(evidence | false accept, unrepresented)</span>
-                  <span class="node-val" data-chip="pEgivenFU">{defaults.pEgivenFU}</span>
-                </button>
-                <span class="ast-derived">(<span data-out="step-unrep-arm">—</span>)</span>
-                <span class="ast-derived">]</span>
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">false-accept cases accepted, relative to clean cases</span>
+                  <span class="node-val" data-out="step-mix-b">—</span>
+                </span>
               </div>
             </li>
             <li>
-              <div class="derive-head">Probability of no false accept showing the evidence</div>
+              <div class="derive-head">Relative accept rate overall</div>
               <div class="ast-expr">
                 <span class="ast-node ast-fixed">
-                  <span class="node-kicker">P(no false accept and evidence)</span>
-                  <span class="node-val" data-out="step-joint-not">—</span>
+                  <span class="node-kicker">evidence, relative to clean cases</span>
+                  <span class="node-val" data-out="step-evidence">—</span>
                 </span>
                 <span class="ast-op">=</span>
+                <span class="ast-node ast-fixed">
+                  <span class="node-kicker">false accept and evidence, relative to clean cases</span>
+                  <span class="node-val" data-out="step-joint-fa-b">—</span>
+                </span>
+                <span class="ast-op">+</span>
                 <span class="ast-derived">(1 −</span>
                 <button type="button" class="ast-node ast-term ast-inline" data-edit-param="priorPF">
                   <span class="node-kicker">✎ P(false accept)</span>
                   <span class="node-val" data-chip="priorPF">{defaults.priorPF}</span>
                 </button>
-                <span class="ast-derived">) ·</span>
-                <button type="button" class="ast-node ast-term ast-inline" data-edit-param="pEgivenNotF">
-                  <span class="node-kicker">✎ P(evidence | no false accept)</span>
-                  <span class="node-val" data-chip="pEgivenNotF">{defaults.pEgivenNotF}</span>
-                </button>
-              </div>
-            </li>
-            <li>
-              <div class="derive-head">Total probability of seeing the evidence</div>
-              <div class="ast-expr">
-                <span class="ast-node ast-fixed">
-                  <span class="node-kicker">P(evidence)</span>
-                  <span class="node-val" data-out="step-evidence">—</span>
-                </span>
-                <span class="ast-op">=</span>
-                <span class="ast-node ast-fixed">
-                  <span class="node-kicker">P(false accept and evidence)</span>
-                  <span class="node-val" data-out="step-joint-fa-b">—</span>
-                </span>
-                <span class="ast-op">+</span>
-                <span class="ast-node ast-fixed">
-                  <span class="node-kicker">P(no false accept and evidence)</span>
-                  <span class="node-val" data-out="step-joint-not-b">—</span>
-                </span>
+                <span class="ast-derived">)</span>
               </div>
             </li>
             <li>
@@ -774,14 +773,14 @@ const defaultStore = buildDefaultStore();
                 <span class="frac">
                   <span class="frac-num">
                     <span class="ast-node ast-fixed">
-                      <span class="node-kicker">P(false accept and evidence)</span>
+                      <span class="node-kicker">false accept and evidence, relative to clean cases</span>
                       <span class="node-val" data-out="step-joint-fa-c">—</span>
                     </span>
                   </span>
                   <span class="frac-bar"></span>
                   <span class="frac-den">
                     <span class="ast-node ast-fixed">
-                      <span class="node-kicker">P(evidence)</span>
+                      <span class="node-kicker">evidence, relative to clean cases</span>
                       <span class="node-val" data-out="step-evidence-b">—</span>
                     </span>
                   </span>
@@ -956,24 +955,19 @@ const defaultStore = buildDefaultStore();
         <output data-out="priorPF">{defaults.priorPF}</output>
       </label>
       <label class="field-row">
-        <span class="field-label">P(represented defect | false accept)</span>
+        <span class="field-label">P(represented | false accept)</span>
         <input type="range" min="0" max="1" step="0.01" value={defaults.kappa} data-input="kappa" />
         <output data-out="kappa">{defaults.kappa}</output>
       </label>
       <label class="field-row">
-        <span class="field-label">P(evidence | no false accept)</span>
-        <input type="range" min="0.001" max="1" step="0.01" value={defaults.pEgivenNotF} data-input="pEgivenNotF" />
-        <output data-out="pEgivenNotF">{defaults.pEgivenNotF}</output>
+        <span class="field-label">A_R — represented accepted ÷ clean accepted</span>
+        <input type="range" min="0" max="10" step="0.0001" value={defaults.aR} data-input="aR" />
+        <output data-out="aR">{defaults.aR}</output>
       </label>
       <label class="field-row">
-        <span class="field-label">P(evidence | false accept and represented)</span>
-        <input type="range" min="0.001" max="1" step="0.01" value={defaults.pEgivenFR} data-input="pEgivenFR" />
-        <output data-out="pEgivenFR">{defaults.pEgivenFR}</output>
-      </label>
-      <label class="field-row">
-        <span class="field-label">P(evidence | false accept and unrepresented)</span>
-        <input type="range" min="0.001" max="1" step="0.01" value={defaults.pEgivenFU} data-input="pEgivenFU" />
-        <output data-out="pEgivenFU">{defaults.pEgivenFU}</output>
+        <span class="field-label">A_U — unrepresented accepted ÷ clean accepted</span>
+        <input type="range" min="0" max="10" step="0.0001" value={defaults.aU} data-input="aU" />
+        <output data-out="aU">{defaults.aU}</output>
       </label>
       <div class="field-with-copies">
         <label class="field-row">
@@ -1141,6 +1135,7 @@ const defaultStore = buildDefaultStore();
       if (name === "s") return formatSmall(val);
       if (name === "pDgivenF") return formatRatio(val, 3);
       if (name === "pDgivenNotF") return formatRatio(val, 4);
+      if (name === "aR" || name === "aU") return formatRatio(val, 4);
       return formatRatio(val);
     };
 
@@ -1212,24 +1207,70 @@ const defaultStore = buildDefaultStore();
             a.textContent = fig.label;
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.textContent = "Copy onto a & b";
-            btn.title = fig.title;
-            btn.addEventListener("click", () => applyFigure(fig.b, fig.pDgivenF, fig.pDgivenNotF));
+            btn.textContent = "Copy";
+            btn.title = figureButtonTitle(fig, name);
+            btn.addEventListener("click", () => applyFigureTo(name, figureValueFor(fig, name)));
             pair.append(a, btn);
             inspExtras.append(pair);
           }
         }
       }
       inspector.scrollIntoView({ block: "nearest" });
+      syncFigureButtons();
       inspRange.focus();
     };
 
-    const applyFigure = (bVal: string, pdfVal: string, pdnfVal: string) => {
-      for (const [name, value] of [["b", bVal], ["pDgivenF", pdfVal], ["pDgivenNotF", pdnfVal]] as const) {
-        const input = root.querySelector(`[data-input="${name}"]`);
-        if (input instanceof HTMLInputElement) input.value = value;
+    const figureParams = new Set(["b", "pDgivenF", "pDgivenNotF", "o"]);
+
+    const figureValueFor = (
+      fig: { b: string; pDgivenF: string; pDgivenNotF: string; o?: string },
+      name: string
+    ) => {
+      if (name === "b") return fig.b;
+      if (name === "pDgivenF") return fig.pDgivenF;
+      if (name === "pDgivenNotF") return fig.pDgivenNotF;
+      if (name === "o") return fig.o ?? null;
+      return null;
+    };
+
+    const figureButtonTitle = (fig: { title: string; b: string; pDgivenF: string }, name: string | null) => {
+      if (name === "b") {
+        return `${fig.title} Writes ${fig.b} into Survive without case. That is 1 − ${fig.pDgivenF}: the quote is a doom rate, and b is survival, so 1 − b matches the quote.`;
       }
-      render();
+      if (name === "pDgivenF") return `${fig.title} Writes ${fig.pDgivenF} into Doom if false accept only.`;
+      if (name === "pDgivenNotF") return `${fig.title} Writes ${fig.pDgivenF} into Doom if no false accept only.`;
+      if (name === "o") return `${fig.title} Writes deploy-without-case rate into this field only.`;
+      return `${fig.title} Open Survive without case, Deploy without case, Doom if false accept, or Doom if no false accept. Copy writes only that variable.`;
+    };
+
+    const figurePresetTitle = (fig: { title: string; o?: string }) => {
+      const extra = fig.o != null ? `, and Deploy without case (${fig.o})` : "";
+      return `${fig.title} Copy sets Survive without case, Doom if false accept, and Doom if no false accept${extra}.`;
+    };
+
+    const applyFigureTo = (name: string, value: string | null) => {
+      if (!figureParams.has(name) || value == null) return;
+      const input = root.querySelector(`[data-input="${name}"]`);
+      if (!(input instanceof HTMLInputElement) || input.disabled) return;
+      input.value = value;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+
+    const applyFigurePreset = (fig: { b: string; pDgivenF: string; pDgivenNotF: string; o?: string }) => {
+      for (const name of ["b", "pDgivenF", "pDgivenNotF"] as const) {
+        applyFigureTo(name, figureValueFor(fig, name));
+      }
+      if (fig.o != null) applyFigureTo("o", fig.o);
+    };
+
+    const syncFigureButtons = () => {
+      const name = activeParam && figureParams.has(activeParam) ? activeParam : null;
+      for (const btn of root.querySelectorAll("[data-figure]")) {
+        if (!(btn instanceof HTMLButtonElement)) continue;
+        const fig = figures.find((item) => item.id === btn.getAttribute("data-figure"));
+        if (!fig) continue;
+        btn.title = btn.hasAttribute("data-figure-preset") ? figurePresetTitle(fig) : figureButtonTitle(fig, name);
+      }
     };
 
     const updateLeafDrawer = () => {
@@ -1273,8 +1314,13 @@ const defaultStore = buildDefaultStore();
     };
 
     const render = () => {
-      for (const name of ["u", "tau", "r", "priorPF", "kappa", "pEgivenNotF", "pEgivenFR", "pEgivenFU"]) {
+      for (const name of ["u", "tau", "r", "priorPF", "kappa"]) {
         const text = formatRatio(read(name));
+        writeOut(name, text);
+        writeChip(name, text);
+      }
+      for (const name of ["aR", "aU"]) {
+        const text = formatRatio(read(name), 4);
         writeOut(name, text);
         writeChip(name, text);
       }
@@ -1345,34 +1391,30 @@ const defaultStore = buildDefaultStore();
 
       const priorPFVal = Math.min(0.999, Math.max(0.001, read("priorPF")));
       const kappaVal = Math.min(1, Math.max(0, read("kappa")));
-      const pENotF = Math.min(1, Math.max(0, read("pEgivenNotF")));
-      const pEFR = Math.min(1, Math.max(0, read("pEgivenFR")));
-      const pEFU = Math.min(1, Math.max(0, read("pEgivenFU")));
-      const repArm = kappaVal * pEFR;
-      const unrepArm = (1 - kappaVal) * pEFU;
-      const jointFA = priorPFVal * (repArm + unrepArm);
+      const aRVal = Math.max(0, read("aR"));
+      const aUVal = Math.max(0, read("aU"));
+      const repArm = kappaVal * aRVal;
+      const unrepArm = (1 - kappaVal) * aUVal;
+      const mix = repArm + unrepArm;
+      const jointFA = priorPFVal * mix;
       const notFA = 1 - priorPFVal;
-      const jointNot = notFA * pENotF;
-      const pEvidence = jointFA + jointNot;
+      const pEvidence = jointFA + notFA;
       const posteriorPF = pEvidence > 0 ? jointFA / pEvidence : 0;
       const posteriorPD = read("pDgivenF") * posteriorPF + read("pDgivenNotF") * (1 - posteriorPF);
       for (const [name, value] of [
         ["priorPF", priorPFVal],
         ["priorPF-b", priorPFVal],
         ["kappa", kappaVal],
-        ["kappa-b", kappaVal],
-        ["pEgivenNotF", pENotF],
-        ["pEgivenNotF-b", pENotF],
-        ["pEgivenFR", pEFR],
-        ["pEgivenFU", pEFU]
+        ["kappa-b", kappaVal]
       ] as const) writeChip(name, formatStepPercent(value));
-      writeOut("step-pfa", formatStepPercent(priorPFVal));
-      writeOut("step-rep-arm", formatStepPercent(repArm));
-      writeOut("step-unrep-arm", formatStepPercent(unrepArm));
-      writeOut("step-not-fa", formatStepPercent(notFA));
-      for (const name of ["step-joint-fa", "step-joint-fa-b", "step-joint-fa-c"]) writeOut(name, formatStepPercent(jointFA));
-      for (const name of ["step-joint-not", "step-joint-not-b"]) writeOut(name, formatStepPercent(jointNot));
-      for (const name of ["step-evidence", "step-evidence-b"]) writeOut(name, formatStepPercent(pEvidence));
+      writeChip("aR", formatRatio(aRVal, 4));
+      writeChip("aU", formatRatio(aUVal, 4));
+      writeOut("step-mix", formatRatio(mix, 3));
+      writeOut("step-mix-b", formatRatio(mix, 3));
+      writeOut("step-rep-arm", formatRatio(repArm, 3));
+      writeOut("step-unrep-arm", formatRatio(unrepArm, 3));
+      for (const name of ["step-joint-fa", "step-joint-fa-b", "step-joint-fa-c"]) writeOut(name, formatRatio(jointFA, 3));
+      for (const name of ["step-evidence", "step-evidence-b"]) writeOut(name, formatRatio(pEvidence, 3));
       const pfTxt = formatStepPercent(posteriorPF);
       writeResult("posteriorPF", pfTxt);
       writeResult("posteriorPF-sub", pfTxt);
@@ -1414,6 +1456,7 @@ const defaultStore = buildDefaultStore();
       closeBtn.addEventListener("click", () => {
         inspector.hidden = true;
         activeParam = null;
+        syncFigureButtons();
       });
     }
 
@@ -1464,16 +1507,30 @@ const defaultStore = buildDefaultStore();
         if (Number.isFinite(odds) && odds > 0) values.priorPF = String(odds / (1 + odds));
         delete values.priorOdds;
       }
-      if ((values.sR != null || values.sU != null) && values.pEgivenNotF == null) {
-        const anchor = 0.9;
-        const sR = Number(values.sR);
-        const sU = Number(values.sU);
-        values.pEgivenNotF = String(anchor);
-        if (Number.isFinite(sR) && sR > 0) values.pEgivenFR = String(Math.min(1, Math.max(0.001, anchor / sR)));
-        if (Number.isFinite(sU) && sU > 0) values.pEgivenFU = String(Math.min(1, Math.max(0.001, anchor / sU)));
-        delete values.sR;
-        delete values.sU;
+      if (values.pEgivenNotF != null && values.aR == null) {
+        const clean = Number(values.pEgivenNotF);
+        const represented = Number(values.pEgivenFR);
+        const unrepresented = Number(values.pEgivenFU);
+        if (Number.isFinite(clean) && clean > 0 && Number.isFinite(represented) && represented >= 0) {
+          values.aR = String(represented / clean);
+        }
+        if (Number.isFinite(clean) && clean > 0 && Number.isFinite(unrepresented) && unrepresented >= 0) {
+          values.aU = String(unrepresented / clean);
+        }
       }
+      if (values.sR != null && values.aR == null) {
+        const oldSR = Number(values.sR);
+        if (Number.isFinite(oldSR) && oldSR > 0) values.aR = String(1 / oldSR);
+      }
+      if (values.sU != null && values.aU == null) {
+        const oldSU = Number(values.sU);
+        if (Number.isFinite(oldSU) && oldSU > 0) values.aU = String(1 / oldSU);
+      }
+      delete values.pEgivenNotF;
+      delete values.pEgivenFR;
+      delete values.pEgivenFU;
+      delete values.sR;
+      delete values.sU;
       return { ...state, values };
     };
 
@@ -1495,6 +1552,7 @@ const defaultStore = buildDefaultStore();
       applyStore(defaultStore);
       if (inspector instanceof HTMLElement) inspector.hidden = true;
       activeParam = null;
+      syncFigureButtons();
       render();
       saveStore();
     };
@@ -1583,16 +1641,30 @@ const defaultStore = buildDefaultStore();
       }
 
       if (target.hasAttribute("data-figure")) {
-        applyFigure(
-          target.getAttribute("data-b") ?? "0.3",
-          target.getAttribute("data-pdf") ?? "0.4",
-          target.getAttribute("data-pdnf") ?? "0.05"
-        );
+        const fig = figures.find((item) => item.id === target.getAttribute("data-figure"));
+        if (target.hasAttribute("data-figure-preset")) {
+          if (fig) applyFigurePreset(fig);
+          return;
+        }
+        const name = activeParam && figureParams.has(activeParam) ? activeParam : null;
+        if (!name) return;
+        const value =
+          name === "b"
+            ? target.getAttribute("data-b")
+            : name === "pDgivenF"
+              ? target.getAttribute("data-pdf")
+              : name === "pDgivenNotF"
+                ? target.getAttribute("data-pdnf")
+                : name === "o"
+                  ? target.getAttribute("data-o")
+                  : null;
+        applyFigureTo(name, value);
       }
     });
 
     loadStore();
     render();
+    syncFigureButtons();
     saveStore();
   }
 </script>
@@ -1600,7 +1672,6 @@ const defaultStore = buildDefaultStore();
 <style>
   .safety-case-demo { max-width: 58rem; margin: 0 auto 2.5rem; }
   .demo-lede, .panel-note, .row-note, .panel-hint { font-size: 0.9rem; line-height: 1.45; margin: 0.35rem 0; }
-
   .summary-bar {
     position: sticky;
     top: 0.5rem;

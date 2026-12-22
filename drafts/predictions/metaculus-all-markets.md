@@ -1478,7 +1478,7 @@ After scope and transfer are checked, the certificate names the weight-level def
 
 Defects outside that declared scope stay unrepresented.
 
-The price is not $\kappa$, not favorable evidence $E$, and not $S_U$.
+The price is not $\kappa$, not favorable evidence $E$, and not $A_U$.
 
 8, 9, and 13 remain the book's channels.
 

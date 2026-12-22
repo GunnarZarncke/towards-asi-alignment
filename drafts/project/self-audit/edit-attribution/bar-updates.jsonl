@@ -108,3 +108,5 @@
 {"ts": "2026-12-16T20:51:10Z", "file": "appendices/appP-bridge-predictions.tex", "span": "appendices/appP-bridge-predictions.tex#6", "from": "AI", "to": "GZ+AI", "human_lines": 2, "agent_lines": 62}
 {"ts": "2026-12-16T21:40:34Z", "file": "chapters/ch25-correction-causal-channel.tex", "span": "chapters/ch25-correction-causal-channel.tex#20", "from": "AI", "to": "GZ+AI", "human_lines": 1, "agent_lines": 41}
 {"ts": "2026-12-16T23:06:50Z", "file": "chapters/ch35-multi-agent-strategic-coupling.tex", "span": "chapters/ch35-multi-agent-strategic-coupling.tex#3", "from": "AI", "to": "GZ+AI", "human_lines": 5, "agent_lines": 6}
+{"ts": "2026-12-22T01:32:41Z", "file": "appendices/appP-bridge-predictions.tex", "span": "appendices/appP-bridge-predictions.tex#43", "from": "AI", "to": "GZ+AI", "human_lines": 0, "agent_lines": 8}
+{"ts": "2026-12-22T01:32:41Z", "file": "appendices/appP-bridge-predictions.tex", "span": "appendices/appP-bridge-predictions.tex#49", "from": "GZ+AI", "to": "AI", "human_lines": 0, "agent_lines": 3}

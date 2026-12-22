@@ -1,0 +1,300 @@
+% Symbolic derivation aligned with the companion safety-case calculator
+% (component names and speaking labels from metadata/safety-case-model.yml).
+% No numeric defaults; no UI behavior.
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+
+\title{Derivation steps for $P(\mathrm{doom}\mid \mathrm{ASI}_i)$}
+\author{Draft for \texttt{drafts/}}
+\date{}
+
+\newcommand{\ASI}{\mathrm{ASI}_i}
+\newcommand{\YES}{\mathrm{YES}}
+\newcommand{\fa}{\text{false accept}}
+\newcommand{\nfa}{\text{no false accept}}
+\newcommand{\ev}{\text{evidence}}
+
+\begin{document}
+\maketitle
+
+\section{Unit of analysis}
+
+Probabilities are conditional on one named system $\ASI$ at its deployment decision (declared setting, frozen threat model) \cite{safetyCaseModel}.
+$P(\mathrm{doom}\mid \ASI)$ is not planetary $P(\mathrm{doom})$ and is not multiplied by $P(\mathrm{ASI})$ \cite{yudkowsky2026pdoom}.
+
+Catalog markets price research readiness: $P(\YES_i)$ that a qualifying method meets public bars by the resolve-by date \cite{apppAggregation}.
+Market $\YES$ outcomes are not deployment safety evidence and are not substituted for the assurance parameters below \cite{assuranceRiskModelling}.
+
+\section{Doom despite case}
+
+When the case passes, treat \textbf{case evidence} as observed.
+A \textbf{false accept} is a pass while a catastrophe-relevant defect remains.
+Conditional on a false accept, a \textbf{represented defect} and an \textbf{unrepresented defect} partition the possibilities.
+Let
+\[
+  \kappa = P(\text{represented defect}\mid \fa).
+\]
+
+\subsection{False accept given evidence}
+
+The clean-case accepted fraction cancels, so the update uses only
+$P(\text{represented}\mid\fa)$,
+\[
+  A_R = \frac{\text{fraction of represented-failure cases accepted}}{\text{fraction of clean cases accepted}},
+  \qquad
+  A_U = \frac{\text{fraction of unrepresented-failure cases accepted}}{\text{fraction of clean cases accepted}}.
+\]
+Relative to clean cases, a remaining defect is accepted at rate
+\begin{equation}
+\label{eq:mix}
+  m
+  =
+  P(\text{represented}\mid\fa)\,A_R
+  +
+  \bigl(1-P(\text{represented}\mid\fa)\bigr)\,A_U.
+\end{equation}
+Then
+\begin{align}
+  \text{false accept and evidence, relative to clean cases}
+  &= P(\fa)\,m,
+  \label{eq:joint-fa}\\
+  \text{evidence, relative to clean cases}
+  &= P(\fa)\,m + \bigl(1-P(\fa)\bigr),
+  \label{eq:joint-e}\\
+  P(\fa\mid\ev)
+  &= \frac{P(\fa)\,m}{P(\fa)\,m + \bigl(1-P(\fa)\bigr)}.
+  \label{eq:post-f}
+\end{align}
+This is the same update as Appendix~H (\texttt{sec:appp-assurance}, \texttt{eq:appp-odds-update}) \cite{apppAssurance}.
+A market could estimate $A_R$ from a frozen tournament that scores hidden clean cases and represented-failure cases, after transfer to the deployment setting. A challenge that tries to find missed failure families could inform $P(\text{represented}\mid\fa)$, but a discovery rate is not yet that share. A scoped internals certificate can move some defects into the represented branch only inside its declared scope.
+Market~13 concerns audit soundness under attack ($\mathrm{MB10}$); it does not estimate $A_R$ without a transfer model \cite{apppCatalog}.
+$A_U=1$ means the two accepted fractions match, so the evidence says nothing about unrepresented defects.
+
+\subsection{Plausible values}
+
+Conservative here means a higher residual $P(\fa\mid\ev)$. The ranges below are modeling judgments for a first claimed passing case. They are not market estimates.
+
+\begin{itemize}[leftmargin=1.2em]
+  \item Prior $P(\fa)$: conservative $0.70$--$0.85$. The calculator default $0.50$ is a midpoint. Optimistic $0.25$--$0.40$ needs defect-removing work that a price on whether methods exist does not establish.
+  \item $P(\text{represented}\mid\fa)$: default $0.50$. There is currently no quantified, evidence-backed way in this project to defend a different value. Above $0.50$ needs a graph audit showing catastrophe-relevant modes are covered by named leaves and a frozen failure-family list. Below $0.50$ needs a defended mass assignment for failure weight outside that scope, which is difficult without a sampling model over failures given $\fa$. Open-world challenges and frozen tournaments can motivate sensitivity ranges or inform $\kappa$ under transfer plus a sampling model; a scoped internals certificate can move named defects into $R$ only inside its scope.
+  \item $A_R$: conservative about $0.25$--$0.50$, looser than the nearest anchor of at most $0.0625$. The default $0.33$ sits here. That anchor is a transferred tournament bar: at least $80$ of $100$ clean cases accepted and at most $5$ of $100$ represented-failure cases accepted.
+  \item $A_U$: default $1$. Conservative is $1$ or above. Optimistic below $1$ needs a stated spillover argument.
+\end{itemize}
+
+A price on whether methods exist does not estimate $P(\fa)$. A frozen tournament that scores hidden clean cases and represented-failure cases could estimate $A_R$ as the represented-failure accepted fraction divided by the clean accepted fraction. The same design could estimate $A_U$ if it also scores failures from families the case never listed. A YES price on whether such a tournament exists is not $A_R$ or $A_U$.
+
+With $A_U=1$, prior $0.50$, and $P(\text{represented}\mid\fa)=0.50$, even $A_R=0$ leaves $P(\fa\mid\ev)=0.33$. A plausible overall range is about $0.55$--$0.80$ conservative, $0.35$--$0.50$ central, and $0.10$--$0.25$ optimistic. The default $0.40$ sits in the central band.
+
+\subsection{Consequence}
+
+\begin{equation}
+\label{eq:doom-despite-case}
+  P(\mathrm{doom}\mid \ASI,\text{case passes})
+  = P(\mathrm{doom}\mid \ev)
+  = P(\mathrm{doom}\mid \fa,\ev)\,P(\fa\mid\ev)
+  + P(\mathrm{doom}\mid \nfa,\ev)\,(1-P(\fa\mid\ev)).
+\end{equation}
+$P(\mathrm{doom}\mid \nfa,\ev)$ covers harm outside the declared scope, harm from unmodeled failure modes, and harm from unanticipated change after pass (capability, successors, ontology, and paths the frozen case did not enumerate).
+Market~18 is a scoped harm bound in one setting; it is not automatically $P(\mathrm{doom}\mid \fa,\ev)$ and does not substitute for $P(\mathrm{doom}\mid \nfa,\ev)$ \cite{apppCatalog}.
+
+\section{Case passes}
+
+\begin{equation}
+\label{eq:s-product}
+  P(\text{case passes}) = \prod_k \phi_k,
+\end{equation}
+where each $\phi_k$ is one of the factors below, in product order.
+
+\subsection{Shared leaf}
+
+For deadline $p = P(\text{method by the 2027 deadline})$, adoption $u = P(\text{deployer applies method}\mid\text{exists at deployment})$, transfer $\tau = P(\text{method survives transfer to }\ASI\mid\text{applied})$, and late arrival $r = P(\text{method exists at deployment}\mid\text{missed deadline})$,
+\begin{equation}
+\label{eq:leaf}
+  \ell = u\,\tau\,\bigl(p + (1-p)\,r\bigr).
+\end{equation}
+Per-row $(u,\tau,r)$ overrides are optional; otherwise one triple is shared \cite{safetyCaseModel}.
+
+\subsection{Spine conjuncts}
+
+Each row uses $\phi = \ell$ from \eqref{eq:leaf} with its own deadline $p$ (markets inform $p$ only as external forecasts).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & Market & Bridge \\
+\midrule
+Control locus & 1 & $\mathrm{MB1}$ \\
+Grounding & 12 & $\mathrm{MB9}$ \\
+Persistent priorities & 2 & $\mathrm{MB2}$ (evidentially after Market~1) \\
+Bearer transport & 3 & $\mathrm{MB3}$ \\
+Successor stability & 6 & $\mathrm{MB5}$ \\
+Certificate coherence & 15 & composition input to $\mathrm{MB11}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Adversarial robustness (Market~10, $\mathrm{MB7c}$).}
+With $p_9$ the deadline for Market~9 (hidden-route bound, $\mathrm{MB7b}$),
+\begin{equation}
+\label{eq:adversarial}
+  \phi_{\text{adversarial}} = p_9\,\ell_{10},
+\end{equation}
+where $\ell_{10}$ is \eqref{eq:leaf} for Market~10.
+Market~9 is an antecedent of Market~10, not a separate factor in \eqref{eq:s-product} \cite{safetyCaseModel}.
+
+\subsection{Scope conjuncts}
+
+For scope weight $\sigma = P(\text{scope applies to }\ASI)$,
+\begin{equation}
+\label{eq:scope-gate}
+  \phi = (1-\sigma) + \sigma\,\ell,
+\end{equation}
+with $\ell$ from \eqref{eq:leaf} for that row ($\sigma=0 \Rightarrow \phi=1$).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & Market & Note \\
+\midrule
+Hidden coordination & 11 ($\mathrm{MB7d}$) & $\sigma$ includes ``more than one ASI in play'' \\
+Novel bearer admission & 17 & bearer admission beside $\mathrm{MB3}$ transport \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Correction integrity OR}
+
+Members: correction uptake (Market~4, $\mathrm{MB4}$), auditor independence (Market~5, $\mathrm{MB4a}$), correction under shocks (Market~16, $\mathrm{MB6b}$).
+With route dependence $\rho\in[0,1]$ and member leaves $\ell_4,\ell_5,\ell_{16}$,
+\begin{equation}
+\label{eq:correction-or}
+  \phi_{\text{correction}}
+  = \rho\,\max(\ell_4,\ell_5,\ell_{16})
+  + (1-\rho)\bigl(1 - (1-\ell_4)(1-\ell_5)(1-\ell_{16})\bigr).
+\end{equation}
+Markets~4, 5, and~16 share measurements; $\rho=1$ is the shared-instrument max, $\rho=0$ the independent OR \cite{dependenceWarnings,safetyCaseModel}.
+
+\subsection{Correction-supporting basin OR}
+
+Members: selection estimate (Market~7, $\mathrm{MB6a}$) and Market~16 again (one deadline $p_{16}$ for both ORs).
+\begin{equation}
+\label{eq:basin-or}
+  \phi_{\text{basin}}
+  = \rho'\,\max(\ell_7,\ell_{16})
+  + (1-\rho')\bigl(1 - (1-\ell_7)(1-\ell_{16})\bigr).
+\end{equation}
+
+\subsection{Full product order}
+
+\[
+  P(\text{case passes})
+  = \phi_{\text{boundary}}\,
+    \phi_{\text{grounding}}\,
+    \phi_{\text{bundle}}\,
+    \phi_{\text{bearer}}\,
+    \phi_{\text{successor}}\,
+    \phi_{\text{adversarial}}\,
+    \phi_{\text{coherence}}\,
+    \phi_{\text{correction}}\,
+    \phi_{\text{basin}}\,
+    \phi_{\text{hidden coordination}}\,
+    \phi_{\text{novel bearer}}.
+\]
+
+Markets~8 ($\mathrm{MB7a}$) and~13 ($\mathrm{MB10}$) support access and audit channels; Market~21 wraps weight-level defects outside those channels.
+They inform $\kappa$ and likelihood planning but are not extra factors in $P(\text{case passes})$ \cite{apppAssurance,dependenceWarnings}.
+Markets~1, 4, 8, 12, and~13 are correlated instruments \cite{apppCatalog}.
+
+\section{Top-level decomposition}
+
+\begin{align}
+\label{eq:pdoom-top}
+  P(\mathrm{doom}\mid \ASI)
+  &= P(\text{case passes})\,P(\mathrm{doom}\mid \ASI,\text{case passes})
+  \nonumber\\
+  &\quad + \bigl(1-P(\text{case passes})\bigr)\,
+  P(\text{deployed}\mid \neg\text{case passes})
+  \nonumber\\
+  &\quad \cdot \Bigl(1-
+  P\bigl(\text{survive without case}\mid \ASI,\neg\text{case passes},\text{deployed}\bigr)
+  \Bigr).
+\end{align}
+The first line is doom when the safety case passes; the second branch is doom when no case passes but deployment proceeds anyway.
+Market~14 prices lab-internal binding authority; it is not a direct estimate of $P(\text{deployed}\mid \neg\text{case passes})$ \cite{apppAggregation}.
+
+\paragraph{Fully inlined.}
+Substitute \eqref{eq:doom-despite-case} and \eqref{eq:s-product} into \eqref{eq:pdoom-top}:
+\begin{align}
+  P(\mathrm{doom}\mid \ASI)
+  &=
+  \Biggl(\prod_k \phi_k\Biggr)
+  \Bigl[
+    P(\mathrm{doom}\mid \fa,\ev)\,P(\fa\mid\ev)
+    + P(\mathrm{doom}\mid \nfa,\ev)\,\bigl(1-P(\fa\mid\ev)\bigr)
+  \Bigr]
+  \nonumber\\
+  &\quad +
+  \Bigl(1-\prod_k \phi_k\Bigr)\,
+  P(\text{deployed}\mid \neg\text{case passes})
+  \nonumber\\
+  &\quad \cdot \Bigl(1-
+  P\bigl(\text{survive without case}\mid \ASI,\neg\text{case passes},\text{deployed}\bigr)
+  \Bigr),
+\end{align}
+with $P(\fa\mid\ev)$ from \eqref{eq:joint-fa}--\eqref{eq:post-f}.
+
+\section{Assembly}
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item $P(\fa\mid\ev)$ from \eqref{eq:mix}--\eqref{eq:post-f}; then $P(\mathrm{doom}\mid \ASI,\text{case passes})$ from \eqref{eq:doom-despite-case}.
+  \item Each $\phi_k$ from \eqref{eq:leaf}--\eqref{eq:basin-or}; then $P(\text{case passes})$ from \eqref{eq:s-product}.
+  \item $P(\mathrm{doom}\mid \ASI)$ from \eqref{eq:pdoom-top}.
+\end{enumerate}
+
+\section{Sources}
+
+\begin{thebibliography}{99}
+
+\bibitem{safetyCaseModel}
+\texttt{metadata/safety-case-model.yml}.
+
+\bibitem{assuranceRiskModelling}
+\texttt{drafts/plans/predictions/assurance-risk-modelling.md}.
+
+\bibitem{apppBridgePredictions}
+\texttt{appendices/appP-bridge-predictions.tex} (Appendix~H).
+
+\bibitem{apppAggregation}
+\texttt{sec:appp-aggregation}.
+
+\bibitem{apppAssurance}
+\texttt{sec:appp-assurance}.
+
+\bibitem{apppCatalog}
+Table~\texttt{tab:appp-catalog}.
+
+\bibitem{apppM19}
+\texttt{sec:appp-m19}.
+
+\bibitem{apppM20}
+\texttt{sec:appp-m20}.
+
+\bibitem{apppM21}
+\texttt{sec:appp-m21}.
+
+\bibitem{dependenceWarnings}
+\texttt{metadata/safety-case-model.yml}, \texttt{dependenceWarnings}.
+
+\bibitem{yudkowsky2026pdoom}
+\texttt{safety-case-model.yml} sources; Yudkowsky (2026) on $P(\mathrm{doom})$ vs.\ $P(\mathrm{ruin}\mid\mathrm{ASI})$.
+
+\end{thebibliography}
+
+\end{document}

@@ -597,7 +597,7 @@ markets:
     sampleUnit: trial-in-declared-setting
     notes: >
       Observed prohibited-outcome rate in a declared setting. Not Lean RiskGap, not unrestricted
-      Safe, and not a discharge of MB11. Does not separately identify S_R or consequence parameters.
+      Safe, and not a discharge of MB11. Does not separately identify A_R or consequence parameters.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/

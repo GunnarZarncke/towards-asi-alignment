@@ -1,8 +1,8 @@
 export type SafetyCaseInputs = {
   priorOdds: number;
   kappa: number;
-  sR: number;
-  sU: number;
+  aR: number;
+  aU: number;
   pDgivenF: number;
   pDgivenNotF: number;
 };
@@ -35,10 +35,10 @@ export type DoomGivenAsiOutputs = {
   delta: number;
 };
 
-export function safetyCaseOddsRatio(kappa: number, sR: number, sU: number): number {
-  const safeSR = Math.max(sR, 1e-9);
-  const safeSU = Math.max(sU, 1e-9);
-  return kappa / safeSR + (1 - kappa) / safeSU;
+export function safetyCaseOddsRatio(kappa: number, aR: number, aU: number): number {
+  const safeAR = Math.max(aR, 0);
+  const safeAU = Math.max(aU, 0);
+  return kappa * safeAR + (1 - kappa) * safeAU;
 }
 
 export function oddsToProbability(odds: number): number {
@@ -47,7 +47,7 @@ export function oddsToProbability(odds: number): number {
 }
 
 export function computeSafetyCaseUpdate(input: SafetyCaseInputs): SafetyCaseOutputs {
-  const oddsRatio = safetyCaseOddsRatio(input.kappa, input.sR, input.sU);
+  const oddsRatio = safetyCaseOddsRatio(input.kappa, input.aR, input.aU);
   const posteriorOdds = Math.max(input.priorOdds, 0) * oddsRatio;
   const posteriorPF = oddsToProbability(posteriorOdds);
   const posteriorPD =
