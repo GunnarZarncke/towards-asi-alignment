@@ -15,4 +15,4 @@ Author asked for a cursory check whether non-matrix bridges (MB4b, MB7a–c) hav
 
 ## Commits
 
-- (pending) Record field coverage matrix v2 plan and preliminary findings.
+- `cb614933cc` Plan field coverage matrix v2 for MB4b and MB7a–c columns.
