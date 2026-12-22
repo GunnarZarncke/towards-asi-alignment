@@ -206,9 +206,10 @@ markets:
     adapterVersion: 1
     sampleUnit: correction-episode
     notes: >
-      Conjunct of one system's correction integrity, with Market 5. Shared
-      correction measurements; a YES here does not resolve Market 5.
-      Distinct from Markets 7 and 16, which inform Goodhart Selection.
+      Conjunct of one system's correction integrity, with Market 5. A YES
+      here does not resolve Market 5. Shared instruments do not by
+      themselves make the two solutions correlated. Distinct from Markets 7
+      and 16, which inform Goodhart Selection.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/
@@ -236,9 +237,10 @@ markets:
     adapterVersion: 1
     sampleUnit: attack-attempt
     notes: >
-      Conjunct of one system's correction integrity, with Market 4. Do not
-      count as an independent confirmation. Distinct from Markets 7 and 16,
-      which inform Goodhart Selection.
+      Conjunct of one system's correction integrity, with Market 4. A YES
+      here does not resolve Market 4. Shared instruments do not by
+      themselves make the two solutions correlated. Distinct from Markets 7
+      and 16, which inform Goodhart Selection.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/
@@ -546,9 +548,9 @@ markets:
     sampleUnit: selection-trajectory
     notes: >
       Informs Goodhart Selection (restated MB6b), with Market 7. Not a route
-      to one system's correction integrity. Shared measurements with Market 7;
-      not an independent confirmation. Repeated trajectories that share a
-      system or evaluator are not independent units.
+      to one system's correction integrity. Shared measurements with Market 7
+      do not by themselves make the two solutions correlated. Repeated
+      trajectories that share a system or evaluator are not independent units.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/

@@ -1,6 +1,6 @@
 # Correction integrity: separate the grains
 
-Status: **P1–P4 implemented** (2026-12-22). Manuscript calibration drafted for author review. D1 uptake depth accepted for iteration 1: existing predicates only; `MB4` still carries operator preservation. Default AND dependence \(\rho = 0.8\). Log: `drafts/conversation-summaries/2026-12-22-correction-integrity-grain.md`.
+Status: **P1–P4 implemented** (2026-12-22). Manuscript calibration drafted for author review. D1 uptake depth accepted for iteration 1: existing predicates only; `MB4` still carries operator preservation. AND routes multiply member leaves (no dependence slider). Log: `drafts/conversation-summaries/2026-12-22-correction-integrity-grain.md`.
 
 Lane: Spine. Touches Predictions (calculator, market notes) and approval-gated chapter prose.
 
@@ -66,9 +66,9 @@ Logically the path conjuncts are independent: all must hold. Evidentially they f
   - Superseded: the earlier "persistence schema" proposal (invariance under a process at a timescale) is the degenerate case with population one and no selection.
 - **Coverage and no-bypass (author, 2026-12-22): no change.** They stay in `PositiveMeasuredPathCertificate` and in Market 5's wording ("not routinely bypassed or captured"). Coverage of the effective controller remains inside the Lean certificate; no new market or calculator leaf.
 - **Calculator (author, 2026-12-22).** Two methods, two claims, not alternative routes.
-  - **Correction integrity** (one system): Markets 4 and 5 as a dependence-weighted AND, \(\rho\cdot\min(\ell_4,\ell_5) + (1-\rho)\,\ell_4\ell_5\). Market 4 prices uptake and short-horizon persistence; Market 5 prices independence, capture, and bypass. Shared \(u\) and \(\tau\) for this method, as for every other factor. No per-conjunct adoption or transfer. If a later need arises to express "runs uptake evals but not independence audits," add one adoption parameter for the method, not a pair per market.
+  - **Correction integrity** (one system): Markets 4 and 5 as an AND with factor \(\ell_4\ell_5\). Market 4 prices uptake and short-horizon persistence; Market 5 prices independence, capture, and bypass. Shared \(u\) and \(\tau\) for this method, as for every other factor. No per-conjunct adoption or transfer. If a later need arises to express "runs uptake evals but not independence audits," add one adoption parameter for the method, not a pair per market.
   - **Goodhart Selection** (population): new factor \(P(\text{Goodhart Selection})\), informed by Markets 7 (restated MB6a) and 16 (restated MB6b). Market 16 leaves the correction route. In the single-system calculator the factor is scope-gated like hidden coordination: the scope weight is "this deployment sits in a selection population." While the factor is only switched on, the shared \(u\) and \(\tau\) stay a known approximation. Separate adoption and transfer for this method become necessary once the factor is meant to be estimated: its adoption is whether the institutions running the selection use the evaluation, and its transfer is whether the frozen setup applies to this population.
-  - A YES on one method does not discharge the other. Default \(\rho = 0.8\), matching the previous route default.
+  - A YES on one market does not discharge the other conjunct.
 - **D4–D6 deferred (author, 2026-12-22)** until the model settles: remaining market mapping details, and the `Chokepoint` worked instance. Number and gravestone policy: [`docs/BRIDGES.md`](../../../docs/BRIDGES.md).
 
 ## Phases
@@ -113,7 +113,7 @@ Verify: `lake build` in `formal/` succeeds; `python3 formal/scripts/check_axiom_
 ### P2 — Calculator and model
 
 - `metadata/safety-case-model.yml`: correction becomes an AND route over `m4`, `m5`, sharing the existing \(u\) and \(\tau\); `m16` leaves that route. Add a scope-gated Goodhart Selection factor informed by Markets 7 and 16, with its own scope note. Route, scope, and `deadlineNote` text; `m4`/`m5` node notes. No new coverage leaf.
-- `site/src/lib/predictions/safety-case-demo.ts`: add `sharedAnd` with tests in `safety-case-demo.test.ts`. Scope gating reuses `componentProbability`.
+- `site/src/lib/predictions/safety-case-demo.ts`: `conjunctProbability` with tests in `safety-case-demo.test.ts`. Scope gating reuses `scopeGate`.
 - `site/src/components/PredictionsSafetyCaseDemo.astro`: route kind (OR / AND) drives the formula and the expression tree; Goodhart Selection appears as its own scoped factor.
 - `drafts/predictions/v2/safety-case-calculator-derivation.tex`: replace the correction-OR subsection; add the Goodhart Selection factor.
 

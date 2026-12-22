@@ -25,7 +25,6 @@ type RouteSpec = {
   scoped?: boolean;
   sigmaDefault?: number;
   leanPredicate?: string;
-  dependenceDefault?: number;
   note?: string;
   members: string[];
 };
@@ -289,18 +288,6 @@ for (const member of routeMembers) {
   };
 }
 for (const route of routes) {
-  const isAnd = route.kind === "and";
-  paramMeta[`rho-${route.id}`] = {
-    id: `rho-${route.id}`,
-    symbol: `${route.label} route dependence`,
-    label: `${route.label} measurement dependence`,
-    note: route.note ?? (isAnd
-      ? "1 = fully shared measurements (use the min). 0 = independent product."
-      : "1 = fully shared measurements (use the max). 0 = independent OR."),
-    min: 0,
-    max: 1,
-    step: "0.01"
-  };
   if (route.scoped) {
     paramMeta[`sigma-${route.id}`] = {
       id: `sigma-${route.id}`,
@@ -377,7 +364,6 @@ const buildDefaultStore = () => {
   for (const member of routeMembers) values[`p-${member.id}`] = String(member.default ?? 0.3);
   for (const cond of conditions) values[`p-${cond.id}`] = String(cond.default ?? 0.3);
   for (const route of routes) {
-    values[`rho-${route.id}`] = String(route.dependenceDefault ?? 0.8);
     if (route.scoped) values[`sigma-${route.id}`] = String(route.sigmaDefault ?? 0.2);
   }
   for (const row of scopeRows) {
@@ -605,44 +591,19 @@ const defaultStore = buildDefaultStore();
                 <span class="ast-derived">(</span>
               </>
             )}
-            <button type="button" class="ast-node ast-term" data-edit-param={`rho-${route.id}`}>
-              <span class="node-kicker">✎ Route dependence</span>
-              <span class="node-val" data-chip={`rho-${route.id}`}>{route.dependenceDefault ?? 0.8}</span>
-            </button>
-            <span class="ast-op">*</span>
-            <span class="ast-derived">{isAnd ? "min(" : "max("}</span>
-            {members.map((member, index) => (
-              <>
-                {index > 0 && <span class="ast-op">,</span>}
-                <button type="button" class="ast-node ast-expand" data-toggle-leaf={member.id} aria-expanded="false">
-                  <span class="node-kicker">▸ {member.label}</span>
-                  <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
-                </button>
-              </>
-            ))}
-            <span class="ast-derived">)</span>
-            <span class="ast-op">+</span>
-            <span class="ast-derived">(1 −</span>
-            <button type="button" class="ast-node ast-term ast-inline" data-edit-param={`rho-${route.id}`}>
-              <span class="node-kicker">✎ Route dependence</span>
-              <span class="node-val" data-chip={`rho-${route.id}`}>{route.dependenceDefault ?? 0.8}</span>
-            </button>
             {isAnd ? (
-              <>
-                <span class="ast-derived">) *</span>
-                {members.map((member, index) => (
-                  <>
-                    {index > 0 && <span class="ast-op">*</span>}
-                    <button type="button" class="ast-node ast-expand ast-inline" data-toggle-leaf={member.id} aria-expanded="false">
-                      <span class="node-kicker">▸ {member.label}</span>
-                      <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
-                    </button>
-                  </>
-                ))}
-              </>
+              members.map((member, index) => (
+                <>
+                  {index > 0 && <span class="ast-op">*</span>}
+                  <button type="button" class="ast-node ast-expand" data-toggle-leaf={member.id} aria-expanded="false">
+                    <span class="node-kicker">▸ {member.label}</span>
+                    <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
+                  </button>
+                </>
+              ))
             ) : (
               <>
-                <span class="ast-derived">) * (1 −</span>
+                <span class="ast-derived">1 −</span>
                 {members.map((member, index) => (
                   <>
                     {index > 0 && <span class="ast-op">*</span>}
@@ -654,7 +615,6 @@ const defaultStore = buildDefaultStore();
                     <span class="ast-derived">)</span>
                   </>
                 ))}
-                <span class="ast-derived">)</span>
               </>
             )}
             {route.scoped && <span class="ast-derived">)</span>}
@@ -950,20 +910,24 @@ const defaultStore = buildDefaultStore();
             </tr>
           ))}
           {routes.map((route) => (
-            <tr data-route={route.id} data-members={route.members.join(",")} data-kind={route.kind ?? "or"} data-scoped={route.scoped ? "1" : "0"}>
-              <th scope="row">{route.label} {route.kind === "and" ? "AND" : "OR"} dependence</th>
+            <tr data-route={route.id} data-members={route.members.join(",")} data-kind={route.kind ?? "and"} data-scoped={route.scoped ? "1" : "0"}>
+              <th scope="row">
+                {route.label}
+                {route.leanPredicate && <span class="predicate">{route.leanPredicate}</span>}
+                <span class="row-note">{route.kind === "and" ? "Product of member leaves above." : "Independent OR of member leaves above."}</span>
+              </th>
               <td>
-                <div class="stack">
-                  {route.scoped && (
-                    <div class="slider-cell"><span>Scope applies</span> <input type="range" min="0" max="1" step="0.01" value={route.sigmaDefault ?? 0.2} data-input={`sigma-${route.id}`} aria-label={`${route.label} scope applies`} /> <output data-out={`sigma-${route.id}`}>{route.sigmaDefault ?? 0.2}</output></div>
-                  )}
+                {route.scoped ? (
                   <div class="slider-cell">
-                    <input type="range" min="0" max="1" step="0.01" value={route.dependenceDefault ?? 0.8} data-input={`rho-${route.id}`} aria-label={`${route.label} dependence`} />
-                    <output data-out={`rho-${route.id}`}>{route.dependenceDefault ?? 0.8}</output>
+                    <span>Scope applies</span>
+                    <input type="range" min="0" max="1" step="0.01" value={route.sigmaDefault ?? 0.2} data-input={`sigma-${route.id}`} aria-label={`${route.label} scope applies`} />
+                    <output data-out={`sigma-${route.id}`}>{route.sigmaDefault ?? 0.2}</output>
                   </div>
-                </div>
+                ) : (
+                  <span class="row-note">—</span>
+                )}
               </td>
-              <td class="row-note">{route.kind === "and" ? "1 = shared (min), 0 = independent product" : "1 = shared (max), 0 = independent OR"}</td>
+              <td class="row-note">{route.note}</td>
               <td data-result={`route-${route.id}`}>—</td>
             </tr>
           ))}
@@ -1100,8 +1064,8 @@ const defaultStore = buildDefaultStore();
     formatRatio,
     formatSmall,
     doomGivenAsi,
-    sharedOr,
-    sharedAnd,
+    conjunctProbability,
+    disjunctProbability,
     scopeGate
   } from "../lib/predictions/safety-case-demo.ts";
 
@@ -1405,9 +1369,6 @@ const defaultStore = buildDefaultStore();
         if (conditionIds.includes(id)) writeChip(`p-${id}`, txt);
       }
       for (const route of routes) {
-        const txt = formatRatio(read(`rho-${route.id}`));
-        writeOut(`rho-${route.id}`, txt);
-        writeChip(`rho-${route.id}`, txt);
         if (route.scoped) {
           const sigmaTxt = formatRatio(read(`sigma-${route.id}`));
           writeOut(`sigma-${route.id}`, sigmaTxt);
@@ -1433,10 +1394,11 @@ const defaultStore = buildDefaultStore();
         writeChip(`leaf-${id}`, txt);
       }
       const routeFactors = routes.map((route) => {
-        const combined = (route.kind === "and" ? sharedAnd : sharedOr)(
-          route.members.map((id) => leaf(id, 1)),
-          read(`rho-${route.id}`)
-        );
+        const leaves = route.members.map((id) => leaf(id, 1));
+        const combined =
+          route.kind === "or"
+            ? disjunctProbability(leaves)
+            : conjunctProbability(leaves);
         return route.scoped ? scopeGate(combined, read(`sigma-${route.id}`)) : combined;
       });
       routes.forEach((route, index) => {
@@ -1580,6 +1542,9 @@ const defaultStore = buildDefaultStore();
     const migrateStore = (state: { values?: Record<string, string>; overrides?: Record<string, boolean> }) => {
       const values = { ...(state.values ?? {}) };
       for (const key of ["wA", "wB", "oB", "bB", "rho-basin"]) delete values[key];
+      for (const key of Object.keys(values)) {
+        if (key.startsWith("rho-")) delete values[key];
+      }
       if (values.priorOdds != null && values.priorPF == null) {
         const odds = Number(values.priorOdds);
         if (Number.isFinite(odds) && odds > 0) values.priorPF = String(odds / (1 + odds));

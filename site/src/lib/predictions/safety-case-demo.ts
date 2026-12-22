@@ -77,30 +77,18 @@ export function caseProbability(components: number[], q: number): number {
   return clamp(q, 0, 1) * product;
 }
 
-/**
- * OR of route probabilities when the routes share measurements.
- * dependence = 1 uses max (one shared instrument). dependence = 0 uses the independent OR.
- */
-export function sharedOr(probabilities: number[], dependence: number): number {
-  const ps = probabilities.map((p) => clamp(p, 0, 1));
-  if (ps.length === 0) return 1;
-  const independent = 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
-  const shared = Math.max(...ps);
-  const rho = clamp(dependence, 0, 1);
-  return rho * shared + (1 - rho) * independent;
+/** Product of conjunct leaf probabilities. */
+export function conjunctProbability(probabilities: number[]): number {
+  return probabilities
+    .map((p) => clamp(p, 0, 1))
+    .reduce((acc, p) => acc * p, 1);
 }
 
-/**
- * AND of conjunct probabilities when the conjuncts share measurements.
- * dependence = 1 uses min (one shared instrument). dependence = 0 uses the independent product.
- */
-export function sharedAnd(probabilities: number[], dependence: number): number {
+/** Independent OR of disjunct leaf probabilities. */
+export function disjunctProbability(probabilities: number[]): number {
   const ps = probabilities.map((p) => clamp(p, 0, 1));
   if (ps.length === 0) return 1;
-  const independent = ps.reduce((acc, p) => acc * p, 1);
-  const shared = Math.min(...ps);
-  const rho = clamp(dependence, 0, 1);
-  return rho * shared + (1 - rho) * independent;
+  return 1 - ps.reduce((acc, p) => acc * (1 - p), 1);
 }
 
 /** Scope-gate a factor: sigma = 0 drops it (returns 1); sigma = 1 keeps it. */

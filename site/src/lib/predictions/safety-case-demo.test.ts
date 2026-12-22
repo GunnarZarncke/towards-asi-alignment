@@ -3,8 +3,8 @@ import test from "node:test";
 import {
   caseProbability,
   componentProbability,
-  sharedOr,
-  sharedAnd,
+  conjunctProbability,
+  disjunctProbability,
   scopeGate,
   computeSafetyCaseUpdate,
   doomGivenAsi,
@@ -65,20 +65,13 @@ test("timing, adoption, and transfer multiply the deadline probability", () => {
   assert.equal(componentProbability({ p: 1, u: 0.5, tau: 0.5, r: 0, sigma: 1 }), 0.25);
 });
 
-test("sharedOr is max when measurements are fully shared and the independent OR when they are not", () => {
-  assert.equal(sharedOr([0.2, 0.5], 1), 0.5);
-  assert.equal(sharedOr([0.2, 0.5], 0), 1 - 0.8 * 0.5);
-  const mixed = sharedOr([0.2, 0.5], 0.5);
-  assert.ok(mixed > 0.5);
-  assert.ok(mixed < 1 - 0.8 * 0.5);
+test("conjunctProbability multiplies leaves", () => {
+  assert.equal(conjunctProbability([0.2, 0.5]), 0.1);
+  assert.equal(conjunctProbability([]), 1);
 });
 
-test("sharedAnd is min when measurements are fully shared and the independent product when they are not", () => {
-  assert.equal(sharedAnd([0.2, 0.5], 1), 0.2);
-  assert.equal(sharedAnd([0.2, 0.5], 0), 0.1);
-  const mixed = sharedAnd([0.2, 0.5], 0.5);
-  assert.ok(mixed > 0.1);
-  assert.ok(mixed < 0.2);
+test("disjunctProbability combines leaves independently", () => {
+  assert.equal(disjunctProbability([0.2, 0.5]), 1 - 0.8 * 0.5);
 });
 
 test("scopeGate drops the factor at sigma 0 and keeps it at sigma 1", () => {
@@ -86,4 +79,3 @@ test("scopeGate drops the factor at sigma 0 and keeps it at sigma 1", () => {
   assert.equal(scopeGate(0.3, 1), 0.3);
   assert.equal(scopeGate(0.3, 0.5), 0.65);
 });
-

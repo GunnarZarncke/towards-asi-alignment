@@ -2,13 +2,13 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-22 (bridge restructure reviewed; grain manuscript still open).
+Last updated: 2026-12-22 (AND routes are product-only; no ρ slider).
 
 ---
 
 ## Open work
 
-**Correction integrity grain (author review):** Lean, calculator, and manuscript calibration drafted. `CorrectionIntegrity` is a per-system `def`; `MB4a` is a theorem; population integrity and basin recovery are in `Population.lean`. Calculator: Markets 4 and 5 as a dependence-weighted AND; Goodhart Selection as a scope-gated AND of Markets 7 and 16. Next: author review of the manuscript. [`correction-integrity-grain.md`](../plans/spine/correction-integrity-grain.md). Log: `2026-12-22-correction-integrity-grain.md`.
+**Correction integrity grain (author review):** Lean, calculator, and manuscript calibration drafted. `CorrectionIntegrity` is a per-system `def`; `MB4a` is a theorem; population integrity and basin recovery are in `Population.lean`. Calculator: Markets 4 and 5 as an AND (product of member leaves); Goodhart Selection as a scope-gated AND of Markets 7 and 16 (product inside the scope gate). No route-dependence control. Next: author review of the manuscript. [`correction-integrity-grain.md`](../plans/spine/correction-integrity-grain.md). Log: `2026-12-22-correction-integrity-grain.md`.
 
 **Bridge restructure (reviewed):** Author reviewed the edits. Implemented. Certification uses `MB7a`–`MB7c` and `MB9`; `MB4b` (path coverage) is a hypothesis; every `Evidence.lean` warrant names an owning bridge; `MB7d` serves the population claim. The hidden-route bound is the audit result (`HiddenBIQBoundedSys` unfolds to it), not a certificate. Global `MB*` axioms stay. Rules: [`docs/BRIDGES.md`](../../docs/BRIDGES.md). [`bridge-restructure.md`](../plans/spine/bridge-restructure.md). Log: `2026-12-22-bridge-restructure.md`.
 

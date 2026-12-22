@@ -191,8 +191,7 @@
         "label": "Correction integrity",
         "kind": "and",
         "leanPredicate": "CorrectionIntegrity",
-        "dependenceDefault": 0.8,
-        "note": "Markets 4 (uptake and short-horizon persistence) and 5 (independence, capture, and bypass) are conjuncts of one system's correction integrity. They share correction measurements, so the combination is a dependence-weighted AND. Dependence 1 uses the min. Dependence 0 uses the product. A YES on one market does not discharge the other.\n",
+        "note": "Markets 4 (uptake and short-horizon persistence) and 5 (independence, capture, and bypass) are conjuncts of one system's correction integrity. The factor is the product of the two member leaves. A YES on one market does not discharge the other.\n",
         "members": [
           "m4",
           "m5"
@@ -205,8 +204,7 @@
         "scoped": true,
         "sigmaDefault": 0.2,
         "leanPredicate": "PopulationIntegrity",
-        "dependenceDefault": 0.8,
-        "note": "Markets 7 (selection estimate, restated MB6a) and 16 (selection under shocks, restated MB6b) inform whether a selection population keeps correction integrity. Scope applies is the chance this deployment sits in such a population. Shared adoption and transfer stay a known approximation while this factor is only switched on.\n",
+        "note": "Markets 7 (selection estimate, restated MB6a) and 16 (selection under shocks, restated MB6b) inform whether a selection population keeps correction integrity. The factor is the product of the two member leaves, scope-gated. Scope applies is the chance this deployment sits in such a population. Shared adoption and transfer stay a known approximation while this factor is only switched on.\n",
         "members": [
           "m7",
           "m16"
@@ -590,14 +588,14 @@
         4,
         5
       ],
-      "note": "Conjuncts of one system's correction integrity, with shared measurements; not independent confirmations and not alternative routes.\n"
+      "note": "Conjuncts of one system's correction integrity. Shared instruments do not by themselves make the two solutions correlated. The default AND is the product.\n"
     },
     {
       "markets": [
         7,
         16
       ],
-      "note": "Inform Goodhart Selection at population grain. Shared selection measurements; not independent confirmations of one system's correction integrity.\n"
+      "note": "Inform Goodhart Selection at population grain. Shared selection measurements do not by themselves make the two solutions correlated. The default AND is the product. Neither market confirms one system's correction integrity.\n"
     },
     {
       "markets": [

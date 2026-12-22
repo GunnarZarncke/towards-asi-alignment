@@ -175,28 +175,23 @@ Novel bearer admission & 17 & bearer admission beside $\mathrm{MB3}$ transport \
 
 Members: correction uptake (Market~4, $\mathrm{MB4}$) and auditor independence (Market~5, $\mathrm{MB4a}$).
 These are conjuncts of one system's correction integrity, not alternative routes.
-With route dependence $\rho\in[0,1]$ and member leaves $\ell_4,\ell_5$,
+With member leaves $\ell_4,\ell_5$,
 \begin{equation}
 \label{eq:correction-and}
-  \phi_{\text{correction}}
-  = \rho\,\min(\ell_4,\ell_5)
-  + (1-\rho)\,\ell_4\ell_5.
+  \phi_{\text{correction}} = \ell_4\ell_5.
 \end{equation}
-Markets~4 and~5 share measurements; $\rho=1$ is the shared-instrument min, $\rho=0$ the independent product \cite{dependenceWarnings,safetyCaseModel}.
 A YES on one market does not discharge the other.
 
 \subsection{Goodhart Selection}
 
 Members: selection estimate (Market~7, restated $\mathrm{MB6a}$) and selection under shocks (Market~16, restated $\mathrm{MB6b}$).
 The factor is scope-gated: $\sigma$ is the chance this deployment sits in a selection population.
+The two leaves combine as a product, scope-gated.
 Shared $u$ and $\tau$ stay a known approximation while the factor is only switched on.
 \begin{equation}
 \label{eq:goodhart-and}
   \phi_{\text{Goodhart}}
-  = (1-\sigma) + \sigma\Bigl(
-      \rho'\,\min(\ell_7,\ell_{16})
-      + (1-\rho')\,\ell_7\ell_{16}
-    \Bigr).
+  = (1-\sigma) + \sigma\,\ell_7\ell_{16}.
 \end{equation}
 
 \subsection{Full product order}
