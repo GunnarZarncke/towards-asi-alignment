@@ -23,4 +23,4 @@ User asked that each P(safety case) component deadline description mention the r
 - `site/src/components/PredictionsSafetyCaseDemo.astro`
 
 ## Commits
-- `f2d6fc589c` Add hand-written deadline notes for safety-case component markets.
+- `935e983b45` Add hand-written deadline notes for safety-case component markets.
