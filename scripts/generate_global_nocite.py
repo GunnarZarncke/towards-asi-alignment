@@ -9,10 +9,15 @@ registered there. This file is \\input before \\printbibliography.
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
 OUT = ROOT / "metadata" / "global-nocite.tex"
+
+from lib.citation_scan import iter_tex_files  # noqa: E402
+
 CITE_RE = re.compile(r"\\(?:parencite|textcite|cite|autocite|footcite|wikiq)\{([^}]+)\}")
 
 def _keep_cite_key(key: str) -> bool:
@@ -22,9 +27,7 @@ def _keep_cite_key(key: str) -> bool:
 
 def find_citations() -> list[str]:
     cites: set[str] = set()
-    for tex in ROOT.rglob("*.tex"):
-        if ".venv" in tex.parts or ".worktrees" in tex.parts:
-            continue
+    for tex in iter_tex_files(manuscript_only=True):
         text = tex.read_text(encoding="utf-8", errors="replace")
         for match in CITE_RE.findall(text):
             for key in match.split(","):

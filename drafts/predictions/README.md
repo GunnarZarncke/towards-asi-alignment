@@ -2,6 +2,14 @@
 
 Working contracts and source material for 2027 bridge markets — not manuscript canon.
 
+## v2 (not in book bibliography yet)
+
+| File | Role |
+|------|------|
+| [`v2/pending-citation-keys.bib`](v2/pending-citation-keys.bib) | Seven internal keys for `make check` (not loaded by biber) |
+| [`v2/citation-keys-pending.md`](v2/citation-keys-pending.md) | Key → target map and promotion checklist |
+| [`v2/safety-case-calculator-derivation.tex`](v2/safety-case-calculator-derivation.tex) | Standalone symbolic derivation (`pdflatex`; local `thebibliography` for PDF) |
+
 ## Live artifacts
 
 | File | Role |
