@@ -25,4 +25,4 @@ Author concluded that without a principled correlation argument, shared instrume
 
 ## Commits
 
-- (pending) Remove route-dependence ρ from the safety-case calculator.
+- `7d44c481dc` Drop route-dependence ρ from the safety-case AND routes.
