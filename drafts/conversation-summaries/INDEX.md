@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-22 | **Safety-case deadline notes** — Manifest `deadlineNote` per P(c) row names the proxy market; calculator inspector uses it; expand buttons stay compact. | [2026-12-22-safety-case-deadline-notes.md](2026-12-22-safety-case-deadline-notes.md) |
 | 2026-12-22 | **Predictions v2 pending citation keys** — Stash seven internal bib keys under `drafts/predictions/v2/`; fix `make check` and keep draft cites out of `global-nocite`. | [2026-12-22-predictions-v2-pending-citations.md](2026-12-22-predictions-v2-pending-citations.md) |
 | 2026-12-21 | **Safety-case derivation uses A_R and A_U** — Appendix H, the site, and the calculator now multiply relative accept rates `A_R` and `A_U`, with plausible-value ranges and what a market could estimate, without naming unpublished Markets 19–21. | [2026-12-21-safety-case-sr-su-derivation.md](2026-12-21-safety-case-sr-su-derivation.md) |
 | 2026-12-21 | **Robotics and embodied cognition 2.0 plan** — Create a plan to integrate `drafts/robotics-emboddied-cognition-and-tsa.md` into TSA v2. Then add... | [2026-12-21-robotics-embodied-v2-plan.md](2026-12-21-robotics-embodied-v2-plan.md) |

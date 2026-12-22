@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-22 (predictions v2 pending bib + citation scan; safety-case calculator work may remain unstaged).
+Last updated: 2026-12-22 (safety-case `deadlineNote` manifest + calculator inspector).
 
 ---
 
@@ -41,6 +41,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-22:** **Safety-case deadline inspector copy** — Hand-written `deadlineNote` per component/OR member/scope row in `metadata/safety-case-model.yml`; site calculator reads it for deadline `p` sliders (not expand-button tooltips). Log: `2026-12-22-safety-case-deadline-notes.md`.
 
 **2026-12-22:** **Predictions v2 pending citations** — Seven internal keys in `drafts/predictions/v2/pending-citation-keys.bib`; derivation under `drafts/predictions/v2/`; citation check loads pending bib; `global-nocite` scans manuscript `.tex` only. Log: `2026-12-22-predictions-v2-pending-citations.md`.
 

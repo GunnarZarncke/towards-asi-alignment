@@ -111,7 +111,8 @@
           1
         ],
         "parents": [],
-        "default": 0.3
+        "default": 0.3,
+        "deadlineNote": "P(method by the end-of-2027 deadline) for locating the control locus. Market 1 forecasts that challenge; its YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "grounding",
@@ -121,7 +122,8 @@
           12
         ],
         "parents": [],
-        "default": 0.3
+        "default": 0.3,
+        "deadlineNote": "P(method by the end-of-2027 deadline) for grounding and proxy drift. Market 12 forecasts that challenge; its YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "bundle",
@@ -134,7 +136,8 @@
           "boundary"
         ],
         "default": 0.3,
-        "note": "Conditional on the control locus."
+        "note": "Conditional on the control locus.",
+        "deadlineNote": "Conditional on the control locus. P(method by the end-of-2027 deadline) for persistent priorities. Market 2 forecasts that challenge; its YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "bearer",
@@ -144,7 +147,8 @@
           3
         ],
         "parents": [],
-        "default": 0.3
+        "default": 0.3,
+        "deadlineNote": "P(method by the end-of-2027 deadline) for bearer transport across change. Market 3 forecasts that challenge; its YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "successor",
@@ -154,7 +158,8 @@
           6
         ],
         "parents": [],
-        "default": 0.3
+        "default": 0.3,
+        "deadlineNote": "P(method by the end-of-2027 deadline) for successor-system safety. Market 6 forecasts that challenge; its YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "adversarial",
@@ -165,7 +170,8 @@
         ],
         "parents": [],
         "default": 0.4,
-        "note": "Market 10 (MB7c). Probability that oversight still holds under attack given correction and a hidden-route bound on the same system. It is not a product over every other market.\n"
+        "note": "Market 10 (MB7c). Probability that oversight still holds under attack given correction and a hidden-route bound on the same system. It is not a product over every other market.\n",
+        "deadlineNote": "P(method by the end-of-2027 deadline) for local composition under attack. Market 10 (MB7c) forecasts that challenge once Market 9's hidden-route bound holds on the same system; the Market 10 YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "coherence",
@@ -175,7 +181,8 @@
         ],
         "parents": [],
         "default": 0.5,
-        "note": "Market 15. Probability that independently issued certificates name the same system, version, and setup. A pass is still not a joint safety case.\n"
+        "note": "Market 15. Probability that independently issued certificates name the same system, version, and setup. A pass is still not a joint safety case.\n",
+        "deadlineNote": "P(method by the end-of-2027 deadline) for static certificate coherence. Market 15 forecasts that challenge; its YES share is an illustration for this deadline probability, not your typed component probability.\n"
       }
     ],
     "routes": [
@@ -197,19 +204,22 @@
         "id": "m4",
         "label": "Correction uptake",
         "market": 4,
-        "default": 0.3
+        "default": 0.3,
+        "deadlineNote": "Route member for correction integrity. P(method by the end-of-2027 deadline) for reliable correction uptake (Market 4, MB4). The Market 4 YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "m5",
         "label": "Auditor independence",
         "market": 5,
-        "default": 0.3
+        "default": 0.3,
+        "deadlineNote": "Route member for correction integrity. P(method by the end-of-2027 deadline) for auditor independence (Market 5, MB4a). The Market 5 YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "m16",
         "label": "Correction under shocks",
         "market": 16,
-        "default": 0.3
+        "default": 0.3,
+        "deadlineNote": "Route member for correction integrity. P(method by the end-of-2027 deadline) for correction under shocks (Market 16, MB6b). The Market 16 YES share is an illustration for this deadline probability.\n"
       }
     ],
     "conditions": [
@@ -230,7 +240,8 @@
         ],
         "sigmaDefault": 0.2,
         "default": 0.3,
-        "note": "Scope row. Hidden coordination applies to this deployment only when more than one ASI is in play, so that condition is part of this one weight. 0 drops the row (factor 1). Market 11 is scope-triggered.\n"
+        "note": "Hidden coordination applies to this deployment only when more than one ASI is in play, so that condition is part of this weight. 0 drops the row (factor 1). \n",
+        "deadlineNote": "When scope applies: P(method by the end-of-2027 deadline) for hidden coordination (Market 11, MB7d). The Market 11 YES share is an illustration for this deadline probability.\n"
       },
       {
         "id": "novelBearer",
@@ -240,7 +251,8 @@
         ],
         "sigmaDefault": 0.2,
         "default": 0.3,
-        "note": "σ = 0 leaves the row out of the product. Market 17 is scope-triggered."
+        "note": "σ = 0 leaves the row out of the product. Market 17 is scope-triggered.",
+        "deadlineNote": "When scope applies: P(method by the end-of-2027 deadline) for novel bearer admission (Market 17). The Market 17 YES share is an illustration for this deadline probability.\n"
       }
     ],
     "explicit": [

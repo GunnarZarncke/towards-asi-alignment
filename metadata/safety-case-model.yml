@@ -119,12 +119,20 @@ parameters:
       markets: [1]
       parents: []
       default: 0.3
+      deadlineNote: >
+        P(method by the end-of-2027 deadline) for locating the control locus.
+        Market 1 forecasts that challenge; its YES share is an illustration for
+        this deadline probability.
     - id: grounding
       label: Grounding
       leanPredicate: GroundingViable
       markets: [12]
       parents: []
       default: 0.3
+      deadlineNote: >
+        P(method by the end-of-2027 deadline) for grounding and proxy drift.
+        Market 12 forecasts that challenge; its YES share is an illustration for
+        this deadline probability.
     - id: bundle
       label: Persistent priorities
       leanPredicate: BundleTransport
@@ -132,18 +140,30 @@ parameters:
       parents: [boundary]
       default: 0.3
       note: Conditional on the control locus.
+      deadlineNote: >
+        Conditional on the control locus. P(method by the end-of-2027 deadline)
+        for persistent priorities. Market 2 forecasts that challenge; its YES
+        share is an illustration for this deadline probability.
     - id: bearer
       label: Bearer transport
       leanPredicate: BearerTransport
       markets: [3]
       parents: []
       default: 0.3
+      deadlineNote: >
+        P(method by the end-of-2027 deadline) for bearer transport across change.
+        Market 3 forecasts that challenge; its YES share is an illustration for
+        this deadline probability.
     - id: successor
       label: Successor stability
       leanPredicate: SuccessorStable
       markets: [6]
       parents: []
       default: 0.3
+      deadlineNote: >
+        P(method by the end-of-2027 deadline) for successor-system safety.
+        Market 6 forecasts that challenge; its YES share is an illustration for
+        this deadline probability.
     - id: adversarial
       label: Adversarial robustness
       leanPredicate: AdversariallyRobust
@@ -154,6 +174,11 @@ parameters:
         Market 10 (MB7c). Probability that oversight still holds under attack
         given correction and a hidden-route bound on the same system. It is
         not a product over every other market.
+      deadlineNote: >
+        P(method by the end-of-2027 deadline) for local composition under
+        attack. Market 10 (MB7c) forecasts that challenge once Market 9's
+        hidden-route bound holds on the same system; the Market 10 YES share
+        is an illustration for this deadline probability.
     - id: coherence
       label: Certificate coherence
       markets: [15]
@@ -162,6 +187,10 @@ parameters:
       note: >
         Market 15. Probability that independently issued certificates name
         the same system, version, and setup. A pass is still not a joint safety case.
+      deadlineNote: >
+        P(method by the end-of-2027 deadline) for static certificate coherence.
+        Market 15 forecasts that challenge; its YES share is an illustration
+        for this deadline probability, not your typed component probability.
   routes:
     - id: correction
       label: Correction integrity
@@ -187,10 +216,18 @@ parameters:
       label: Correction uptake
       market: 4
       default: 0.3
+      deadlineNote: >
+        Route member for correction integrity. P(method by the end-of-2027
+        deadline) for reliable correction uptake (Market 4, MB4). The Market 4
+        YES share is an illustration for this deadline probability.
     - id: m5
       label: Auditor independence
       market: 5
       default: 0.3
+      deadlineNote: >
+        Route member for correction integrity. P(method by the end-of-2027
+        deadline) for auditor independence (Market 5, MB4a). The Market 5 YES
+        share is an illustration for this deadline probability.
     # - id: m7
     #   label: Selection estimate
     #   market: 7
@@ -199,6 +236,10 @@ parameters:
       label: Correction under shocks
       market: 16
       default: 0.3
+      deadlineNote: >
+        Route member for correction integrity. P(method by the end-of-2027
+        deadline) for correction under shocks (Market 16, MB6b). The Market 16
+        YES share is an illustration for this deadline probability.
   conditions:
     - id: m9
       label: Hidden-route bound
@@ -214,15 +255,23 @@ parameters:
       sigmaDefault: 0.2
       default: 0.3
       note: >
-        Scope row. Hidden coordination applies to this deployment only when more
-        than one ASI is in play, so that condition is part of this one weight.
-        0 drops the row (factor 1). Market 11 is scope-triggered.
+        Hidden coordination applies to this deployment only when more
+        than one ASI is in play, so that condition is part of this weight.
+        0 drops the row (factor 1). 
+      deadlineNote: >
+        When scope applies: P(method by the end-of-2027 deadline) for hidden
+        coordination (Market 11, MB7d). The Market 11 YES share is an
+        illustration for this deadline probability.
     - id: novelBearer
       label: Novel bearer admission
       markets: [17]
       sigmaDefault: 0.2
       default: 0.3
       note: σ = 0 leaves the row out of the product. Market 17 is scope-triggered.
+      deadlineNote: >
+        When scope applies: P(method by the end-of-2027 deadline) for novel
+        bearer admission (Market 17). The Market 17 YES share is an illustration
+        for this deadline probability.
   explicit:
     - id: u
       label: "u = P(deployer applies the method | it exists at deployment)"

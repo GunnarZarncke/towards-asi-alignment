@@ -16,6 +16,7 @@ type ComponentSpec = {
   default?: number;
   sigmaDefault?: number;
   note?: string;
+  deadlineNote?: string;
 };
 type RouteSpec = {
   id: string;
@@ -25,7 +26,7 @@ type RouteSpec = {
   note?: string;
   members: string[];
 };
-type RouteMember = { id: string; label: string; market: number; default?: number };
+type RouteMember = { id: string; label: string; market: number; default?: number; deadlineNote?: string };
 type ConditionSpec = { id: string; label: string; market: number; default?: number; note?: string };
 type ForecastMarket = {
   number: number;
@@ -261,12 +262,11 @@ const paramMeta: Record<string, ParamMeta> = {
 };
 
 for (const row of components) {
-  const parents = parentText(row);
   paramMeta[`p-${row.id}`] = {
     id: `p-${row.id}`,
     symbol: `Deadline — ${row.label}`,
     label: `${row.label} — P(method by the deadline)`,
-    note: [parents ? `Conditional on ${parents}.` : "", row.note ?? ""].filter(Boolean).join(" ") || "Probability a working method exists by the deadline.",
+    note: row.deadlineNote?.trim() || "Probability a working method exists by the end-of-2027 deadline.",
     min: 0,
     max: 1,
     step: "0.01",
@@ -278,7 +278,7 @@ for (const member of routeMembers) {
     id: `p-${member.id}`,
     symbol: `Deadline — ${member.label}`,
     label: `${member.label} — P(method by the deadline)`,
-    note: "Route member entering the correction-integrity OR.",
+    note: member.deadlineNote?.trim() || "Probability a working method exists by the end-of-2027 deadline.",
     min: 0,
     max: 1,
     step: "0.01",
@@ -324,7 +324,10 @@ for (const row of scopeRows) {
     id: `p-${row.id}`,
     symbol: `Deadline — ${row.label}`,
     label: `${row.label} — P(method by the deadline | in scope)`,
-    note: row.note ?? "Scope-triggered factor.",
+    note:
+      row.deadlineNote?.trim() ||
+      row.note?.trim() ||
+      "Scope-triggered factor. Probability a working method exists by the end-of-2027 deadline.",
     min: 0,
     max: 1,
     step: "0.01",
