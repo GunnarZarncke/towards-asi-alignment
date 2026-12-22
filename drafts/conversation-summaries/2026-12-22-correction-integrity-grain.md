@@ -38,4 +38,4 @@ Prompts: `96b18303-a454-4f4b-8f28-2cc2f3621625`
 - `appendices/appG-lean-proof-spine.tex`
 
 ## Commits
-- pending
+- `17e7a6ced8` Split correction integrity by grain and restructure the certification bridges.

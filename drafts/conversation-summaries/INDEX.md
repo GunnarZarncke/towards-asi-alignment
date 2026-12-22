@@ -6,34 +6,25 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
-| 2026-12-22 | **Bridge restructure** — Top theorem uses only `MB7a`–`MB7c` and `MB9`; `MB4b` added; warrants owned; `MB6a`/`MB6b` split; `MB7d` used for populations; admission rules revised. | [2026-12-22-bridge-restructure.md](2026-12-22-bridge-restructure.md) |
-| 2026-12-22 | **Bridge guidance** — Live rules in `docs/BRIDGES.md`; source plans deprecated as instructions; duplicate checklists compacted to pointers. | [2026-12-22-bridge-guidance.md](2026-12-22-bridge-guidance.md) |
-| 2026-12-22 | **Bridge restructure plan** — Arrow roles, admission rules, and small steps before 2.0; the top certification theorem does not use the bridges it lists. Proposal, author decisions open. | [2026-12-22-bridge-restructure-plan.md](2026-12-22-bridge-restructure-plan.md) |
-| 2026-12-22 | **Correction integrity grain** — Per-system integrity as a definition; population integrity separate; calculator AND for Markets 4 and 5; manuscript calibration drafted for author review. | [2026-12-22-correction-integrity-grain.md](2026-12-22-correction-integrity-grain.md) |
-| 2026-12-22 | **Correction integrity grain plan** — Path facets as conjuncts; persistence as one schema at N timescales; D1 and D2 open before Lean, calculator, or prose edits. | [2026-12-22-correction-integrity-grain-plan.md](2026-12-22-correction-integrity-grain-plan.md) |
-| 2026-12-22 | **MB4a on Spine III diagram** — Add dashed MB4a bridge to correction-successors Graphviz; edges to P24 and FSHUT; regen book PNG. | [2026-12-22-lean-spine-mb4a-diagram.md](2026-12-22-lean-spine-mb4a-diagram.md) |
-| 2026-12-22 | **Safety-case deadline notes** — Manifest `deadlineNote` per P(c) row names the proxy market; calculator inspector uses it; expand buttons stay compact. | [2026-12-22-safety-case-deadline-notes.md](2026-12-22-safety-case-deadline-notes.md) |
-| 2026-12-22 | **Predictions v2 pending citation keys** — Stash seven internal bib keys under `drafts/predictions/v2/`; fix `make check` and keep draft cites out of `global-nocite`. | [2026-12-22-predictions-v2-pending-citations.md](2026-12-22-predictions-v2-pending-citations.md) |
-| 2026-12-21 | **Safety-case derivation uses A_R and A_U** — Appendix H, the site, and the calculator now multiply relative accept rates `A_R` and `A_U`, with plausible-value ranges and what a market could estimate, without naming unpublished Markets 19–21. | [2026-12-21-safety-case-sr-su-derivation.md](2026-12-21-safety-case-sr-su-derivation.md) |
+| 2026-12-22 | **Safety-case component deadline notes** — User asked that each P(safety case) component deadline description mention the relevant market (b... | [2026-12-22-safety-case-deadline-notes.md](2026-12-22-safety-case-deadline-notes.md) |
+| 2026-12-22 | **Predictions v2 pending citation keys** — Run `make check` (citations failed on seven draft-only keys); park internal keys for safety-case ... | [2026-12-22-predictions-v2-pending-citations.md](2026-12-22-predictions-v2-pending-citations.md) |
+| 2026-12-22 | **MB4a on Spine III Lean diagram** — User asked where MB4a appears on spine diagrams, how it connects logically to drawn nodes, and to... | [2026-12-22-lean-spine-mb4a-diagram.md](2026-12-22-lean-spine-mb4a-diagram.md) |
+| 2026-12-22 | **Correction integrity grain** — User asked to implement the correction-integrity grain plan, then to edit the manuscript for auth... | [2026-12-22-correction-integrity-grain.md](2026-12-22-correction-integrity-grain.md) |
+| 2026-12-22 | **Correction integrity grain plan** — User asked why the safety-case calculator combines Markets 4, 5, and 16 under correction integrit... | [2026-12-22-correction-integrity-grain-plan.md](2026-12-22-correction-integrity-grain-plan.md) |
+| 2026-12-22 | **Bridge restructure** — Author asked to revisit the admission rules in `docs/BRIDGES.md` and to carry out the small consi... | [2026-12-22-bridge-restructure.md](2026-12-22-bridge-restructure.md) |
+| 2026-12-22 | **Bridge restructure plan** — After the grain change, the author questioned `MB4a`'s status and the missing row for coverage/no... | [2026-12-22-bridge-restructure-plan.md](2026-12-22-bridge-restructure-plan.md) |
+| 2026-12-22 | **Bridge guidance** — User asked where the older bridge rules lived, then asked to synthesize current guidance, then si... | [2026-12-22-bridge-guidance.md](2026-12-22-bridge-guidance.md) |
+| 2026-12-21 | **Safety-case derivation uses A_R and A_U** — Keep the calculator derivation block, but replace the expanded likelihoods with `P(represented | ... | [2026-12-21-safety-case-sr-su-derivation.md](2026-12-21-safety-case-sr-su-derivation.md) |
 | 2026-12-21 | **Robotics and embodied cognition 2.0 plan** — Create a plan to integrate `drafts/robotics-emboddied-cognition-and-tsa.md` into TSA v2. Then add... | [2026-12-21-robotics-embodied-v2-plan.md](2026-12-21-robotics-embodied-v2-plan.md) |
 | 2026-12-21 | **RI declarations field news polish** — User follow-ups on `field-news-ri-declarations-dec-2026`: smaller in-page meme, quoted reality-pa... | [2026-12-21-ri-declarations-news-polish.md](2026-12-21-ri-declarations-news-polish.md) |
 | 2026-12-21 | **Closed lane plans to plans/attic** — User: move closed plans to an attic/ folder. | [2026-12-21-plans-attic.md](2026-12-21-plans-attic.md) |
 | 2026-12-21 | **Latent agency cite in Ch. 7** — Add Witkowski et al., *Latent Agency in Large Language Models* as a special case of agent discove... | [2026-12-21-latent-agency-ch07.md](2026-12-21-latent-agency-ch07.md) |
 | 2026-12-18 | **2026-12-18-serve-site-watch-sync** — - User: regenerate site cards on metadata edits during local dev without restart. | [2026-12-18-serve-site-watch-sync.md](2026-12-18-serve-site-watch-sync.md) |
 | 2026-12-18 | **2026-12-18-ri-prediction-market-testimony** — - User: per-market field evidence + sworn testimony sections on prediction cards, sourced from RI... | [2026-12-18-ri-prediction-market-testimony.md](2026-12-18-ri-prediction-market-testimony.md) |
-| 2026-12-18 | **2026-12-18-ri-declarations-news-cards** — - User: field news card from RI extract; per-market grouping with TSA quotes; meme; links to pred... | [2026-12-18-ri-declarations-news-cards.md](2026-12-18-ri-declarations-news-cards.md) |
-| 2026-12-18 | **Rhode Island declarations by subproblem** — Group the Rhode Island v. OpenAI exhibit testimony on how labs handle alignment subproblems, and ... | [2026-12-18-ri-declarations-by-subproblem.md](2026-12-18-ri-declarations-by-subproblem.md) |
-| 2026-12-17 | **Safety-case calculator scope** — User: Market 7 and the correction-supporting basin conjunct are population-level, not single `ASI... | [2026-12-17-safety-case-calculator-scope.md](2026-12-17-safety-case-calculator-scope.md) |
-| 2026-12-17 | **Intention grounding note** — User shared thoughts from a conversation with Jonas Hallgren on knowledge networks, intention, an... | [2026-12-17-intention-grounding-note.md](2026-12-17-intention-grounding-note.md) |
-| 2026-12-16 | **Incremental site sync** — `./serve-site.sh` was slow on repeated local starts, in particular the "Parsing Lean spine" step.... | [2026-12-16-serve-site-step-stamps.md](2026-12-16-serve-site-step-stamps.md) |
-| 2026-12-16 | **Safety-case factor expand** — Hidden coordination used two weights for one condition, and Market 9 appeared inside every factor... | [2026-12-16-safety-case-factor-expand.md](2026-12-16-safety-case-factor-expand.md) |
-| 2026-12-16 | **Resolution agent-foundations evidence** — Cite the Resolution agent-foundations threads note on the agenda card, and update the field-overv... | [2026-12-16-resolution-agent-foundations.md](2026-12-16-resolution-agent-foundations.md) |
-| 2026-12-16 | **Import FlorianDietz/research feed** — Import the knowledge feed at https://github.com/FlorianDietz/knowledge-research. | [2026-12-16-import-floriandietz-research.md](2026-12-16-import-floriandietz-research.md) |
-| 2026-12-16 | **Humenansky field news** — News card for Humenansky's coordination post. Quotes from the post, sources she cites, and TSA. M... | [2026-12-16-humenansky-field-news.md](2026-12-16-humenansky-field-news.md) |
 
 ## Archive by month
 
-- **2026-12** (57): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
+- **2026-12** (66): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
 - **2026-11** (47): [2026-11-INDEX.md](archive/2026-11-INDEX.md)
 - **2026-10** (119): [2026-10-INDEX.md](archive/2026-10-INDEX.md)
 - **2026-09** (101): [2026-09-INDEX.md](archive/2026-09-INDEX.md)

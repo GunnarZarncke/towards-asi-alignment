@@ -35,4 +35,4 @@ Prompts: `939e236a-ce9b-45e1-9cfb-972214b190c2`, `4a311ea3-ea75-4d99-9045-b59564
 - `formal/AlignmentProofSpine/{Certification,Evidence,Population,SpineModel}.lean`
 
 ## Commits
-- pending
+- `17e7a6ced8` Split correction integrity by grain and restructure the certification bridges.
