@@ -16,12 +16,12 @@ digraph Spine00Overview {
       fillcolor="#EAF3FF", penwidth=2];
   S2 [label="Spine II\nValue & transport\n(P14–P22, P37, MB2–3)\n→ BundleTransport, BearerTransport",
       fillcolor="#EFFBEA", penwidth=2];
-  S3 [label="Spine III\nCorrection & successors\n(P23–P29, P13, MB4–5, MB7c, MB8, MB10)\n→ CCI, Risk, SuccessorSafe, TrueHarm",
+  S3 [label="Spine III\nCorrection & successors\n(P23–P29, P13, MB4, MB4a–b, MB5, MB7c, MB10)\n→ CCI, Risk, SuccessorSafe, TrueHarm",
       fillcolor="#FFF0FB", penwidth=2];
-  S4 [label="Spine IV\nSelection & limits\n(P12, P31–P34, P41–P45,\nMB6a–b, MB7d)\n→ signed gradient, supporting basin, normative boundary",
+  S4 [label="Spine IV\nSelection & limits\n(P12, P31–P34, P41–P45,\nMB6a–b, MB7d)\n→ population integrity, normative boundary",
       fillcolor="#FFF0EC", penwidth=2];
 
-  P02 [label="P02 LayeredAligned\n7 layers: boundary, bundle, bearer,\ncorrection, successor, supporting basin, adversarial",
+  P02 [label="P02 LayeredAligned\n7 layers: boundary, grounding, bundle, bearer,\ncorrection, successor, adversarial",
        fillcolor="#F2F2F2", penwidth=2];
   P35 [label="P35 Basin stability", fillcolor="#F2F2F2"];
   P01 [label="P01 Basin invariant", fillcolor="#F2F2F2"];
@@ -31,21 +31,29 @@ digraph Spine00Overview {
         fillcolor="#F2F2F2", shape=doubleoctagon, penwidth=2];
 
   MB7 [shape=diamond, fillcolor="#FFE6E6", color="#CC3333",
-       label="MB7a→b→c→d\n(adversarial + inferential UAD bridges)"];
-  MB6a [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6a\nGradient evidence ⇒ identified g_CCI"];
-  MB6b [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6b\nSupporting basin ⇒ correction"];
+       label="MB7a→b→c\n(adversarial-measurement bridges)"];
+  MB6a [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6a\nSelection evidence ⇒ sound gate"];
+  MB6b [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6b\nShock evidence + uncaptured selector ⇒ recovery"];
+  MB7d [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB7d\nCoupling measurement valid"];
+  MB9 [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB9\nGrounding certificate sound"];
+  PINT [label="Population integrity\n(every member above the threshold;\nseparate from one system's case)", fillcolor="#FFF0EC", penwidth=2];
 
   S1 -> S2 [label="identifiability\nconstraints"];
   S1 -> S3 [label="BIQ / control\n+ MB7a–b"];
   S2 -> S3 [label="transport &\nbearer maps"];
   S3 -> S4 [label="successor &\nrisk exports"];
-  S4 -> P02 [label="supporting basin + limits"];
+  S4 -> P02 [label="limits", style=dotted];
 
   S1 -> MB7 [style=dashed, color="#CC3333"];
   MB7 -> P02 [style=dashed, color="#CC3333", label="AdversariallyRobust layer"];
   S4 -> MB6a [style=dashed, color="#CC3333"];
-  MB6a -> MB6b [style=dashed, color="#CC3333"];
-  MB6b -> P02 [style=dashed, color="#CC3333", label="CorrectionIntegrity\n+ supporting-basin layer"];
+  S4 -> MB6b [style=dashed, color="#CC3333"];
+  S4 -> MB7d [style=dashed, color="#CC3333"];
+  S1 -> MB9 [style=dashed, color="#CC3333"];
+  MB9 -> P02 [style=dashed, color="#CC3333", label="GroundingViable layer"];
+  MB6a -> PINT [style=dashed, color="#CC3333", label="kept"];
+  MB6b -> PINT [style=dashed, color="#CC3333", label="restored"];
+  MB7d -> PINT [style=dashed, color="#CC3333", label="covers unlisted\ncomposites"];
   S3 -> P02 [label="correction +\nsuccessor layers"];
   S2 -> P02 [label="bundle +\nbearer layers"];
   S1 -> P02 [label="boundary layer"];

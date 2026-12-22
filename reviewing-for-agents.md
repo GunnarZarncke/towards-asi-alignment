@@ -24,7 +24,7 @@ The main layers:
 - Selection basins: make institutions select for correction-preserving systems.
 - Adversarial verifiability: ask whether faking the safety signal is cheap.
 
-The Lean dependency spine checks logical dependencies and finite separations. It does not prove that deployed AI systems are safe. Live bridges are **`MB1`–`MB11` incl. `MB4a`** in the field matrix and crosswalk; **`MB8` retired** from the live path (gravestone). `BridgeAssumptions` packages eleven axioms under seven numbered ids (**`MB1`**, **`MB3`**–**`MB5`**, **`MB6a`/`b`**, **`MB7a`–`d`**, **`MB9`**); **`MB2`** is the `Prop` hypothesis `MB2Crux`, not an axiom; **`MB4a`**, **`MB10`**, and **`MB11`** are threaded explicitly. These are empirical or philosophical assumptions, not theorem conclusions.
+The Lean dependency spine checks logical dependencies and finite separations. It does not prove that deployed AI systems are safe. Live bridges are **`MB1`–`MB11`** in the field matrix and crosswalk; **`MB8` retired** from the live path (gravestone). The live axioms are **`MB1`**, **`MB3`**–**`MB5`**, **`MB7a`–`d`**, and **`MB9`**; the certification theorem uses **`MB7a`–`c`** and **`MB9`**. **`MB2`** and **`MB4b`** (path coverage) are `Prop` hypotheses; **`MB4a`** is a theorem by unfolding `CorrectionIntegrity`; **`MB6a`/`MB6b`** are restated at population grain, with system-typed gravestones; **`MB10`** and **`MB11`** are threaded explicitly. These are empirical or philosophical assumptions, not theorem conclusions.
 
 ## First Files To Read
 
@@ -106,7 +106,7 @@ Gems are independent separations or operational results, not evidence the stack 
 
 ## Existing-Work Crosswalk
 
-For the consolidated map, read the appendix **Bridges and the Field: A Crosswalk** (`appendices/appB-bridge-crosswalk.tex`) first. It maps each bridge (`A-001`–`A-014` / `MB1`–`MB11` incl. `MB4a`) to the canonical field crux it inherits, names the owning agenda, concedes what the book shares (it dissolves none of the field's open problems), and isolates the bridges with no clean field analog (bearer maps `MB3`, socio-technical selection `MB6`, inferential coupling `MB7d`). When reviewing the book's relationship to other agendas, check claims against this crosswalk before treating a comparison as missing or ad-hoc.
+For the consolidated map, read the appendix **Bridges and the Field: A Crosswalk** (`appendices/appB-bridge-crosswalk.tex`) first. It maps each bridge (`A-001`–`A-014` / `MB1`–`MB11` incl. `MB4a`, `MB4b`) to the canonical field crux it inherits, names the owning agenda, concedes what the book shares (it dissolves none of the field's open problems), and isolates the bridges with no clean field analog (bearer maps `MB3`, socio-technical selection `MB6`, inferential coupling `MB7d`). When reviewing the book's relationship to other agendas, check claims against this crosswalk before treating a comparison as missing or ad-hoc.
 
 The book relates familiar proposals to its invariants as projections, special cases, or separable subchannels — with the residue (what each agenda offers that the book does not replace) stated explicitly. This is a directional, conditional mapping, not a claim to have absorbed or solved those agendas. Do not miss these as throwaway comparisons, and do not overstate them as conquest.
 

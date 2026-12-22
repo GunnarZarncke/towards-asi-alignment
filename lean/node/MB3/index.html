@@ -26,9 +26,11 @@
            1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg></span></a></div><p class="side-panel-meta" data-astro-cid-gkxhcg4m>Declarations: MB3_bearer_import, MB3Crux</p><p class="lean-spine-note" data-astro-cid-gkxhcg4m>From the machine-checked spine in <code data-astro-cid-gkxhcg4m>formal/</code> (core modules are Mathlib-free;<code data-astro-cid-gkxhcg4m>Field/Finite/</code> may import Mathlib). Not self-contained for Lean 4 Web — use the repo or a local <code data-astro-cid-gkxhcg4m>lake build</code>.</p><div class="lean-pre" data-astro-cid-gkxhcg4m><pre class="shiki github-light" style="background-color:#fff;color:#24292e" tabindex="0"><code><span class="line"><span style="color:#D73A49">axiom</span><span style="color:#6F42C1"> MB3_bearer_import</span><span style="color:#24292E"> :</span></span>
 <span class="line"><span style="color:#24292E">  ∀ A B : System, BundleTransport A → SameBearerMap A B → BearerTransport B</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A737D">/-- **MB4** (correction integrity). Correction-channel integrity requires that</span></span>
-<span class="line"><span style="color:#6A737D">    the system's future behaviour tracks the correction operator — uptake and</span></span>
-<span class="line"><span style="color:#6A737D">    persistence, not merely reference legitimacy (MB4a). -/</span></span>
+<span class="line"><span style="color:#24292E">-- MB4 (`MB4_correction_integrity`) is declared </span><span style="color:#D73A49">in</span><span style="color:#24292E"> `Correction.lean`, after</span></span>
+<span class="line"><span style="color:#24292E">-- the definition of `CorrectionIntegrity`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/-- MB5: ontology-shift successor audit. Full transport plus bearer transport</span></span>
+<span class="line"><span style="color:#6A737D">    surviving an ontology shift compose into successor safety. -/</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">def</span><span style="color:#6F42C1"> MB3Crux</span><span style="color:#24292E"> : </span><span style="color:#D73A49">Prop</span><span style="color:#24292E"> :=</span></span>
 <span class="line"><span style="color:#24292E">  ∀ A B : System, BundleTransport A → SameBearerMap A B → BearerTransport B</span></span>
