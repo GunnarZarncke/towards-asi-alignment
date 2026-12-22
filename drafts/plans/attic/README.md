@@ -6,7 +6,7 @@ Project-wide closed material (Voice, Krym, construct lit-review inputs, etc.) st
 
 | File | Closed | Live policy / follow-up |
 |------|--------|-------------------------|
-| `bridge-first-use.md` | 2026-09-01 | Manuscript Ch. 10 gate + home-chapter `\leanspine`; [`spine.md`](../spine/spine.md) checklist |
+| `bridge-first-use.md` | 2026-09-01 | Home-chapter placement record. Live rules: [`docs/BRIDGES.md`](../../../docs/BRIDGES.md) |
 | `chapter-gaps-from-contracts.md` | 2026-10-07 (G1–G7, F1–F4 applied) | Appendix P / registry contracts; delete when author review done |
 | `lw-wiki-chapter-quotes.md` | 2026-09-30 | Placement map only; live wiki catalog [`../outreach/lw-wiki-tags.md`](../outreach/lw-wiki-tags.md) |
 | `sandboxed-agent-mcp.md` | Tier 1 implemented 2026-11 | [`scripts/sandboxed-agent-mcp/README.md`](../../../scripts/sandboxed-agent-mcp/README.md), `BLINDING.md` |

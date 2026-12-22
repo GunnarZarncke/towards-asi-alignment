@@ -77,6 +77,7 @@ Full editorial reference: [`docs/MANUSCRIPT.md`](docs/MANUSCRIPT.md).
 | [`RELEASE_NOTES.md`](RELEASE_NOTES.md) | Versioned release history (newest first) |
 | [`docs/BUILD.md`](docs/BUILD.md) | PDF build, Lean, companion site |
 | [`docs/MAINTAINER.md`](docs/MAINTAINER.md) | Action checklists (field news → quiz, symbols, releases, CI gates) |
+| [`docs/BRIDGES.md`](docs/BRIDGES.md) | Create / refactor numbered bridges; keep Lean and prose in sync |
 | [`docs/MANUSCRIPT.md`](docs/MANUSCRIPT.md) | Status, parts, bibliography, ledgers, contributing |
 | [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md) | Toy → graded-lab lines, external transfer, backtests, sibling precursors |
 | [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | Freeze, preregistration, blind generation, backtest failure conditions |

@@ -30,7 +30,7 @@ This file is the **integration checklist** across Predictions, Spine, Construct/
 
 ## Lean now (not v2)
 
-Reuse `FieldInterfaces.lean` (`PositiveMeasuredPathCertificate`, `EpistemicCoverageEvidence`). New adapters are **not** numbered bridges. Do not reverse `MB4`/`MB4a`. Do not put market YES into Lean. Do not import 80/90/15% into `RiskGap`.
+Reuse `FieldInterfaces.lean` (`PositiveMeasuredPathCertificate`, `EpistemicCoverageEvidence`). Adapter numbering: [`docs/BRIDGES.md`](../../../docs/BRIDGES.md). Do not reverse `MB4`/`MB4a`. Do not put market YES into Lean. Do not import 80/90/15% into `RiskGap`.
 
 Detail: spine checklist in [`spine.md`](../spine/spine.md); implementation in `formal/AlignmentProofSpine/Evidence.lean`.
 

@@ -2,7 +2,7 @@
 
 Status: **Spine lane** (2026-08-22). Krym revision **closed** 2026-08-17. Module map + build: [`formal/README.md`](../../../formal/README.md). Per-chapter `% TODO[formalize]:` stay local.
 
-**Boundaries:** reader copy + WWCTV refs → [`voice-plan.md`](../../attic/voice-plan.md) (closed); **bridge first-use / home `\leanspine`** → [`bridge-first-use.md`](../attic/bridge-first-use.md) (closed); external fixtures → [`backtest.md`](../backtest/backtest.md); field homographs → [`../field/field.md`](../field/field.md); construction / constructibility → [`../construct/construct.md`](../construct/construct.md) (not a spine `MB*` column); context-relative 2.0 reading → [`../construct/embedded-v2.md`](../construct/embedded-v2.md) (no covering `AlignmentContext` tuple); grain map → [`reference/embedded-v2-grain-map.md`](../../../reference/embedded-v2-grain-map.md).
+**Boundaries:** reader copy + WWCTV refs → [`voice-plan.md`](../../attic/voice-plan.md) (closed); **bridge create / refactor / first-use** → [`docs/BRIDGES.md`](../../../docs/BRIDGES.md); external fixtures → [`backtest.md`](../backtest/backtest.md); field homographs → [`../field/field.md`](../field/field.md); construction / constructibility → [`../construct/construct.md`](../construct/construct.md) (not a spine `MB*` column); context-relative 2.0 reading → [`../construct/embedded-v2.md`](../construct/embedded-v2.md) (no covering `AlignmentContext` tuple); grain map → [`reference/embedded-v2-grain-map.md`](../../../reference/embedded-v2-grain-map.md).
 
 ## Goal
 
@@ -25,8 +25,8 @@ Align **drafted chapter formalism** with the **Lean dependency spine**: finite m
 - [x] **P2** — `PositiveMeasuredPath → CorrectionIntegrity` — **subsumed** by `Evidence.positive_measured_path_eval_soundness`
 - [ ] **P3** — Trace ↔ Shannon MI on pinned fixture; `WorkedInstance` vs rich `cci_audit` scoping
 - [ ] **P3** — `{leanbox}` on remaining high-value chapters (~26 without)
-- [x] **P3** — Bridge first-use: Ch. 10 genus + home-chapter `\leanspine{bridge}` only ([`bridge-first-use.md`](../attic/bridge-first-use.md)); freeze Lean/`MB*` before Ch. 10 (2026-09-01)
-- [ ] **P3** — Chapter ↔ Lean gaps opportunistically: `Bundles.lean`, ch13 `P12`, ch07 boundaries, ch48 basins, ch42 `P40` (do not scatter extra `{bridge}` tags; see first-use plan)
+- [x] **P3** — Bridge first-use: Ch. 10 genus + home-chapter `\leanspine{bridge}` only; freeze Lean/`MB*` before Ch. 10 (2026-09-01). Live rules: [`docs/BRIDGES.md`](../../../docs/BRIDGES.md)
+- [ ] **P3** — Chapter ↔ Lean gaps opportunistically: `Bundles.lean`, ch13 `P12`, ch07 boundaries, ch48 basins, ch42 `P40` (do not scatter extra `{bridge}` tags; [`docs/BRIDGES.md`](../../../docs/BRIDGES.md))
 - [ ] **P3** — Formalize Nayebi 2025 ⟨M,N,ε,δ⟩-agreement in `FrameDecision.lean` (scores cluster): communication lower bound for large M or N, matching upper bounds, finite-sample under-coverage. Source `nayebi2025agreement` (arXiv:2502.05934), cited on the state-utility lens card. Not a bridge.
 - [ ] **P3 (optional)** — Population/overlap finite toy for ch15 `sec:overlapping-environments-ch15`: pooled `PolicyProfile`s from two demonstrators identify shared salience but not per-person residual; bearer-map divergence already covered by `P17`. No new `MB*`; `MB2Crux` stays single-experiment.
 - [ ] **P3** — App G translation spine opener (**author**); wire `BundleEvidenceAdequate` to experiments
@@ -44,4 +44,4 @@ Align **drafted chapter formalism** with the **Lean dependency spine**: finite m
 
 ## Related
 
-[`appendices/appG-lean-proof-spine.tex`](../../../appendices/appG-lean-proof-spine.tex) · [`appendices/appB-bridge-crosswalk.tex`](../../../appendices/appB-bridge-crosswalk.tex) · [`metadata/assumptions-ledger.md`](../../../metadata/assumptions-ledger.md) · [`metadata/uncertainty-ledger.md`](../../../metadata/uncertainty-ledger.md) (U-04 forgeability) · [`../construct/embedded-v2.md`](../construct/embedded-v2.md) · [`../predictions/prediction-interface.md`](../predictions/prediction-interface.md) · [`drafts/attic/krym-architecture-revision-plan.md`](../../attic/krym-architecture-revision-plan.md)
+[`docs/BRIDGES.md`](../../../docs/BRIDGES.md) · [`appendices/appG-lean-proof-spine.tex`](../../../appendices/appG-lean-proof-spine.tex) · [`appendices/appB-bridge-crosswalk.tex`](../../../appendices/appB-bridge-crosswalk.tex) · [`metadata/assumptions-ledger.md`](../../../metadata/assumptions-ledger.md) · [`metadata/uncertainty-ledger.md`](../../../metadata/uncertainty-ledger.md) (U-04 forgeability) · [`../construct/embedded-v2.md`](../construct/embedded-v2.md) · [`../predictions/prediction-interface.md`](../predictions/prediction-interface.md) · [`drafts/attic/krym-architecture-revision-plan.md`](../../attic/krym-architecture-revision-plan.md)

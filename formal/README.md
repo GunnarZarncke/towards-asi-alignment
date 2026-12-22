@@ -13,16 +13,18 @@ Many counterexamples are finite `Bool` or `Fin` separations. Several named resul
 
 A **bridge** is an empirical or philosophical condition a later certificate relies on and the development does not prove. Lean declares it as an `axiom`. Reader-facing assumption boxes `A-001`–`A-014` are a different list. Appendix B (`appendices/appB-bridge-crosswalk.tex`) maps both onto standing problems in the field. A `*Crux` `Prop` (`BridgeCruxes.lean`, `MB2Identifiability.lean`, `MB4CorrectionIntegrity.lean`) is that same hypothesis packaged so a theorem can take it as an argument.
 
+When to add, refactor, or retire a numbered bridge, and which prose surfaces to update in the same pass: [`../docs/BRIDGES.md`](../docs/BRIDGES.md).
+
 | Lean name | What has to be true, and is not proved here |
 |-----------|-----------------------------------------------|
 | `MB1_estimator_soundness` | A measured boundary certificate warrants the abstract boundary (the agent–environment cut). |
 | `MB2Crux` | Evidence identifies value-bundle geometry. Not a field of `BridgeAssumptions`; a finite chain `MB2a` / `MB2b` / `MB2c` in `MB2Identifiability.lean`. A **value bundle** is a low-dimensional control direction (care, truth, autonomy, …), not a scalar reward. |
 | `MB3_bearer_import` | A preserved **bearer map** — who or what the values apply to — makes transport more than keeping the words. |
 | `MB4_correction_integrity` | **Correction-channel integrity** means later behavior tracks the correction operator: uptake and persistence, not only a legitimate reference. The **correction channel** is the path by which a correcting agent, through handles it controls, changes the system's later behavior. |
-| `MB4a_measured_path_legitimacy` | Integrity implies the designated measured path is legitimate, including that the target has not captured the corrector's handles. Capture refutes integrity (`capture_defeats_correction_integrity`). Declared in `Correction.lean` because it needs `CorrectionPath`. |
+| `MB4a_measured_path_legitimacy` | Theorem by unfolding: integrity is a nonempty measured-path certificate, so the designated path is legitimate, including that the target has not captured the corrector's handles. Capture refutes integrity (`capture_defeats_correction_integrity`). Declared in `Correction.lean` because it needs `CorrectionPath`. |
 | `MB5_ontology_shift_successor_audit` | Full transport plus bearer transport through a change of world-model yields successor safety. |
-| `MB6a_gradient_estimator_soundness` | Coupling evidence identifies the correction-selection gradient. |
-| `MB6b_correction_supporting_basin` | A shock-robust basin whose gradient is not too negative supports correction integrity. `BasinShockRobust` is a separate predicate and is not this antecedent. |
+| `MB6a_gradient_estimator_soundness` | Gravestone, system-typed. Live claim: selection evidence licenses a sound population gate (`MB6aPopulationCrux` in `Population.lean`). |
+| `MB6b_correction_supporting_basin` | Gravestone, system-typed. Live claim: a sound, uncaptured selection setup keeps population integrity (`MB6bPopulationCrux` in `Population.lean`). `BasinShockRobust` is a separate predicate. |
 | `MB7a_access_model_soundness` | An adequate access model makes boundary discovery robust when the system tries to hide structure. |
 | `MB7b_filter_family_coverage` | That access, plus adequate resolution, bounds hidden productive **boundary-information quality** (`HiddenBIQBoundedSys`). BIQ here is control relevant to the boundary that monitors do not see. The experiment lines use the same abbreviation for a different score (glossary). |
 | `MB7c_hidden_biq_to_adversarial_robustness` | Bounded hidden BIQ plus correction integrity supports oversight that stays informative when the system optimizes against the measurement (**adversarial verifiability**: faking the signal costs more than the system can afford). |
@@ -34,7 +36,7 @@ A **bridge** is an empirical or philosophical condition a later certificate reli
 | `S07_mdl_positive_gain_preferred` | Minimum-description-length convention: a positive description-length gain means the first model is preferred. |
 | `S10_blanket_measurand_coherence` | Measured predictive information does not exceed sensory capacity, measured control information does not exceed action capacity, and the memory and surprise penalties are nonnegative. |
 
-`BridgeAssumptions` is a structure in `Core.lean`, filled by `standardBridges` from the axioms. A field of that structure can only mention predicates `Core.lean` already defines, so it holds `MB1`, `MB3`, `MB4`, `MB5`, `MB6a`, `MB6b`, `MB7a`–`MB7d`, and `MB9`.
+`BridgeAssumptions` is a structure in `Correction.lean`, filled by `standardBridges` from the axioms. It holds `MB1`, `MB3`, `MB4`, `MB5`, `MB7a`–`MB7d`, and `MB9`. System-typed `MB6a` and `MB6b` stay as gravestones and are not fields of that record.
 
 Four hypotheses are stated in later files because the statement uses a definition `Core.lean` does not have yet:
 

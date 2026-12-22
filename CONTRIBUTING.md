@@ -10,11 +10,12 @@ Thank you for interest in *Towards Superintelligence Alignment*. This is a resea
 
 ## Improving the Lean proofs of field results
 
-The Lean dependency spine (`formal/`) checks logical dependencies and finite separations; it does **not** prove deployed safety. Live bridges are **`MB1`–`MB11` incl. `MB4a`** (`MB8` retired from the live path); `BridgeAssumptions` packages the axioms.
+The Lean dependency spine (`formal/`) checks logical dependencies and finite separations; it does **not** prove deployed safety. Live bridges are **`MB1`–`MB11`** (`MB8` retired from the live path; `MB4a` is a theorem; `MB6a`/`MB6b` restated at population grain); `BridgeAssumptions` packages the live axioms.
 
 High-value work:
 
 - Strengthening the spine per [`formal/README.md`](formal/README.md) and [`formal/LeanProofSpineImplementationBrief.md`](formal/LeanProofSpineImplementationBrief.md)
+- Creating or refactoring a numbered bridge: [`docs/BRIDGES.md`](docs/BRIDGES.md)
 - **Field-agenda formalization** — shared finite fragment in `formal/AlignmentProofSpine/Field/` linking CIRL, AUP/relative reachability, quantilization, shutdown, and interruptibility to book invariants under explicit interface conditions (see Appendix G gem on field formalization)
 - Closing chapter ↔ Lean mapping gaps listed in the Spine lane checklist, [`drafts/plans/spine/spine.md`](drafts/plans/spine/spine.md)
 

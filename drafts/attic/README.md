@@ -11,7 +11,7 @@ Completed or superseded drafting material lives here for provenance, **not as ac
 - **Six-claims spine plan** — Phases 0–6 done. Canonical audit: `drafts/project/claim-spine.md`.
 - **Site card notes triage** — CLOSED 2026-08-17. Deferred: `metadata/TODO.md` § Site.
 - **Repo cleanup plan** — executed 2026-07-25; leftover was TODO `[x]` compaction (done 2026-08-20).
-- **Field-claim formalization plan** — Phase 3 decided 2026-08-02. Deferred App B / Lean items: `metadata/TODO.md`.
+- **Field-claim formalization plan** — Phase 3 decided 2026-08-02. Create/refactor rules superseded by [`docs/BRIDGES.md`](../../docs/BRIDGES.md). Disposition record only.
 - Raw TSA notes export: `tsa-notes-export-2026-08-15.txt`.
 - **Voice lane plan** (`voice-plan.md`) — CLOSED 2026-09-07; the front-door vocabulary policy (§9) now lives in `INSTRUCTIONS.md` §2.
 - **Problem-axis incorporation** — CLOSED 2026-09-01.

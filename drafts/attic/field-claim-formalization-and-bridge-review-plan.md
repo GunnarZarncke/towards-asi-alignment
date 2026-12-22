@@ -1,6 +1,6 @@
 # Field-claim formalization and Lean-bridge review plan
 
-Status: Phase 1–3 decided (2026-08-02). Lean Phases 1–2 implemented; Phase 3 bridge dispositions recorded (no new `MB*`). App B core sync **done 2026-08-02** (MB4a/MB11 rows + field-index pointer); secondary prose items deferred — see `metadata/TODO.md` §App B field sync (deferred).
+Status: **deprecated as instructions** (2026-12-22). Create/refactor rules: [`docs/BRIDGES.md`](../../docs/BRIDGES.md). This file remains the 2026-08-02 disposition record for the six field claims. Phase 1–3 decided; Lean Phases 1–2 implemented; no new `MB*`. App B core sync **done 2026-08-02**.
 
 ## Scope and assumptions
 

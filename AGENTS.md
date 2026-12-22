@@ -97,7 +97,7 @@ For multi-step tasks, state a brief plan with verification at each step.
 
 When **drafting, revising, or integrating** a chapter (including Shape B integrated drafts):
 
-1. Read the module map in [`formal/README.md`](formal/README.md) and identify dependency-spine nodes for that chapter number.
+1. Read the module map in [`formal/README.md`](formal/README.md) and identify dependency-spine nodes for that chapter number. Creating, refactoring, or retiring a numbered bridge: [`docs/BRIDGES.md`](docs/BRIDGES.md).
 2. Skim the matching `formal/AlignmentProofSpine/*.lean` module(s) for predicates, theorems, and `MB*` bridges the chapter uses or implies.
 3. Calibrate manuscript claim strength to Lean status: **proof**, **counterexample**, or **bridge** — do not say "Lean proves ASI alignment."
 4. If prose and spine diverge, note the gap in the session log and `metadata/TODO.md`; change Lean only when the task explicitly includes formal work.
@@ -250,7 +250,7 @@ Reviewer guide and templates. Start with [`review/reviewer-guide.md`](review/rev
 
 ### Human docs (`docs/`)
 
-Condensed entry points: [`docs/BUILD.md`](docs/BUILD.md), [`docs/MAINTAINER.md`](docs/MAINTAINER.md) (action → follow-up checklists), [`docs/MANUSCRIPT.md`](docs/MANUSCRIPT.md), [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md), [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+Condensed entry points: [`docs/BUILD.md`](docs/BUILD.md), [`docs/MAINTAINER.md`](docs/MAINTAINER.md) (action → follow-up checklists), [`docs/BRIDGES.md`](docs/BRIDGES.md) (create / refactor bridges and keep prose in sync), [`docs/MANUSCRIPT.md`](docs/MANUSCRIPT.md), [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md), [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 
 ### README
 

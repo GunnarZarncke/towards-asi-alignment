@@ -10,11 +10,9 @@ For each `MB*` column, make explicit:
 2. **Book predicates** — what the Lean bridge antecedent/consequent pair actually bets.
 3. **Gap handling** — field-local Lean models + interface counterexamples where load-bearing; App B / chapter prose where claim strength must change.
 
-**Non-goals:** renaming spine `MB*` axioms for synonymy; collapsing glossary homographs; adding `MB12` without a distinct conclusion not already represented; painting `actsOnContextOf` as coverage-matrix cells; putting the 2.0 cycle claim on the v1 six.
+**Non-goals:** renaming spine `MB*` axioms for synonymy; collapsing glossary homographs; painting `actsOnContextOf` as coverage-matrix cells; putting the 2.0 cycle claim on the v1 six. New numbered bridges: [`docs/BRIDGES.md`](../../../docs/BRIDGES.md).
 
 Embedded-system reading (bridges as cuts; capacity vs structural field construction): [`../construct/embedded-v2.md`](../construct/embedded-v2.md). Grain map: [`reference/embedded-v2-grain-map.md`](../../../reference/embedded-v2-grain-map.md).
-
-Precedent: [`drafts/attic/field-claim-formalization-and-bridge-review-plan.md`](../../attic/field-claim-formalization-and-bridge-review-plan.md) (field-local first, interfaces + defeaters, no `Safe` bypass).
 
 ## Priority divergences
 
@@ -155,4 +153,4 @@ Notes derived from [aisafetyagendas.com] related to field structure and [./const
 
 - [`reference/field-agendas/data/bridges.yml`](../../../reference/field-agendas/data/bridges.yml) — nouns + crux wording
 - [`reference/field-agendas/inter-agenda-term-glossary.md`](../../../reference/field-agendas/inter-agenda-term-glossary.md) — homograph headwords
-- [`drafts/attic/field-claim-formalization-and-bridge-review-plan.md`](../../attic/field-claim-formalization-and-bridge-review-plan.md)
+- [`docs/BRIDGES.md`](../../../docs/BRIDGES.md)

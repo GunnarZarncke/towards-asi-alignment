@@ -17,6 +17,7 @@
 | Dated bridge predictions and safety-case model | `metadata/predictions.yml`, `metadata/safety-case-model.yml` → Appendix H (`appP-bridge-predictions.tex`) and site `/predictions/` |
 | Formal-object reuse (home chapter vs reminder) | §4 below |
 | Lean predicates and bridges | `formal/README.md`, Lean dependency spine appendix |
+| Creating or refactoring a numbered bridge | `docs/BRIDGES.md` |
 
 ---
 

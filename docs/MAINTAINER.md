@@ -6,7 +6,7 @@ Action → follow-up rules for common repo changes. Extracted from session logs 
 
 **Site-visible changes:** `cd site && npm run sync` (skips steps whose inputs are unchanged; `STEP_STAMP_FORCE=1` rebuilds all) or the narrower `sync:*` scripts listed below, which always run. Never `npm install` from repo root.
 
-**Deep docs (do not duplicate here):** [`docs/BUILD.md`](BUILD.md) · [`docs/MANUSCRIPT.md`](MANUSCRIPT.md) · [`site/README.md`](../site/README.md) · [`references/README.md`](../references/README.md) · [`metadata/symbol-census/README.md`](../metadata/symbol-census/README.md) · [`INSTRUCTIONS.md`](../INSTRUCTIONS.md) · [`AGENTS.md`](../AGENTS.md)
+**Deep docs (do not duplicate here):** [`docs/BUILD.md`](BUILD.md) · [`docs/BRIDGES.md`](BRIDGES.md) · [`docs/MANUSCRIPT.md`](MANUSCRIPT.md) · [`site/README.md`](../site/README.md) · [`references/README.md`](../references/README.md) · [`metadata/symbol-census/README.md`](../metadata/symbol-census/README.md) · [`INSTRUCTIONS.md`](../INSTRUCTIONS.md) · [`AGENTS.md`](../AGENTS.md)
 
 ---
 
@@ -76,6 +76,12 @@ Every `field-news-*` slug in `metadata/field-news.yml` **must** have a matching 
 Do not put summaries in `.bib` files — see [`references/README.md`](../references/README.md).
 
 Reference cards on the site regenerate via `cd site && npm run sync:reference-cards` (included in full `npm run sync`).
+
+---
+
+## Bridge change
+
+Follow [`docs/BRIDGES.md`](BRIDGES.md). Card roster edits still use **Concept / bridge / projection card** below.
 
 ---
 
