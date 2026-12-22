@@ -51,7 +51,7 @@ Prompts: `878a8b75-14ed-4d1c-a361-5060f4843293`, `b9891f93-169d-4a47-9345-068a47
 
 ## Commits
 
-- (this session commit on `main`)
+- `10434871b9` Rewrite safety-case calculator around relative accept rates A_R/A_U.
 
 ## Key paths
 
