@@ -49,6 +49,7 @@ The [field coverage matrix](/field/coverage/) columns use field nouns the commun
 | Value Referent | [MB3](/cards/mb3-bearer-import/) |
 | Corrigibility | [MB4](/cards/mb4-correction-legitimacy/) |
 | Audit Independence | [MB4a](/cards/mb4a-measured-path-legitimacy/) |
+| Path Coverage (no matrix column) | [MB4b](/cards/mb4b-path-coverage/) |
 | Tiling | [MB5](/cards/mb5-successor-ontology-shift/) |
 | Goodhart Selection | [MB6](/cards/mb6-selection-and-basin-stability/) |
 | Inner Alignment | [MB7](/cards/mb7-hidden-capability-and-access/) ([MB7a](/cards/mb7a-access-model-soundness/)–[MB7c](/cards/mb7c-bounded-hidden-capability/)) |
@@ -65,7 +66,7 @@ This project does not dissolve any of these walls. The [crosswalk appendix](http
 Reducing open problems to checkable propositions forced typed splits the field often leaves implicit:
 
 - **Value Learning → MB2 + MB3.** Identification of values (what the system optimizes) is not the same crux as referent transport (who or what those values apply to under substrate change). The field often folds both into the pointing problem; [bearer maps](/cards/mb3-bearer-import/) and [bearer admission](/cards/bearer-admission-adjacent/) are the separate handoff.
-- **Corrigibility → MB4 + MB4a.** A protocol can track truth locally while the judge's correction channel is compromised. Scalable oversight (debate, amplification, constitutional AI) needs a human or monitor whose endorsements actually reach the deployed loop. [MB4](/cards/mb4-correction-legitimacy/) is correction-channel integrity under pressure; [MB4a](/cards/mb4a-measured-path-legitimacy/) is whether the designated measured audit path is legitimate and uncaptured.
+- **Corrigibility → MB4 + MB4a + MB4b.** A protocol can track truth locally while the judge's correction channel is compromised. Scalable oversight (debate, amplification, constitutional AI) needs a human or monitor whose endorsements actually reach the deployed loop. [MB4](/cards/mb4-correction-legitimacy/) is correction-channel integrity under pressure; [MB4a](/cards/mb4a-measured-path-legitimacy/) is whether the designated measured audit path is legitimate and uncaptured; [MB4b](/cards/mb4b-path-coverage/) is whether that path is the one that controls the system.
 - **Inner Alignment → MB7a–c + MB7d.** The deceptive-alignment wall splits into access-model soundness, filter coverage, bounded hidden capability (pricing the cost of faking the monitored signal), and separately [acausal coordination](/cards/mb7d-acausal-coordination/) when ordinary channels are cut.
 
 **Layers versus mechanisms.** Bridges type preservation layers and measurement soundness. Field work also factors mechanisms (how failure is produced). Deception and an evaluator-capability gap are different jobs that both sit in MB7a–c; Goodhart on a scored metric is not [Goodhart Selection](/cards/goodhart-as-selector/). Many-to-many maps are expected; they are not a reason to merge or split bridges. Keep three questions separate: which mechanisms can cause failure, which layers a safety case must establish, and whether pause or correction remains possible after a failure is found. See Appendix B and the research-program appendix.
@@ -80,7 +81,7 @@ Several columns look sparse in the current catalog (Value Referent, Tiling, Acau
 
 ## Formal spine and dependencies
 
-In Lean these bridges are [MB1](/cards/mb1-boundary-estimator-soundness/) through [MB11](/cards/mb11-deployment-safety/). They are declared as axioms because they are hypotheses to check, not proven lemmas. Lean can check that certain safety conclusions follow *if* the bridges hold. It does not prove that real systems satisfy them.
+In Lean these bridges are [MB1](/cards/mb1-boundary-estimator-soundness/) through [MB11](/cards/mb11-deployment-safety/). They are hypotheses to check: some are declared as axioms, others are arguments of the theorems that use them. One-system certification uses MB7a, MB7b, MB7c, and MB9 directly; MB1–MB5 say what the evidence for the other layers has to show, and MB6 and MB7d concern populations. Lean can check that certain safety conclusions follow *if* the bridges hold. It does not prove that real systems satisfy them.
 
 The bridge dependency map below shows logical and safety-case assembly dependencies among the named handoffs (red edges: entailment between propositions; black edges: composition). **Entailment is not tractability:** logical order among bridges need not match research order or team boundaries. Progress on an upstream bridge may unblock downstream ones in proof structure without making the downstream problem easy in practice.
 

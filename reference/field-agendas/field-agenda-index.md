@@ -535,7 +535,7 @@ The **coverage matrix** catalogs **sourced evidence that an agenda touches a bri
 
 - **`Book treatment`** on each [agenda row](#agendas) states how *Towards Superintelligence Alignment* handles the agenda (substantive, peer, borderline, exclude-by-reference, etc.).
 - **Empty matrix cells (`—`)** mean no catalog entry in this pass — not "out of book scope" and not a claim the agenda is silent on the crux.
-- **Lean spine** carries bridges **`MB1`–`MB11`** incl. **`MB4a`**; App B crosswalk prose currently lists **`MB1`–`MB10`** only (App B update deferred).
+- **Lean spine** carries bridges **`MB1`–`MB11`** incl. **`MB4a`** and **`MB4b`** (path coverage; no matrix column until evidence is tagged to it).
 
 ### How to read matrix cells (spine translation) {#spine-translation}
 

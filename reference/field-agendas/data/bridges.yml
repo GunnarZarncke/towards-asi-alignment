@@ -40,6 +40,14 @@ bridges:
     cardSlug: mb4a-measured-path-legitimacy
     fieldAgree: CIRIS WA independence; trusted-monitor / judge-capture cousins.
     fieldDiffer: No field headline; often lumped into corrigibility; green Verify ⇏ real-loop integrity.
+  - key: MB4b
+    noun: Path Coverage
+    cruxWording: The audited correction path covers the effective controller, and nothing bypasses it.
+    leanAxiom: MB4bCrux
+    cardSlug: mb4b-path-coverage
+    matrixColumn: false
+    fieldAgree: Complete mediation in computer security; unmonitored channels in AI Control; CIRIS composites.
+    fieldDiffer: Usually folded into monitoring or corrigibility; a visible bypass is not hidden capability. No column until evidence rows are tagged to it.
   - key: MB5
     noun: Tiling
     cruxWording: Full value/bearer transport under ontology shift yields successor safety.
@@ -50,10 +58,10 @@ bridges:
     legendNote: "MB5 = transport holds; MB10 = successor certification checklist not forgeable."
   - key: MB6
     noun: Goodhart Selection
-    cruxWording: Socio-technical selection supports a basin that preserves correction, rather than selecting proxy-satisfying systems that hollow it out.
+    cruxWording: Socio-technical selection keeps and restores correction integrity across the population, rather than selecting proxy-satisfying systems that hollow it out.
     leanAxiom:
-      - MB6a_gradient_estimator_soundness
-      - MB6b_correction_supporting_basin
+      - MB6aPopulationCrux
+      - MB6bPopulationCrux
     cardSlug: mb6-selection-and-basin-stability
     fieldAgree: Goodhart-as-selector; gradual disempowerment narrative; governance/pause on selection handles.
     fieldDiffer: Demski “selection vs control” homograph; CLR multipolar = different layer; thin in model-centric agendas. Alignment tax is adoption pressure on this layer.
@@ -105,7 +113,7 @@ bridges:
     matrixColumn: false
     gravestone: true
     fieldAgree: MIRI CEV process/legitimacy underside — now factorized through AlignmentTarget / MB2–MB4.
-    fieldDiffer: Retired as a matrix bridge; card is a gravestone. Peer outer targets ≠ this column; live correction path is MB4/MB4a plus basin support via MB6b.
+    fieldDiffer: Retired as a matrix bridge; card is a gravestone. Peer outer targets ≠ this column; live correction path is MB4/MB4a/MB4b.
   - key: MB9
     noun: Grounding Drift
     cruxWording: Audited abstractions do not silently drift — certificate warrants map move or uncertainty escalation on value-relevant change.

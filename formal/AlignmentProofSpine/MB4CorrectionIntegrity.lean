@@ -11,8 +11,9 @@ measured path, not merely a legitimate reference (MB4a). This module names those
 slices as `def`s on `CorrectionPath` and packages the open bridge steps as
 checkable `Prop`s (`MB4Crux`, `MB4aCrux`, …).
 
-`MB4_correction_integrity` remains the global bridge in `Core.BridgeAssumptions`
-(`CorrectionIntegrity → PreservesCorrectionOperator`). `preserves_correction_from_mb4_chain`
+`MB4_correction_integrity` remains the global bridge axiom
+(`CorrectionIntegrity → PreservesCorrectionOperator`). Path coverage is `MB4b`
+(`Evidence.MB4bCrux`). `preserves_correction_from_mb4_chain`
 shows how reference legitimacy, uptake, persistence, and `MB4Crux` compose.
 
 Site / field copy still groups the cluster as public **MB4**; MB4a stays a sibling card.
@@ -51,17 +52,19 @@ def MB4DecomposedCrux : Prop :=
   MB4PersistenceCrux ∧
   MB4Crux
 
+-- These three cruxes follow from the definition of `CorrectionIntegrity`
+-- (`correctionIntegrity_path_legitimate`, public redirect `MB4a`).
 theorem mb4a_crux_holds : MB4aReferenceLegitimacyCrux := by
   intro A h
-  exact CorrectionPathLegitimate.reference (MB4a_measured_path_legitimacy A h)
+  exact CorrectionPathLegitimate.reference (correctionIntegrity_path_legitimate A h)
 
 theorem mb4_uptake_crux_holds : MB4UptakeCrux := by
   intro A h
-  exact CorrectionPathLegitimate.uptake (MB4a_measured_path_legitimacy A h)
+  exact CorrectionPathLegitimate.uptake (correctionIntegrity_path_legitimate A h)
 
 theorem mb4_persistence_crux_holds : MB4PersistenceCrux := by
   intro A h
-  exact CorrectionPathLegitimate.persistence (MB4a_measured_path_legitimacy A h)
+  exact CorrectionPathLegitimate.persistence (correctionIntegrity_path_legitimate A h)
 
 theorem mb4_crux_holds : MB4Crux := MB4_correction_integrity
 

@@ -96,7 +96,7 @@ Interface review: [`../../attic/bridge-predictions-Lean-improvements.md`](../../
 3. **§15–§18** added (composition; MB6b; U-17 admission; scoped safety-case bound). §3 no longer carries optional admission.
 4. **§16** is the full correction-supporting-basin market; §7 stays the estimator slice.
 5. **§18** scores observed harm given a frozen values-vote on tolerance; not a market for what risk people will accept; not live `Safe`; not §14.
-6. **Derive** opaque `Certified` / `SatisfiesInvariants` in Lean (Spine). Recertification → §6/§15 addendum; eval-list vs layers → §13. No extra markets.
+6. **Derive** opaque `Certified` in Lean (Spine). Recertification → §6/§15 addendum; eval-list vs layers → §13. No extra markets.
 7. **Appendix + site hub** authorized (print H; `/predictions/`). Public spec = Metaculus/Manifold English. Q8 = that appendix.
 8. **v2-later** contracts named, not frozen as 2027 boxes (restorer, path-legality, cycle-preserve, …).
 

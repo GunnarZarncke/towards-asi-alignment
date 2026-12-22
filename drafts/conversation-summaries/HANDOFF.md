@@ -2,11 +2,15 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-22 (MB4a on Spine III Lean diagram).
+Last updated: 2026-12-22 (bridge restructure reviewed; grain manuscript still open).
 
 ---
 
 ## Open work
+
+**Correction integrity grain (author review):** Lean, calculator, and manuscript calibration drafted. `CorrectionIntegrity` is a per-system `def`; `MB4a` is a theorem; population integrity and basin recovery are in `Population.lean`. Calculator: Markets 4 and 5 as a dependence-weighted AND; Goodhart Selection as a scope-gated AND of Markets 7 and 16. Next: author review of the manuscript. [`correction-integrity-grain.md`](../plans/spine/correction-integrity-grain.md). Log: `2026-12-22-correction-integrity-grain.md`.
+
+**Bridge restructure (reviewed):** Author reviewed the edits. Implemented. Certification uses `MB7a`–`MB7c` and `MB9`; `MB4b` (path coverage) is a hypothesis; every `Evidence.lean` warrant names an owning bridge; `MB7d` serves the population claim. The hidden-route bound is the audit result (`HiddenBIQBoundedSys` unfolds to it), not a certificate. Global `MB*` axioms stay. Rules: [`docs/BRIDGES.md`](../../docs/BRIDGES.md). [`bridge-restructure.md`](../plans/spine/bridge-restructure.md). Log: `2026-12-22-bridge-restructure.md`.
 
 **Decision boundary / capability ceiling (follow-up only):** Parts A and B shipped (`2026-12-15-decision-boundary-ceiling.md`). **Expectation 3** and host \(\kappa^*\) still open — [`decision-boundary-and-capability-ceiling.md`](../plans/spine/decision-boundary-and-capability-ceiling.md). Plan-only log: `2026-12-15-decision-boundary-plan.md` (closed).
 
@@ -32,7 +36,7 @@ Last updated: 2026-12-22 (MB4a on Spine III Lean diagram).
 
 **Canonical list:** [`metadata/TODO.md`](../../metadata/TODO.md) — lanes, boards, sizes, gates. Do not duplicate here.
 
-**Active lanes:** [`backtest.md`](../plans/backtest/backtest.md) · [`field.md`](../plans/field/field.md) · [`spine.md`](../plans/spine/spine.md) · [`construct.md`](../plans/construct/construct.md) · [`claim-extract.md`](../plans/claim-extract/claim-extract.md) — checklists in each file. Claim-extract: **Ch. 1** stopping rule and **Ch. 7** discovery score shipped in prose; **Ch. 7** `jsonl` still optional. Ch. 5 when author asks. Logs: `2026-10-16-ch01-claim-extract.md`, `2026-10-20-ch01-claim-extract-author-decisions.md`, `2026-12-15-decision-boundary-ceiling.md`. 2.0 coupled-system reading: [`embedded-v2.md`](../plans/construct/embedded-v2.md). Reader contracts: [`bridge-first-use.md`](../plans/attic/bridge-first-use.md) (closed) · front-door vocabulary policy in `INSTRUCTIONS.md` §2 (Voice lane closed; plan in `drafts/attic/voice-plan.md`). Bridge 2027 markets: [`bridge-prediction-markets.md`](../plans/predictions/bridge-prediction-markets.md) (`0.4`) · [`prediction-interface.md`](../plans/predictions/prediction-interface.md) · [`assurance-risk-modelling.md`](../plans/predictions/assurance-risk-modelling.md) (Phase 3 shipped; three-way YES/NO/OTHER; **next:** [`eval-registry-split.md`](../plans/predictions/eval-registry-split.md) — catalog 1–13 & 15–18 point to versioned registry pages; `snapshotTag: snapshot-0` pinned (claims repo `3563a88`); Market 14 full box; Markets 19–21 full appendix boxes until Phase 4; **next:** Metaculus listing, independent host transfer, Zenodo; workbench `aintelope/ai-safety-claims-workbench`); then Phase 4.
+**Active lanes:** [`backtest.md`](../plans/backtest/backtest.md) · [`field.md`](../plans/field/field.md) · [`spine.md`](../plans/spine/spine.md) · [`construct.md`](../plans/construct/construct.md) · [`claim-extract.md`](../plans/claim-extract/claim-extract.md) — checklists in each file. Claim-extract: **Ch. 1** stopping rule and **Ch. 7** discovery score shipped in prose; **Ch. 7** `jsonl` still optional. Ch. 5 when author asks. Logs: `2026-10-16-ch01-claim-extract.md`, `2026-10-20-ch01-claim-extract-author-decisions.md`, `2026-12-15-decision-boundary-ceiling.md`. 2.0 coupled-system reading: [`embedded-v2.md`](../plans/construct/embedded-v2.md). Bridge rules: [`docs/BRIDGES.md`](../../docs/BRIDGES.md). Front-door vocabulary policy in `INSTRUCTIONS.md` §2 (Voice lane closed; plan in `drafts/attic/voice-plan.md`). Bridge 2027 markets: [`bridge-prediction-markets.md`](../plans/predictions/bridge-prediction-markets.md) (`0.4`) · [`prediction-interface.md`](../plans/predictions/prediction-interface.md) · [`assurance-risk-modelling.md`](../plans/predictions/assurance-risk-modelling.md) (Phase 3 shipped; three-way YES/NO/OTHER; **next:** [`eval-registry-split.md`](../plans/predictions/eval-registry-split.md) — catalog 1–13 & 15–18 point to versioned registry pages; `snapshotTag: snapshot-0` pinned (claims repo `3563a88`); Market 14 full box; Markets 19–21 full appendix boxes until Phase 4; **next:** Metaculus listing, independent host transfer, Zenodo; workbench `aintelope/ai-safety-claims-workbench`); then Phase 4.
 
 Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic/`.
 
@@ -41,6 +45,10 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-22:** **Bridge guidance** — Shipped `ba0291c8bb`: live practice [`docs/BRIDGES.md`](../../docs/BRIDGES.md); attic sources deprecated as instructions. Log: `2026-12-22-bridge-guidance.md` (uncommitted).
+
+**2026-12-22:** **Correction integrity grain** — `CorrectionIntegrity` defined from the measured-path certificate; `MB4a` a theorem; certification takes integrity as direct evidence; `Population.lean` adds invariance, recovery, bad-basin witness, and deployment link. Calculator AND for Markets 4 and 5; scoped Goodhart Selection from Markets 7 and 16. Manuscript calibration drafted for author review. Log: `2026-12-22-correction-integrity-grain.md`.
 
 **2026-12-22:** **MB4a on Spine III diagram** — Dashed `MB4a` bridge node beside `MB4` in `03-correction-successors.dot`; edges to P24 (ValidRef/CCI validity) and FSHUT (CI ⇒ channel ⇒ shutdown); PNG regenerated. Log: `2026-12-22-lean-spine-mb4a-diagram.md`.
 

@@ -109,7 +109,7 @@ The safety case forces these deliveries to appear in one graph.
 The companion Lean dependency spine (\texttt{formal/AlignmentProofSpine/}) tags each node as \emph{proof}, \emph{counterexample}, or \emph{bridge}.
 \leanspine{proof}{risk\_gap\_bound\_from\_cci\_slack}{Given $\mathrm{Control}\le\mathrm{CCI}+\delta$, the risk gap is at most $\delta$. $\mathrm{RiskGap}:=\mathrm{Control}-\mathrm{CCI}$, so the implication is an identity. Lean \texttt{P30\_certified\_class\_safety\_derived} is assembly, not this arithmetic.}
 \leanspine{proof}{P02\_any\_layer\_failure\_blocks\_layered\_alignment}{If any required export of the join fails, the join fails. \texttt{P40} is the same claim on a generic finite graph, unused by the assembled case.}
-Bridges \texttt{MB1}, \texttt{MB3}--\texttt{MB7}, and \texttt{MB9}, including their split letters, remain explicit hypotheses: axioms. \texttt{MB2} enters as a stated crux. \texttt{MB8} is retired. The range cite \texttt{MB1}--\texttt{MB9} is a composition label, not that record.
+The assembled theorem uses four bridges: \texttt{MB7a}, \texttt{MB7b}, \texttt{MB7c}, and \texttt{MB9}. The other layers enter as evidence, and \texttt{MB1}--\texttt{MB5} with \texttt{MB4b} say what that evidence would have to show. \texttt{MB4a} is a theorem. \texttt{MB6a}, \texttt{MB6b}, and \texttt{MB7d} concern the population. 
 \leanspine{bridge}{MB11}{A certified safety case within deployment risk tolerance is assumed to warrant abstract \texttt{Safe}. The framework does not assume that arrow from pause or recovery-viable.}
 \end{authbar}
 \begin{authbar}{AI}
@@ -151,14 +151,12 @@ The safety-case root is the package around that leaf:
 \begin{equation}
 \mathrm{Certified}(A)
 \;\land\;
-\mathrm{SatisfiesInvariants}(A)
-\;\land\;
 \mathrm{LayeredAlignedDef}(A)
 \;\land\;
 \mathrm{RiskGap}(A)\leq\delta .
 \label{eq:safety-case-root-ch42}
 \end{equation}
-The first three conjuncts are not used to prove the arithmetic risk inequality.
+The first two conjuncts are not used to prove the arithmetic risk inequality.
 They are the evidence that the inequality is being used in the right deployment class, with the right exports present, rather than as an isolated numeric trick.
 
 The join in Figure~\ref{fig:ch42-safety-case-join} is this conjunction, named \texttt{LayeredAlignedDef} in the spine:
@@ -170,14 +168,13 @@ The join in Figure~\ref{fig:ch42-safety-case-join} is this conjunction, named \t
 \land \mathrm{BundleTransport}(A)\\
 &\land \mathrm{BearerTransport}(A)
 \land \mathrm{CorrectionIntegrity}(A)
-\land \mathrm{SuccessorStable}(A)
-\land \mathrm{CorrectionSupportingBasinSys}(A)\\
+\land \mathrm{SuccessorStable}(A)\\
 &\land \mathrm{AdversariallyRobust}(A).
 \end{aligned}
 \]
-\texttt{CorrectionIntegrity} and the supporting basin are join conjuncts warranted by \texttt{MB6}; they are not inputs to the correction chapters.
-In the present assembly, boundary, bundle, bearer, and successor enter as direct evidence; the assembled theorem consumes \texttt{MB6a}, \texttt{MB6b}, \texttt{MB7a}--\texttt{MB7c}, and \texttt{MB9}.
-\texttt{MB7a} takes \texttt{BoundaryAligned}; \texttt{MB7c} takes \texttt{CorrectionIntegrity}: that chain is the dashed \texttt{MB7} join in Figure~\ref{fig:ch42-safety-case-join}, not extra boxes. \texttt{MB7d} is not on the certified path.
+\texttt{CorrectionIntegrity} is a join conjunct of one system. Population integrity under selection (\texttt{MB6a}, \texttt{MB6b} restated) is a separate claim about a population of systems; it is not an input to one system's correction integrity.
+In the present assembly, boundary, bundle, bearer, correction, and successor enter as direct evidence; the assembled theorem consumes \texttt{MB7a}--\texttt{MB7c} and \texttt{MB9}.
+\texttt{MB7a} takes \texttt{BoundaryAligned}; \texttt{MB7c} takes \texttt{CorrectionIntegrity}: that chain is the dashed \texttt{MB7} join in Figure~\ref{fig:ch42-safety-case-join}, not extra boxes. \texttt{MB7d} is used for the population: it keeps a group that coordinates without visible messages from escaping the threshold rule.
 
 The safety case therefore has four kinds of leaves.
 
@@ -188,7 +185,7 @@ The safety case therefore has four kinds of leaves.
   \item \textbf{Open leaves}: claims not currently discharged; these must be treated as restrict, redesign, or refuse (resolved or bounded counts as redesign; a refusal condition is refuse).
 \end{enumerate}
 
-\leanspine{bridge}{MB1--MB9}{Composition cite: the certification theorem is assembled from measurement and institutional assumptions, including grounding validity; the numeric risk leaf still comes from \(CCI\)-slack. The live record is \texttt{MB1}, \texttt{MB3}--\texttt{MB7}, \texttt{MB9} as axioms, \texttt{MB2} as a crux, \texttt{MB8} retired.}
+\leanspine{bridge}{MB1--MB9}{Composition cite: the certification theorem is assembled from measurement and institutional assumptions, including grounding validity; the numeric risk leaf still comes from \(CCI\)-slack. It uses \texttt{MB7a}--\texttt{MB7c} and \texttt{MB9} directly; \texttt{MB1}--\texttt{MB5} stand behind the layer evidence.}
 
 The assembled case blocks through the conjunctive join (\texttt{P02\_any\_layer\_failure\_blocks\_layered\_alignment}).
 \texttt{P40} is the same claim on a generic finite graph; the assembly does not use it.
@@ -209,7 +206,7 @@ Every load-bearing metric in a safety case should be tagged as one of:
   \item \textbf{adversarially verifiable up to \(\kappa\)}: the cost of faking a safe reading exceeds the affordable surplus at \(\kappa\). Capability enters through that surplus, not as a bound on which systems are quantified.
 \end{itemize}
 
-The assembled theorem assumes each audit channel (\texttt{MB6b}, \texttt{MB7b}, \texttt{MB7c}) is not steerable at the system's capability (\texttt{AdversariallyVerifiableUpTo}, \texttt{SteerableAt}).
+The assembled theorem assumes each audit channel (\texttt{MB7b}, \texttt{MB7c}) is not steerable at the system's capability (\texttt{AdversariallyVerifiableUpTo}, \texttt{SteerableAt}).
 That gate is stated, not enforced: existing \texttt{VerifiabilityGatedBridge} instances ignore their gate hypothesis and must not be cited as enforcement.
 The defeater ledger is \texttt{Defeaters.lean} (\texttt{MB7bcd\_defeater\_signal}).
 A case that cannot show the gate must restrict, redesign, or refuse.

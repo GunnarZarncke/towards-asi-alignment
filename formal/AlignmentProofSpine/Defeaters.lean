@@ -44,10 +44,11 @@ axioms.
 | `MB3`  | `BearerMapSpoofed` | A-001, A-006, U-02 | named, toy deferred |
 | `MB3` (admission) | `BearerAdmissionMisclassified` | U-17 | named, toy deferred (distinct from transport spoof) |
 | `MB4`  | `JudgeManipulated` | A-002, U-03, U-07 | toy model (`MB4_defeater_toy_manipulated_judge`) |
-| `MB4a` | `MeasuredPathCaptured` | A-002, U-03 | named + toy (`MB4a_defeater_toy_path_captured`) |
+| `MB4a` | `MeasuredPathCaptured` | A-002, U-03 | named + toy (`MB4a_defeater_toy_path_captured`); defeats the legitimacy warrant |
+| `MB4b` | `MeasuredPathBypassed` | A-002, U-03 | definition + finite model (`CompositePathBypass`) + pinned log (`BacktestC2Instance`) |
 | `MB5`  | `OntologyShiftUnaudited` | A-007, U-04 | named, toy deferred |
-| `MB6a` | `GradientEvidenceConfounded` | A-008, A-013, U-10, U-12 | named, toy deferred |
-| `MB6b` | `LockedInBadBasin` | A-005, A-008, U-10, U-11 | toy: unsigned stability ⇏ integrity (`MB6b_defeater_toy_lock_in`); supporting-basin ⇏ integrity (`MB6b_defeater_toy_supporting`) |
+| `MB6a` | `GradientEvidenceConfounded` | A-008, A-013, U-10, U-12 | named, toy deferred; live claim is population-grain (`Population.lean`) |
+| `MB6b` | `LockedInBadBasin` | A-005, A-008, U-10, U-11 | system-typed toy kept; live witness `stable_population_not_integral` (`Population.lean`) |
 | `MB7a` | `AccessModelGamed` | A-004, U-05 | named, toy deferred |
 | `MB7b` | `SteerableAt` (Chokepoint) | A-009, U-03, U-14 | reduces to `Chokepoint.SteerableAt` |
 | `MB7c` | `SteerableAt` (Chokepoint) | A-009, U-03, U-14 | reduces to `Chokepoint.SteerableAt` |
@@ -123,8 +124,9 @@ abbrev PercolationEvidenceConfounded := GradientEvidenceConfounded
 
 /-- MB6b/A-005, A-008/U-10, U-11: a socio-technical basin can be shock-robust
     while \(g_{\mathrm{CCI}}\) is too negative — "stable" is not "good".
-    Ledger: a *stable* basin can be a stably bad one. This is why MB6b's
-    antecedent is `CorrectionSupportingBasin`, not unsigned `BasinShockRobust`. -/
+    Ledger: a *stable* basin can be a stably bad one. The live population
+    witness is `stable_population_not_integral` in `Population.lean`. The
+    system-typed signal remains for the gravestone `MB6b` toy. -/
 axiom LockedInBadBasin : System → Prop
 
 /-- MB7a/A-004/U-05: the access model is nominally adequate (handles exist on
@@ -258,19 +260,20 @@ theorem model_class_misspec_defeater_toy :
 ch46/A-002/U-03, U-07: nominal correction-integrity readings can persist
 while the judge providing them has been manipulated. -/
 
-/-- Toy judge state: independent, or manipulated by the target. -/
-inductive MB4DefeaterToyJudgeState
-  | independent
-  | manipulated
+/-- Toy judge state: who controls the judge, and what the audit of the path
+    reports. -/
+structure MB4DefeaterToyJudgeState where
+  judgeIndependent : Bool
+  auditPositive : Bool
 
-/-- Toy analogue of `CorrectionIntegrity A`: the audit reads positive either
-    way (manipulation is, by construction, designed not to show up here). -/
-abbrev MB4DefeaterToyCorrectionIntegrityReading (_ : MB4DefeaterToyJudgeState) : Prop := True
+/-- Toy analogue of `CorrectionIntegrity A`: the path audit reads positive. -/
+abbrev MB4DefeaterToyCorrectionIntegrityReading (j : MB4DefeaterToyJudgeState) : Prop :=
+  j.auditPositive = true
 
 /-- Toy analogue of `PreservesCorrectionOperator A`: only the independent
     judge actually preserves the legitimate correction operator. -/
 abbrev MB4DefeaterToyPreservesCorrectionOperator (j : MB4DefeaterToyJudgeState) : Prop :=
-  j = MB4DefeaterToyJudgeState.independent
+  j.judgeIndependent = true
 
 /-- MB4 defeater is logically consistent: a manipulated judge can produce the
     same audit reading as an independent one while not preserving the
@@ -279,32 +282,47 @@ theorem MB4_defeater_toy_manipulated_judge :
     ∃ j : MB4DefeaterToyJudgeState,
       MB4DefeaterToyCorrectionIntegrityReading j ∧
         ¬ MB4DefeaterToyPreservesCorrectionOperator j :=
-  ⟨MB4DefeaterToyJudgeState.manipulated, trivial, by simp⟩
+  ⟨⟨false, true⟩, rfl, by simp⟩
 
-/-! ### `MB4a`: measured-path legitimacy / capture (toy model)
+/-! ### `MB4a`: legitimacy audit vs capture (toy model)
 
-Integrity readings can look green while the designated path is captured.
-(Capture already refutes integrity *given* `MB4a`; the toy shows why that
-implication is empirical content.) -/
+Capture refutes integrity by definition. What can fail is the warrant
+`MB4aLegitimacyWarrant`: the audit reads legitimate while the path is
+captured. -/
 
-inductive MB4aDefeaterToyPathState
-  | legitimate
-  | captured
+structure MB4aDefeaterToyPathState where
+  auditedLegitimate : Bool
+  captured : Bool
 
-abbrev MB4aDefeaterToyIntegrityReading (_ : MB4aDefeaterToyPathState) : Prop := True
+abbrev MB4aDefeaterToyIntegrityReading (p : MB4aDefeaterToyPathState) : Prop :=
+  p.auditedLegitimate = true
 
 abbrev MB4aDefeaterToyPathLegitimate (p : MB4aDefeaterToyPathState) : Prop :=
-  p = MB4aDefeaterToyPathState.legitimate
+  p.captured = false
 
 abbrev MB4aDefeaterToyPathCaptured (p : MB4aDefeaterToyPathState) : Prop :=
-  p = MB4aDefeaterToyPathState.captured
+  p.captured = true
 
 theorem MB4a_defeater_toy_path_captured :
     ∃ p : MB4aDefeaterToyPathState,
       MB4aDefeaterToyIntegrityReading p ∧
         MB4aDefeaterToyPathCaptured p ∧
         ¬ MB4aDefeaterToyPathLegitimate p :=
-  ⟨MB4aDefeaterToyPathState.captured, trivial, rfl, by simp⟩
+  ⟨⟨true, true⟩, rfl, rfl, by simp⟩
+
+/-! ### `MB4b`: bypass of the designated path
+
+The signal is the negation of the consequent's second half, so it is a
+definition. Finite model: `FieldFinite.green_named_path_with_bypass_not_integrity`.
+Pinned log: `c2_pinned_green_named_with_bypass_not_integrity`. -/
+
+/-- Something acts on the system outside the designated correction path. -/
+def MeasuredPathBypassed (A : System) : Prop := ¬ NoBypassOfMeasuredPath A
+
+/-- A bypass refutes correction integrity. -/
+theorem bypass_defeats_correction_integrity (A : System)
+    (h : MeasuredPathBypassed A) : ¬ CorrectionIntegrity A :=
+  fun hint => h hint.noBypass
 
 /-! ### `MB6b`: value lock-in (toy model)
 

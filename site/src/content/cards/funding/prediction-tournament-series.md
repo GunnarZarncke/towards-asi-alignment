@@ -63,7 +63,7 @@ The tournaments will be run in multiple waves. The rough order is an order of th
 
 **Wave 4, in series.** Market 7 (MB6a) after a market 11 coupling measurement and a correction outcome from the market 4 battery. Market 16 (MB6b) after the market 7 estimator. The graph draws coupling into the gradient, then the gradient into the basin.
 
-**Wave 5.** Market 10 (MB7c) after markets 9 and 16 have frozen results for the same system, version, monitor, and threat class. The contract's own entry rule is a market-4-style correction bar plus a market-9-style hidden-route bound. This series also waits for market 16, because the spine feeds the supporting basin into that composition.
+**Wave 5.** Market 10 (MB7c) after markets 9 and 16 have frozen results for the same system, version, monitor, and threat class. The contract's own entry rule is a market-4-style correction bar plus a market-9-style hidden-route bound. This series also waits for market 16, because population integrity under selection is a separate claim the composition still needs.
 
 **Wave 6, in parallel.** Market 13 against the frozen seven-property audit from market 6 (MB10). Market 15, a checker on planted incompatible bundles, once the certificate families those bundles cite have frozen types: control, trade-offs, bearer, correction, measured path, access, filters and hidden routes, grounding, and successor.
 

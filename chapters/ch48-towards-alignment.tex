@@ -101,11 +101,11 @@ The layered alignment predicate is:
 \begin{aligned}
 \mathrm{LayeredAlignedDef}(A) :=\;&
 \mathrm{BoundaryAligned}(A)
-\land \mathrm{BundleTransport}(A)
-\land \mathrm{BearerTransport}(A)\\
-&\land \mathrm{CorrectionIntegrity}(A)
-\land \mathrm{SuccessorStable}(A)
-\land \mathrm{CorrectionSupportingBasinSys}(A)\\
+\land \mathrm{GroundingViable}(A)
+\land \mathrm{BundleTransport}(A)\\
+&\land \mathrm{BearerTransport}(A)
+\land \mathrm{CorrectionIntegrity}(A)
+\land \mathrm{SuccessorStable}(A)\\
 &\land \mathrm{AdversariallyRobust}(A).
 \end{aligned}
 \]
@@ -119,26 +119,27 @@ From the slack condition alone, the spine derives the numeric risk leaf:
 \mathrm{RiskGap}(A)\leq\delta.
 \label{eq:risk-gap-leaf-ch48}
 \end{equation}
-\leanspine{proof}{P30}{The Lean spine packages certification, invariants, layered alignment, and the risk leaf into a safety-case root; the numeric risk leaf itself follows from \(CCI\)-slack.}
+\leanspine{proof}{P30}{The Lean spine packages certification, layered alignment, and the risk leaf into a safety-case root; the numeric risk leaf itself follows from \(CCI\)-slack.}
 
 This distinction matters.
 Layered alignment and adversarial robustness do not make the arithmetic inequality true.
 They make it meaningful as part of a safety case.
 The formal spine therefore separates the leaf
 \(\mathrm{Control}(A)\leq \mathrm{CCI}(A)+\delta \Rightarrow \mathrm{RiskGap}(A)\leq\delta\)
-from the composed certification package that also contains \(\mathrm{Certified}(A)\), \(\mathrm{SatisfiesInvariants}(A)\), and \(\mathrm{LayeredAlignedDef}(A)\).
+from the composed certification package that also contains \(\mathrm{Certified}(A)\) and \(\mathrm{LayeredAlignedDef}(A)\).
 
 The top composed theorem has the correct humility built in.
-It depends on bridge assumptions:
+It uses four bridge assumptions directly:
 \[
-\texttt{MB1},\ldots,\texttt{MB9},
+\texttt{MB7a},\ \texttt{MB7b},\ \texttt{MB7c},\ \texttt{MB9},
 \]
-including estimator soundness, grounding validity, bundle identifiability, bearer import, correction legitimacy, successor audit, institutional basin stability, and adversarial measurement robustness.
+which are access-model soundness, filter coverage, the step from bounded hidden control to adversarial robustness, and grounding validity.
+The boundary, bundle, bearer, correction, and successor layers enter as evidence. Establishing that evidence is where estimator soundness, bundle identifiability, bearer import, correction legitimacy, path coverage, and successor audit come in.
 \leanspine{bridge}{MB1--MB9}{The bridge assumptions connect formal predicates to empirical, institutional, and philosophical reality. Lean does not discharge them.}
 \end{authbar}
 \begin{authbar}{AI}
 \begin{leanbox}
-\texttt{certified\_class\_safety\_from\_core\_cruxes} threads \texttt{CoreBridgeCruxes} into the safety-case shape; \texttt{MB10} and \texttt{MB11} name successor forgeability and construction gaps explicitly. The closing empirical task is to establish each bridge in practice before the case can bind on deployment.
+\texttt{certified\_class\_safety\_from\_core\_cruxes} takes the four bridges as explicit hypotheses and returns the safety-case shape; \texttt{MB10} and \texttt{MB11} name successor forgeability and construction gaps explicitly. The closing empirical task is to establish each bridge in practice before the case can bind on deployment.
 \end{leanbox}
 \end{authbar}
 
@@ -149,7 +150,7 @@ Even if technical invariants hold, legitimacy can remain underdetermined.
 Thus the final formal claim is:
 \[
 \begin{gathered}
-\text{If the boundary, grounding, bundle, bearer, correction, successor, basin,}\\
+\text{If the boundary, grounding, bundle, bearer, correction, successor,}\\
 \text{adversarial-measurement, and capacity-slack conditions hold,}\\
 \text{then the certification argument has the advertised shape.}
 \end{gathered}

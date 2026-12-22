@@ -96,7 +96,7 @@ Cross-agenda roster and term translation (not manuscript canon): [`reference/fie
 | [`inter-agenda-term-glossary.md`](../reference/field-agendas/inter-agenda-term-glossary.md) | ~152 headwords: Definition / why-not-same / cross-agenda tags |
 | [`anthropic-acausal-taxonomy.md`](../reference/field-agendas/anthropic-acausal-taxonomy.md) | Homograph disambiguation for *anthropic* / acausal loads |
 
-Manuscript bridge map: [`appendices/appB-bridge-crosswalk.tex`](../appendices/appB-bridge-crosswalk.tex) (MB1–MB11 incl. MB4a; **`MB8` retired** from live Lean path — CEV is an `AlignmentTarget` special case; intervention coverage map at `sec:intervention-coverage-map`).
+Manuscript bridge map: [`appendices/appB-bridge-crosswalk.tex`](../appendices/appB-bridge-crosswalk.tex) (MB1–MB11 incl. MB4a, MB4b; **`MB8` retired** from live Lean path — CEV is an `AlignmentTarget` special case; intervention coverage map at `sec:intervention-coverage-map`).
 
 ---
 

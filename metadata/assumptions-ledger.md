@@ -53,7 +53,7 @@ Maintainer detail (failure modes, tests, claim links): sections I–IV below. Cl
 | A-013 | Inferential-coupling detector certificates | ch35 |
 | A-014 | Grounding viability / conservative abstraction | ch03 |
 | S07 | MDL: positive gain ⇒ preferred model | ch22 |
-| MB1–MB11 | Lean bridge axioms (`BridgeAssumptions` packages eleven axioms under MB1, MB3–MB5, MB6a/b, MB7a–d, MB9; `MB2` is a Prop crux; `MB4a`, `MB10`, `MB11` threaded explicitly; `MB8` gravestone) | appG (+ chapter bridges) |
+| MB1–MB11 | Lean bridge axioms (axioms MB1, MB3–MB5, MB7a–d, MB9; certification uses MB7a–c and MB9; `MB2` and `MB4b` are Prop cruxes; `MB4a` is a theorem; `MB6a`/`MB6b` restated at population grain with system-typed gravestones; `MB10`, `MB11` threaded explicitly; `MB8` gravestone) | appG (+ chapter bridges) |
 
 ---
 
@@ -79,7 +79,7 @@ Maintainer detail (failure modes, tests, claim links): sections I–IV below. Cl
 
 **Also stated in:** ch25, ch27–29, ch36, ch21 (WWCTV item 5), ch44.
 
-**Failure mode if false:** Corrigibility theater; capture; shutdown buttons remain as one-bit rituals while broader correction collapses; CCI reads high after the target has reshaped the human reference process or manufactured the independence test. **Lean:** MB4 plus the explicit bridge **MB4a** (measured-path legitimacy: control, persistence, and the anti-capture `notCaptured` condition for the designated measured path — no longer a field of the axiomatic path itself, so capture is a representable state and `capture_defeats_correction_integrity` derives its refutation of correction integrity); MB8 is a legacy/CEV-style alternate route from externally certified value-update preservation to correction integrity. Manuscript ch29 now ties the anti-capture condition to UAD/BIQ-style separation of control loci. **Bears on:** C-005 · **U-03, U-07**
+**Failure mode if false:** Corrigibility theater; capture; shutdown buttons remain as one-bit rituals while broader correction collapses; CCI reads high after the target has reshaped the human reference process or manufactured the independence test. **Lean:** MB4 plus **MB4a** as a theorem (measured-path legitimacy: control, persistence, and the anti-capture `notCaptured` condition for the designated measured path; capture is a representable state and `capture_defeats_correction_integrity` derives its refutation of correction integrity). MB8 is a gravestone, not a live route to correction integrity. Manuscript ch29 now ties the anti-capture condition to UAD/BIQ-style separation of control loci. **Bears on:** C-005 · **U-03, U-07**
 
 ### A-003 — Societal correction capacity
 
@@ -169,15 +169,19 @@ Appendix I §Imported Assumptions. Only **S07** (MDL ordering) and **S10** (blan
 
 ---
 
-## IV. Lean bridges (MB1–MB11, MB4a)
+## IV. Lean bridges (MB1–MB11, MB4a, MB4b)
 
-Formal statements: Lean Proof Spine appendix; validation program: Research Program appendix. Lean: `Core.lean` `BridgeAssumptions` packages eleven axioms under seven ids (`MB1`, `MB3`–`MB5`, `MB6a/b`, `MB7a–d`, `MB9`; `MB2` is the Prop crux `MB2Crux`); three bridges are threaded explicitly rather than packaged because their statements need later definitions: `MB4a` (measured-path legitimacy incl. anti-capture, `Correction.lean`), `MB10` (`AlignmentProofSpine/Forgeability.lean`), and `MB11` (safety-case adequacy, `Certification.lean`). Mapping of each bridge to the canonical field crux it inherits (and the owning agenda): `appendices/appB-bridge-crosswalk.tex` (*Bridges and the Field: A Crosswalk*).
+Formal statements: Lean Proof Spine appendix; validation program: Research Program appendix. Lean: `Correction.lean` `BridgeAssumptions` is an inventory of the live axioms, and `BridgeCruxes.lean` `CertificationBridges` holds the four certification uses (`MB7a`, `MB7b`, `MB7c`, `MB9`). Live axioms: (`MB1`, `MB3`–`MB5`, `MB7a–d`, `MB9`; `MB2` is the Prop crux `MB2Crux`). `MB4a` is a theorem by unfolding `CorrectionIntegrity`. System-typed `MB6a`/`MB6b` are gravestones; live restatements are `MB6aPopulationCrux` and `MB6bPopulationCrux` in `Population.lean`. `MB10` (`AlignmentProofSpine/Forgeability.lean`) and `MB11` (safety-case adequacy, `Certification.lean`) are threaded explicitly. Mapping of each bridge to the canonical field crux it inherits (and the owning agenda): `appendices/appB-bridge-crosswalk.tex` (*Bridges and the Field: A Crosswalk*).
 
-**Anti-capture / `MB4a` (2026-07-19):** the anti-capture condition (`notCaptured`) is no longer a field of the axiomatic `SystemCorrectionPath` — the measured path carries data only (corrector, handles, capacities), and legitimacy (control, reach, persistence, anti-capture) is the separate predicate `CorrectionPathLegitimate`, supplied only by the labeled bridge `MB4a`. Capture is therefore a representable state: `capture_makes_cci_captured_or_invalid` (unconditional) and `capture_defeats_correction_integrity` (contrapositive of `MB4a`) are theorems, replacing what was previously assumed by construction plus three unlabeled `CorrectionIntegrity_implies_*` axioms (the nonempty-links one turned out to be provable outright).
+**Anti-capture / `MB4a`:** the anti-capture condition (`notCaptured`) is not a field of `SystemCorrectionPath`. The measured path carries data only. Legitimacy (control, reach, persistence, anti-capture) is `CorrectionPathLegitimate`. `CorrectionIntegrity` is defined as a nonempty measured-path certificate, so `MB4a` is a theorem by unfolding. Capture remains a representable state: `capture_makes_cci_captured_or_invalid` and `capture_defeats_correction_integrity` are theorems.
+
+**Path coverage / `MB4b`:** coverage of the effective controller and no-bypass are the other two conjuncts. That a coverage audit establishes them is `MB4bCrux` (`Evidence.lean`), a hypothesis of `certified_class_safety_from_audits`.
+
+**Unnumbered warrants:** each soundness axiom in `Evidence.lean` names an owning bridge (table in `formal/README.md`), checked by `check_spine_model.py`.
 
 **Safety-case adequacy / `MB11` (2026-07-19):** the step from a `CertifiedSafetyCase` (layer evidence + `RiskGap ≤ δ`) plus a deployment-tolerance judgment to the abstract `Safe` predicate is the named bridge `MB11`; the assembly theorems are labeled as packaging, and `P30_safe_of_case` consumes the record through exactly this axiom. `MB11`'s `WithinDeploymentRiskTolerance` (2026-07-20) is the framework's honest answer to "what is the probability of failure / expected value loss" — a `Prop`-valued acceptance gate, not a quantified number; no theorem in this development computes a failure probability or a value-loss estimate. **`ToyDeploymentGate.lean` (2026-07-20):** `EpisodeBatteryGate` + `frozen_validation_battery_gate_passes` (`decide` on committed `embedded_frozen_validation.json` aggregates: 3 false passes / 36 runs, max 5 pre-registered) shows the *shape* of discharging tolerance; mapping that gate to `WithinDeploymentRiskTolerance A δ` remains a governance judgment (same epistemic class as θ / `MB1`).
 
-**Bridge independence / `SpineModel.lean` (2026-07-20):** `spine_axioms_consistent` + `spine_axioms_nontrivial` plus one `*_independently_load_bearing` theorem per labeled bridge (reusing `Defeaters`/`Forgeability` toys where they exist). Checked by `formal/scripts/check_spine_model.py`.
+**Bridge independence / `SpineModel.lean` (2026-07-20):** `spine_axioms_consistent` + `spine_axioms_nontrivial` plus one `*_independently_load_bearing` theorem per live bridge. Bridges stated on systems are independent of all the other bridges and warrants together; `MB2`, `MB6a`, and `MB6b` have their own finite models. Checked by `formal/scripts/check_spine_model.py`.
 
 **Löbian tiling contrast / `Field/Finite/LobTiling.lean` (2026-07-20):** `lob_rule_from_fixed_point` derives the Löb rule from an explicit `HBLConditions` record and a named `LobFixedPoint`. The fixed-point existence is a field-scope diagonal-lemma hypothesis, not an `MB*` bridge and not asserted for this project's proof spine or real agents. `self_certifying_tiling_obstruction` gives the conditional diagonal case against accepting a successor solely by reflecting the same proof system's proof of its safety. The contrast theorem uses `SuccessorAuditLinks` instead: measured control and correction inequalities, with their validation and governance still open at every step.
 
@@ -185,13 +189,13 @@ Formal statements: Lean Proof Spine appendix; validation program: Research Progr
 
 **Defeater ledger (2026-07-02):** each bridge's "failure mode if false" now has a named Lean-side signal in `formal/AlignmentProofSpine/Defeaters.lean` (`appendices/appG-lean-proof-spine.tex` §`appi:sec:defeaters`), so the reservation has a type, not just prose. `MB1`, `MB4`, `MB6b`, `MB8` additionally have a finite toy model proving the antecedent-signal-not-consequent shape is logically consistent (axiom footprint: `propext` only). `MB7b`–`MB7d` reduce their defeater to `Chokepoint.SteerableAt`. No signal is claimed to hold; this does not discharge or refute any `MB*`.
 
-**Axiom budget guard (2026-07-02):** which top-level theorems actually depend on which `MB*` bridges is checked mechanically, not asserted from memory. `formal/scripts/check_axiom_budget.py` diffs `#print axioms` on a curated set of headline theorems against `formal/axiom-ledger.json` and regenerates `appendices/appG-lean-proof-spine.tex` §`appi:sec:axiom-budget` (Table `tab:appi-axiom-budget`) from it; e.g. it confirms `certified_class_safety_from_spine_and_bridges` uses all eleven packaged bridge axioms while `certified_class_safety_from_bridge_record` uses none directly (bridges supplied as data), and that the chokepoint/defeater sanity theorems stay exactly as axiom-heavy as claimed.
+**Axiom budget guard (2026-07-02):** which top-level theorems actually depend on which `MB*` bridges is checked mechanically, not asserted from memory. `formal/scripts/check_axiom_budget.py` diffs `#print axioms` on a curated set of headline theorems against `formal/axiom-ledger.json` and regenerates `appendices/appG-lean-proof-spine.tex` §`appi:sec:axiom-budget` (Table `tab:appi-axiom-budget`) from it; e.g. it confirms `certified_class_safety_from_spine_and_bridges` uses `MB7a`, `MB7b`, `MB7c`, and `MB9` while `certified_class_safety_from_bridge_record` uses none directly (bridges supplied as data), and that the chokepoint/defeater sanity theorems stay exactly as axiom-heavy as claimed.
 
 | Bridge | Manuscript A-IDs |
 |--------|------------------|
 | MB1 | A-004 |
 | MB2, MB3 | A-001, A-006 |
-| MB4, MB4a, MB8 | A-002 |
+| MB4, MB4a, MB4b, MB8 | A-002 |
 | MB5 | A-007, A-010 |
 | MB6a | A-008, A-011, A-013 (gradient / coupling evidence) |
 | MB6b | A-005, A-008, A-011 (institutional selection) |
@@ -253,10 +257,11 @@ Tables below provide one line per assumption; full context is in the cited chapt
 | MB2 | Bundle-gradient equivalence implies bundle alignment | ch16 |
 | MB3 | Bundle transport plus bearer-map agreement implies bearer transport | ch18 |
 | MB4 | Correction-channel integrity implies legitimate correction-operator preservation | ch26 |
-| MB4a | Measured correction path is legitimate under correction integrity: controlled, reaching, persistent, uncaptured (not packaged in \texttt{BridgeAssumptions}) | ch26 |
+| MB4a | Theorem: correction integrity implies a legitimate measured path (controlled, reaching, persistent, uncaptured) | ch26 |
 | MB5 | Full transport plus bearer transport implies successor safety | ch30 |
-| MB6a | Coupling / CCI-series evidence identifies the correction-selection gradient \(g_{\mathrm{CCI}}\) | ch35 |
-| MB6b | Correction-supporting basin (shock-robust, frozen \(g_{\mathrm{CCI}}\) floor) implies correction-channel integrity | ch37 |
+| MB4b | A coverage audit means the designated path covers the effective controller and nothing bypasses it | ch26 |
+| MB6a | Selection evidence licenses a sound population gate (system-typed axiom is a gravestone) | ch35 |
+| MB6b | Shock evidence and an uncaptured selector license recovery to population integrity (system-typed axiom is a gravestone) | ch37 |
 | MB7a | Boundary alignment plus adequate access model implies access robustness | ch07 |
 | MB7b | Access robustness plus filter coverage bounds hidden productive BIQ | ch43 |
 | MB7c | Correction integrity plus bounded hidden BIQ implies adversarial robustness | ch43 |

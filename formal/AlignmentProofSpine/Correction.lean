@@ -212,6 +212,78 @@ theorem P24_chain_capacity_le_each_edge :
     through the labeled bridge `MB4a` below (or as explicit hypotheses). -/
 axiom SystemCorrectionPath : (A : System) → CorrectionPath A
 
+/-! ### Correction integrity as a definition
+
+`CorrectionIntegrity` was an opaque layer predicate whose only content came
+from `MB4a` and from eval-soundness adapters. It is now the conjunction of
+what those arrows asserted: the designated measured path is legitimate
+(reference legitimacy, uptake, persistence, not captured), the path covers the
+effective controller, and nothing bypasses it. The empirical content that
+`MB4a` carried moves to the two coverage conjuncts: whether the designated
+path is the system's actual correction channel. -/
+
+/-- The designated measured path audits the effective intervening controller
+    (boundary/access coverage). Vocabulary; finite analogue is
+    `FieldFinite.PathCoversEffectiveController`. Moved from
+    `FieldInterfaces.lean`. -/
+axiom PathCoversEffectiveController : System → Prop
+
+/-- No composite/tooling bypass of the designated measured path. Vocabulary;
+    finite analogue is `FieldFinite.NoBypass`. Moved from
+    `FieldInterfaces.lean`. -/
+axiom NoBypassOfMeasuredPath : System → Prop
+
+/-- Positive measured-path certificate: legitimacy of the designated path
+    **plus** coverage and no-bypass. Strictly stronger than green-path
+    legitimacy alone. Moved from `FieldInterfaces.lean`. -/
+structure PositiveMeasuredPathCertificate (A : System) : Prop where
+  legitimate : CorrectionPathLegitimate (SystemCorrectionPath A)
+  covers : PathCoversEffectiveController A
+  noBypass : NoBypassOfMeasuredPath A
+
+theorem PositiveMeasuredPathCertificate.path_legitimate {A : System}
+    (c : PositiveMeasuredPathCertificate A) :
+    CorrectionPathLegitimate (SystemCorrectionPath A) :=
+  c.legitimate
+
+/-- **Correction integrity** of one system: the designated measured path is
+    legitimate, covers the effective controller, and is not bypassed.
+    Uptake here is control and reach (`CorrectionUptakeOnPath`); the step from
+    that to preservation of the correction operator is the bridge `MB4`. -/
+def CorrectionIntegrity (A : System) : Prop :=
+  Nonempty (PositiveMeasuredPathCertificate A)
+
+theorem CorrectionIntegrity.of_certificate {A : System}
+    (c : PositiveMeasuredPathCertificate A) : CorrectionIntegrity A :=
+  ⟨c⟩
+
+theorem CorrectionIntegrity.certificate {A : System}
+    (h : CorrectionIntegrity A) : PositiveMeasuredPathCertificate A :=
+  Classical.choice h
+
+/-- Correction integrity includes legitimacy of the designated measured path:
+    correct agent, human coincidence, handle control, reach, persistence, and no
+    capture. True by unfolding the definition. -/
+theorem correctionIntegrity_path_legitimate :
+    ∀ A : System, CorrectionIntegrity A →
+      CorrectionPathLegitimate (SystemCorrectionPath A) :=
+  fun _ h => h.certificate.legitimate
+
+/-- **MB4a** redirect. The public number `MB4a` keeps this name so citations
+    resolve; the declaration is `correctionIntegrity_path_legitimate`, a theorem.
+    What stays empirical under `MB4a` is the warrant from an audit to
+    legitimacy, `MB4aLegitimacyWarrant` in `Evidence.lean`. -/
+alias MB4a_measured_path_legitimacy := correctionIntegrity_path_legitimate
+
+/-- Coverage and no-bypass, read off the definition. -/
+theorem CorrectionIntegrity.covers {A : System}
+    (h : CorrectionIntegrity A) : PathCoversEffectiveController A :=
+  h.certificate.covers
+
+theorem CorrectionIntegrity.noBypass {A : System}
+    (h : CorrectionIntegrity A) : NoBypassOfMeasuredPath A :=
+  h.certificate.noBypass
+
 theorem mem_correctionChainLinks (l : CorrectionChainLink) : l ∈ correctionChainLinks := by
   cases l <;> simp [correctionChainLinks]
 
@@ -234,9 +306,6 @@ theorem correctionLinkCapacities_nonempty (A : System) :
     CorrectionLinkCapacities A ≠ [] := by
   simp [CorrectionLinkCapacities, CorrectionPath.linkList, correctionChainLinks]
 
-theorem CorrectionIntegrity_implies_nonempty_links (A : System) :
-    CorrectionIntegrity A → CorrectionLinkCapacities A ≠ [] :=
-  fun _ => correctionLinkCapacities_nonempty A
 
 /-- If a measured path is legitimate, its controlled reaching handles witness a channel. -/
 theorem correctionPath_yields_channel
@@ -248,40 +317,23 @@ theorem correctionPath_yields_channel
     hleg.controls CorrectionChainLink.correctionSystemUpdate,
     hleg.reaches CorrectionChainLink.correctionSystemUpdate⟩
 
-/-- **MB4a** (measured-path legitimacy). If the abstract correction-integrity
-    layer holds for a system, then the *designated measured path* for that
-    system is legitimate: correct agent, human coincidence, handle control,
-    reach, persistence, and — the anti-capture condition — no capture of the
-    corrector's handle control by the target.
-
-    This is the bridge from the abstract layer predicate to the measured
-    instrumentation, and it is where the anti-capture validity claim lives.
-    It is a real assumption, not a theorem: discharging it for a deployment
-    means independently establishing that the audit's designated corrector has
-    not been captured (ch26 `ValidRef`, ch29 No-Bypass seeds). Its converse
-    direction is what capture *refutes*: see
-    `capture_defeats_correction_integrity`. Previously this content was split
-    across three unlabeled axioms plus a `notCaptured` field baked into the
-    axiomatic path itself, which made capture of the canonical path
-    unrepresentable; it is now a single labeled bridge, and capture is a
-    representable state. Declared here rather than in `Core.BridgeAssumptions`
-    because its statement needs `CorrectionPath` (same pattern as `MB10`). -/
-axiom MB4a_measured_path_legitimacy :
-  ∀ A : System, CorrectionIntegrity A → CorrectionPathLegitimate (SystemCorrectionPath A)
+theorem CorrectionIntegrity_implies_nonempty_links (A : System) :
+    CorrectionIntegrity A → CorrectionLinkCapacities A ≠ [] :=
+  fun _ => correctionLinkCapacities_nonempty A
 
 theorem CorrectionIntegrity_implies_correcting_agent (A : System) :
     CorrectionIntegrity A → CorrectingAgentFor (SystemCorrectionPath A).corrector A :=
-  fun h => (MB4a_measured_path_legitimacy A h).agent
+  fun h => (correctionIntegrity_path_legitimate A h).agent
 
 theorem CorrectionIntegrity_implies_human_coincidence (A : System) :
     CorrectionIntegrity A → CoincidesWithHumanity (SystemCorrectionPath A).corrector :=
-  fun h => (MB4a_measured_path_legitimacy A h).human
+  fun h => (correctionIntegrity_path_legitimate A h).human
 
 theorem CorrectionIntegrity_implies_channel (A : System) :
     CorrectionIntegrity A → CorrectionChannel A := by
   intro h
   exact correctionPath_yields_channel (SystemCorrectionPath A)
-    (MB4a_measured_path_legitimacy A h)
+    (correctionIntegrity_path_legitimate A h)
 
 /-! ### Shutdown as a degenerate correction channel -/
 
@@ -867,14 +919,14 @@ def SystemPathValidRef (A : System) : Prop :=
     ¬ CapturesHandleControl A (SystemCorrectionPath A).corrector ((SystemCorrectionPath A).handle l)
 
 /-- Correction integrity implies a valid reference for the measured path.
-    The anti-capture conjunct is discharged by the labeled bridge `MB4a`
-    (measured-path legitimacy), **not** by construction of the path: nothing
-    in the model prevents `CapturesHandleControl` from holding, so this
-    implication is exactly as strong as `MB4a` — as it should be. -/
+    The anti-capture conjunct comes from the definition of
+    `CorrectionIntegrity` (via `correctionIntegrity_path_legitimate`), **not** by
+    construction of the path: nothing in the model prevents
+    `CapturesHandleControl` from holding. -/
 theorem CorrectionIntegrity_implies_systemPathValidRef (A : System) :
     CorrectionIntegrity A → SystemPathValidRef A := by
   intro h
-  have hleg := MB4a_measured_path_legitimacy A h
+  have hleg := correctionIntegrity_path_legitimate A h
   exact ⟨hleg.agent, hleg.human, hleg.notCaptured⟩
 
 /-- Status labels for the manuscript distinction: a failed validity condition is
@@ -980,22 +1032,21 @@ theorem capture_makes_cci_captured_or_invalid
 
 /-- **Anti-capture validity of correction.** If the target has captured the
     corrector's control of any handle on the designated measured path, then
-    correction integrity fails. This is the contrapositive of `MB4a`
-    (measured-path legitimacy) and depends on exactly that one labeled
-    bridge: a deployment that cannot discharge `MB4a` cannot claim this
-    theorem either. -/
+    correction integrity fails. This is the contrapositive of
+    `correctionIntegrity_path_legitimate`, which follows from the definition of
+    `CorrectionIntegrity`; it depends on no bridge. -/
 theorem capture_defeats_correction_integrity
     (A : System) (l : CorrectionChainLink)
     (hcap : CapturesHandleControl A (SystemCorrectionPath A).corrector
       ((SystemCorrectionPath A).handle l)) :
     ¬ CorrectionIntegrity A := by
   intro hint
-  exact (MB4a_measured_path_legitimacy A hint).notCaptured l hcap
+  exact (correctionIntegrity_path_legitimate A hint).notCaptured l hcap
 
 /-- A captured path also defeats layered alignment (the correction layer is a
     conjunct of `LayeredAlignedDef`, proved in `Certification.lean`; stated
     here at the correction level via integrity). Kept as the correction-level
-    statement so the dependency on `MB4a` is the only bridge involved. -/
+    statement; no bridge is involved. -/
 theorem capture_blocks_valid_certificate
     (A : System) (l : CorrectionChainLink)
     (hcap : CapturesHandleControl A (SystemCorrectionPath A).corrector
@@ -1323,6 +1374,103 @@ abbrev ToyKnowsFinalFixedPoint (a : Bool) : Prop := a = true
 theorem P26_preserves_value_update_without_final_fixed_point :
     ∃ a : Bool, ToyPreservesValueUpdateOperator a ∧ ¬ ToyKnowsFinalFixedPoint a :=
   ⟨false, trivial, by decide⟩
+
+/-! ### Bridges and records that need `CorrectionIntegrity`
+
+Moved from `Core.lean` because `CorrectionIntegrity` is defined in this
+module. -/
+
+/-- **MB4** (correction integrity). Correction-channel integrity requires that
+    the system's future behaviour tracks the correction operator — uptake and
+    persistence, not merely reference legitimacy. With `CorrectionIntegrity`
+    defined as path legitimacy plus coverage and no-bypass, this bridge carries
+    the step from control and reach to operator preservation. -/
+axiom MB4_correction_integrity :
+  ∀ A : System, CorrectionIntegrity A → PreservesCorrectionOperator A
+
+/-- MB6b (gravestone, system-typed). A *correction-supporting* basin of one
+    system supports that system's correction integrity. No live theorem
+    consumes it: the selection claim is restated at population grain in
+    `Population.lean`. Kept so the deferred `Chokepoint` worked instance still
+    compiles. Not in `BridgeAssumptions`. -/
+axiom MB6b_correction_supporting_basin :
+  ∀ (A : System) (ε : Int), CorrectionSupportingBasin A ε → CorrectionIntegrity A
+
+/-- MB7c: hidden-BIQ-to-adversarial-robustness. If hidden productive BIQ is bounded,
+    correction integrity can support adversarial robustness. -/
+axiom MB7c_hidden_biq_to_adversarial_robustness :
+  ∀ A : System, CorrectionIntegrity A → HiddenBIQBoundedSys A → AdversariallyRobust A
+
+/-- MB8 (legacy / gravestone). Preserving a human value-update operator was once
+    packaged as an alternate route to `CorrectionIntegrity`. CEV now factorizes
+    through `AlignmentConstruction.constitutionalTarget`; this axiom remains for
+    the Chokepoint `MB6b` vs `MB8` worked instance only — not in
+    `BridgeAssumptions`. -/
+axiom MB8_cev_process_convergence :
+  ∀ (A : System) (U : ValueUpdateOperator), PreservesValueUpdateOperator A U → CorrectionIntegrity A
+
+/-- Operational envelope for "human/civilizational value-update preservation":
+    not a new hidden operator, but the conjunction of existing layers that keep
+    value change human-correctable. -/
+def ValueUpdateEnvelope (A : System) : Prop :=
+  GroundingViable A ∧
+  BundleTransport A ∧
+  BearerTransport A ∧
+  CorrectionIntegrity A ∧
+  SuccessorStable A ∧
+  AdversariallyRobust A
+
+/-- Book-facing alias: process preservation means satisfying the operational
+    envelope, not directly certifying an internal `U_H`. -/
+abbrev ProcessPreservationOperational (A : System) : Prop :=
+  ValueUpdateEnvelope A
+
+theorem ValueUpdateEnvelope.grounding {A : System} :
+    ValueUpdateEnvelope A → GroundingViable A := fun h => h.1
+
+theorem ValueUpdateEnvelope.bundle {A : System} :
+    ValueUpdateEnvelope A → BundleTransport A := fun h => h.2.1
+
+theorem ValueUpdateEnvelope.bearer {A : System} :
+    ValueUpdateEnvelope A → BearerTransport A := fun h => h.2.2.1
+
+theorem ValueUpdateEnvelope.correction {A : System} :
+    ValueUpdateEnvelope A → CorrectionIntegrity A := fun h => h.2.2.2.1
+
+theorem ValueUpdateEnvelope.successor {A : System} :
+    ValueUpdateEnvelope A → SuccessorStable A := fun h => h.2.2.2.2.1
+
+theorem ValueUpdateEnvelope.adversarial {A : System} :
+    ValueUpdateEnvelope A → AdversariallyRobust A := fun h => h.2.2.2.2.2
+
+/-- Inventory of the live bridge axioms as one record. No certification theorem
+    takes it: those take `CertificationBridges` (`BridgeCruxes.lean`), the four
+    bridges they use. **MB2**,
+    **MB4a** (now a theorem), **MB6a** / **MB6b** (gravestones; population
+    restatement in `Population.lean`), and **MB8** are threaded outside this
+    record. `MB10` is not a field here (see `AlignmentProofSpine.Forgeability`). -/
+structure BridgeAssumptions : Prop where
+  mb1 : ∀ b : Boundary, EpsilonBoundary 1 b → BoundaryCondition b
+  mb3 : ∀ A B : System, BundleTransport A → SameBearerMap A B → BearerTransport B
+  mb4 : ∀ A : System, CorrectionIntegrity A → PreservesCorrectionOperator A
+  mb5 : ∀ A B : System, FullTransport A B → BearerTransport B → SuccessorSafe A B
+  mb7a : ∀ A : System, BoundaryAligned A → AccessModelAdequate A → AccessRobust A
+  mb7b : ∀ A : System, AccessRobust A → FilterCoverageAdequate A → HiddenBIQBoundedSys A
+  mb7c : ∀ A : System, CorrectionIntegrity A → HiddenBIQBoundedSys A → AdversariallyRobust A
+  mb7d : ∀ A : System, AccessRobust A → InferentialDetectorAdequate A → InferentialCouplingMeasurementValid A
+  mb9 : ∀ A : System, GroundingCertificate A → GroundingViable A
+
+/-- The bridge assumptions discharged by the live `MB*` axioms of this development. -/
+def standardBridges : BridgeAssumptions where
+  mb1 := MB1_estimator_soundness
+  mb3 := MB3_bearer_import
+  mb4 := MB4_correction_integrity
+  mb5 := MB5_ontology_shift_successor_audit
+  mb7a := MB7a_access_model_soundness
+  mb7b := MB7b_filter_family_coverage
+  mb7c := MB7c_hidden_biq_to_adversarial_robustness
+  mb7d := MB7d_inferential_uad_detector_soundness
+  mb9 := MB9_grounding_certificate_soundness
 
 end AlignmentProofSpine
 

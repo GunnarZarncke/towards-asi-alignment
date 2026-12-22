@@ -1,8 +1,7 @@
 {
-  "_as_of": "20261222T185216.931Z",
+  "_as_of": "20261222T194617.181Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
-    "agent": 9,
-    "dirty": true,
+    "agent": 11,
     "file": "appendices/appB-bridge-crosswalk.tex",
     "human": 0,
     "index": 1,
@@ -10,8 +9,7 @@
     "prior": "AI"
   },
   "appendices/appB-bridge-crosswalk.tex#2": {
-    "agent": 20,
-    "dirty": true,
+    "agent": 35,
     "file": "appendices/appB-bridge-crosswalk.tex",
     "human": 5,
     "index": 2,
@@ -27,8 +25,7 @@
     "prior": "AI"
   },
   "appendices/appB-bridge-crosswalk.tex#5": {
-    "agent": 12,
-    "dirty": true,
+    "agent": 14,
     "file": "appendices/appB-bridge-crosswalk.tex",
     "human": 0,
     "index": 5,
@@ -93,7 +90,6 @@
   },
   "appendices/appD-worked-example.tex#9": {
     "agent": 2,
-    "dirty": true,
     "file": "appendices/appD-worked-example.tex",
     "human": 0,
     "index": 9,
@@ -118,7 +114,6 @@
   },
   "appendices/appF-research-program.tex#3": {
     "agent": 2,
-    "dirty": true,
     "file": "appendices/appF-research-program.tex",
     "human": 0,
     "index": 3,
@@ -126,8 +121,7 @@
     "prior": "AI"
   },
   "appendices/appF-research-program.tex#4": {
-    "agent": 2,
-    "dirty": true,
+    "agent": 6,
     "file": "appendices/appF-research-program.tex",
     "human": 0,
     "index": 4,
@@ -135,8 +129,7 @@
     "prior": "AI"
   },
   "appendices/appF-research-program.tex#5": {
-    "agent": 6,
-    "dirty": true,
+    "agent": 16,
     "file": "appendices/appF-research-program.tex",
     "human": 0,
     "index": 5,
@@ -144,8 +137,7 @@
     "prior": "AI"
   },
   "appendices/appG-lean-proof-spine.tex#1": {
-    "agent": 2,
-    "dirty": true,
+    "agent": 14,
     "file": "appendices/appG-lean-proof-spine.tex",
     "human": 0,
     "index": 1,
@@ -154,7 +146,6 @@
   },
   "appendices/appG-lean-proof-spine.tex#10": {
     "agent": 2,
-    "dirty": true,
     "file": "appendices/appG-lean-proof-spine.tex",
     "human": 0,
     "index": 10,
@@ -162,8 +153,7 @@
     "prior": "AI"
   },
   "appendices/appG-lean-proof-spine.tex#11": {
-    "agent": 2,
-    "dirty": true,
+    "agent": 31,
     "file": "appendices/appG-lean-proof-spine.tex",
     "human": 0,
     "index": 11,
@@ -171,11 +161,18 @@
     "prior": "AI"
   },
   "appendices/appG-lean-proof-spine.tex#12": {
-    "agent": 2,
-    "dirty": true,
+    "agent": 4,
     "file": "appendices/appG-lean-proof-spine.tex",
     "human": 0,
     "index": 12,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "appendices/appG-lean-proof-spine.tex#13": {
+    "agent": 5,
+    "file": "appendices/appG-lean-proof-spine.tex",
+    "human": 0,
+    "index": 13,
     "key": "AI",
     "prior": "AI"
   },
@@ -184,6 +181,14 @@
     "file": "appendices/appG-lean-proof-spine.tex",
     "human": 0,
     "index": 3,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "appendices/appG-lean-proof-spine.tex#6": {
+    "agent": 2,
+    "file": "appendices/appG-lean-proof-spine.tex",
+    "human": 0,
+    "index": 6,
     "key": "AI",
     "prior": "AI"
   },
@@ -237,7 +242,6 @@
   },
   "appendices/appP-bridge-predictions.tex#11": {
     "agent": 35,
-    "dirty": true,
     "file": "appendices/appP-bridge-predictions.tex",
     "human": 0,
     "index": 11,
@@ -254,7 +258,6 @@
   },
   "appendices/appP-bridge-predictions.tex#13": {
     "agent": 35,
-    "dirty": true,
     "file": "appendices/appP-bridge-predictions.tex",
     "human": 2,
     "index": 13,
@@ -287,7 +290,6 @@
   },
   "appendices/appP-bridge-predictions.tex#17": {
     "agent": 27,
-    "dirty": true,
     "file": "appendices/appP-bridge-predictions.tex",
     "human": 1,
     "index": 17,
@@ -440,7 +442,6 @@
   },
   "appendices/appP-bridge-predictions.tex#35": {
     "agent": 15,
-    "dirty": true,
     "file": "appendices/appP-bridge-predictions.tex",
     "human": 1,
     "index": 35,
@@ -465,7 +466,6 @@
   },
   "appendices/appP-bridge-predictions.tex#4": {
     "agent": 94,
-    "dirty": true,
     "file": "appendices/appP-bridge-predictions.tex",
     "human": 0,
     "index": 4,
@@ -2090,8 +2090,7 @@
     "prior": "AI"
   },
   "chapters/ch25-correction-causal-channel.tex#5": {
-    "agent": 4,
-    "dirty": true,
+    "agent": 6,
     "file": "chapters/ch25-correction-causal-channel.tex",
     "human": 0,
     "index": 5,
@@ -2124,7 +2123,6 @@
   },
   "chapters/ch26-correction-channel-integrity.tex#2": {
     "agent": 4,
-    "dirty": true,
     "file": "chapters/ch26-correction-channel-integrity.tex",
     "human": 0,
     "index": 2,
@@ -2156,8 +2154,7 @@
     "prior": "AI"
   },
   "chapters/ch26-correction-channel-integrity.tex#7": {
-    "agent": 4,
-    "dirty": true,
+    "agent": 7,
     "file": "chapters/ch26-correction-channel-integrity.tex",
     "human": 0,
     "index": 7,
@@ -2871,7 +2868,6 @@
   },
   "chapters/ch42-safety-case.tex#2": {
     "agent": 13,
-    "dirty": true,
     "file": "chapters/ch42-safety-case.tex",
     "human": 4,
     "index": 2,
@@ -2895,8 +2891,7 @@
     "prior": "AI"
   },
   "chapters/ch42-safety-case.tex#5": {
-    "agent": 14,
-    "dirty": true,
+    "agent": 16,
     "file": "chapters/ch42-safety-case.tex",
     "human": 0,
     "index": 5,
@@ -2913,7 +2908,6 @@
   },
   "chapters/ch42-safety-case.tex#7": {
     "agent": 16,
-    "dirty": true,
     "file": "chapters/ch42-safety-case.tex",
     "human": 0,
     "index": 7,
@@ -3121,11 +3115,18 @@
     "prior": "AI"
   },
   "chapters/ch48-towards-alignment.tex#4": {
-    "agent": 5,
-    "dirty": true,
+    "agent": 23,
     "file": "chapters/ch48-towards-alignment.tex",
     "human": 0,
     "index": 4,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch48-towards-alignment.tex#5": {
+    "agent": 2,
+    "file": "chapters/ch48-towards-alignment.tex",
+    "human": 0,
+    "index": 5,
     "key": "AI",
     "prior": "AI"
   },

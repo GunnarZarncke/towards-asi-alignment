@@ -91,6 +91,25 @@ export function sharedOr(probabilities: number[], dependence: number): number {
 }
 
 /**
+ * AND of conjunct probabilities when the conjuncts share measurements.
+ * dependence = 1 uses min (one shared instrument). dependence = 0 uses the independent product.
+ */
+export function sharedAnd(probabilities: number[], dependence: number): number {
+  const ps = probabilities.map((p) => clamp(p, 0, 1));
+  if (ps.length === 0) return 1;
+  const independent = ps.reduce((acc, p) => acc * p, 1);
+  const shared = Math.min(...ps);
+  const rho = clamp(dependence, 0, 1);
+  return rho * shared + (1 - rho) * independent;
+}
+
+/** Scope-gate a factor: sigma = 0 drops it (returns 1); sigma = 1 keeps it. */
+export function scopeGate(factor: number, sigma: number): number {
+  const s = clamp(sigma, 0, 1);
+  return (1 - s) + s * clamp(factor, 0, 1);
+}
+
+/**
  * P(doom | ASI_i) = s a + (1-s) o (1-b) = o(1-b) - s Δ, with Δ = o(1-b) - a.
  * a is doom despite a passing case. b is survival without one, given deployment.
  * o is deployment without a passing case.

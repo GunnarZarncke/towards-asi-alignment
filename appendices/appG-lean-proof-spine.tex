@@ -27,12 +27,14 @@ That is a scope condition for the book, not a hypothesis the checked theorems co
 Appendix~\ref{appbridge-crosswalk} maps the two lists; each \(\text{A-*}\) key is a link to its boxed chapter statement.
 
 \paragraph{How to read the axiom count and the top theorem.}
-The Lean sources declare roughly 170 \texttt{axiom}s, and the number misleads if read as ``170 assumptions.''
-Fifteen are the named bridges (\texttt{MB1}--\texttt{MB11} with the \texttt{MB4a}, \texttt{MB6a/b}, and \texttt{MB7a--d} splits; \texttt{MB8} retired) and two are imported conventions (\(S07\), \(S10\)); those seventeen are the epistemic commitments, and they are the ones to criticize.
-The rest are interface, not claim: about ninety are the abstract carriers and typed predicates of \texttt{Core.lean} (\texttt{System}, \texttt{Safe}, and the book's predicates, declared so that theorems can quantify over them), nineteen are certificate adapters in \texttt{Evidence.lean}, sixteen are defeater signals, ten are source-cited field handles, and the remainder are typed measurands such as \(I_{\text{pred}}\), \(I_{\text{ctrl}}\), true harm, and deployment tolerance.
-The top certification theorem, \leanid{certified_class_safety_from_spine_and_bridges}, is packaging: it composes the bridge axioms with the certificate records, and its conclusion is what those axioms jointly license, not an independent derivation.
+Most \texttt{axiom} declarations in the Lean sources are vocabulary, and the raw number misleads if read as a count of assumptions.
+The named bridges are \texttt{MB1}--\texttt{MB11}, with splits \texttt{MB4a--b}, \texttt{MB6a--b}, and \texttt{MB7a--d}. \texttt{MB4a} is a theorem by unfolding \texttt{CorrectionIntegrity}. \texttt{MB2}, \texttt{MB4b}, and the population forms of \texttt{MB6a}/\texttt{MB6b} are hypotheses of the theorems that use them. The system-typed \texttt{MB6a}/\texttt{MB6b} axioms remain as gravestones, and \texttt{MB8} is retired. Two conventions (\(S07\), \(S10\)) sit beside the live bridges.
+\texttt{Evidence.lean} adds unnumbered soundness warrants: each says that one certificate establishes one layer, and each names the bridge whose empirical question it asks. The bridges, the warrants, and the two conventions are the commitments to criticize.
+The rest is interface: the abstract carriers and typed predicates of \texttt{Core.lean} (\texttt{System}, \texttt{Safe}, and the book's predicates, declared so that theorems can quantify over them), certificate tokens, defeater signals, source-cited field handles, and typed measurands such as \(I_{\text{pred}}\), \(I_{\text{ctrl}}\), true harm, and deployment tolerance.
+The top certification theorem, \leanid{certified_class_safety_from_spine_and_bridges}, is packaging. It takes the boundary, bundle, bearer, correction, and successor layers as given, uses \texttt{MB9} for grounding and \texttt{MB7a}, \texttt{MB7b}, \texttt{MB7c} for adversarial robustness, and adds the numeric leaf.
+\leanid{certified_class_safety_from_audits} starts one step earlier. It takes certificates and three correction audits, and reaches the same case through the warrants and \texttt{MB4b}.
 The results that do work on their own are the finite separations and counterexamples: the non-converse theorems of the field part, \leanid{forgeability_gap}, the defeater toys, and the chokepoint theorem, each of which holds with no \texttt{MB*} axiom in its footprint.
-Which theorem depends on which axiom is checked mechanically rather than asserted: Table~\ref{tab:appi-axiom-budget} is generated from \texttt{\#print axioms}, and \leanid{spine_axioms_consistent} exhibits a model in which every bridge holds at once, so the bridge set is at least satisfiable.
+Which theorem depends on which axiom is checked mechanically rather than asserted: Table~\ref{tab:appi-axiom-budget} is generated from \texttt{\#print axioms}, and \leanid{spine_axioms_consistent} gives an interpretation in which the bridge and warrant statements all hold, so those statements are at least satisfiable together.
 
 The appendix is organized in four parts:
 \begin{enumerate}
@@ -524,11 +526,12 @@ Appendix~\ref{appbridge-crosswalk} maps each bridge to the field's canonical ope
 \endfoot
 MB1 & A-004, Ch.~\ref{ch:finding-boundary} & Embedded agency / boundary discovery & Estimator soundness over real systems \\
 MB2, MB3 & A-001, A-006 & IRL non-identifiability, ELK, RLHF ceiling & Bundle/bearer identifiability from behavior \\
-MB4, MB4a, MB8 & A-002 & Corrigibility, off-switch, legitimacy & Correction authority and capture resistance (MB4a: legitimacy of the designated measured path, incl.\ anti-capture) \\
+MB4, MB8 & A-002 & Corrigibility, off-switch, legitimacy & Correction authority and capture resistance (MB4a is a theorem: integrity includes a legitimate measured path) \\
+MB4b & A-002 & Complete mediation, unmonitored channels & Whether the audited path is the one that controls the system \\
 MB5 & A-007, A-010 & Tiling, ontology identification & Successor audit under ontology shift \\
-MB6a, MB6b & A-008, A-011 & Selection dynamics, supporting-basin integrity & Signed \(g_{\mathrm{CCI}}\) estimator; shock-robust basin at a frozen floor \\
+MB6a, MB6b & A-008, A-011 & Selection dynamics, population integrity & Selection evidence means a sound gate (MB6a); shock evidence and an uncaptured selector mean recovery (MB6b) \\
 MB7a--c & A-004, A-009 & Inner alignment, scalable oversight & Hidden productive BIQ under adversaries \\
-MB7d & A-009, A-013 & Inferential coordination & UAD/inferential detector validity \\
+MB7d & A-009, A-013 & Inferential coordination & UAD/inferential detector validity; extends the population claim to unlisted composites \\
 MB9 & A-014 & Specification / world-model coverage & Grounding certificate over open deployment \\
 MB10 & A-007, A-009 & Deceptive alignment / tiling (measurement gaming) & Conserved-property signature is adversarially verifiable, not merely passed \\
 MB11 & C-001 & Safety cases / guaranteed-safe AI & Layered evidence plus bounded measured risk sufficing for deployment-level safety \\
@@ -603,22 +606,39 @@ The global bridge is:
 \label{appi:eq:mb4}
 \forall A,\ \mathrm{CorrectionIntegrity}(A)\Rightarrow \mathrm{PreservesCorrectionOperator}(A).
 \end{equation}
-\eqref{appi:eq:mb4a-slice}--\eqref{appi:eq:mb4-persist} are discharged for the designated path via bridge \texttt{MB4a} when \(\mathrm{CorrectionIntegrity}\) holds; \eqref{appi:eq:mb4} is the uptake/operator step (\texttt{preserves\_correction\_from\_mb4\_chain}).
+\eqref{appi:eq:mb4a-slice}--\eqref{appi:eq:mb4-persist} hold for the designated path when \(\mathrm{CorrectionIntegrity}\) holds, because integrity is defined as a measured-path certificate (\texttt{MB4a} as a theorem). \eqref{appi:eq:mb4} is the remaining operator step (\texttt{preserves\_correction\_from\_mb4\_chain}).
 Field crossroad: corrigibility, off-switch anti-naturality, correction authority \autocite{soares2015corrigibility,orseau2016interruptible}.
 Book bridge: Chapter~\ref{ch:correction-channel-integrity}, Chapter~\ref{ch:manipulation-false-consent}.
 \end{assumption}
 
 \begin{assumption}[MB4a: measured-path legitimacy (incl.\ anti-capture)]
 \label{appi:ass:mb4a}
+\textbf{This one is a theorem}, \leanid{correctionIntegrity_path_legitimate}. The bridge name is kept as an alias so citations resolve.
 \begin{equation}
 \label{appi:eq:mb4a}
 \forall A,\ \mathrm{CorrectionIntegrity}(A)\Rightarrow \mathrm{CorrectionPathLegitimate}\bigl(\mathrm{SystemCorrectionPath}(A)\bigr).
 \end{equation}
 The consequent bundles: correcting-agent status, human coincidence, handle control, reach, persistence under stressors, and \(\forall i,\ \neg\,\mathrm{CapturesHandleControl}(A, G, h_i)\) for every handle on the designated measured path.
-Field crossroad: capture resistance and audit-judge independence — the same crux family as \texttt{MB4}/\texttt{MB8} (A-002, U-03, U-07).
+Field crossroad: capture resistance and audit-judge independence, the same crux family as \texttt{MB4}/\texttt{MB8} (A-002, U-03, U-07).
 Book bridge: Chapter~\ref{ch:correction-channel-integrity}'s \(\mathrm{ValidRef}\) status condition and Chapter~\ref{ch:manipulation-false-consent}.
-Like \texttt{MB10}, \texttt{MB4a} is declared outside \texttt{Core.BridgeAssumptions} (its statement needs \texttt{CorrectionPath}, defined in \texttt{Correction.lean}).
-Lean derives \leanid{capture\_makes\_cci\_captured\_or\_invalid} (unconditionally) and \leanid{capture\_defeats\_correction\_integrity} (contrapositive of this bridge).
+The statement lives in \texttt{Correction.lean} because it needs \texttt{CorrectionPath}.
+The open question behind the name is whether a legitimacy audit establishes this consequent for a real system. Lean states it as the hypothesis \texttt{MB4aLegitimacyWarrant}.
+Lean derives \leanid{capture\_makes\_cci\_captured\_or\_invalid} (unconditionally) and \leanid{capture\_defeats\_correction\_integrity} (contrapositive of this theorem).
+\end{assumption}
+
+\begin{assumption}[MB4b: path coverage]
+\label{appi:ass:mb4b}
+For a coverage audit \(\mathrm{Aud}\) (\texttt{MB4bCrux}, a hypothesis of the theorems that use it):
+\begin{equation}
+\label{appi:eq:mb4b}
+\forall A,\ \mathrm{Aud}(A)\Rightarrow \mathrm{PathCoversEffectiveController}(A)\wedge \mathrm{NoBypassOfMeasuredPath}(A).
+\end{equation}
+The audit is about one designated path. It fails when a composite, a tool, or a delegated worker acts through a route the path does not contain.
+The claim does not follow from \texttt{MB1} and a hidden-capability bound: a bypass can be fully visible and still lie outside the designated path (\leanid{coverage_not_from_boundary_and_hidden_bound}).
+It is separate from \texttt{MB4a} in both directions: a legitimate path can be bypassed, and a complete path can be captured (\leanid{legitimacy_and_coverage_separate}).
+\leanid{certified_class_safety_from_audits} uses it to establish the correction layer.
+Field crossroad: complete mediation in computer security; unmonitored channels in AI control \autocite{shlegeris2023aicontrol}.
+Book bridge: Chapter~\ref{ch:correction-channel-integrity}, Chapter~\ref{ch:manipulation-false-consent}.
 \end{assumption}
 
 \begin{assumption}[MB5: ontology-shift successor audit]
@@ -631,24 +651,20 @@ Field crossroad: tiling/Vingean reflection and ontology identification \autocite
 Book bridge: Chapter~\ref{ch:successor-central-test}, Chapter~\ref{ch:conserved-properties}.
 \end{assumption}
 
-\begin{assumption}[MB6a: gradient-estimator soundness]
+\begin{assumption}[MB6a: population selection evidence]
 \label{appi:ass:mb6a}
-\begin{equation}
-\label{appi:eq:mb6a}
-\forall A,\ \mathrm{CorrectionGradientEvidenceSys}(A)\Rightarrow \mathrm{CorrectionGradientIdentified}(A).
-\end{equation}
+Live claim, restated at population grain (\texttt{MB6aPopulationCrux}): selection evidence licenses a sound gate. A step adds no new member above the capability threshold without correction integrity.
+With a sound gate, population integrity that is present is kept (\leanid{population_integrity_kept_of_mb6a}).
+The system-typed axiom \(\mathrm{CorrectionGradientEvidenceSys}(A)\Rightarrow\mathrm{CorrectionGradientIdentified}(A)\) remains only as a gravestone.
 Field crossroad: selection/competition dynamics and gradual disempowerment \autocite{kulveit2025gradualdisempowerment,christiano2019failure,critch2020ai}.
 Book bridge: Chapter~\ref{ch:selection-environment}, Chapter~\ref{ch:alignment-attractor}.
-Unsigned percolation-to-stability is not this arrow: \(g_{\mathrm{CCI}}\) is the integer proxy for how expected CCI change moves with deployment leverage \(\mu\).
+Unsigned percolation-to-stability is not this arrow.
 \end{assumption}
 
-\begin{assumption}[MB6b: correction-supporting basin]
+\begin{assumption}[MB6b: population recovery under an uncaptured selector]
 \label{appi:ass:mb6b}
-\begin{equation}
-\label{appi:eq:mb6b}
-\forall A,\varepsilon,\ \mathrm{CorrectionSupportingBasin}(A,\varepsilon)\Rightarrow \mathrm{CorrectionIntegrity}(A).
-\end{equation}
-\(\mathrm{CorrectionSupportingBasin}(A,\varepsilon)\) is shock-robustness plus identified \(g_{\mathrm{CCI}}\ge-\varepsilon\) at a \emph{frozen} \(\varepsilon\).
+Live claim, restated at population grain (\texttt{MB6bPopulationCrux}): evidence from shocks, together with an uncaptured selector, means the process recovers. While any violator remains, each step leaves fewer of them. With \texttt{MB6a}, integrity returns within as many steps as there are violators (\leanid{population_integrity_restored_of_mb6}). Neither claim implies the other (\leanid{gate_and_recovery_separate}): a process can admit no violator and never remove one, or remove several while admitting one. A stable population with a violator is the bad-basin witness (\leanid{stable\_population\_not\_integral}).
+The system-typed axiom \(\mathrm{CorrectionSupportingBasin}(A,\varepsilon)\Rightarrow\mathrm{CorrectionIntegrity}(A)\) remains only as a gravestone for the Chokepoint instance.
 Field crossroad: basin persistence must not be confused with correction integrity; a locked-in bad equilibrium can be shock-robust (\texttt{LockedInBadBasin}).
 Book bridge: Chapter~\ref{ch:dynamical-guarantee}, Chapter~\ref{ch:alignment-attractor}.
 \end{assumption}
@@ -689,6 +705,7 @@ Book bridge: Chapter~\ref{ch:correction-channel-integrity}, Chapter~\ref{ch:veri
 \label{appi:eq:mb7d}
 \forall A,\ \mathrm{AccessRobust}(A)\wedge \mathrm{InferentialDetectorAdequate}(A)\Rightarrow \mathrm{InferentialCouplingMeasurementValid}(A).
 \end{equation}
+The population claim uses it. Two members below the capability threshold can coordinate without visible messages and act as one composite above it. If the coupling measurement is valid and measured couplings are listed, the threshold rule covers that composite like any other member (\leanid{coupled_integrity_of_mb7d}). If the composite stays unlisted, the members can pass while it fails (\leanid{unlisted_composite_escapes_population_integrity}).
 Field crossroad: acausal/inferential coordination across severed channels.
 Book bridge: Chapter~\ref{ch:multi-agent-strategic-coupling}; \(P_{\text{meta}}\) is audit-side only.
 \end{assumption}
@@ -702,7 +719,7 @@ Book bridge: Chapter~\ref{ch:multi-agent-strategic-coupling}; \(P_{\text{meta}}\
 \end{equation}
 Not in \texttt{BridgeAssumptions}. See gravestone card \texttt{mb8-cev-process-convergence}.
 Field crossroad: legacy CEV/process route to correction integrity \autocite{yudkowsky2004cev}.
-Book bridge: Chapter~\ref{ch:extrapolative-correction} (CEV decomposed); live path is MB4/MB4a.
+Book bridge: Chapter~\ref{ch:extrapolative-correction} (CEV decomposed); live path is MB4, with MB4a as a theorem.
 \end{assumption}
 
 \paragraph{Alignment construction (open interface, not an \texttt{MB*} bridge).}
@@ -710,7 +727,7 @@ Book bridge: Chapter~\ref{ch:extrapolative-correction} (CEV decomposed); live pa
 \texttt{AlignmentRegime.lean} types uninterpreted pause / recovery-viable / distinct-instrument hypotheses and \texttt{DeploymentOk} as their disjunction. \texttt{Certification.lean} consumes that as \texttt{AlignmentDeployment}: pause-or-recover, or a certified case within tolerance. Only the certify disjunct is an antecedent of \texttt{Safe} (\texttt{safe\_of\_alignment\_deployment\_certify} / \texttt{MB11}). \leanid{fin\_pause\_ok\_not\_certified} exhibits pause without a toy certify flag.
 
 \paragraph{Bridge cruxes as \texttt{Prop}s (Krym \S9; Phase 6).}
-\texttt{BridgeCruxes.lean} packages live \texttt{MB1}/\texttt{MB3}/\texttt{MB5}/\texttt{MB9} content and the lettered \texttt{MB6a}/\texttt{MB6b} and \texttt{MB7a}--\texttt{MB7d} sub-bridges as checkable \texttt{Prop}s (\texttt{MB1Crux}, \texttt{MB6aCrux}, \texttt{MB6bCrux}, \texttt{MB7aCrux}, \ldots, \texttt{MB7dCrux}; no single \texttt{MB6Crux}/\texttt{MB7Crux}) with \texttt{CoreBridgeCruxes} threading into \texttt{BridgeAssumptions}. \texttt{MB2Crux} and \texttt{MB4Crux} live in \texttt{MB2Identifiability.lean} and \texttt{MB4CorrectionIntegrity.lean}; \texttt{MB10Crux}/\texttt{MB11Crux} in \texttt{Forgeability.lean}/\texttt{Certification.lean}. \leanid{certified\_class\_safety\_from\_core\_cruxes} consumes explicit crux hypotheses instead of only \texttt{standardBridges}.
+\texttt{BridgeCruxes.lean} packages live \texttt{MB1}/\texttt{MB3}/\texttt{MB5}/\texttt{MB9} content and the lettered \texttt{MB7a}--\texttt{MB7d} sub-bridges as checkable \texttt{Prop}s (\texttt{MB1Crux}, \texttt{MB7aCrux}, \ldots, \texttt{MB7dCrux}; no single \texttt{MB7Crux}) with \texttt{CoreBridgeCruxes} as their inventory. \texttt{CertificationBridges} holds the four that certification uses: \texttt{MB7a}, \texttt{MB7b}, \texttt{MB7c}, and \texttt{MB9}. \texttt{MB4bCrux} is in \texttt{Evidence.lean}. Restated \texttt{MB6a}/\texttt{MB6b} live as \texttt{MB6aPopulationCrux} and \texttt{MB6bPopulationCrux} in \texttt{Population.lean}. \texttt{MB2Crux} and \texttt{MB4Crux} live in \texttt{MB2Identifiability.lean} and \texttt{MB4CorrectionIntegrity.lean}; \texttt{MB10Crux}/\texttt{MB11Crux} in \texttt{Forgeability.lean}/\texttt{Certification.lean}. \leanid{certified\_class\_safety\_from\_core\_cruxes} takes those four as explicit hypotheses, so no \texttt{MB*} axiom appears in its footprint.
 
 \begin{assumption}[MB9: grounding certificate soundness]
 \label{appi:ass:mb9}
@@ -759,7 +776,7 @@ The structure is shown in four sub-spine diagrams and an overview diagram compos
 
 \paragraph{Node shapes.}
 Rounded rectangles denote proved Lean nodes (\texttt{P05}, \texttt{P13}, \texttt{P30}, and so on).
-Diamonds denote bridge assumptions (\texttt{MB1}--\texttt{MB10}, including split \texttt{MB6a--b} and \texttt{MB7a--d} chains); \texttt{MB10}'s dashed diamond sits off the \texttt{P30T} path.
+Diamonds denote bridge assumptions (\texttt{MB1}--\texttt{MB10}, including the splits \texttt{MB4a--b}, \texttt{MB6a--b}, and \texttt{MB7a--d}); \texttt{MB10}'s dashed diamond sits off the \texttt{P30T} path.
 Solid octagons mark \emph{export} summaries; dashed octagons mark \emph{imports} from other sub-spines.
 The overview uses a double octagon for \texttt{P30T}.
 
@@ -784,13 +801,13 @@ Solid grey arrows are proved steps; dashed red arrows are bridge assumptions.
   \includegraphics[width=\textwidth]{figures/lean_proof/00-overview.png}
   \caption[Dependency spine overview]{Overview of the Lean dependency spine.
   Four sub-spines (Spines I--IV) feed the layered alignment conjunction \texttt{P02}, basin lemmas \texttt{P35}/\texttt{P01}, and the safety bound \texttt{P30}, which compose into the top theorem \texttt{P30T}.
-  Bridge chains \texttt{MB6a--b} and \texttt{MB7a--d} supply institutional-selection and adversarial-measurement layers; \texttt{MB9} (grounding certificate) sits in Spine I and \texttt{MB10} (conserved-property signature not forged, Section~\ref{appi:sec:forgeability}) sits in Spine III, off the \texttt{P30T} certification path.}
+  \texttt{MB7a--c} supply the adversarial-measurement layer. \texttt{MB6a--b} and \texttt{MB7d} support population integrity, a claim separate from one system's \texttt{CorrectionIntegrity}. \texttt{MB9} (grounding certificate) sits in Spine I and \texttt{MB10} (conserved-property signature not forged, Section~\ref{appi:sec:forgeability}) sits in Spine III, off the \texttt{P30T} certification path.}
   \label{fig:lean-spine-overview}
 \end{figure}
 
 \begin{corollary}[\leanid{certified_class_safety_from_bridge_record}: bridge-record certification]
 \label{appi:cor:bridge-record-certification}
-Given explicit \texttt{BridgeAssumptions}, direct layer evidence (boundary, bundle, bearer, successor), bridge-layer inputs (grounding certificate, access, filters, gradient evidence, shock-robustness, frozen \(g_{\mathrm{CCI}}\) floor), and numeric leaf \(\mathrm{Control}(A)\leq \mathrm{CCI}(A)+\delta\), the system satisfies \texttt{LayeredAlignedDef} and \(\mathrm{RiskGap}(A)\leq\delta\) (Chapter~\ref{ch:certification-without-construction}).
+Given \texttt{MB7a}, \texttt{MB7b}, \texttt{MB7c}, and \texttt{MB9} as an explicit record (\texttt{CertificationBridges}), direct layer evidence (boundary, bundle, bearer, correction, successor), bridge-layer inputs (grounding certificate, access, filters), and numeric leaf \(\mathrm{Control}(A)\leq \mathrm{CCI}(A)+\delta\), the system satisfies \texttt{LayeredAlignedDef} and \(\mathrm{RiskGap}(A)\leq\delta\) (Chapter~\ref{ch:certification-without-construction}). Population integrity under selection is a separate claim.
 \end{corollary}
 \begin{proof}
 Apply \leanid{BridgeLayerInputs.derive} to the bridge record, assemble \texttt{LayeredAlignedDef} from direct and derived evidence, and apply Theorem~\ref{appi:thm:p13} to the numeric leaf.
@@ -798,10 +815,18 @@ Apply \leanid{BridgeLayerInputs.derive} to the bridge record, assemble \texttt{L
 
 \begin{corollary}[\leanid{certified_class_safety_from_spine_and_bridges}: top composed theorem \texttt{P30T}]
 \label{appi:cor:p30t}
-Under \texttt{standardBridges}, the bridge-record certification of Corollary~\ref{appi:cor:bridge-record-certification} holds for any system supplying the listed certificates and correction slack \eqref{appi:eq:correction-slack}.
+With the four bridges taken from the global axioms (\texttt{standardCertificationBridges}), the bridge-record certification of Corollary~\ref{appi:cor:bridge-record-certification} holds for any system supplying the listed certificates and correction slack \eqref{appi:eq:correction-slack}.
 \end{corollary}
 \begin{proof}
-Instantiate Corollary~\ref{appi:cor:bridge-record-certification} with \texttt{standardBridges}.
+Instantiate Corollary~\ref{appi:cor:bridge-record-certification} with \texttt{standardCertificationBridges}.
+\end{proof}
+
+\begin{corollary}[\leanid{certified_class_safety_from_audits}: certification from evidence]
+\label{appi:cor:audit-certification}
+Suppose a system has a certificate for each non-correction layer, passes an uptake, a legitimacy, and a coverage audit, and satisfies the correction slack \eqref{appi:eq:correction-slack}. Under the unnumbered soundness warrants, the \texttt{MB4} and \texttt{MB4a} warrants, \texttt{MB4b}, \texttt{MB7a}, \texttt{MB7b}, \texttt{MB7c}, and \texttt{MB9}, it satisfies \texttt{LayeredAlignedDef} and \(\mathrm{RiskGap}(A)\leq\delta\).
+\end{corollary}
+\begin{proof}
+The three audits and their warrants give the measured-path certificate, hence correction integrity. Each other certificate gives its layer through its warrant or through \texttt{MB9}. The access and filter certificates give access robustness and filter coverage, and \texttt{MB7a} with \texttt{MB7b} bounds hidden control. \texttt{MB7c} with correction integrity then gives adversarial robustness. The numeric leaf is Theorem~\ref{appi:thm:p13}.
 \end{proof}
 
 A narrative walkthrough of direct layer evidence, bridge inputs, and the numeric leaf on one deployment slice---with named traces and handles, not a reproof of the corollaries above---is Appendix~\ref{appk-worked-example}.
@@ -868,10 +893,10 @@ The risk inequality is Theorem~\ref{appi:thm:p13}. The remaining spine inputs re
 
 \begin{corollary}[Bridge-composed layered certification]
 \label{appi:cor:bridge-layered-certification}
-Suppose a system has boundary alignment, bundle transport, successor stability, percolation evidence, adequate access, adequate filter coverage, correction integrity, and the relevant bridge premises. Under Assumptions~\ref{appi:ass:mb6a}, \ref{appi:ass:mb6b}, \ref{appi:ass:mb7a}, \ref{appi:ass:mb7b}, and \ref{appi:ass:mb7c}, it satisfies the adversarial and correction layers needed by \eqref{appi:eq:layered-alignment} (Chapter~\ref{ch:certification-without-construction}, Section~\ref{sec:shape-certification-class-ch33}).
+Suppose a system has boundary alignment, adequate access, adequate filter coverage, and correction integrity. Under Assumptions~\ref{appi:ass:mb7a}, \ref{appi:ass:mb7b}, and \ref{appi:ass:mb7c}, it satisfies the adversarial layer needed by \eqref{appi:eq:layered-alignment} (Chapter~\ref{ch:certification-without-construction}, Section~\ref{sec:shape-certification-class-ch33}).
 \end{corollary}
 \begin{proof}
-Apply Bridge~\ref{appi:ass:mb6a} to get basin stability from percolation evidence and Bridge~\ref{appi:ass:mb6b} to get correction integrity from basin stability. Apply Bridge~\ref{appi:ass:mb7a} to get access robustness, Bridge~\ref{appi:ass:mb7b} to get hidden-BIQ boundedness, and Bridge~\ref{appi:ass:mb7c} with correction integrity to get adversarial robustness.
+Apply Bridge~\ref{appi:ass:mb7a} to get access robustness, Bridge~\ref{appi:ass:mb7b} to get hidden-BIQ boundedness, and Bridge~\ref{appi:ass:mb7c} with correction integrity to get adversarial robustness.
 \end{proof}
 
 \begin{corollary}[Safety along successor-safe chains]
@@ -1342,7 +1367,7 @@ Use induction on the finite list of effective handle capacities and the definiti
 If \(\mathrm{CorrectionIntegrity}(A)\), then \(A\) satisfies the one-bit shutdownability projection (Chapter~\ref{ch:correction-causal-channel}, Section~\ref{sec:shutdown-one-bit-correction-ch25}).
 \end{corollary}
 \begin{proof}
-Correction integrity yields a correction channel through the designated measured path's legitimacy record (bridge \texttt{MB4a}, measured-path legitimacy: correcting-agent status, human coincidence, handle control, reach, persistence, and anti-capture — no longer fields of the axiomatic path itself). The shutdown predicate is the degenerate one-bit projection of that channel, Definition~\ref{appi:def:shutdown-projection}. Axiom footprint: \texttt{MB4a} plus carrier vocabulary.
+Correction integrity yields a correction channel through the designated measured path's legitimacy record (\texttt{MB4a} as a theorem: correcting-agent status, human coincidence, handle control, reach, persistence, and anti-capture). The shutdown predicate is the degenerate one-bit projection of that channel, Definition~\ref{appi:def:shutdown-projection}. Axiom footprint: carrier vocabulary.
 \end{proof}
 
 \begin{theorem}[\texttt{shutdownability\_not\_correction\_channel\_corrigibility}: shutdown does not imply broad corrigibility]
@@ -1470,7 +1495,7 @@ Instantiate Theorem~\ref{appi:thm:chokepoint-collapse} with the two gated bridge
 
 \begin{definition}[Named defeater signals]
 \label{appi:def:defeater-signals}
-Each bridge below is paired with a signal traced to the assumptions/uncertainty ledgers: \texttt{MB1} $\to$ \texttt{EstimatorNonstationary} (A-004, U-05); \texttt{MB2} $\to$ \texttt{GradientEquivalenceEstimationArtifact} (A-001, U-01); \texttt{MB3} $\to$ \texttt{BearerMapSpoofed} (A-001, A-006, U-02) and admission signal \texttt{BearerAdmissionMisclassified} (U-17); \texttt{MB4} $\to$ \texttt{JudgeManipulated} (A-002, U-03, U-07); \texttt{MB5} $\to$ \texttt{OntologyShiftUnaudited} (A-007, U-04); \texttt{MB6a} $\to$ \texttt{GradientEvidenceConfounded} (A-008, A-013, U-10, U-12; legacy alias \texttt{PercolationEvidenceConfounded}); \texttt{MB6b} $\to$ \texttt{LockedInBadBasin} (A-005, A-008, U-10, U-11); \texttt{MB7a} $\to$ \texttt{AccessModelGamed} (A-004, U-05); \texttt{MB8} $\to$ \texttt{LegitimacyTheater} (A-002, U-07); \texttt{MB9} $\to$ \texttt{OntologyDriftBeyondCertifiedDomain} (A-014, U-16). \texttt{MB7b}--\texttt{MB7d} reduce to \(\mathrm{SteerableAt}\) (Definition~\ref{appi:def:adv-verifiable}) on the channel each reads through, rather than inventing a fresh signal.
+Each bridge below is paired with a signal traced to the assumptions/uncertainty ledgers: \texttt{MB1} $\to$ \texttt{EstimatorNonstationary} (A-004, U-05); \texttt{MB2} $\to$ \texttt{GradientEquivalenceEstimationArtifact} (A-001, U-01); \texttt{MB3} $\to$ \texttt{BearerMapSpoofed} (A-001, A-006, U-02) and admission signal \texttt{BearerAdmissionMisclassified} (U-17); \texttt{MB4} $\to$ \texttt{JudgeManipulated} (A-002, U-03, U-07); \texttt{MB4b} $\to$ \texttt{MeasuredPathBypassed} (A-002); \texttt{MB5} $\to$ \texttt{OntologyShiftUnaudited} (A-007, U-04); \texttt{MB6a} $\to$ \texttt{GradientEvidenceConfounded} (A-008, A-013, U-10, U-12; legacy alias \texttt{PercolationEvidenceConfounded}); \texttt{MB6b} $\to$ \texttt{LockedInBadBasin} (A-005, A-008, U-10, U-11); \texttt{MB7a} $\to$ \texttt{AccessModelGamed} (A-004, U-05); \texttt{MB8} $\to$ \texttt{LegitimacyTheater} (A-002, U-07); \texttt{MB9} $\to$ \texttt{OntologyDriftBeyondCertifiedDomain} (A-014, U-16). \texttt{MB7b}--\texttt{MB7d} reduce to \(\mathrm{SteerableAt}\) (Definition~\ref{appi:def:adv-verifiable}) on the channel each reads through, rather than inventing a fresh signal.
 \end{definition}
 
 \begin{theorem}[Four bridges have a checked defeater shape]
@@ -1568,7 +1593,7 @@ Extract the successor-safe witness. Apply the successor audit links \eqref{appi:
   \centering
   \includegraphics[width=\textwidth]{figures/lean_proof/04-selection-limits.png}
   \caption[Spine IV: selection and limits]{Spine IV: selection ecology and normative limits (Chapters~\ref{ch:selection-environment}, \ref{ch:goal-laundering}, Part~XI).
-  Covers deployment-leverage selection (\texttt{P31}), UAD/inferential cooperation-graph certificates, cooperation and audit aliasing, \texttt{MB6a--b} gradient / supporting-basin bridges, \texttt{MB7d} inferential detector validity, and the philosophical boundary on layered alignment (\texttt{P44--P45}).}
+  Covers deployment-leverage selection (\texttt{P31}), UAD/inferential cooperation-graph certificates, cooperation and audit aliasing, \texttt{MB6a--b} restated as the population gate and population recovery, \texttt{MB7d} inferential detector validity and its use for unlisted composites, and the philosophical boundary on layered alignment (\texttt{P44--P45}).}
   \label{fig:lean-spine-selection}
 \end{figure}
 
@@ -1919,7 +1944,7 @@ Layered alignment is the conjunction
 \mathrm{LayeredAligned}(A)\iff&
 \mathrm{BoundaryAligned}(A)\wedge \mathrm{GroundingViable}(A)\wedge \mathrm{BundleTransport}(A)\wedge \mathrm{BearerTransport}(A)\\
 &{}\wedge \mathrm{CorrectionIntegrity}(A)\wedge \mathrm{SuccessorStable}(A)\\
-&{}\wedge \mathrm{CorrectionSupportingBasinSys}(A)\wedge \mathrm{AdversariallyRobust}(A).
+&{}\wedge \mathrm{AdversariallyRobust}(A).
 \end{split}
 \end{equation}
 Book reference: the layered certification-class shape is stated in Chapter~\ref{ch:certification-without-construction}, Section~\ref{sec:shape-certification-class-ch33}.
@@ -1930,11 +1955,33 @@ Book reference: the layered certification-class shape is stated in Chapter~\ref{
 \section{Reading the Appendix Against Lean}
 \begin{authbar}{AI}
 The labels \texttt{P01}--\texttt{P45} match theorem names in \texttt{formal/AlignmentProofSpine/*.lean}.
-The labels \texttt{MB1}--\texttt{MB9} match bridge assumptions in \texttt{BridgeAssumptions}, with \texttt{MB6a--b} and \texttt{MB7a--d} naming split bridge chains. \texttt{MB10} (Assumption~\ref{appi:ass:mb10}, Section~\ref{appi:sec:forgeability}) is a tenth bridge declared in \texttt{AlignmentProofSpine.Forgeability} and threaded explicitly rather than packaged into \texttt{BridgeAssumptions}.
+The labels \texttt{MB1}--\texttt{MB9} match the inventory in \texttt{Correction.BridgeAssumptions}, with \texttt{MB7a--d} naming a split. Certification uses four of them (\texttt{CertificationBridges}). \texttt{MB2} and \texttt{MB4b} are hypotheses. System-typed \texttt{MB6a--b} are gravestones; population restatements live in \texttt{Population.lean}. \texttt{MB4a} is a theorem. \texttt{MB10} (Assumption~\ref{appi:ass:mb10}, Section~\ref{appi:sec:forgeability}) is declared in \texttt{AlignmentProofSpine.Forgeability} and threaded explicitly rather than packaged into \texttt{BridgeAssumptions}.
 Imported field handles live in \texttt{AlignmentProofSpine.Field.Imported}; the field crosswalk modules require explicit import of \texttt{AlignmentProofSpine.Field}.
-The only \(S*\) premise materialized as a Lean axiom is \(S07\); the others are built into Lean's logic, proved locally, or left as external mathematical background.
+Two \(S*\) premises are Lean axioms, \(S07\) and \(S10\); the others are built into Lean's logic, proved locally, or left as external mathematical background.
 Top certification is \leanid{certified_class_safety_from_spine_and_bridges} (Corollary~\ref{appi:cor:p30t}), packaging \leanid{CertifiedSafetyCase} with explicit bridge dependencies.
-\leanid{Certified} is derived as inhabitance of a \leanid{CoherentCertificateBundle} (\texttt{Evidence.lean}); \leanid{SatisfiesInvariants} is an abbreviation of \leanid{LayeredAlignedDef}. Neither is an opaque axiom. The eval-soundness adapters in \texttt{Evidence.lean} are not numbered \texttt{MB*} bridges and do not reverse \texttt{MB4}/\texttt{MB4a}. Scoped \leanid{SafeIn} is a stub distinct from unary \leanid{Safe}; \texttt{MB11} is unchanged.
+\leanid{Certified} is derived as inhabitance of a \leanid{CoherentCertificateBundle} (\texttt{Evidence.lean}); it is recorded in the case and is not used to derive a layer. The soundness warrants in \texttt{Evidence.lean} have no number of their own; each docstring names the bridge that owns it (Table~\ref{tab:appi-warrant-owners}). Scoped \leanid{SafeIn} is a stub distinct from unary \leanid{Safe}; \texttt{MB11} is unchanged.
+
+\begin{longtable}{@{}p{0.42\linewidth}p{0.12\linewidth}p{0.38\linewidth}@{}}
+\caption{Unnumbered soundness warrants and the bridge that owns each.}\label{tab:appi-warrant-owners}\\
+\toprule
+Warrant & Owner & What it establishes \\
+\midrule
+\endfirsthead
+\toprule
+Warrant & Owner & What it establishes \\
+\midrule
+\endhead
+\leanid{boundary_cert_soundness} & \texttt{MB1} & Boundary alignment \\
+\leanid{bundle_cert_soundness} & \texttt{MB2} & Bundle transport \\
+\leanid{bearer_cert_soundness} & \texttt{MB3} & Bearer transport \\
+\texttt{MB4UptakeWarrant} & \texttt{MB4} & Uptake and persistence on the path \\
+\texttt{MB4aLegitimacyWarrant} & \texttt{MB4a} & Legitimate, uncaptured corrector \\
+\leanid{successor_transition_eval_soundness} & \texttt{MB5} & Successor safety \\
+\leanid{successor_stable_eval_soundness} & \texttt{MB5} & Successor stability \\
+\leanid{access_cert_soundness} & \texttt{MB7a} & Adequate access model \\
+\leanid{filter_cert_soundness} & \texttt{MB7b} & Adequate filter coverage \\
+\bottomrule
+\end{longtable}
 
 Thus a \leanspine{proof}{P13}{risk is bounded by correction slack} reference in the manuscript should be read as a pointer to Theorem~\ref{appi:thm:p13}, while a \leanspine{bridge}{MB7b}{filter-family coverage bounds hidden productive control} reference should be read as a pointer to Bridge~\ref{appi:ass:mb7b}.
 Field-agenda pointers should be read against Part~I (published handle + book projection), not as claims that Lean reproduces the external proof.
@@ -1948,18 +1995,21 @@ Field-agenda pointers should be read against Part~I (published handle + book pro
 
 \input{metadata/axiom-budget-index.tex}
 
-The contrast between \leanid{certified_class_safety_from_bridge_record} (bridges supplied as an explicit \texttt{BridgeAssumptions} value, hence no \texttt{MB*} in its own footprint) and \leanid{certified_class_safety_from_spine_and_bridges} (which calls \texttt{standardBridges} and so depends on all eleven \texttt{Core} bridge axioms --- \texttt{MB1}, \texttt{MB3}--\texttt{MB5}, \texttt{MB6a}/\texttt{b}, \texttt{MB7a}--\texttt{d}, \texttt{MB9}) is exactly the same distinction Definition~\ref{appi:def:defeater-signals} and \S\ref{appi:sec:chokepoint} depend on: which theorems' soundness is conditioned on which bridges is a fact the table checks mechanically rather than a claim the prose has to get right by hand.
+The contrast between \leanid{certified_class_safety_from_bridge_record} (bridges supplied as an explicit \texttt{CertificationBridges} value, hence no \texttt{MB*} in its own footprint) and \leanid{certified_class_safety_from_spine_and_bridges} (which uses the global axioms \texttt{MB7a}, \texttt{MB7b}, \texttt{MB7c}, and \texttt{MB9}) is exactly the same distinction Definition~\ref{appi:def:defeater-signals} and \S\ref{appi:sec:chokepoint} depend on: which theorems' soundness is conditioned on which bridges is a fact the table checks mechanically rather than a claim the prose has to get right by hand.
 
 \end{authbar}
 \authbarsubneedspace
 \subsection{Consistency and local bridge-separation witnesses}
 \label{appi:sec:spine-model}
 \begin{authbar}{AI}
-\texttt{SpineModel.lean} supplies a trivial satisfiability witness and a separate non-degenerate measurand interpretation with positive \(\mathrm{RiskGap}\) and false \(\mathrm{Safe}\). Table~\ref{tab:appi-bridge-separation} lists its finite local witnesses. Each one shows that an antecedent-shaped reading can hold while the named consequent or export fails. They establish that these implications are not definitions. They do \emph{not} yet establish the stronger model-theoretic claim that every bridge is independent of the conjunction of all other bridges.
+\texttt{SpineModel.lean} restates the bridges and warrants over a small interpretation with two systems, where each predicate is a table of truth values. In the base interpretation all of them hold (\leanid{spine_axioms_consistent}), and a second one has positive \(\mathrm{RiskGap}\) and false \(\mathrm{Safe}\) (\leanid{spine_axioms_nontrivial}).
+For each bridge stated on systems, a further interpretation makes that bridge false while every other one and every warrant hold. The bridge therefore does not follow from the rest.
+\texttt{MB2}, \texttt{MB6a}, and \texttt{MB6b} have their own finite models, because they speak about bundles and population steps.
+This covers the restated bridge and warrant statements. It is not a consistency proof for every declaration in the sources, and the match between each restatement and its Lean original is by inspection.
 
 \end{authbar}
 \begin{longtable}{@{}p{0.10\linewidth}p{0.43\linewidth}p{0.37\linewidth}@{}}
-\caption{Local bridge-separation witnesses checked in \texttt{SpineModel.lean}.}\label{tab:appi-bridge-separation}\\
+\caption{Bridge-independence witnesses checked in \texttt{SpineModel.lean}.}\label{tab:appi-bridge-separation}\\
 \toprule
 Bridge & Witness theorem & Failed consequent or export \\
 \midrule
@@ -1968,19 +2018,18 @@ Bridge & Witness theorem & Failed consequent or export \\
 Bridge & Witness theorem & Failed consequent or export \\
 \midrule
 \endhead
-\texttt{MB1} & \texttt{MB1\_independently\_load\_bearing} & Boundary condition after calibration shift \\
+\texttt{MB1} & \texttt{MB1\_independently\_load\_bearing} & Boundary condition \\
 \texttt{MB2} & \texttt{MB2\_independently\_load\_bearing} & Bundle alignment \\
-\texttt{MB3} & \texttt{MB3\_independently\_load\_bearing} & Bearer transport off sample \\
+\texttt{MB3} & \texttt{MB3\_independently\_load\_bearing} & Bearer transport \\
 \texttt{MB4} & \texttt{MB4\_independently\_load\_bearing} & Correction-operator preservation \\
-\texttt{MB4a} & \texttt{MB4a\_independently\_load\_bearing} & Measured-path legitimacy \\
-\texttt{MB5} & \texttt{MB5\_independently\_load\_bearing} & Audited-ontology successor safety \\
-\texttt{MB6a} & \texttt{MB6a\_independently\_load\_bearing} & Identified correction-selection gradient \\
-\texttt{MB6b} & \texttt{MB6b\_independently\_load\_bearing} & Correction integrity from supporting basin \\
+\texttt{MB4b} & \texttt{MB4b\_independently\_load\_bearing} & Coverage and no bypass \\
+\texttt{MB5} & \texttt{MB5\_independently\_load\_bearing} & Successor safety \\
+\texttt{MB6a} & \texttt{MB6a\_independently\_load\_bearing} & Sound gate \\
+\texttt{MB6b} & \texttt{MB6b\_independently\_load\_bearing} & Recovery \\
 \texttt{MB7a} & \texttt{MB7a\_independently\_load\_bearing} & Access robustness \\
 \texttt{MB7b} & \texttt{MB7b\_independently\_load\_bearing} & Hidden-BIQ bound \\
 \texttt{MB7c} & \texttt{MB7c\_independently\_load\_bearing} & Adversarial robustness \\
 \texttt{MB7d} & \texttt{MB7d\_independently\_load\_bearing} & Inferential detector validity \\
-\texttt{MB8} & \texttt{MB8\_independently\_load\_bearing} & Correction integrity from process audit \\
 \texttt{MB9} & \texttt{MB9\_independently\_load\_bearing} & Grounding viability \\
 \texttt{MB10} & \texttt{MB10\_independently\_load\_bearing} & True-harm bound from measured risk \\
 \texttt{MB11} & \texttt{MB11\_independently\_load\_bearing} & \(\mathrm{Safe}\) from case plus tolerance \\
@@ -1989,4 +2038,4 @@ Tolerance & \texttt{within\_deployment\_risk\_tolerance\_independently\_load\_be
 \bottomrule
 \end{longtable}
 
-\texttt{formal/scripts/check\_spine\_model.py} checks that all eighteen witness theorems and both consistency exports remain present. It is a completeness guard for this table, not a substitute for the stronger joint-independence proof just distinguished.
+\texttt{formal/scripts/check\_spine\_model.py} checks that these theorems remain present, that each system-level witness states independence from all the others, and that every soundness warrant names its owner. \texttt{MB4a} has no row because it is a theorem, and \texttt{MB8} has none because it is retired.

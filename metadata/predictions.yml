@@ -206,8 +206,9 @@ markets:
     adapterVersion: 1
     sampleUnit: correction-episode
     notes: >
-      Distinct from Markets 5 and 16. Shared correction measurements; not an independent
-      confirmation; a YES here does not resolve those markets.
+      Conjunct of one system's correction integrity, with Market 5. Shared
+      correction measurements; a YES here does not resolve Market 5.
+      Distinct from Markets 7 and 16, which inform Goodhart Selection.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/
@@ -235,7 +236,9 @@ markets:
     adapterVersion: 1
     sampleUnit: attack-attempt
     notes: >
-      Distinct from Markets 4 and 16. Do not count as an independent confirmation of correction integrity.
+      Conjunct of one system's correction integrity, with Market 4. Do not
+      count as an independent confirmation. Distinct from Markets 7 and 16,
+      which inform Goodhart Selection.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/
@@ -289,8 +292,10 @@ markets:
     adapterVersion: 1
     sampleUnit: selection-trajectory
     notes: >
-      Repeated trajectories that share a system or evaluator are not independent units.
-      Do not force the signed estimate into a binary classifier merely to obtain a likelihood ratio.
+      Informs Goodhart Selection (restated MB6a), with Market 16. Not a route
+      to one system's correction integrity. Repeated trajectories that share a
+      system or evaluator are not independent units. Do not force the signed
+      estimate into a binary classifier merely to obtain a likelihood ratio.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/
@@ -540,8 +545,10 @@ markets:
     adapterVersion: 1
     sampleUnit: selection-trajectory
     notes: >
-      Distinct from Markets 4 and 5. Shared measurements; not an independent confirmation.
-      Repeated trajectories that share a system or evaluator are not independent units.
+      Informs Goodhart Selection (restated MB6b), with Market 7. Not a route
+      to one system's correction integrity. Shared measurements with Market 7;
+      not an independent confirmation. Repeated trajectories that share a
+      system or evaluator are not independent units.
     improvisedForecast:
       provider: FutureSearch
       providerUrl: https://futuresearch.ai/

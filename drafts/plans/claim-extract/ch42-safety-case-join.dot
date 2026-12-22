@@ -41,7 +41,7 @@ digraph Ch42SafetyCaseJoin {
   S4 [
     fillcolor="#FFF0EC",
     penwidth=2,
-    label="Selection\nCh. 34 the environment selects\nfor correction or against it"
+    label="Selection\nCh. 34 the environment selects\nfor correction or against it\npopulation integrity (MB6)\nseparate from the join"
   ];
 
   PKG [
@@ -86,13 +86,7 @@ digraph Ch42SafetyCaseJoin {
     style=dashed,
     color="#CC3333",
     fontcolor="#CC3333",
-    label="successor (MB5)"
-  ];
-  S4 -> PKG [
-    style=dashed,
-    color="#CC3333",
-    fontcolor="#CC3333",
-    label="basin and correction\nintegrity (MB6)"
+    label="correction (MB4)\nsuccessor (MB5)"
   ];
 
   PKG -> SAFE [

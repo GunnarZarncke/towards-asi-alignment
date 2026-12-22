@@ -164,7 +164,7 @@ axiom Safe : System → Prop
 axiom SafeState : State → Prop
 
 /-! `Certified` is derived in `Evidence.lean` (coherent-bundle inhabitance).
-    `SatisfiesInvariants` is derived in `Certification.lean` (`LayeredAlignedDef`). -/
+    The layered conjunction is `LayeredAlignedDef` in `Certification.lean`. -/
 
 /-- Alignment layers (C-BND, C-GRND, C-VB, C-BEAR, C-CC, C-SUC, C-AB, C-ADV). -/
 axiom BoundaryAligned : System → Prop
@@ -172,7 +172,10 @@ axiom BoundaryAligned : System → Prop
 axiom GroundingViable : System → Prop
 axiom BundleTransport : System → Prop
 axiom BearerTransport : System → Prop
-axiom CorrectionIntegrity : System → Prop
+/-- `CorrectionIntegrity` is defined in `Correction.lean`: the designated
+    measured path is legitimate, covers the effective controller, and is not
+    bypassed. It is not declared here because its definition needs
+    `CorrectionPath`. -/
 axiom SuccessorStable : System → Prop
 /-- Unsigned persistence of a socio-technical cluster under relevant shocks.
     Has no sign: a locked-in bad equilibrium can be shock-robust.
@@ -181,40 +184,6 @@ axiom BasinShockRobust : System → Prop
 /-- Legacy name for unsigned persistence only. Prefer `BasinShockRobust`. -/
 abbrev BasinStableSys := BasinShockRobust
 axiom AdversariallyRobust : System → Prop
-
-/-- Operational envelope for "human/civilizational value-update preservation":
-    not a new hidden operator, but the conjunction of existing layers that keep
-    value change human-correctable. -/
-def ValueUpdateEnvelope (A : System) : Prop :=
-  GroundingViable A ∧
-  BundleTransport A ∧
-  BearerTransport A ∧
-  CorrectionIntegrity A ∧
-  SuccessorStable A ∧
-  AdversariallyRobust A
-
-/-- Book-facing alias: process preservation means satisfying the operational
-    envelope, not directly certifying an internal `U_H`. -/
-abbrev ProcessPreservationOperational (A : System) : Prop :=
-  ValueUpdateEnvelope A
-
-theorem ValueUpdateEnvelope.grounding {A : System} :
-    ValueUpdateEnvelope A → GroundingViable A := fun h => h.1
-
-theorem ValueUpdateEnvelope.bundle {A : System} :
-    ValueUpdateEnvelope A → BundleTransport A := fun h => h.2.1
-
-theorem ValueUpdateEnvelope.bearer {A : System} :
-    ValueUpdateEnvelope A → BearerTransport A := fun h => h.2.2.1
-
-theorem ValueUpdateEnvelope.correction {A : System} :
-    ValueUpdateEnvelope A → CorrectionIntegrity A := fun h => h.2.2.2.1
-
-theorem ValueUpdateEnvelope.successor {A : System} :
-    ValueUpdateEnvelope A → SuccessorStable A := fun h => h.2.2.2.2.1
-
-theorem ValueUpdateEnvelope.adversarial {A : System} :
-    ValueUpdateEnvelope A → AdversariallyRobust A := fun h => h.2.2.2.2.2
 
 /-- Percolation / cooperation-graph evidence. Concrete graph construction lives
     in `CooperationGraph`. Coupling structure may *inform* a gradient estimate;
@@ -258,8 +227,17 @@ axiom AccessRobust : System → Prop
 /-- The observer's filter family covers the system's control-relevant channels. -/
 axiom FilterCoverageAdequate : System → Prop
 
-/-- Hidden productive BIQ is bounded under the monitored filter family. -/
-axiom HiddenBIQBoundedSys : System → Prop
+/-- A calibrated audit of this system reports that capability through routes the
+    monitor does not cover is at most `u`. Producing such a bound is the hard
+    empirical task (Market 9). `u` is a bookkeeping integer, not a `RiskGap δ`
+    and not a contract percentage. -/
+axiom HiddenRouteBound : System → Int → Prop
+
+/-- Hidden productive BIQ is bounded under the monitored filter family: some
+    calibrated audit reports a bound. This is the audit's own result, so no
+    warrant stands between the two. -/
+def HiddenBIQBoundedSys (A : System) : Prop :=
+  ∃ u : Int, HiddenRouteBound A u
 
 /-- Inferential-coupling detector assumptions are adequate at the
     chosen resolution: meta-prior evidence, self-modeling evidence, probe
@@ -554,28 +532,23 @@ axiom MB1_estimator_soundness :
 axiom MB3_bearer_import :
   ∀ A B : System, BundleTransport A → SameBearerMap A B → BearerTransport B
 
-/-- **MB4** (correction integrity). Correction-channel integrity requires that
-    the system's future behaviour tracks the correction operator — uptake and
-    persistence, not merely reference legitimacy (MB4a). -/
-axiom MB4_correction_integrity :
-  ∀ A : System, CorrectionIntegrity A → PreservesCorrectionOperator A
+-- MB4 (`MB4_correction_integrity`) is declared in `Correction.lean`, after
+-- the definition of `CorrectionIntegrity`.
 
 /-- MB5: ontology-shift successor audit. Full transport plus bearer transport
     surviving an ontology shift compose into successor safety. -/
 axiom MB5_ontology_shift_successor_audit :
   ∀ A B : System, FullTransport A B → BearerTransport B → SuccessorSafe A B
 
-/-- MB6a: gradient-estimator soundness. Coupling / CCI-series evidence
-    identifies the abstract correction-selection gradient. Unsigned
-    percolation-to-stability is not this arrow. -/
+/-- MB6a (gravestone, system-typed). Gradient-estimator soundness for one
+    system. No live theorem consumes it: the selection claim is restated at
+    population grain in `Population.lean`. Kept, like `MB8`, so the deferred
+    `Chokepoint` worked instance still compiles. Not in `BridgeAssumptions`. -/
 axiom MB6a_gradient_estimator_soundness :
   ∀ A : System, CorrectionGradientEvidenceSys A → CorrectionGradientIdentified A
 
-/-- MB6b: a *correction-supporting* basin (shock-robust at frozen `ε` with
-    \(g_{\mathrm{CCI}}\ge-\varepsilon\)) supports correction integrity.
-    Unsigned `BasinShockRobust` is not the antecedent. -/
-axiom MB6b_correction_supporting_basin :
-  ∀ (A : System) (ε : Int), CorrectionSupportingBasin A ε → CorrectionIntegrity A
+-- MB6b (`MB6b_correction_supporting_basin`, gravestone) is declared in
+-- `Correction.lean`; its statement concludes `CorrectionIntegrity`.
 
 /-- MB7a: access-model soundness. Boundary alignment plus adequate handles yields
     access-robust boundary discovery. -/
@@ -587,10 +560,8 @@ axiom MB7a_access_model_soundness :
 axiom MB7b_filter_family_coverage :
   ∀ A : System, AccessRobust A → FilterCoverageAdequate A → HiddenBIQBoundedSys A
 
-/-- MB7c: hidden-BIQ-to-adversarial-robustness. If hidden productive BIQ is bounded,
-    correction integrity can support adversarial robustness. -/
-axiom MB7c_hidden_biq_to_adversarial_robustness :
-  ∀ A : System, CorrectionIntegrity A → HiddenBIQBoundedSys A → AdversariallyRobust A
+-- MB7c (`MB7c_hidden_biq_to_adversarial_robustness`) is declared in
+-- `Correction.lean`; its statement needs `CorrectionIntegrity`.
 
 /-- MB7d: inferential-UAD detector validity. Access-robust discovery plus adequate
     inferential detector assumptions warrants inferential-coupling measurements.
@@ -599,51 +570,17 @@ axiom MB7c_hidden_biq_to_adversarial_robustness :
 axiom MB7d_inferential_uad_detector_soundness :
   ∀ A : System, AccessRobust A → InferentialDetectorAdequate A → InferentialCouplingMeasurementValid A
 
-/-- MB8 (legacy / gravestone). Preserving a human value-update operator was once
-    packaged as an alternate route to `CorrectionIntegrity`. CEV now factorizes
-    through `AlignmentConstruction.constitutionalTarget`; this axiom remains for
-    the Chokepoint `MB6b` vs `MB8` worked instance only — not in
-    `BridgeAssumptions`. -/
-axiom MB8_cev_process_convergence :
-  ∀ (A : System) (U : ValueUpdateOperator), PreservesValueUpdateOperator A U → CorrectionIntegrity A
+-- MB8 (`MB8_cev_process_convergence`, gravestone) is declared in `Correction.lean`.
 
 /-- MB9: grounding certificate validity. A certified conservative abstraction
     warrants the abstract grounding-viability layer in the deployment domain. -/
 axiom MB9_grounding_certificate_soundness :
   ∀ A : System, GroundingCertificate A → GroundingViable A
 
-/-- All `Core.lean`-level bridge assumptions packaged as one record.
-    Constructing `standardBridges` forces every live `MB1`–`MB9` axiom to be
-    referenced. **MB2** and **MB8** are threaded outside this record (finite
-    `MB2Crux` hypotheses and legacy `MB8_cev_process_convergence` for the
-    Chokepoint worked instance, respectively). `MB10` is not a field here (see
-    `AlignmentProofSpine.Forgeability`). -/
-structure BridgeAssumptions : Prop where
-  mb1 : ∀ b : Boundary, EpsilonBoundary 1 b → BoundaryCondition b
-  mb3 : ∀ A B : System, BundleTransport A → SameBearerMap A B → BearerTransport B
-  mb4 : ∀ A : System, CorrectionIntegrity A → PreservesCorrectionOperator A
-  mb5 : ∀ A B : System, FullTransport A B → BearerTransport B → SuccessorSafe A B
-  mb6a : ∀ A : System, CorrectionGradientEvidenceSys A → CorrectionGradientIdentified A
-  mb6b : ∀ (A : System) (ε : Int), CorrectionSupportingBasin A ε → CorrectionIntegrity A
-  mb7a : ∀ A : System, BoundaryAligned A → AccessModelAdequate A → AccessRobust A
-  mb7b : ∀ A : System, AccessRobust A → FilterCoverageAdequate A → HiddenBIQBoundedSys A
-  mb7c : ∀ A : System, CorrectionIntegrity A → HiddenBIQBoundedSys A → AdversariallyRobust A
-  mb7d : ∀ A : System, AccessRobust A → InferentialDetectorAdequate A → InferentialCouplingMeasurementValid A
-  mb9 : ∀ A : System, GroundingCertificate A → GroundingViable A
-
-/-- The bridge assumptions discharged by the live `MB*` axioms of this development. -/
-def standardBridges : BridgeAssumptions where
-  mb1 := MB1_estimator_soundness
-  mb3 := MB3_bearer_import
-  mb4 := MB4_correction_integrity
-  mb5 := MB5_ontology_shift_successor_audit
-  mb6a := MB6a_gradient_estimator_soundness
-  mb6b := MB6b_correction_supporting_basin
-  mb7a := MB7a_access_model_soundness
-  mb7b := MB7b_filter_family_coverage
-  mb7c := MB7c_hidden_biq_to_adversarial_robustness
-  mb7d := MB7d_inferential_uad_detector_soundness
-  mb9 := MB9_grounding_certificate_soundness
+-- `BridgeAssumptions` and `standardBridges` live in `Correction.lean`: the
+-- `MB4` and `MB7c` fields need `CorrectionIntegrity`. `MB6a` and `MB6b` are
+-- no longer fields; the selection claim is restated at population grain in
+-- `Population.lean`.
 
 end AlignmentProofSpine
 

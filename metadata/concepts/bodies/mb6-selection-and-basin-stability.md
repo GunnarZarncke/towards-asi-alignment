@@ -1,13 +1,21 @@
 ---
 leanNodes:
+  - nodeId: MB6aPopulationCrux
+    kind: bridge
+    summary: Selection evidence is assumed to mean a sound gate, so no new violator gets in.
+    module: AlignmentProofSpine/Population.lean
+  - nodeId: MB6bPopulationCrux
+    kind: bridge
+    summary: Shock evidence and an uncaptured selector are assumed to mean recovery, so violators get removed.
+    module: AlignmentProofSpine/Population.lean
   - nodeId: MB6a_gradient_estimator_soundness
     kind: bridge
-    summary: Coupling / CCI-series evidence is assumed to identify the abstract correction-selection gradient g_CCI.
+    summary: Gravestone, system-typed. Coupling / CCI-series evidence identifies g_CCI.
     module: AlignmentProofSpine/Core.lean
   - nodeId: MB6b_correction_supporting_basin
     kind: bridge
-    summary: A shock-robust basin with frozen g_CCI at or above -ε is assumed to support correction integrity rather than select against it.
-    module: AlignmentProofSpine/Core.lean
+    summary: Gravestone, system-typed. A supporting basin of one system supports that system's correction integrity.
+    module: AlignmentProofSpine/Correction.lean
   - nodeId: sharedChokepoint_steerable_blocks_both_routes
     kind: counterexample
     summary: "Shared-channel identity: a steerable instrument is one failure point for every certificate that reads it. Not a second live route to correction."
@@ -36,7 +44,7 @@ external:
 
 Most model-centric agendas hold one system fixed and ask about its weights. The field still has a quieter structural risk — **Goodhart Selection** at deployment scale: which systems get copied, funded, and deployed can matter more than any one model's internals. Gradual-disempowerment and competition-dynamics arguments name versions of this. A bad equilibrium can be sticky. [Goodhart pressure](/cards/goodhart-as-selector/) can select for systems that look aligned under the metrics institutions use.
 
-This project's precise bet is **MB6**, in two linked parts. **MB6a** assumes coupling / CCI-series evidence identifies a correction-selection gradient \(g_{\mathrm{CCI}}\) (how expected CCI change moves with deployment leverage). **MB6b** assumes a *correction-supporting* basin — shock-robust, with frozen \(g_{\mathrm{CCI}}\ge-\varepsilon\) — supports [correction-channel integrity](/cards/correction-channel-integrity/). Unsigned stability has no sign: North Korea can be stable; [value lock-in](/cards/attractor-control/) is the named counterexample (`LockedInBadBasin`). Outcomes depend on [institutional selection](/cards/institutional-selection-gating/), not weights alone.
+This project's precise bet is **MB6**, in two linked parts, restated at population grain. **MB6a** assumes selection evidence licenses a sound gate: members above a capability threshold keep [correction-channel integrity](/cards/correction-channel-integrity/). **MB6b** assumes that evidence from shocks, together with an uncaptured selector, means the process recovers: while a violator remains, each step leaves fewer. The first keeps integrity and the second restores it. Neither implies the other. Stability alone has no sign: North Korea can be stable; [value lock-in](/cards/attractor-control/) is the named counterexample (`LockedInBadBasin`). Outcomes depend on [institutional selection](/cards/institutional-selection-gating/), not weights alone. Neither claim is a route to one system's correction integrity.
 
 **Where agendas agree:** Goodhart-as-selector; gradual disempowerment narrative; governance/pause on selection handles. **Where they diverge:** Demski "selection vs control" is a homograph (inside-optimizer search, not deployment ecology); CLR multipolar conflict is a different layer; model-centric agendas often leave this column empty.
 

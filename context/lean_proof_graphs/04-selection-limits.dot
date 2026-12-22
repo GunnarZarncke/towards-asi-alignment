@@ -24,24 +24,27 @@ digraph Spine04SelectionLimits {
   P44 [label="P44 Invariants ≠ legitimacy", fillcolor="#FFF0EC"];
   P45 [label="P45 Philosophical boundary", fillcolor="#FFF0EC"];
 
-  MB6a [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6a Gradient evidence ⇒ identified g_CCI"];
-  MB6b [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6b Supporting basin ⇒ correction"];
+  MB6a [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6a Selection evidence ⇒ sound gate"];
+  MB6b [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB6b Shock evidence + uncaptured selector ⇒ recovery"];
+  PINT [label="Population integrity\nevery member above the capability threshold\nhas correction integrity", fillcolor="#FFF0EC", penwidth=2];
   MB7d [shape=diamond, fillcolor="#FFE6E6", color="#CC3333", label="MB7d Inferential-UAD detector validity"];
 
   OUT [shape=octagon, style="filled", fillcolor="#FFE8E0", color="#993333",
-       label="Exports:\nIdentified g_CCI (MB6a),\nCorrectionIntegrity via supporting basin (MB6b),\nselection counterexamples,\nnormative limits on P02"];
+       label="Exports:\nPopulation integrity\n(MB6a, MB6b, MB7d),\nselection counterexamples,\nnormative limits on P02"];
 
   P12 -> P31 -> MB6a [style=dashed, color="#CC3333"];
   P32 -> PAC -> P33 -> P34;
   PAC -> MB7d [style=dashed, color="#CC3333", label="P_meta / detector cert."];
-  MB7d -> MB6a [style=dashed, color="#CC3333", label="valid IC"];
+  MB7d -> PINT [style=dashed, color="#CC3333", label="covers unlisted composites"];
   P33 -> MB6a [style=dashed, color="#CC3333", label="gradient evidence"];
-  MB6a -> MB6b [style=dashed, color="#CC3333", label="supporting basin"];
+  P12 -> MB6b [style=dashed, color="#CC3333"];
+  MB6a -> PINT [style=dashed, color="#CC3333", label="sound gate: kept"];
+  MB6b -> PINT [style=dashed, color="#CC3333", label="recovery: restored"];
   P41 -> P44;
   P42 -> P44;
   P43 -> P44 -> P45;
 
-  MB6b -> OUT [style=dashed, color="#CC3333"];
+  PINT -> OUT;
   P45 -> OUT [label="limits layered alignment"];
   P34 -> OUT [label="audit aliasing"];
 }

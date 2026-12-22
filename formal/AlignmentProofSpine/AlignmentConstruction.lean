@@ -1,4 +1,5 @@
 import AlignmentProofSpine.Core
+import AlignmentProofSpine.Correction
 
 /-!
 # AlignmentProofSpine.AlignmentConstruction

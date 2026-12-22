@@ -4,6 +4,8 @@ import {
   caseProbability,
   componentProbability,
   sharedOr,
+  sharedAnd,
+  scopeGate,
   computeSafetyCaseUpdate,
   doomGivenAsi,
   oddsToProbability,
@@ -69,5 +71,19 @@ test("sharedOr is max when measurements are fully shared and the independent OR 
   const mixed = sharedOr([0.2, 0.5], 0.5);
   assert.ok(mixed > 0.5);
   assert.ok(mixed < 1 - 0.8 * 0.5);
+});
+
+test("sharedAnd is min when measurements are fully shared and the independent product when they are not", () => {
+  assert.equal(sharedAnd([0.2, 0.5], 1), 0.2);
+  assert.equal(sharedAnd([0.2, 0.5], 0), 0.1);
+  const mixed = sharedAnd([0.2, 0.5], 0.5);
+  assert.ok(mixed > 0.1);
+  assert.ok(mixed < 0.2);
+});
+
+test("scopeGate drops the factor at sigma 0 and keeps it at sigma 1", () => {
+  assert.equal(scopeGate(0.3, 0), 1);
+  assert.equal(scopeGate(0.3, 1), 0.3);
+  assert.equal(scopeGate(0.3, 0.5), 0.65);
 });
 

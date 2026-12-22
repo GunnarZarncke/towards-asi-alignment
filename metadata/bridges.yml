@@ -68,7 +68,7 @@ bridges:
     kind: bridge
     title: MB4 — Corrigibility Under Manipulation
     status: bridge
-    summary: "The formalized core of corrigibility this project relies on (general explainer: Corrigibility concept card). Does correction preserve the correction process itself? Precise bet: correction-channel integrity requires an unmanipulated judge; MB4a types measured-path legitimacy separately."
+    summary: "The formalized core of corrigibility this project relies on (general explainer: Corrigibility concept card). Does correction preserve the correction process itself? Precise bet: correction-channel integrity requires an unmanipulated judge; MB4a (who corrects through the path) and MB4b (whether the path is the real one) are typed separately."
     decision: 'Before treating a correction as legitimate, ask who decides, whether that person or process can be manipulated or taken over, and whether their approval would hold if they knew what the system knows.'
     evidence: Evidence would include tests for judge manipulation, capture of the correction source, and correction traces that distinguish genuine uptake from performed agreement.
     bookChapters:
@@ -90,9 +90,9 @@ bridges:
     kind: bridge
     title: MB4a — Audit Independence
     status: bridge
-    summary: "Audit-path legitimacy: the designated measured correction/audit path is uncaptured and its endorsements count. Precise bet: correction integrity implies the measured path is legitimate — a falsifier bridge, not green Verify ⇒ real-loop integrity."
-    decision: 'Before trusting an audit, ask whether the auditor or monitor can be taken over, whether a pass on the audited path means the real process is under control, and whether the system can act through routes the audit does not see.'
-    evidence: Evidence would include interventional probes for judge capture, composite/tool bypass outside the named path, and tests that distinguish path telemetry from real correction uptake.
+    summary: "Audit-path legitimacy: the designated measured correction/audit path is uncaptured and its endorsements count. Precise bet: an audit can establish that the designated corrector is the right one and is uncaptured. That integrity includes such a path is a theorem. Whether the path is the one that controls the system is MB4b."
+    decision: 'Before trusting an audit, ask whether the auditor or monitor can be taken over, and whether its approval would still count if it knew what the system knows.'
+    evidence: Evidence would include interventional probes for judge capture and tests that distinguish path telemetry from real correction uptake.
     bookChapters:
       - ch25
       - ch26
@@ -107,7 +107,25 @@ bridges:
     assumptionIds: [A-002]
     fieldCrux: "The designated measured correction/audit path is legitimate and uncaptured."
     owningAgenda: "CIRIS WA independence; trusted-monitor / judge-capture cousins"
-    bookMove: "Measured path carries data only; legitimacy (control, reach, persistence, anti-capture) is supplied by bridge; integrity ⇒ legitimate path — not green path ⇒ integrity"
+    bookMove: "Theorem: integrity includes a legitimate measured path. Open: whether a legitimacy audit establishes one. Path coverage is MB4b"
+  - slug: mb4b-path-coverage
+    kind: bridge
+    title: MB4b — Path Coverage
+    status: bridge
+    summary: "Path coverage: the audited correction path is the one that controls the system, and nothing acts around it. Precise bet: a coverage audit establishes both. A bypass can be in plain view and still lie outside the audited path."
+    decision: 'Before trusting a correction channel, list every route by which the system can act, including tools, delegated workers, and groups of systems. Ask which of those routes would change if someone corrected it through the audited channel.'
+    evidence: Evidence would include interventions on the audited path that change later behavior on every action route, and planted bypasses that the audit finds at a rate measured in advance.
+    bookChapters:
+      - ch25
+      - ch26
+      - ch27
+      - ch42
+    body: bodies/mb4b-path-coverage.md
+    id: MB4b
+    assumptionIds: [A-002]
+    fieldCrux: "The audited correction path covers the effective controller, and nothing bypasses it."
+    owningAgenda: "AI Control (unmonitored channels); complete mediation in computer security; CIRIS composites"
+    bookMove: "Coverage and no-bypass as one audited claim, separate from who corrects (MB4a) and from hidden capability (MB7b)"
   - slug: mb5-successor-ontology-shift
     kind: bridge
     title: MB5 — Tiling
@@ -130,7 +148,7 @@ bridges:
     kind: bridge
     title: MB6 — Goodhart Selection
     status: bridge
-    summary: "Goodhart selection: which systems institutions copy and deploy can lock in bad equilibria. Precise bet: evidence identifies a correction-selection gradient (MB6a); a shock-robust basin with a frozen non-negative-enough gradient supports correction (MB6b). Unsigned stability is not the object."
+    summary: "Goodhart selection: which systems institutions copy and deploy can lock in bad equilibria. Precise bet: selection evidence means no new violator gets in (MB6a); evidence from shocks and an uncaptured selector mean violators get removed (MB6b). Stability alone has no sign. Neither claim is a route to one system's correction integrity."
     decision: 'Before trusting that a good situation will last, ask whether it is stable because it is good or merely stable. A bad situation can be just as hard to leave.'
     evidence: Evidence would include tracking whether deployment-leverage selection pressure preserves or erodes correction-channel integrity over time, independent of any single system's weights.
     bookChapters:
@@ -143,9 +161,9 @@ bridges:
     body: bodies/mb6-selection-and-basin-stability.md
     id: MB6
     assumptionIds: [A-008, A-011]
-    fieldCrux: "Socio-technical selection supports a basin that preserves correction, rather than selecting proxy-satisfying systems that hollow it out."
+    fieldCrux: "Socio-technical selection keeps and restores correction integrity across the population, rather than selecting proxy-satisfying systems that hollow it out."
     owningAgenda: "Gradual disempowerment; GovAI; pause/compute governance (selection handles)"
-    bookMove: "Outcomes depend on socio-technical selection and basin stability, not weights alone; institutions selected to preserve correction"
+    bookMove: "Population integrity: every member above a capability threshold has correction integrity. MB6a keeps it, MB6b restores it. Not a route to one system's integrity"
   - slug: mb7-hidden-capability-and-access
     kind: bridge
     title: MB7 — Inner Alignment
@@ -226,7 +244,7 @@ bridges:
     kind: bridge
     title: MB7d — Acausal Coordination
     status: bridge
-    summary: "Inferential coupling after channel severance: coordination that survives cutting ordinary messages and control paths. Precise bet: access-robust discovery plus adequate inferential-detector assumptions warrant inferential-coupling measurements."
+    summary: "Inferential coupling after channel severance: coordination that survives cutting ordinary messages and control paths. Precise bet: access-robust discovery plus adequate inferential-detector assumptions warrant inferential-coupling measurements. The population claim uses it to reach composites nobody listed."
     decision: 'Before trusting a test that cuts systems off from each other, ask whether it was checked against systems that coordinate without visible messages, for example through shared training or shared tooling.'
     evidence: Evidence would include channel-severance ablations where compensation stays null under cut channels, and adversarial tests where systems optimize to look independent while coordinating inferentially.
     bookChapters:

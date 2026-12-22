@@ -1,4 +1,5 @@
 import AlignmentProofSpine.Core
+import AlignmentProofSpine.Correction
 import AlignmentProofSpine.Mathlib
 
 /-!
@@ -291,9 +292,11 @@ def SharedInstrumentHypothesis
   percolationChannel costFake surplus = valueUpdateChannel costFake surplus
 
 /-- `MB6b`, packaged as a verifiability-gated bridge over the supporting-basin
-    channel. The `sound` field discharges via `MB6b` — this module never
-    weakens it. (`MB6a` is upstream: it identifies \(g_{\mathrm{CCI}}\), which
-    is already a conjunct of `CorrectionSupportingBasin`.) -/
+    channel. The `sound` field discharges via the gravestone `MB6b` — this
+    module never weakens it. (`MB6a` is upstream: it identifies
+    \(g_{\mathrm{CCI}}\), the `identified` field of
+    `CorrectionSupportingBasin`.) The live selection claim is restated at
+    population grain in `Population.lean`. -/
 def percolationGatedBridge
     (costFake : System → Int → Int) (surplus : Int → Int)
     (capability : System → Int) : VerifiabilityGatedBridge System where

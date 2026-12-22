@@ -8,7 +8,12 @@ const siteRoot = path.resolve(scriptDir, "..");
 const repoRoot = path.resolve(siteRoot, "..");
 
 const sourcePath = path.join(repoRoot, "metadata", "safety-case-model.yml");
-const evidencePath = path.join(repoRoot, "formal", "AlignmentProofSpine", "Evidence.lean");
+const leanScanPaths = [
+  path.join(repoRoot, "formal", "AlignmentProofSpine", "Evidence.lean"),
+  path.join(repoRoot, "formal", "AlignmentProofSpine", "Correction.lean"),
+  path.join(repoRoot, "formal", "AlignmentProofSpine", "FieldInterfaces.lean"),
+  path.join(repoRoot, "formal", "AlignmentProofSpine", "Population.lean")
+];
 const outputPath = path.join(siteRoot, "src", "data", "safety-case-model.json");
 
 function leanIdentifiers(text) {
@@ -20,8 +25,10 @@ function leanIdentifiers(text) {
 }
 
 const raw = yaml.load(await readFile(sourcePath, "utf8"));
-const evidenceText = await readFile(evidencePath, "utf8");
-const leanIds = leanIdentifiers(evidenceText);
+const leanIds = new Set();
+for (const leanPath of leanScanPaths) {
+  for (const id of leanIdentifiers(await readFile(leanPath, "utf8"))) leanIds.add(id);
+}
 
 const drift = [];
 for (const node of raw.nodes ?? []) {

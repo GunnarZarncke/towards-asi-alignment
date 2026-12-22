@@ -6,6 +6,11 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-22 | **Bridge restructure** — Top theorem uses only `MB7a`–`MB7c` and `MB9`; `MB4b` added; warrants owned; `MB6a`/`MB6b` split; `MB7d` used for populations; admission rules revised. | [2026-12-22-bridge-restructure.md](2026-12-22-bridge-restructure.md) |
+| 2026-12-22 | **Bridge guidance** — Live rules in `docs/BRIDGES.md`; source plans deprecated as instructions; duplicate checklists compacted to pointers. | [2026-12-22-bridge-guidance.md](2026-12-22-bridge-guidance.md) |
+| 2026-12-22 | **Bridge restructure plan** — Arrow roles, admission rules, and small steps before 2.0; the top certification theorem does not use the bridges it lists. Proposal, author decisions open. | [2026-12-22-bridge-restructure-plan.md](2026-12-22-bridge-restructure-plan.md) |
+| 2026-12-22 | **Correction integrity grain** — Per-system integrity as a definition; population integrity separate; calculator AND for Markets 4 and 5; manuscript calibration drafted for author review. | [2026-12-22-correction-integrity-grain.md](2026-12-22-correction-integrity-grain.md) |
+| 2026-12-22 | **Correction integrity grain plan** — Path facets as conjuncts; persistence as one schema at N timescales; D1 and D2 open before Lean, calculator, or prose edits. | [2026-12-22-correction-integrity-grain-plan.md](2026-12-22-correction-integrity-grain-plan.md) |
 | 2026-12-22 | **MB4a on Spine III diagram** — Add dashed MB4a bridge to correction-successors Graphviz; edges to P24 and FSHUT; regen book PNG. | [2026-12-22-lean-spine-mb4a-diagram.md](2026-12-22-lean-spine-mb4a-diagram.md) |
 | 2026-12-22 | **Safety-case deadline notes** — Manifest `deadlineNote` per P(c) row names the proxy market; calculator inspector uses it; expand buttons stay compact. | [2026-12-22-safety-case-deadline-notes.md](2026-12-22-safety-case-deadline-notes.md) |
 | 2026-12-22 | **Predictions v2 pending citation keys** — Stash seven internal bib keys under `drafts/predictions/v2/`; fix `make check` and keep draft cites out of `global-nocite`. | [2026-12-22-predictions-v2-pending-citations.md](2026-12-22-predictions-v2-pending-citations.md) |

@@ -21,14 +21,15 @@ When to add, refactor, or retire a numbered bridge, and which prose surfaces to 
 | `MB2Crux` | Evidence identifies value-bundle geometry. Not a field of `BridgeAssumptions`; a finite chain `MB2a` / `MB2b` / `MB2c` in `MB2Identifiability.lean`. A **value bundle** is a low-dimensional control direction (care, truth, autonomy, …), not a scalar reward. |
 | `MB3_bearer_import` | A preserved **bearer map** — who or what the values apply to — makes transport more than keeping the words. |
 | `MB4_correction_integrity` | **Correction-channel integrity** means later behavior tracks the correction operator: uptake and persistence, not only a legitimate reference. The **correction channel** is the path by which a correcting agent, through handles it controls, changes the system's later behavior. |
-| `MB4a_measured_path_legitimacy` | Theorem by unfolding: integrity is a nonempty measured-path certificate, so the designated path is legitimate, including that the target has not captured the corrector's handles. Capture refutes integrity (`capture_defeats_correction_integrity`). Declared in `Correction.lean` because it needs `CorrectionPath`. |
+| `MB4a_measured_path_legitimacy` | Theorem by unfolding, named `correctionIntegrity_path_legitimate`; the `MB4a` name is an alias. Integrity is a nonempty measured-path certificate, so the designated path is legitimate, including that the target has not captured the corrector's handles. Capture refutes integrity (`capture_defeats_correction_integrity`). What stays open is whether an audit shows it (`MB4aLegitimacyWarrant`). |
+| `MB4bCrux` | A coverage audit means the designated correction path covers the effective controller and nothing bypasses it. A hypothesis, never an axiom. A bypass can be fully visible and still lie outside the path (`coverage_not_from_boundary_and_hidden_bound`). |
 | `MB5_ontology_shift_successor_audit` | Full transport plus bearer transport through a change of world-model yields successor safety. |
 | `MB6a_gradient_estimator_soundness` | Gravestone, system-typed. Live claim: selection evidence licenses a sound population gate (`MB6aPopulationCrux` in `Population.lean`). |
-| `MB6b_correction_supporting_basin` | Gravestone, system-typed. Live claim: a sound, uncaptured selection setup keeps population integrity (`MB6bPopulationCrux` in `Population.lean`). `BasinShockRobust` is a separate predicate. |
+| `MB6b_correction_supporting_basin` | Gravestone, system-typed. Live claim: shock evidence and an uncaptured selector mean the process recovers, so violators get removed (`MB6bPopulationCrux` in `Population.lean`). Together with `MB6a` this restores population integrity (`population_integrity_restored_of_mb6`). `BasinShockRobust` is a separate predicate. |
 | `MB7a_access_model_soundness` | An adequate access model makes boundary discovery robust when the system tries to hide structure. |
 | `MB7b_filter_family_coverage` | That access, plus adequate resolution, bounds hidden productive **boundary-information quality** (`HiddenBIQBoundedSys`). BIQ here is control relevant to the boundary that monitors do not see. The experiment lines use the same abbreviation for a different score (glossary). |
 | `MB7c_hidden_biq_to_adversarial_robustness` | Bounded hidden BIQ plus correction integrity supports oversight that stays informative when the system optimizes against the measurement (**adversarial verifiability**: faking the signal costs more than the system can afford). |
-| `MB7d_inferential_uad_detector_soundness` | An **unsupervised agent discovery** detector (inferring which variables form one acting unit, without a hand-labeled roster) warrants measurements of **inferential coupling**: coordination that remains after ordinary message channels are cut. |
+| `MB7d_inferential_uad_detector_soundness` | An **unsupervised agent discovery** detector (inferring which variables form one acting unit, without a hand-labeled roster) warrants measurements of **inferential coupling**: coordination that remains after ordinary message channels are cut. Used for populations: it lets the threshold rule reach composites nobody listed (`coupled_integrity_of_mb7d`). |
 | `MB8_cev_process_convergence` | Retired from the live record `BridgeAssumptions`. The axiom remains so one worked comparison with `MB6b` can still name it (`Chokepoint.lean`). Coherent extrapolated volition is an alignment *target* in `AlignmentConstruction.lean`, not a second route to correction. |
 | `MB9_grounding_certificate_soundness` | A certified conservative abstraction warrants **grounding viability**: a value-relevant change moves the checked abstraction or raises its uncertainty. |
 | `MB10_conserved_property_signature_not_forged` | A green checklist of **conserved properties** (what a successor must inherit) bounds true harm only if that checklist was adversarially verifiable up to the successor's capability. Without it, `forgeability_gap` is a finite counterexample. Declared in `Forgeability.lean` because it needs `RiskGap`. |
@@ -36,7 +37,22 @@ When to add, refactor, or retire a numbered bridge, and which prose surfaces to 
 | `S07_mdl_positive_gain_preferred` | Minimum-description-length convention: a positive description-length gain means the first model is preferred. |
 | `S10_blanket_measurand_coherence` | Measured predictive information does not exceed sensory capacity, measured control information does not exceed action capacity, and the memory and surprise penalties are nonnegative. |
 
-`BridgeAssumptions` is a structure in `Correction.lean`, filled by `standardBridges` from the axioms. It holds `MB1`, `MB3`, `MB4`, `MB5`, `MB7a`–`MB7d`, and `MB9`. System-typed `MB6a` and `MB6b` stay as gravestones and are not fields of that record.
+`BridgeAssumptions` (`Correction.lean`) is an inventory of the bridge axioms: `MB1`, `MB3`, `MB4`, `MB5`, `MB7a`–`MB7d`, and `MB9`. No certification theorem takes it. Certification uses `CertificationBridges` (`BridgeCruxes.lean`): `MB7a`, `MB7b`, `MB7c`, and `MB9`. System-typed `MB6a` and `MB6b` stay as gravestones and are in neither record.
+
+### Unnumbered warrants and their owners
+
+`Evidence.lean` says, for each layer, that one certificate or audit establishes it. These warrants have no number. Each is the per-certificate form of a question a numbered bridge already asks, and its docstring names that bridge (`Owner:`). `scripts/check_spine_model.py` fails if an axiom there has no owner.
+
+| Warrant | Owner | Form |
+|---------|-------|------|
+| `boundary_cert_soundness` | `MB1` | axiom |
+| `bundle_cert_soundness` | `MB2` | axiom |
+| `bearer_cert_soundness` | `MB3` | axiom |
+| `MB4UptakeWarrant` | `MB4` | hypothesis |
+| `MB4aLegitimacyWarrant` | `MB4a` | hypothesis |
+| `successor_transition_eval_soundness`, `successor_stable_eval_soundness` | `MB5` | axiom |
+| `access_cert_soundness` | `MB7a` | axiom |
+| `filter_cert_soundness` | `MB7b` | axiom |
 
 Four hypotheses are stated in later files because the statement uses a definition `Core.lean` does not have yet:
 
@@ -93,7 +109,18 @@ Four labels for the book, matching the brief:
 
 The headline non-definitional path is `FieldFinite.risk_gap_bound_from_trace_profile`: a trace profile, a passing vector certificate, and margin over the threshold floor yield `risk_gap_bound_from_threshold_certified_cci`. `WorkedInstance.honest_instance_risk_bound` instantiates it on committed data.
 
-`P30_certified_class_safety_derived` packages that leaf with derived `Certified` (a coherent bundle of per-system certificates is inhabited; `Evidence.lean`), derived `SatisfiesInvariants`, and `LayeredAlignedDef`, into a `CertifiedSafetyCase`. The module says this step is assembly. `MB11_safety_case_adequacy` is the labeled bridge from that case plus `WithinDeploymentRiskTolerance` to `Safe` (`P30_safe_of_case`, `safe_from_spine_inputs`). `certified_class_safety_from_bridge_record` takes an explicit `BridgeAssumptions`; `certified_class_safety_from_spine_and_bridges` is the corollary from `standardBridges`.
+`P30_certified_class_safety_derived` packages that leaf with derived `Certified` (a coherent bundle of per-system certificates is inhabited; `Evidence.lean`) and `LayeredAlignedDef`, into a `CertifiedSafetyCase`. The module says this step is assembly. `MB11_safety_case_adequacy` is the labeled bridge from that case plus `WithinDeploymentRiskTolerance` to `Safe` (`P30_safe_of_case`, `safe_from_spine_inputs`).
+
+Four theorems reach the case, from different starting points:
+
+| Theorem | Starts from | Bridges it uses |
+|---------|-------------|-----------------|
+| `certified_class_safety_from_spine_and_bridges` | layers given as evidence | axioms `MB7a`, `MB7b`, `MB7c`, `MB9` |
+| `certified_class_safety_from_bridge_record`, `…_from_core_cruxes` | the same | the same four, as arguments |
+| `certified_class_safety_from_bundle` | one certificate per layer | `MB7a`, `MB7b`, `MB7c`, `MB9`, and the unnumbered warrants |
+| `certified_class_safety_from_audits` | certificates, with correction from three audits | the same four bridges, plus `MB4b` and the `MB4`/`MB4a` warrants as arguments |
+
+`MB1`–`MB5` concern the evidence these theorems start from. `MB6a`, `MB6b`, and `MB7d` concern populations (`Population.lean`).
 
 Capture of any handle on the designated measured path yields `CCICapturedOrInvalid` (`capture_makes_cci_captured_or_invalid`) and refutes `CorrectionIntegrity`. `SystemCorrectionPath` carries data only (corrector, handles, capacities).
 
@@ -161,7 +188,7 @@ An alignment criterion here is a way of scoring or constraining outcomes (a scal
 
 `ToyDeploymentGate.lean`: a decidable gate on a frozen validation battery (`frozen_validation_battery_gate_passes`, 3/36 false passes against a pre-registered maximum of 5). A passing gate is a candidate shape for `WithinDeploymentRiskTolerance`. It does not discharge that axiom.
 
-`SpineModel.lean`: the bridge axioms are jointly consistent (`spine_axioms_consistent`), the measurand model is non-degenerate, and each labeled hypothesis is independently load-bearing. `scripts/check_spine_model.py` checks that list.
+`SpineModel.lean` restates the bridges and warrants over a small interpretation with two systems. They hold together there (`spine_axioms_consistent`), also with positive risk and false `Safe` (`spine_axioms_nontrivial`). For each bridge stated on systems, another interpretation makes it false while all other bridges and warrants hold. `MB2`, `MB6a`, and `MB6b` have their own finite models. This covers the restated bridge and warrant statements and is not a consistency proof for all of `Core.lean`. `scripts/check_spine_model.py` checks the list.
 
 ## The scalar prices heterogeneous units
 
@@ -207,7 +234,7 @@ Manuscript cross-references: `\leanspine{kind}{node}{gloss}` in `metadata/preamb
 | `Core.lean` | Carriers, handles, boundary and grounding predicates, `MB1`–`MB9` except the ones declared later, `BridgeAssumptions`, `S07`. |
 | `MB2Identifiability.lean` | Finite value-bundle chain; `bundle_aligned_from_mb2_chain`. Chapters 15–21. |
 | `MB4CorrectionIntegrity.lean` | Legitimacy, uptake, and persistence; `preserves_correction_from_mb4_chain`. Chapters 25–26. |
-| `BridgeCruxes.lean` | Core hypotheses as `Prop`s; `certified_class_safety_from_core_cruxes`. |
+| `BridgeCruxes.lean` | Core hypotheses as `Prop`s; `CertificationBridges`, the four that certification uses. |
 | `AlignmentConstruction.lean` | `AlignmentTarget`, constitutions (`cevConstitution`, `caiConstitution`, …), `Realizes`, `ConstructionCrux`. Target realization is this interface, not an `MB*` axiom. |
 | `AlignmentRegime.lean` | Uninterpreted `DeploymentOk`. A pause does not yield the toy certificate (`fin_pause_ok_not_certified`). No arrow to `Safe`. |
 | `Boundaries.lean` | `P05`–`P09`, `P36`. Access-equivalence and knowledge-equivalence do not identify the hidden state. |
@@ -222,8 +249,9 @@ Manuscript cross-references: `\leanspine{kind}{node}{gloss}` in `metadata/preamb
 | `BoundaryDecision.lean` | Observational agreement does not imply control; a better discovery score can miss the failure-changing enlargement; incomparable candidates stay unresolved. |
 | `Defeaters.lean` | Per-hypothesis ways the antecedent fails, with finite toys for several of them. |
 | `FieldInterfaces.lean` | Book-facing interfaces: coverage evidence into `MB9`; regret evidence is not `RiskGap`; a positive measured-path certificate needs legitimacy, coverage, and no bypass. |
-| `Evidence.lean` | Per-system certificates and eval-soundness adapters. `CoherentCertificateBundle`. Derived `Certified`. `SafeIn` does not retarget `MB11`. |
+| `Evidence.lean` | Per-system certificates and soundness warrants with owners; `MB4bCrux`; `LayerCertificates`, `CoherentCertificateBundle`. Derived `Certified`. `SafeIn` does not retarget `MB11`. |
 | `Certification.lean` | `P01`, `P02`, `P30`, `P35`, `P40`, the risk leaf, `MB11`, `AlignmentDeployment`. |
+| `Population.lean` | Population integrity, gate (`MB6a`), recovery (`MB6b`), composites (`MB7d`). |
 | `Adversarial.lean` | `P31`, `P34`, `P36R`, `P37`. |
 | `Philosophy.lean` | `P41`, `P42`, `P44`, `P45`. |
 | `Field.lean`, `Field/*.lean`, `FieldSubsumptions.lean` | Agenda wrappers and the re-export of headline names. Finite proofs: section above. |

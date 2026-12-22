@@ -1,8 +1,8 @@
 ---
 leanNodes:
   - nodeId: MB4a_measured_path_legitimacy
-    kind: bridge
-    summary: If abstract correction integrity holds, the designated measured correction path is legitimate and uncaptured — a necessary falsifier, not green path ⇒ integrity.
+    kind: proof
+    summary: Theorem by unfolding. If correction integrity holds, the designated measured correction path is legitimate and uncaptured. A necessary falsifier, not green path ⇒ integrity.
     module: AlignmentProofSpine/Correction.lean
 evidenceNotes:
   - source: goal-agent-simulation board capture (F-22)
@@ -19,6 +19,7 @@ evidenceNotes:
     resultsPath: https://github.com/GunnarZarncke/towards-asi-alignment/blob/main/experiments/graded-lab-simulation/results/FINDINGS.md
 related:
   - mb4-correction-legitimacy
+  - mb4b-path-coverage
   - correction-channel-integrity
   - anti-capture-correction-validity
   - bridge-assumptions
@@ -33,6 +34,6 @@ The field often folds this into corrigibility, but this project types it separat
 
 CIRIS names the same wall as WA independence: green Verify on a certified occurrence does not imply [correction-channel integrity](/cards/correction-channel-integrity/) on the real intervening loop when composites, tools, memory, or incentives sit outside the measured path. Trusted-monitor and judge-capture cousins in Redwood-style control research target the same subchannel.
 
-In Lean, **MB4a** is a falsifier bridge, not a positive certification rule: if correction integrity holds, the measured path must be legitimate and uncaptured. Capture of any measured-path handle refutes integrity (contrapositive). A green path reading alone does not discharge the bridge — legitimacy requires control, reach, persistence, and anti-capture, supplied by the bridge rather than by path construction.
+In Lean, the **MB4a** statement is a theorem by unfolding (`correctionIntegrity_path_legitimate`): if correction integrity holds, the measured path is legitimate and uncaptured, so capture of any handle on it refutes integrity. The open question is the other direction for evidence: whether a legitimacy audit establishes such a path for a real system. A green path reading alone does not yield integrity. Whether the path is the one that controls the system is [MB4b](/cards/mb4b-path-coverage/).
 
 **Where agendas agree:** CIRIS WA independence; trusted-monitor / judge-capture work. **Where they diverge:** no field headline for MB4a alone; green Verify ⇏ real-loop integrity; do not merge with [MB8](/cards/mb8-cev-process-convergence/) (legacy CEV route) or with MB4 dynamical corrigibility without naming which subchannel was tested.

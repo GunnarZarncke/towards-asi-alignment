@@ -171,26 +171,32 @@ Novel bearer admission & 17 & bearer admission beside $\mathrm{MB3}$ transport \
 \end{tabular}
 \end{center}
 
-\subsection{Correction integrity OR}
+\subsection{Correction integrity AND}
 
-Members: correction uptake (Market~4, $\mathrm{MB4}$), auditor independence (Market~5, $\mathrm{MB4a}$), correction under shocks (Market~16, $\mathrm{MB6b}$).
-With route dependence $\rho\in[0,1]$ and member leaves $\ell_4,\ell_5,\ell_{16}$,
+Members: correction uptake (Market~4, $\mathrm{MB4}$) and auditor independence (Market~5, $\mathrm{MB4a}$).
+These are conjuncts of one system's correction integrity, not alternative routes.
+With route dependence $\rho\in[0,1]$ and member leaves $\ell_4,\ell_5$,
 \begin{equation}
-\label{eq:correction-or}
+\label{eq:correction-and}
   \phi_{\text{correction}}
-  = \rho\,\max(\ell_4,\ell_5,\ell_{16})
-  + (1-\rho)\bigl(1 - (1-\ell_4)(1-\ell_5)(1-\ell_{16})\bigr).
+  = \rho\,\min(\ell_4,\ell_5)
+  + (1-\rho)\,\ell_4\ell_5.
 \end{equation}
-Markets~4, 5, and~16 share measurements; $\rho=1$ is the shared-instrument max, $\rho=0$ the independent OR \cite{dependenceWarnings,safetyCaseModel}.
+Markets~4 and~5 share measurements; $\rho=1$ is the shared-instrument min, $\rho=0$ the independent product \cite{dependenceWarnings,safetyCaseModel}.
+A YES on one market does not discharge the other.
 
-\subsection{Correction-supporting basin OR}
+\subsection{Goodhart Selection}
 
-Members: selection estimate (Market~7, $\mathrm{MB6a}$) and Market~16 again (one deadline $p_{16}$ for both ORs).
+Members: selection estimate (Market~7, restated $\mathrm{MB6a}$) and selection under shocks (Market~16, restated $\mathrm{MB6b}$).
+The factor is scope-gated: $\sigma$ is the chance this deployment sits in a selection population.
+Shared $u$ and $\tau$ stay a known approximation while the factor is only switched on.
 \begin{equation}
-\label{eq:basin-or}
-  \phi_{\text{basin}}
-  = \rho'\,\max(\ell_7,\ell_{16})
-  + (1-\rho')\bigl(1 - (1-\ell_7)(1-\ell_{16})\bigr).
+\label{eq:goodhart-and}
+  \phi_{\text{Goodhart}}
+  = (1-\sigma) + \sigma\Bigl(
+      \rho'\,\min(\ell_7,\ell_{16})
+      + (1-\rho')\,\ell_7\ell_{16}
+    \Bigr).
 \end{equation}
 
 \subsection{Full product order}
@@ -205,7 +211,7 @@ Members: selection estimate (Market~7, $\mathrm{MB6a}$) and Market~16 again (one
     \phi_{\text{adversarial}}\,
     \phi_{\text{coherence}}\,
     \phi_{\text{correction}}\,
-    \phi_{\text{basin}}\,
+    \phi_{\text{Goodhart}}\,
     \phi_{\text{hidden coordination}}\,
     \phi_{\text{novel bearer}}.
 \]

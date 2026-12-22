@@ -8,18 +8,33 @@ This file records **current practice**. Open proposal is [`drafts/plans/spine/sp
 
 ## What a bridge is
 
-A **bridge** is a named empirical or philosophical implication the argument uses and Lean does not prove. The public roster is `MB1`–`MB11`, including `MB4a`. Appendix B maps that roster, and the manuscript `A-*` boxes, onto standing field problems.
+A **bridge** is a named empirical or philosophical implication the argument uses and Lean does not prove. The public roster is `MB1`–`MB11`, including `MB4a` and `MB4b`. Appendix B maps that roster, and the manuscript `A-*` boxes, onto standing field problems.
 
-Reader-facing `A-*` keys are a different list. Construction (`AlignmentTarget`, `ConstructionCrux`) is a different interface. Certificate tokens and eval-soundness adapters in `Evidence.lean` are empirical and unnumbered.
+### Roles
+
+Every arrow in the argument has one of four roles. The role says what evidence could support it and what would refute it.
+
+| Role | Shape | Examples |
+|------|-------|----------|
+| **Warrant** | evidence about a system ⇒ a predicate of that system | `MB1`, `MB9`, `MB4b`, every `*_soundness` axiom in `Evidence.lean` |
+| **Step** | predicates ⇒ a further predicate, no new evidence | `MB7b`, `MB7c`, `MB7d` |
+| **Transfer** | a predicate survives a change of system, substrate, or population | `MB3`, `MB5`, `MB6a`, `MB6b` |
+| **Closure** | a finished case and a tolerance ⇒ a verdict about harm | `MB10`, `MB11` |
+
+A certification argument reads in that order: warrants establish the layers, steps combine them, transfers carry them across change, a closure turns the case into a verdict. A step whose antecedent is really evidence should be restated as a warrant.
+
+### Kinds
 
 | Kind | Lean shape | Public number? |
 |------|------------|----------------|
-| Live bridge | `axiom MB*`, or a `*Crux` `Prop` a theorem takes as a hypothesis (`MB2Crux`) | Yes |
-| Became a theorem | `theorem` that keeps the old name so citations resolve (`MB4a`) | Number stays; status is theorem |
+| Live bridge | `axiom MB*`, or a `*Crux` `Prop` a theorem takes as a hypothesis (`MB2Crux`, `MB4bCrux`, `MB6aPopulationCrux`) | Yes |
+| Became a theorem | Theorem under a content name, plus an `alias` with the old `MB*` name so citations resolve (`MB4a` → `correctionIntegrity_path_legitimate`) | Number stays; status is theorem |
 | Gravestone | Axiom kept so an old instance still compiles, or a retired card (`MB8`; system-typed `MB6a`/`MB6b`) | Number stays; not on the live path |
-| Adapter | Unnumbered soundness axiom (`boundary_cert_soundness`, …) | No |
+| Owned warrant | Unnumbered soundness axiom (`boundary_cert_soundness`, …) or warrant hypothesis (`MB4UptakeWarrant`) | No; its docstring names the owning row |
 | Convention or vote | `S07`, `S10`, `WithinDeploymentRiskTolerance` | No |
 | Sub-obligation | Typed inside an existing row (bearer admission inside `MB3`; U-17) | No |
+
+Only bridges carry an `MB*` name. A theorem gets a content name.
 
 A bridge is never hidden inside a definition. Check the theorem signature for explicit hypotheses and `#print axioms` for global ones.
 
@@ -27,18 +42,38 @@ A bridge is never hidden inside a definition. Check the theorem signature for ex
 
 ## Do not add a numbered bridge without a reason
 
-A new `MB*` number, letter, or global bridge axiom is an author decision. Default: keep the claim on an existing row, as a field-local model, or as an unnumbered adapter.
+A new `MB*` number, letter, or global bridge axiom is an author decision. Default: keep the claim on an existing row, as a field-local model, or as an unnumbered warrant owned by an existing row.
+
+### Admission
 
 Add a number only when **all** of the following hold:
 
-1. **Named implication.** Object, antecedent, and consequent are stated. A bare predicate is vocabulary. A tolerance is a vote.
-2. **Still open.** The implication does not follow from the definitions. If it becomes provable, keep the number and mark the Lean status as a theorem.
-3. **Distinct conclusion.** The book adopts a conclusion no existing row already represents. Precedent: misspecification stayed on `MB1`/`MB9`; regret stayed a side channel; logical induction stayed exclude-by-reference. Live short form: [`drafts/plans/field/field.md`](../drafts/plans/field/field.md).
-4. **A manuscript or certification claim consumes it.** Field-local Lean, a market, or a matrix cell is not enough. Promote only when a book claim actually uses the evidence.
+1. **Named implication, with a role.** Object, antecedent, and consequent are stated, and the arrow has one of the four roles. What is held fixed (system, population, handle set, capability threshold) is stated too. A bare predicate is vocabulary. A tolerance is a vote.
+2. **Still open.** The implication does not follow from the definitions, or from existing rows together. If it becomes provable, keep the number and mark the Lean status as a theorem.
+3. **Refutable.** A model makes the antecedent true and the consequent false while the other rows hold. A constant antecedent does not count. `Defeaters.lean` names the failure in words a reviewer could check.
+4. **Non-circular.** The antecedent does not contain the conclusion, and does not have a free `Prop` field that a caller could fill with `True`. Evidence is an opaque predicate or a parameter of the theorem.
+5. **Distinct conclusion.** The book adopts a conclusion no existing row already represents. Precedent: misspecification stayed on `MB1`/`MB9`; regret stayed a side channel; logical induction stayed exclude-by-reference. Live short form: [`drafts/plans/field/field.md`](../drafts/plans/field/field.md).
+6. **It lands.** A named theorem reads the conclusion at the type the bridge produces, and a manuscript or certification claim uses that theorem. Field-local Lean, a market, or a matrix cell is not enough.
 
-If a future pass accepts a new bridge, it should add: defeater, independence witness, axiom-ledger entry, `formal/README.md` / Appendix G / Appendix B documentation, graph node, card, and field-matrix column if the public roster grows.
+**A letter instead of a number.** Split a row only when the parts can fail separately: a model where the first holds and the second fails, and one the other way round. Otherwise it stays one row. `MB4a`/`MB4b` and `MB6a`/`MB6b` have such pairs (`legitimacy_and_coverage_separate`, `gate_and_recovery_separate` in `SpineModel.lean`).
 
-Prefer a `Prop` hypothesis or an unnumbered adapter over a new global `axiom`.
+**Form.** Use a `Prop` hypothesis for a new bridge. Do not add a global `axiom`. The existing global `MB*` axioms stay.
+
+**Owned warrants.** Every soundness axiom in `Evidence.lean` has an `Owner:` line naming the row whose empirical question it asks for one certificate. `check_spine_model.py` enforces this. A warrant that fits no row is a candidate bridge and goes through the list above.
+
+A new bridge ships with: defeater, independence witness, axiom-ledger entry for the theorem that uses it, `formal/README.md` / Appendix G / Appendix B documentation, graph node, and card. It gets a field-matrix column only when evidence rows exist for it; otherwise set `matrixColumn: false` in the field registry.
+
+### How the current rows stand
+
+These rows predate the list and keep their numbers. The gaps are recorded so nobody reads the roster as uniform.
+
+| Row | Gap |
+|-----|-----|
+| `MB1`, `MB5` | The certification theorem takes the layer as a hypothesis or through an owned warrant, so the numbered axiom itself does not land there. |
+| `MB2`, `MB3` | They land in the bundle and bearer chapters. Certification reads the transport layers through owned warrants. |
+| `MB4` | The numbered axiom concerns handles across an update. Its evidence-side use is `MB4UptakeWarrant`. |
+| `MB6a`, `MB6b`, `MB7d` | They land in `Population.lean`, outside single-system certification. |
+| `MB10`, `MB11` | Closures. They land after certification and are not in its footprint. |
 
 ---
 
@@ -56,8 +91,9 @@ A bridge change is unfinished while any citing surface still describes the old s
 
 - Matching `formal/AlignmentProofSpine/*.lean` module; docstring states live / theorem / gravestone.
 - `formal/axiom-ledger.json` via `python3 formal/scripts/check_axiom_budget.py --update` after an intentional footprint change.
-- `SpineModel.lean` independence list and `formal/scripts/check_spine_model.py`.
+- `SpineModel.lean` independence list and `formal/scripts/check_spine_model.py` (also checks `Owner:` lines in `Evidence.lean`).
 - `Defeaters.lean` signal for the failure mode.
+- `context/lean_graph_node_aliases.json` when a declaration behind a graph node is renamed.
 - Graphs under `context/lean_proof_graphs/` and `context/lean_proof_dependency_graph.dot`; regenerate book PNGs if the figure changed.
 
 **Manuscript**

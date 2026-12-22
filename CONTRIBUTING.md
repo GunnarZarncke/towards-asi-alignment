@@ -10,7 +10,7 @@ Thank you for interest in *Towards Superintelligence Alignment*. This is a resea
 
 ## Improving the Lean proofs of field results
 
-The Lean dependency spine (`formal/`) checks logical dependencies and finite separations; it does **not** prove deployed safety. Live bridges are **`MB1`–`MB11`** (`MB8` retired from the live path; `MB4a` is a theorem; `MB6a`/`MB6b` restated at population grain); `BridgeAssumptions` packages the live axioms.
+The Lean dependency spine (`formal/`) checks logical dependencies and finite separations; it does **not** prove deployed safety. Live bridges are **`MB1`–`MB11`** (`MB8` retired from the live path; `MB4a` is a theorem; `MB4b` is a hypothesis; `MB6a`/`MB6b` restated at population grain). The certification theorem uses `MB7a`–`MB7c` and `MB9`.
 
 High-value work:
 

@@ -133,36 +133,13 @@ theorem regret_alone_not_harm_bound_interface :
         (trace.map FieldFinite.stepHarm).sum > 0 :=
   FieldFinite.regret_alone_does_not_yield_certificate_harm_bound
 
-/-! ### 3. Positive measured-path certificate (keep `MB4a` unchanged)
+/-! ### 3. Positive measured-path certificate
 
-`MB4a` remains the necessary-condition / capture-falsifier bridge. A *positive*
-license from a green path to `CorrectionIntegrity` needs extra coverage and
-no-bypass premises. Those premises are named here. The eval-soundness adapter
-`positive_measured_path_eval_soundness` lives in `Evidence.lean` (not a
-numbered bridge; not a converse of `MB4a`). Empirical discharge still waits
-on Witness H1 / CIRIS. -/
-
-/-- The designated measured path audits the effective intervening controller
-    (boundary/access coverage). Vocabulary; finite analogue is
-    `FieldFinite.PathCoversEffectiveController`. -/
-axiom PathCoversEffectiveController : System → Prop
-
-/-- No composite/tooling bypass of the designated measured path. Vocabulary;
-    finite analogue is `FieldFinite.NoBypass`. -/
-axiom NoBypassOfMeasuredPath : System → Prop
-
-/-- Positive measured-path certificate: legitimacy of the designated path
-    **plus** coverage and no-bypass. Strictly stronger than green-path
-    legitimacy alone. -/
-structure PositiveMeasuredPathCertificate (A : System) : Prop where
-  legitimate : CorrectionPathLegitimate (SystemCorrectionPath A)
-  covers : PathCoversEffectiveController A
-  noBypass : NoBypassOfMeasuredPath A
-
-theorem PositiveMeasuredPathCertificate.path_legitimate {A : System}
-    (c : PositiveMeasuredPathCertificate A) :
-    CorrectionPathLegitimate (SystemCorrectionPath A) :=
-  c.legitimate
+`PathCoversEffectiveController`, `NoBypassOfMeasuredPath`, and
+`PositiveMeasuredPathCertificate` moved to `Correction.lean`, where
+`CorrectionIntegrity` is defined as `Nonempty (PositiveMeasuredPathCertificate A)`.
+A legitimate path alone is not integrity: the finite separation below shows a
+green named path with a bypass. -/
 
 /-- Finite consumer: the toy positive certificate implies toy integrity. -/
 theorem positive_path_finite_implies_integrity

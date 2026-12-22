@@ -32,9 +32,10 @@ digraph MBBridgeDependencies {
   MB3  [label="MB3\nValue Referent"];
   MB4  [label="MB4\nCorrigibility"];
   MB4a [label="MB4a\nAudit Independence"];
+  MB4b [label="MB4b\nPath Coverage"];
   MB5  [label="MB5\nTiling"];
-  MB6a [label="MB6a\nGoodhart Selection\n(percolation → basin)"];
-  MB6b [label="MB6b\nGoodhart Selection\n(basin → correction)"];
+  MB6a [label="MB6a\nGoodhart Selection\n(sound gate)"];
+  MB6b [label="MB6b\nGoodhart Selection\n(recovery)"];
   MB7a [label="MB7a\nInner Alignment\n(access robustness)"];
   MB7b [label="MB7b\nInner Alignment\n(filter coverage)"];
   MB7c [label="MB7c\nInner Alignment\n(adversarial robustness)"];
@@ -53,13 +54,12 @@ digraph MBBridgeDependencies {
   MB7a -> MB7b [label="access robust\n→ hidden capability bounded"];
   MB7a -> MB7d [label="access robust\n→ inferential coupling valid"];
   MB7b -> MB7c [label="hidden capability bounded"];
-  MB7d -> MB6a [label="inferential evidence\n→ basin stability"];
+  MB7d -> MB6a [label="coupling measured\n→ composites on the roster"];
 
-  MB6a -> MB6b [label="basin stable\n→ correction integrity"];
-
-  MB6b -> MB7c [label="correction integrity"];
-  MB6b -> MB4  [label="correction integrity\n→ preserves correction"];
-  MB6b -> MB4a [label="correction integrity\n→ measured path legitimate"];
+  MB4a -> MB4  [label="legitimate path\n→ correction integrity"];
+  MB4b -> MB4  [label="path covers controller\n→ correction integrity"];
+  MB4a -> MB7c [label="correction integrity"];
+  MB4b -> MB7c [label="correction integrity"];
 
   MB8 -> MB4  [label="gravestone: not a live\nbackup to correction", style=dashed, color="#888888"];
   MB8 -> MB4a [label="gravestone", style=dashed, color="#888888"];
@@ -72,8 +72,10 @@ digraph MBBridgeDependencies {
   MB3  -> MB11 [label="bearer layer", color="#333333"];
   MB5  -> MB11 [label="successor layer", color="#333333"];
   MB9  -> MB11 [label="grounding layer", color="#333333"];
-  MB6a -> MB11 [label="basin layer", color="#333333"];
+  MB6a -> MB11 [label="population claim,\nbeside one system's case", style=dashed, color="#333333"];
+  MB6b -> MB11 [style=dashed, color="#333333"];
   MB7c -> MB11 [label="adversarial layer", color="#333333"];
   MB4  -> MB11 [label="correction operator", color="#333333"];
   MB4a -> MB11 [label="audit path", color="#333333"];
+  MB4b -> MB11 [label="path coverage", color="#333333"];
 }

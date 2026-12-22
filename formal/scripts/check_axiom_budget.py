@@ -34,25 +34,6 @@ TEX_OUT = REPO_ROOT / "metadata" / "axiom-budget-index.tex"
 NAMESPACE = "AlignmentProofSpine"
 CORE_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 BRIDGE_RE = re.compile(rf"^{re.escape(NAMESPACE)}\.MB\d")
-ALL_CORE_BRIDGES = {
-    "MB1_estimator_soundness",
-    "MB3_bearer_import",
-    "MB4_correction_integrity",
-    "MB5_ontology_shift_successor_audit",
-    "MB6a_gradient_estimator_soundness",
-    "MB6b_correction_supporting_basin",
-    "MB7a_access_model_soundness",
-    "MB7b_filter_family_coverage",
-    "MB7c_hidden_biq_to_adversarial_robustness",
-    "MB7d_inferential_uad_detector_soundness",
-    "MB9_grounding_certificate_soundness",
-}
-# MB10 (`AlignmentProofSpine.Forgeability`) is not a `Core.BridgeAssumptions`
-# field -- see that module's docstring -- so it is not part of `standardBridges`
-# and never joins `ALL_CORE_BRIDGES`'s "All MB1--MB9" theorems. It gets its own
-# collapse case below in case a future theorem invokes all ten.
-ALL_BRIDGES_WITH_MB10 = ALL_CORE_BRIDGES | {"MB10_conserved_property_signature_not_forged"}
-
 DEPENDS_RE = re.compile(
     r"'([\w.]+)' depends on axioms: \[(.*?)\]", re.DOTALL
 )
@@ -150,11 +131,6 @@ def bridge_list(axioms: list[str]) -> str:
     bridges = sorted(short_name(a) for a in axioms if classify(a) == "bridge")
     if not bridges:
         return "---"
-    bridge_set = set(bridges)
-    if bridge_set == ALL_BRIDGES_WITH_MB10:
-        return "All \\texttt{MB1}--\\texttt{MB10}"
-    if bridge_set == ALL_CORE_BRIDGES:
-        return "All \\texttt{MB1}, \\texttt{MB3}--\\texttt{MB9}"
     return ", ".join(rf"\leanid{{{b}}}" for b in bridges)
 
 
@@ -205,16 +181,14 @@ def render_tex(ledger_entries: list[dict]) -> str:
     lines.append("")
     lines.append(
         r"\emph{Core} = Lean/Mathlib axioms (\texttt{propext}, \texttt{Classical.choice}, "
-        r"\texttt{Quot.sound}). \emph{Bridges used} lists which of \texttt{MB1}--\texttt{MB11} "
-        r"(with lettered sub-bridges \texttt{MB4a}, \texttt{MB6a}/\texttt{MB6b}, "
-        r"\texttt{MB7a}--\texttt{MB7d}) "
-        r"the theorem actually invokes; ``---'' means none (bridges are either absent or "
+        r"\texttt{Quot.sound}). \emph{Bridges used} lists the numbered bridge axioms "
+        r"the theorem invokes; ``---'' means none (bridges are either absent or "
         r"supplied as an explicit hypothesis rather than a global axiom, as in "
-        r"\leanid{certified_class_safety_from_bridge_record}). \texttt{MB4a} (measured-path "
-        r"legitimacy, incl.\ anti-capture), \texttt{MB10} (successor forgeability), and "
-        r"\texttt{MB11} (safety-case adequacy) are declared "
-        r"outside \texttt{Core.BridgeAssumptions} and so "
-        r"never appear bundled into an ``All \texttt{MB1}--\texttt{MB9}'' cell. The "
+        r"\leanid{certified_class_safety_from_bridge_record}). \texttt{MB2}, \texttt{MB4b}, "
+        r"\texttt{MB6a}, and \texttt{MB6b} are always hypotheses, so they never appear in "
+        r"this column. The unnumbered warrants of \texttt{Evidence.lean} are counted under "
+        r"\emph{Vocab.}\ and appear in the footprint of "
+        r"\leanid{certified_class_safety_from_bundle}. The "
         r"statement-bearing imported field theorem "
         r"\leanid{OA2016_offpolicy_qlearning_convergence} (with its opaque condition "
         r"predicate \leanid{OAConvergenceConditions}) is counted under \emph{Vocab.}, which "

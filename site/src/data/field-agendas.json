@@ -2,7 +2,7 @@
   "meta": {
     "status": "field reference (2026-08-02 MB11 matrix pass) — clustered from [AISafety.com map](https://www.aisafety.com/map) (~352 listings → 24 matrix agendas after independence merges; 30 agenda records incl. field-building off-matrix). includes **Links** (official sites; map listings roll up in the clustering table). **Coverage matrix** below maps agenda × bridge cells to numbered, typed, sourced evidence. **Not** manuscript canon.  ",
     "inclusionTest": "An **agenda** row requires: (1) carrier org/program/person, (2) 3–7 signature terms, (3) stated intent to shape research/deployment/policy, (4) primary artifact (curriculum, constitution, technical agenda, eval suite, policy platform).\n\n**Not agendas (reference only):** funding pools (LTFF, SFF, Open Philanthropy), coworking hubs (LISA, Constellation, Meridian), resource directories (AISafety.com, AI Watch), individual blogs/newsletters unless they define a research lineage.\n\n**Training programs** (BlueDot, MATS, Apart, Kairos, seminar-style curricula) are one agenda **type** among others — vocabulary feeds the inter-agenda glossary; no per-curriculum index rows.",
-    "coverageIntro": "The **coverage matrix** catalogs **sourced evidence that an agenda touches a bridge crux**, independent of whether TSA adopts that agenda's constructive bet or ontology. Each catalog entry may carry **stance** (`direction`, `weight`) — whether the source mainly **advances** or **complicates** discharge on that crux (see [stance legend](#stance-marks) below).\n\n- **`Book treatment`** on each [agenda row](#agendas) states how *Towards Superintelligence Alignment* handles the agenda (substantive, peer, borderline, exclude-by-reference, etc.).\n- **Empty matrix cells (`—`)** mean no catalog entry in this pass — not \"out of book scope\" and not a claim the agenda is silent on the crux.\n- **Lean spine** carries bridges **`MB1`–`MB11`** incl. **`MB4a`**; App B crosswalk prose currently lists **`MB1`–`MB10`** only (App B update deferred).",
+    "coverageIntro": "The **coverage matrix** catalogs **sourced evidence that an agenda touches a bridge crux**, independent of whether TSA adopts that agenda's constructive bet or ontology. Each catalog entry may carry **stance** (`direction`, `weight`) — whether the source mainly **advances** or **complicates** discharge on that crux (see [stance legend](#stance-marks) below).\n\n- **`Book treatment`** on each [agenda row](#agendas) states how *Towards Superintelligence Alignment* handles the agenda (substantive, peer, borderline, exclude-by-reference, etc.).\n- **Empty matrix cells (`—`)** mean no catalog entry in this pass — not \"out of book scope\" and not a claim the agenda is silent on the crux.\n- **Lean spine** carries bridges **`MB1`–`MB11`** incl. **`MB4a`** and **`MB4b`** (path coverage; no matrix column until evidence is tagged to it).",
     "directionLegend": "Stance marks prefix tags on a +3 (+++, advances discharge) to −3 (−−−, complicates it) scale, with ± when direction is unclear.",
     "weightRubric": "| Weight | Meaning |\n|---|---|\n| **1** | Illustrative — early framing, partial result, or sibling evidence exists elsewhere |\n| **2** | Substantive — credible field contribution on this crux |\n| **3** | Landmark — agenda-defining or strongest known directional evidence on this crux |",
     "stanceMarksTable": "| Mark | direction | weight |\n|---|---|---|\n| `+` | support | 1 |\n| `++` | support | 2 |\n| `+++` | support | 3 |\n| `±` | unclear | — |\n| `−` | challenge | 1 |\n| `−−` | challenge | 2 |\n| `−−−` | challenge | 3 |\n| *(none)* | untagged legacy | — |",
@@ -6419,6 +6419,16 @@
       "fieldDiffer": "No field headline; often lumped into corrigibility; green Verify ⇏ real-loop integrity."
     },
     {
+      "key": "MB4b",
+      "noun": "Path Coverage",
+      "cruxWording": "The audited correction path covers the effective controller, and nothing bypasses it.",
+      "leanAxiom": "MB4bCrux",
+      "cardSlug": "mb4b-path-coverage",
+      "matrixColumn": false,
+      "fieldAgree": "Complete mediation in computer security; unmonitored channels in AI Control; CIRIS composites.",
+      "fieldDiffer": "Usually folded into monitoring or corrigibility; a visible bypass is not hidden capability. No column until evidence rows are tagged to it."
+    },
+    {
       "key": "MB5",
       "noun": "Tiling",
       "cruxWording": "Full value/bearer transport under ontology shift yields successor safety.",
@@ -6431,10 +6441,10 @@
     {
       "key": "MB6",
       "noun": "Goodhart Selection",
-      "cruxWording": "Socio-technical selection supports a basin that preserves correction, rather than selecting proxy-satisfying systems that hollow it out.",
+      "cruxWording": "Socio-technical selection keeps and restores correction integrity across the population, rather than selecting proxy-satisfying systems that hollow it out.",
       "leanAxiom": [
-        "MB6a_gradient_estimator_soundness",
-        "MB6b_correction_supporting_basin"
+        "MB6aPopulationCrux",
+        "MB6bPopulationCrux"
       ],
       "cardSlug": "mb6-selection-and-basin-stability",
       "fieldAgree": "Goodhart-as-selector; gradual disempowerment narrative; governance/pause on selection handles.",
@@ -6500,7 +6510,7 @@
       "matrixColumn": false,
       "gravestone": true,
       "fieldAgree": "MIRI CEV process/legitimacy underside — now factorized through AlignmentTarget / MB2–MB4.",
-      "fieldDiffer": "Retired as a matrix bridge; card is a gravestone. Peer outer targets ≠ this column; live correction path is MB4/MB4a plus basin support via MB6b."
+      "fieldDiffer": "Retired as a matrix bridge; card is a gravestone. Peer outer targets ≠ this column; live correction path is MB4/MB4a/MB4b."
     },
     {
       "key": "MB9",
@@ -6537,6 +6547,7 @@
     "MB3": "mb3-bearer-import",
     "MB4": "mb4-correction-legitimacy",
     "MB4a": "mb4a-measured-path-legitimacy",
+    "MB4b": "mb4b-path-coverage",
     "MB5": "mb5-successor-ontology-shift",
     "MB6": "mb6-selection-and-basin-stability",
     "MB7": "mb7-hidden-capability-and-access",
