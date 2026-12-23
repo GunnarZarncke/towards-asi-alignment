@@ -79,3 +79,10 @@ test("scopeGate drops the factor at sigma 0 and keeps it at sigma 1", () => {
   assert.equal(scopeGate(0.3, 1), 0.3);
   assert.equal(scopeGate(0.3, 0.5), 0.65);
 });
+
+test("scoped AND routes gate each member before multiplying", () => {
+  const sigma = 0.5;
+  const gated = (leaf: number) => scopeGate(leaf, sigma);
+  const product = conjunctProbability([0.2, 0.5].map(gated));
+  assert.equal(product, gated(0.2) * gated(0.5));
+});

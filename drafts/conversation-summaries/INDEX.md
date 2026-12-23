@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-24 | **Safety-case AND factors in product** — User asked to expand Correction integrity and Goodhart Selection in the Case passes produ... | [2026-12-24-safety-case-factor-expand.md](2026-12-24-safety-case-factor-expand.md) |
 | 2026-12-23 | **METR Anthropic control assessment field news** — User asked for a field-news card on METR’s 22 December 2026 Anthropic control assessment, using t... | [2026-12-23-metr-anthropic-control-assessment.md](2026-12-23-metr-anthropic-control-assessment.md) |
 | 2026-12-22 | **Safety-case component deadline notes** — User asked that each P(safety case) component deadline description mention the relevant market (b... | [2026-12-22-safety-case-deadline-notes.md](2026-12-22-safety-case-deadline-notes.md) |
 | 2026-12-22 | **Predictions v2 pending citation keys** — Run `make check` (citations failed on seven draft-only keys); park internal keys for safety-case ... | [2026-12-22-predictions-v2-pending-citations.md](2026-12-22-predictions-v2-pending-citations.md) |

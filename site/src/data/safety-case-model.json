@@ -204,7 +204,7 @@
         "scoped": true,
         "sigmaDefault": 0.2,
         "leanPredicate": "PopulationIntegrity",
-        "note": "Markets 7 (selection estimate, restated MB6a) and 16 (selection under shocks, restated MB6b) inform whether a selection population keeps correction integrity. The factor is the product of the two member leaves, scope-gated. Scope applies is the chance this deployment sits in such a population. Shared adoption and transfer stay a known approximation while this factor is only switched on.\n",
+        "note": "Markets 7 (selection estimate, restated MB6a) and 16 (selection under shocks, restated MB6b) inform whether a selection population keeps correction integrity. Each member leaf is scope-gated with the same σ (this deployment sits in a selection population), then the two gated factors multiply. Shared adoption and transfer stay a known approximation while this factor is only switched on.\n",
         "members": [
           "m7",
           "m16"

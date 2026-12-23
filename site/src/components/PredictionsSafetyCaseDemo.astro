@@ -59,6 +59,17 @@ const scopeRows = parameters.scope ?? [];
 const memberById = new Map(routeMembers.map((member) => [member.id, member]));
 const componentById = new Map(components.map((row) => [row.id, row]));
 
+const orRoutes = routes.filter((route) => (route.kind ?? "and") === "or");
+const expandedAndMembers = routes.flatMap((route) => {
+  if ((route.kind ?? "and") !== "and") return [];
+  return route.members
+    .map((memberId) => {
+      const member = memberById.get(memberId);
+      return member ? { route, member } : null;
+    })
+    .filter((row): row is { route: RouteSpec; member: RouteMember } => Boolean(row));
+});
+
 const forecastMarkets = (predictions as { markets?: ForecastMarket[] }).markets ?? [];
 const forecastByNumber = new Map(forecastMarkets.map((market) => [market.number, market]));
 const base = import.meta.env.BASE_URL;
@@ -525,7 +536,8 @@ const defaultStore = buildDefaultStore();
         <h2>Case passes = product of component factors = <span data-chip="s-sub">—</span></h2>
         <p class="panel-note">
           Each factor is one term in the product. Click it to expand the formula.
-          Correction integrity is an AND of Markets 4 and 5. Goodhart Selection is a separate scope-gated AND of Markets 7 and 16.
+          Correction uptake and auditor independence are separate factors in the product (Markets 4 and 5).
+          Goodhart Selection splits the same way (Markets 7 and 16), each with its own scope-applies gate.
         </p>
       </div>
     </div>
@@ -541,10 +553,27 @@ const defaultStore = buildDefaultStore();
         </div>
       ))}
 
-      {routes.map((route) => (
+      {expandedAndMembers.map(({ route, member }) => (
         <div class="factor-cell">
           <span class="ast-op" aria-hidden="true">*</span>
-          <button type="button" class={`ast-node ast-expand ${route.kind === "and" ? "ast-and" : "ast-or"}`} data-toggle-route={route.id} aria-expanded="false" title={route.note}>
+          <button
+            type="button"
+            class:list={["ast-node", "ast-expand", route.scoped && "ast-scope"]}
+            data-toggle-leaf={member.id}
+            data-route-scope={route.scoped ? route.id : undefined}
+            aria-expanded="false"
+            title={route.scoped ? `${member.label} — ${route.note}` : member.deadlineNote ?? member.label}
+          >
+            <span class="node-kicker">▸ {member.label}</span>
+            <span class="node-val" data-chip={`factor-${member.id}`}>—</span>
+          </button>
+        </div>
+      ))}
+
+      {orRoutes.map((route) => (
+        <div class="factor-cell">
+          <span class="ast-op" aria-hidden="true">*</span>
+          <button type="button" class="ast-node ast-expand ast-or" data-toggle-route={route.id} aria-expanded="false" title={route.note}>
             <span class="node-kicker">▸ {route.label}</span>
             <span class="node-val" data-chip={`route-${route.id}`}>—</span>
           </button>
@@ -563,11 +592,10 @@ const defaultStore = buildDefaultStore();
     </div>
 
     <!-- Expandable OR subtrees inside s -->
-    {routes.map((route) => {
+    {orRoutes.map((route) => {
       const members = route.members
         .map((id) => memberById.get(id))
         .filter((member): member is RouteMember => Boolean(member));
-      const isAnd = route.kind === "and";
       return (
         <div class="sub-drawer" data-route-drawer={route.id} hidden>
           <div class="sub-drawer-head">
@@ -575,49 +603,18 @@ const defaultStore = buildDefaultStore();
             <span class="row-note">{route.note}</span>
           </div>
           <div class="ast-expr">
-            {route.scoped && (
+            <span class="ast-derived">1 −</span>
+            {members.map((member, index) => (
               <>
+                {index > 0 && <span class="ast-op">*</span>}
                 <span class="ast-derived">(1 −</span>
-                <button type="button" class="ast-node ast-term ast-inline" data-edit-param={`sigma-${route.id}`}>
-                  <span class="node-kicker">✎ Scope applies</span>
-                  <span class="node-val" data-chip={`sigma-${route.id}`}>{route.sigmaDefault ?? 0.2}</span>
+                <button type="button" class="ast-node ast-expand ast-inline" data-toggle-leaf={member.id} aria-expanded="false">
+                  <span class="node-kicker">▸ {member.label}</span>
+                  <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
                 </button>
-                <span class="ast-derived">) +</span>
-                <button type="button" class="ast-node ast-term ast-inline" data-edit-param={`sigma-${route.id}`}>
-                  <span class="node-kicker">✎ Scope applies</span>
-                  <span class="node-val" data-chip={`sigma-${route.id}`}>{route.sigmaDefault ?? 0.2}</span>
-                </button>
-                <span class="ast-op">*</span>
-                <span class="ast-derived">(</span>
+                <span class="ast-derived">)</span>
               </>
-            )}
-            {isAnd ? (
-              members.map((member, index) => (
-                <>
-                  {index > 0 && <span class="ast-op">*</span>}
-                  <button type="button" class="ast-node ast-expand" data-toggle-leaf={member.id} aria-expanded="false">
-                    <span class="node-kicker">▸ {member.label}</span>
-                    <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
-                  </button>
-                </>
-              ))
-            ) : (
-              <>
-                <span class="ast-derived">1 −</span>
-                {members.map((member, index) => (
-                  <>
-                    {index > 0 && <span class="ast-op">*</span>}
-                    <span class="ast-derived">(1 −</span>
-                    <button type="button" class="ast-node ast-expand ast-inline" data-toggle-leaf={member.id} aria-expanded="false">
-                      <span class="node-kicker">▸ {member.label}</span>
-                      <span class="node-val" data-chip={`leaf-${member.id}`}>—</span>
-                    </button>
-                    <span class="ast-derived">)</span>
-                  </>
-                ))}
-              </>
-            )}
-            {route.scoped && <span class="ast-derived">)</span>}
+            ))}
             <span class="ast-op">=</span>
             <strong data-result={`route-sub-${route.id}`}>—</strong>
           </div>
@@ -906,7 +903,7 @@ const defaultStore = buildDefaultStore();
                   <span>M{member.market}: no snapshot</span>
                 )}
               </td>
-              <td data-result={`leaf-${member.id}`}>—</td>
+              <td data-result={`factor-${member.id}`}>—</td>
             </tr>
           ))}
           {routes.map((route) => (
@@ -914,7 +911,13 @@ const defaultStore = buildDefaultStore();
               <th scope="row">
                 {route.label}
                 {route.leanPredicate && <span class="predicate">{route.leanPredicate}</span>}
-                <span class="row-note">{route.kind === "and" ? "Product of member leaves above." : "Independent OR of member leaves above."}</span>
+                <span class="row-note">
+                  {route.kind === "and"
+                    ? route.scoped
+                      ? "Product of scope-gated member factors above (shared σ)."
+                      : "Product of member factors above."
+                    : "Independent OR of member leaves above."}
+                </span>
               </th>
               <td>
                 {route.scoped ? (
@@ -1143,6 +1146,12 @@ const defaultStore = buildDefaultStore();
         sigma
       });
 
+    const routeMemberFactor = (id: string) => {
+      const inner = leaf(id, 1);
+      const scopedRoute = routes.find((route) => route.scoped && route.members.includes(id));
+      return scopedRoute ? scopeGate(inner, read(`sigma-${scopedRoute.id}`)) : inner;
+    };
+
     const componentFactor = (id: string) => {
       const inner = leaf(id, 1);
       if (id === "adversarial") return inner * read("p-m9");
@@ -1313,7 +1322,10 @@ const defaultStore = buildDefaultStore();
       const noteEl = drawer.querySelector("[data-leaf-note]");
       if (titleEl) titleEl.textContent = meta ? meta.label : id;
       if (noteEl) noteEl.textContent = meta ? meta.note : "";
-      const isScope = scopeIds.includes(id);
+      const leafBtn = root.querySelector(`[data-toggle-leaf="${id}"]`);
+      const routeScopeId = leafBtn?.getAttribute("data-route-scope") ?? "";
+      const sigmaScopeId = routeScopeId || id;
+      const isScope = scopeIds.includes(id) || Boolean(routeScopeId);
       const isAdv = id === "adversarial";
       for (const el of drawer.querySelectorAll("[data-leaf-scope-part]")) {
         if (el instanceof HTMLElement) el.hidden = !isScope;
@@ -1324,9 +1336,9 @@ const defaultStore = buildDefaultStore();
       if (isAdv) writeChip("leaf-m9", formatRatio(read("p-m9")));
       if (isScope) {
         for (const btn of drawer.querySelectorAll("[data-leaf-sigma-btn]")) {
-          btn.setAttribute("data-edit-param", `sigma-${id}`);
+          btn.setAttribute("data-edit-param", `sigma-${sigmaScopeId}`);
         }
-        writeChip("leaf-sigma", formatRatio(read(`sigma-${id}`)));
+        writeChip("leaf-sigma", formatRatio(read(`sigma-${sigmaScopeId}`)));
       }
 
       const uVal = overridden(id) ? read(`u-${id}`) : read("u");
@@ -1334,7 +1346,13 @@ const defaultStore = buildDefaultStore();
       const rVal = overridden(id) ? read(`r-${id}`) : read("r");
       const pVal = read(`p-${id}`);
       const rawLeaf = leaf(id, 1);
-      const shown = isScope ? scopeFactor(id) : isAdv ? componentFactor(id) : rawLeaf;
+      const shown = isScope
+        ? scopeIds.includes(id)
+          ? scopeFactor(id)
+          : scopeGate(rawLeaf, read(`sigma-${sigmaScopeId}`))
+        : isAdv
+          ? componentFactor(id)
+          : rawLeaf;
       writeChip("leaf-u", formatRatio(uVal));
       writeChip("leaf-tau", formatRatio(tauVal));
       writeChip("leaf-r", formatRatio(rVal));
@@ -1389,20 +1407,23 @@ const defaultStore = buildDefaultStore();
         writeChip(`leaf-inner-${id}`, formatSmall(leaf(id, 1)));
       });
       for (const id of routeMembers) {
-        const txt = formatSmall(leaf(id, 1));
-        writeResult(`leaf-${id}`, txt);
-        writeChip(`leaf-${id}`, txt);
+        const innerTxt = formatSmall(leaf(id, 1));
+        const factorTxt = formatSmall(routeMemberFactor(id));
+        writeResult(`leaf-${id}`, innerTxt);
+        writeChip(`leaf-${id}`, innerTxt);
+        writeResult(`factor-${id}`, factorTxt);
+        writeChip(`factor-${id}`, factorTxt);
       }
-      const routeFactors = routes.map((route) => {
-        const leaves = route.members.map((id) => leaf(id, 1));
+      const orRouteFactors = routes
+        .filter((route) => route.kind === "or")
+        .map((route) => disjunctProbability(route.members.map((id) => leaf(id, 1))));
+      routes.forEach((route) => {
+        const memberValues = route.members.map((id) => routeMemberFactor(id));
         const combined =
           route.kind === "or"
-            ? disjunctProbability(leaves)
-            : conjunctProbability(leaves);
-        return route.scoped ? scopeGate(combined, read(`sigma-${route.id}`)) : combined;
-      });
-      routes.forEach((route, index) => {
-        const txt = formatSmall(routeFactors[index] ?? 0);
+            ? disjunctProbability(route.members.map((id) => leaf(id, 1)))
+            : conjunctProbability(memberValues);
+        const txt = formatSmall(combined);
         writeResult(`route-${route.id}`, txt);
         writeResult(`route-sub-${route.id}`, txt);
         writeChip(`route-${route.id}`, txt);
@@ -1415,7 +1436,11 @@ const defaultStore = buildDefaultStore();
         writeChip(`leaf-inner-${id}`, formatSmall(leaf(id, 1)));
       });
 
-      const product = caseProbability([...factors, ...routeFactors, ...scopeFactors], 1);
+      const routeMemberFactors = routeMembers.map((id) => routeMemberFactor(id));
+      const product = caseProbability(
+        [...factors, ...routeMemberFactors, ...orRouteFactors, ...scopeFactors],
+        1
+      );
       const sInput = root.querySelector('[data-input="s"]');
       if (sInput instanceof HTMLInputElement) {
         sInput.value = String(product);

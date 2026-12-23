@@ -185,13 +185,14 @@ A YES on one market does not discharge the other.
 \subsection{Goodhart Selection}
 
 Members: selection estimate (Market~7, restated $\mathrm{MB6a}$) and selection under shocks (Market~16, restated $\mathrm{MB6b}$).
-The factor is scope-gated: $\sigma$ is the chance this deployment sits in a selection population.
-The two leaves combine as a product, scope-gated.
+Scope weight $\sigma$ is the chance this deployment sits in a selection population.
+Each member uses \eqref{eq:scope-gate} with the same $\sigma$, then the gated factors multiply.
 Shared $u$ and $\tau$ stay a known approximation while the factor is only switched on.
 \begin{equation}
 \label{eq:goodhart-and}
   \phi_{\text{Goodhart}}
-  = (1-\sigma) + \sigma\,\ell_7\ell_{16}.
+  = \bigl((1-\sigma) + \sigma\,\ell_7\bigr)\,
+    \bigl((1-\sigma) + \sigma\,\ell_{16}\bigr).
 \end{equation}
 
 \subsection{Full product order}
@@ -205,7 +206,7 @@ Shared $u$ and $\tau$ stay a known approximation while the factor is only switch
     \phi_{\text{successor}}\,
     \phi_{\text{adversarial}}\,
     \phi_{\text{coherence}}\,
-    \phi_{\text{correction}}\,
+    \ell_4\ell_5\,
     \phi_{\text{Goodhart}}\,
     \phi_{\text{hidden coordination}}\,
     \phi_{\text{novel bearer}}.

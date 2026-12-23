@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-23 (METR Anthropic control-assessment field news).
+Last updated: 2026-12-24 (safety-case factor expand in product).
 
 ---
 
@@ -10,7 +10,7 @@ Last updated: 2026-12-23 (METR Anthropic control-assessment field news).
 
 **Field coverage matrix v2 (planned):** Add columns MB4b, MB7a–c and retag `evidence.yml`; findings table in [`embedded-v2.md`](../plans/construct/embedded-v2.md). Tracked in `metadata/TODO.md`.
 
-**Correction integrity grain (author review):** Lean, calculator, and manuscript calibration drafted. `CorrectionIntegrity` is a per-system `def`; `MB4a` is a theorem; population integrity and basin recovery are in `Population.lean`. Calculator: Markets 4 and 5 as an AND (product of member leaves); Goodhart Selection as a scope-gated AND of Markets 7 and 16 (product inside the scope gate). No route-dependence control. Next: author review of the manuscript. [`correction-integrity-grain.md`](../plans/spine/correction-integrity-grain.md). Log: `2026-12-22-correction-integrity-grain.md`.
+**Correction integrity grain (author review):** Lean, calculator, and manuscript calibration drafted. `CorrectionIntegrity` is a per-system `def`; `MB4a` is a theorem; population integrity and basin recovery are in `Population.lean`. Calculator Case passes product: Markets 4 and 5 and Markets 7 and 16 as separate factors; Goodhart members each scope-gated with shared σ then multiplied. No route-dependence control. Next: author review of the manuscript. [`correction-integrity-grain.md`](../plans/spine/correction-integrity-grain.md). Log: `2026-12-22-correction-integrity-grain.md`; calculator expand: `2026-12-24-safety-case-factor-expand.md`.
 
 **Bridge restructure (reviewed):** Author reviewed the edits. Implemented. Certification uses `MB7a`–`MB7c` and `MB9`; `MB4b` (path coverage) is a hypothesis; every `Evidence.lean` warrant names an owning bridge; `MB7d` serves the population claim. The hidden-route bound is the audit result (`HiddenBIQBoundedSys` unfolds to it), not a certificate. Global `MB*` axioms stay. Rules: [`docs/BRIDGES.md`](../../docs/BRIDGES.md). [`bridge-restructure.md`](../plans/spine/bridge-restructure.md). Log: `2026-12-22-bridge-restructure.md`.
 
@@ -47,6 +47,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-24:** **Safety-case factor expand** — Case passes product lists Markets 4/5 and 7/16 as separate factors; Goodhart scope gates each member. Log: `2026-12-24-safety-case-factor-expand.md`.
 
 **2026-12-23:** **METR Anthropic control assessment** — Shipped `5490abc0f4`: field-news card `field-news-metr-anthropic-control-assessment-dec-2026`. Author revised title, hook, and body. Parallel alignment assessment linked only. Log: `2026-12-23-metr-anthropic-control-assessment.md`.
 
