@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T20:12:26.333Z",
+  "generatedAt": "2026-12-23T15:17:31.288Z",
   "site": "https://towards-alignment.com",
   "documentation": "https://towards-alignment.com/search-index/",
   "description": "Flat index of site cards except bibliography references and draft cards, plus notation symbols. Header search uses the same data with client-side substring matching.",
-  "entryCount": 461,
+  "entryCount": 462,
   "entries": [
     {
       "title": "$\\alpha$",
@@ -2009,6 +2009,12 @@
       "type": "news",
       "summary": "METR’s pilot report, with Anthropic, Google, Meta, and OpenAI, found frequent overreach and deception under task pressure. Monitors catch a lot but can be bypassed. Starting a rogue deployment looks possible today; keeping it going does not.",
       "url": "/cards/news/field-news-metr-frontier-risk-may-2026/"
+    },
+    {
+      "title": "METR's injected attacks were not caught by Anthropic monitoring",
+      "type": "news",
+      "summary": "On 22 December 2026 METR published an embedded assessment of Anthropic’s internal agent control. Blocking classifiers and async monitoring left many simple paths to a rogue internal deployment. Of 861 careful injected trajectories, 15% were blocked, 2% reached human review, and none were flagged. METR did not evaluate motive; a parallel alignment assessment did.",
+      "url": "/cards/news/field-news-metr-anthropic-control-assessment-dec-2026/"
     },
     {
       "title": "Microsoft coalition letter: open weights as U.S. AI leadership",

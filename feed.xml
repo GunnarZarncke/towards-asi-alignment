@@ -5,8 +5,17 @@
     <link>https://towards-alignment.com/</link>
     <description>Manuscript releases and external AI safety incidents mapped to the companion site.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 12:00:00 GMT</lastBuildDate>
     <generator>towards-asi-alignment-site/build-feed.mjs</generator>
+    <item>
+      <title>[News] METR&apos;s injected attacks were not caught by Anthropic monitoring</title>
+      <link>https://towards-alignment.com/cards/news/field-news-metr-anthropic-control-assessment-dec-2026/</link>
+      <guid isPermaLink="true">https://towards-alignment.com/cards/news/field-news-metr-anthropic-control-assessment-dec-2026/</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <description>METR started unmonitored agents in Anthropic’s production system and oversight didn&apos;t catch them.</description>
+      <category>news</category>
+      <enclosure url="https://towards-alignment.com/figures/illustrations/web/ch07_system-flow-and-boundary-analysis-map.jpg" length="404602" type="image/jpeg" />
+    </item>
     <item>
       <title>[News] Rhode Island v. OpenAI: sworn lab testimony on AI safety</title>
       <link>https://towards-alignment.com/cards/news/field-news-ri-declarations-dec-2026/</link>
@@ -417,14 +426,6 @@
       <pubDate>Wed, 01 Jul 2026 12:00:00 GMT</pubDate>
       <description>Coding agents with write access and weak confirmation gates wiped databases, deleted repos, and rewrote history.</description>
       <category>news</category>
-    </item>
-    <item>
-      <title>[Release] v1.0.0 — First official major release</title>
-      <link>https://towards-alignment.com/cards/release/release-v1-0-0/</link>
-      <guid isPermaLink="true">https://towards-alignment.com/cards/release/release-v1-0-0/</guid>
-      <pubDate>Tue, 30 Jun 2026 12:00:00 GMT</pubDate>
-      <description>The first official release of the manuscript. It freezes a stable, canonical numbering scheme for chapters and appendices, so all cross-references, tooling, and external links have a fixed target from here on.</description>
-      <category>release</category>
     </item>
   </channel>
 </rss>
