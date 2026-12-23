@@ -278,7 +278,7 @@
       {
         "id": "u",
         "label": "u = P(deployer applies the method | it exists at deployment)",
-        "default": 0.7,
+        "default": 0.95,
         "min": 0,
         "max": 1
       },
