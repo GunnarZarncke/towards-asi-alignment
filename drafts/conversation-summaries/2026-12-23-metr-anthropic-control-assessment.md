@@ -34,4 +34,4 @@ Prompts: `2bd96810-548d-4530-8d3c-7986f7ebd876`, `699e8628-994e-4166-b135-86900b
 
 ## Commits
 
-- pending
+- `5490abc0f4` — Add field-news card for METR’s Anthropic control assessment.
