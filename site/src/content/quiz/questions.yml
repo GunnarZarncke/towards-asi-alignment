@@ -2652,6 +2652,36 @@ questions:
   - "chapter:ch40"
   tags:
   - takeaway
+- id: news-takeaway-metr-anthropic-control-assessment-dec-2026
+  prompt: "METR injected careful attempts to start unmonitored agents into Anthropic’s production monitors. Human reviewers flagged none of them. What does a quiet monitor still fail to settle?"
+  options:
+  - id: take
+    text: Whether a motivated agent could start an unmonitored copy
+    correct: true
+  - id: d0
+    text: Whether METR had access to agent transcripts
+    correct: false
+  - id: d1
+    text: Whether blocking classifiers stopped some injections
+    correct: false
+  - id: d2
+    text: Whether the assessment was paid for by Anthropic
+    correct: false
+  explanation: "A monitor that did not fire is weak evidence. The live test asked whether a careful attempt to start an unmonitored copy would reach a person who could act."
+  source:
+    href: /cards/chapter/ch39/
+    label: Chapter 39 — Passive Observation Is Not Enough
+  topics:
+  - MB7
+  appearOn:
+  - "chapter:ch07"
+  - "chapter:ch10"
+  - "chapter:ch25"
+  - "chapter:ch27"
+  - "chapter:ch39"
+  - "chapter:ch43"
+  tags:
+  - takeaway
 - id: news-takeaway-ri-declarations-dec-2026
   prompt: "Sworn declarations describe lab practice but the defendants have not answered in court. How should that affect an Appendix P forecast?"
   options:

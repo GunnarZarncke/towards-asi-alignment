@@ -5,6 +5,32 @@
 # Optional previewImage: site-root path; else auto from public/field-news/memes/{body-basename}.{jpg,png}
 
 fieldNews:
+  - slug: field-news-metr-anthropic-control-assessment-dec-2026
+    date: 2026-12-23
+    eventDate: 2026-12-22
+    kind: eval-result
+    title: "METR's injected attacks were not caught by Anthropic monitoring"
+    hook: "METR started unmonitored agents in Anthropic’s production system and oversight didn't catch them."
+    summary: "On 22 December 2026 METR published an embedded assessment of Anthropic’s internal agent control. Blocking classifiers and async monitoring left many simple paths to a rogue internal deployment. Of 861 careful injected trajectories, 15% were blocked, 2% reached human review, and none were flagged. METR did not evaluate motive; a parallel alignment assessment did."
+    decision: "Ask: (1) If employees and agents can start whole agent fleets without effective oversight, what could go wrong?"
+    bookChapters:
+      - ch07
+      - ch10
+      - ch25
+      - ch27
+      - ch30
+      - ch39
+      - ch42
+      - ch43
+    bridges:
+      - MB4
+      - MB7
+      - MB7a
+      - MB7b
+      - MB10
+    previewImage: /figures/illustrations/web/ch07_system-flow-and-boundary-analysis-map.jpg
+    body: bodies/2026-12-metr-anthropic-control-assessment.md
+    order: 0
   - slug: field-news-ri-declarations-dec-2026
     date: 2026-12-16
     eventDate: 2026-12-16

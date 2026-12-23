@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-22 (field matrix v2 TODO for MB4b + MB7a–c).
+Last updated: 2026-12-23 (METR Anthropic control-assessment field news).
 
 ---
 
@@ -47,6 +47,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-23:** **METR Anthropic control assessment** — Field-news card `field-news-metr-anthropic-control-assessment-dec-2026`. Author revised title, hook, and body. Parallel alignment assessment linked only. Log: `2026-12-23-metr-anthropic-control-assessment.md`.
 
 **2026-12-22:** **Bridge guidance** — Shipped `ba0291c8bb`: live practice [`docs/BRIDGES.md`](../../docs/BRIDGES.md); attic sources deprecated as instructions. Log: `2026-12-22-bridge-guidance.md` (uncommitted).
 
