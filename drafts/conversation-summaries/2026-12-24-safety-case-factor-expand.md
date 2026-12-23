@@ -25,7 +25,7 @@ Prompts: paraphrase-only
 - `drafts/predictions/v2/safety-case-calculator-derivation.tex`
 
 ## Commits
-- (pending)
+- `9a9df5b0a6` Expand correction and Goodhart factors in the safety-case product.
 
 ## Verification
 - `cd site && npm run sync:safety-case-model` → Lean identifier check passed
