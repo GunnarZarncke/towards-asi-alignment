@@ -7,6 +7,8 @@ export type MarketCopyInfo = {
   yesProb: number;
   normProb: number | null;
   normPctDisplay: string | null;
+  /** When true, copy buttons write 1 − forecast share (e.g. binding criteria vs deploy without case). */
+  complement?: boolean;
 };
 
 interface Props {
@@ -22,6 +24,19 @@ const {
   normTooltip,
   yesTooltip = "Illustration only. Raw YES share from the forecast; not your typed probability."
 } = Astro.props;
+
+const complement = Boolean(market.complement);
+const yesCopyProb = complement ? 1 - market.yesProb : market.yesProb;
+const yesCopyPct = complement ? (1 - market.yesProb) * 100 : market.yesPct;
+const yesButtonLabel = complement ? `1−YES ${yesCopyPct.toFixed(1)}% — copy` : `YES ${market.yesPct}% — copy`;
+const complementYesTooltip =
+  "Illustration only. Market YES means criteria bind; this field is deploy without a passing case, so copy uses 1 − YES share.";
+const normCopyProb =
+  market.normProb != null ? (complement ? 1 - market.normProb : market.normProb) : null;
+const normCopyPctDisplay =
+  market.normPctDisplay != null && complement
+    ? (100 - Number.parseFloat(market.normPctDisplay)).toFixed(1)
+    : market.normPctDisplay;
 ---
 
 <span class="copy-pair market-copies">
@@ -29,19 +44,19 @@ const {
   <button
     type="button"
     data-copy-into={into}
-    data-copy-value={String(market.yesProb)}
-    title={yesTooltip}
+    data-copy-value={String(yesCopyProb)}
+    title={complement ? complementYesTooltip : yesTooltip}
   >
-    YES {market.yesPct}% — copy
+    {yesButtonLabel}
   </button>
-  {market.normProb != null && market.normPctDisplay != null && (
+  {normCopyProb != null && normCopyPctDisplay != null && (
     <button
       type="button"
       data-copy-into={into}
-      data-copy-value={String(market.normProb)}
+      data-copy-value={String(normCopyProb)}
       title={normTooltip}
     >
-      YES/(YES+NO) {market.normPctDisplay}% — copy
+      {complement ? `1−YES/(YES+NO) ${normCopyPctDisplay}% — copy` : `YES/(YES+NO) ${market.normPctDisplay}% — copy`}
     </button>
   )}
 </span>

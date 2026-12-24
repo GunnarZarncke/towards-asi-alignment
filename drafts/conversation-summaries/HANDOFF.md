@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-24 (safety-case factor expand in product).
+Last updated: 2026-12-24 (safety-case Market 14 complement on deploy-without-case copy).
 
 ---
 
@@ -47,6 +47,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-24:** **Safety-case Market 14 complement** — Deploy without case market copy writes 1 − YES (binding criteria vs deploy without passing case); `complement` flag on `MarketCopyRow`. Log: `2026-12-24-safety-case-market-14-complement.md`.
 
 **2026-12-24:** **Safety-case factor expand** — Case passes product lists Markets 4/5 and 7/16 as separate factors; Goodhart scope gates each member. Log: `2026-12-24-safety-case-factor-expand.md`.
 

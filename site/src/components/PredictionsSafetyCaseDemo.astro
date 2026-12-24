@@ -155,8 +155,18 @@ type ParamMeta = {
   showFigures?: boolean;
 };
 
-const marketMeta = (numbers: number[] | undefined) =>
-  (numbers ?? []).map((n) => marketForecast(n)).filter((item): item is MarketCopyInfo => Boolean(item));
+type MarketMetaLink = number | { market: number; complement?: boolean };
+
+const marketMeta = (links: MarketMetaLink[] | undefined) =>
+  (links ?? [])
+    .map((link) => {
+      const number = typeof link === "number" ? link : link.market;
+      const complement = typeof link === "number" ? undefined : link.complement;
+      const forecast = marketForecast(number);
+      if (!forecast) return null;
+      return complement ? { ...forecast, complement: true } : forecast;
+    })
+    .filter((item): item is MarketCopyInfo => Boolean(item));
 
 const paramMeta: Record<string, ParamMeta> = {
   s: {
@@ -172,11 +182,11 @@ const paramMeta: Record<string, ParamMeta> = {
     id: "o",
     symbol: "Deploy without case",
     label: "Deployment without a passing safety case",
-    note: "Market 14 asks whether deployment criteria bind. THis gives only a first approximation of this value. A pause would suggest that the value is small. ",
+    note: "Market 14 asks whether deployment criteria bind (YES = binding). Deploy without a passing case is the opposite branch, so market copy writes 1 − the YES share as an illustration only. A pause would suggest a small value even without that mapping.",
     min: 0,
     max: 1,
     step: "0.01",
-    markets: marketMeta([14])
+    markets: marketMeta([{ market: 14, complement: true }])
   },
   b: {
     id: "b",
@@ -1213,22 +1223,32 @@ const defaultStore = buildDefaultStore();
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.textContent = `Market ${m.number}`;
+            const complement = Boolean(m.complement);
+            const marketCopyProb = (prob: number) => (complement ? 1 - prob : prob);
             const btnYes = document.createElement("button");
             btnYes.type = "button";
-            btnYes.textContent = `YES ${m.yesPct}% — copy`;
-            btnYes.title = "Illustration only. Raw YES share from the forecast; not your typed probability.";
+            btnYes.textContent = complement
+              ? `1−YES ${(marketCopyProb(m.yesProb) * 100).toFixed(1)}% — copy`
+              : `YES ${m.yesPct}% — copy`;
+            btnYes.title = complement
+              ? "Illustration only. Market YES means criteria bind; deploy without case uses 1 − YES share."
+              : "Illustration only. Raw YES share from the forecast; not your typed probability.";
             btnYes.addEventListener("click", () => {
-              canonical.value = String(m.yesProb);
+              canonical.value = String(marketCopyProb(m.yesProb));
               canonical.dispatchEvent(new Event("input", { bubbles: true }));
             });
             pair.append(a, btnYes);
             if (m.normProb != null && m.normPctDisplay != null) {
               const btnNorm = document.createElement("button");
               btnNorm.type = "button";
-              btnNorm.textContent = `YES/(YES+NO) ${m.normPctDisplay}% — copy`;
+              const normCopyProb = marketCopyProb(m.normProb);
+              const normCopyPct = (normCopyProb * 100).toFixed(1);
+              btnNorm.textContent = complement
+                ? `1−YES/(YES+NO) ${normCopyPct}% — copy`
+                : `YES/(YES+NO) ${m.normPctDisplay}% — copy`;
               btnNorm.title = normTooltip;
               btnNorm.addEventListener("click", () => {
-                canonical.value = String(m.normProb);
+                canonical.value = String(normCopyProb);
                 canonical.dispatchEvent(new Event("input", { bubbles: true }));
               });
               pair.append(btnNorm);
