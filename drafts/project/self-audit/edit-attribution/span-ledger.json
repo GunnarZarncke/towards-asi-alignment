@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261229T115302.173Z",
+  "_as_of": "20261229T213330.543Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 11,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -877,6 +877,22 @@
     "file": "chapters/ch03-dynamical-guarantee.tex",
     "human": 0,
     "index": 29,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch03-dynamical-guarantee.tex#30": {
+    "agent": 2,
+    "file": "chapters/ch03-dynamical-guarantee.tex",
+    "human": 0,
+    "index": 30,
+    "key": "AI",
+    "prior": "AI"
+  },
+  "chapters/ch03-dynamical-guarantee.tex#5": {
+    "agent": 8,
+    "file": "chapters/ch03-dynamical-guarantee.tex",
+    "human": 0,
+    "index": 5,
     "key": "AI",
     "prior": "AI"
   },

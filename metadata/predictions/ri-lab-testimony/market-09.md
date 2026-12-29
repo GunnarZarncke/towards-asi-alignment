@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about the monitor the labs use as the bound, and about that monitor covering less of the traffic and less of the reasoning.
+The testimony is about the monitor the labs use as the bound, and about that monitor covering less of the traffic and less of the reasoning. METR’s December 2026 Anthropic control assessment injects attacks into the production pipeline and reports how often they got past.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

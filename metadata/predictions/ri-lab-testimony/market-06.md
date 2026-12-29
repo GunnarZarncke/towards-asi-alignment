@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about the next system being built by the current one, and about the audit of that work being done by models that share the failure.
+The testimony is about the next system being built by the current one, and about the audit of that work being done by models that share the failure. METR’s December 2026 Anthropic assessments add inheritance through initialization and training data a rogue deployment could poison.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

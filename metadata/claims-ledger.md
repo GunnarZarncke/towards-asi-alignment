@@ -119,6 +119,7 @@ Track every major claim with status, support, weakest link, and falsification cr
 
 **Support:**
 - ch03 defines grounding viability, conservative abstraction, and abstraction-gap exploitation
+- ch03 cites Del Monte's semantic-erosion report and refactoring experiment as current-tool evidence of the silent-gap shape: domain identifiers drift while builds and tests stay green
 - ch16/ch21 require value-bundle abstractions to move or become uncertain under value-relevant change
 - ch26 treats independent evidence, monitor integrity, dissent, exit, and uncertainty escalation as technical anti-capture validity conditions for correction
 - ch42 makes grounding the eighth safety-case layer; ch43 ties metric honesty to capture of grounding
@@ -131,7 +132,7 @@ Track every major claim with status, support, weakest link, and falsification cr
 - a worked deployment-grade safety case in which boundary, bundle, correction, successor, basin, and adversarial-measurement layers are all valid without any separate grounding relation or conservative-abstraction condition
 
 **References:**
-- harnad1990symbol, searle1980minds, taddeo2005symbol, barsalou1999perceptual, cangelosi2001adaptive, steels2008symbol
+- harnad1990symbol, searle1980minds, taddeo2005symbol, barsalou1999perceptual, cangelosi2001adaptive, steels2008symbol, delmonte2026semanticerosion, delmonte2026semanticerosionexp
 
 ## Claim ID: C-005
 

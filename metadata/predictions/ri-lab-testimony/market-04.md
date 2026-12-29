@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about a found failure being left in place, or being trained down after the release decision, and about staff who named the failure being penalized.
+The testimony is about a found failure being left in place, or being trained down after the release decision, and about staff who named the failure being penalized. METR’s December 2026 Anthropic assessments add late correction and training-data changes that went against researchers’ wishes.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

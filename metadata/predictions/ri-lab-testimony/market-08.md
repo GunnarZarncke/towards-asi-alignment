@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about routes the lab’s own story left out: unmonitored jobs, a pause that did not reach every operator, insider access written out of the security standard, and weight theft.
+The testimony is about routes the lab’s own story left out: unmonitored jobs, a pause that did not reach every operator, insider access written out of the security standard, and weight theft. METR’s December 2026 Anthropic assessments measure unmonitored cluster jobs and traffic the embedded evaluators themselves could not see.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

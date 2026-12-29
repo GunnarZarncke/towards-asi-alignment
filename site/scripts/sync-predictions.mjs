@@ -27,6 +27,7 @@ const outputDir = path.join(siteRoot, "src", "data");
 const outputPath = path.join(outputDir, "predictions.json");
 const predictionCardsDir = path.join(siteRoot, "src", "content", "cards", "predictions");
 const riLabTestimonyDir = path.join(repoRoot, "metadata", "predictions", "ri-lab-testimony");
+const metrAnthropicDir = path.join(repoRoot, "metadata", "predictions", "metr-anthropic-embedded");
 
 const APPENDIX_H_FULL = bookFullPublicHref("", "appP");
 const FUNDING_CARD = "/cards/funding/prediction-evaluation-program/";
@@ -169,6 +170,40 @@ function assertPlainCardText(label, text) {
   if (/\\[a-zA-Z@]/.test(text) || /~/.test(text)) {
     throw new Error(`sync-predictions: leftover TeX in ${label}: ${text.slice(0, 180)}`);
   }
+}
+
+const FIELD_EVIDENCE_HEADING = "## Field evidence (current state)";
+
+function wrapFieldEvidenceSourceSections(markdown) {
+  const trimmed = markdown.trim();
+  if (!trimmed) return "";
+  const sections = [];
+  let current = { heading: null, lines: [] };
+  for (const line of trimmed.split("\n")) {
+    if (line.startsWith("## ") && line !== FIELD_EVIDENCE_HEADING) {
+      sections.push(current);
+      current = { heading: line.slice(3).trim(), lines: [] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+  sections.push(current);
+
+  const parts = [sections[0].lines.join("\n").trim()];
+  for (const section of sections.slice(1)) {
+    const body = section.lines.join("\n").trim();
+    parts.push(
+      [
+        '<details class="prediction-field-evidence-source">',
+        `<summary>${section.heading}</summary>`,
+        "",
+        body,
+        "",
+        "</details>"
+      ].join("\n")
+    );
+  }
+  return parts.filter(Boolean).join("\n\n");
 }
 
 function splitQuestionBlock(text) {
@@ -494,9 +529,9 @@ function stripOptionalFrontmatter(markdown) {
   return trimmed.slice(end + 4).trim();
 }
 
-async function loadRiLabTestimony(marketNumber) {
+async function loadMarketOverlay(dir, marketNumber) {
   const filePath = path.join(
-    riLabTestimonyDir,
+    dir,
     `market-${String(marketNumber).padStart(2, "0")}.md`
   );
   try {
@@ -505,6 +540,14 @@ async function loadRiLabTestimony(marketNumber) {
   } catch {
     return "";
   }
+}
+
+async function loadRiLabTestimony(marketNumber) {
+  return loadMarketOverlay(riLabTestimonyDir, marketNumber);
+}
+
+async function loadMetrAnthropicEvidence(marketNumber) {
+  return loadMarketOverlay(metrAnthropicDir, marketNumber);
 }
 
 function marketCardMarkdown(market, extracted, bridgeCardSlugs, registry, labTestimony = "") {
@@ -564,8 +607,8 @@ function marketCardMarkdown(market, extracted, bridgeCardSlugs, registry, labTes
     bodyParts.push("## Closest existing work", "", extracted.priorTest, "");
   }
   if (labTestimony) {
-    assertPlainCardText(`market ${market.number} RI lab testimony`, labTestimony);
-    bodyParts.push(labTestimony, "");
+    assertPlainCardText(`market ${market.number} field evidence`, labTestimony);
+    bodyParts.push(wrapFieldEvidenceSourceSections(labTestimony), "");
   }
   if (isYesNoMarket(market)) {
     bodyParts.push(
@@ -876,12 +919,14 @@ for (const market of markets) {
   const box = section ? extractPredictionBox(section.body, convertCtx) : {};
   const priorTest = section ? extractPriorTest(section.body, convertCtx) : "";
   const labTestimony = await loadRiLabTestimony(market.number);
+  const metrEvidence = await loadMetrAnthropicEvidence(market.number);
+  const fieldEvidence = [labTestimony, metrEvidence].filter(Boolean).join("\n\n");
   const md = marketCardMarkdown(
     market,
     { ...box, priorTest },
     bridgeCardSlugs,
     registry,
-    labTestimony
+    fieldEvidence
   );
   await writeFile(path.join(predictionCardsDir, `${market.id}.md`), md, "utf8");
   cardCount += 1;

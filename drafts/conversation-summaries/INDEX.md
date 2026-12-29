@@ -6,8 +6,11 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
-| 2026-12-29 | **Anthropic robot exposure on robotics plan** — User linked Anthropic [What work can robots do?](https://www.anthropic.com/research/what-work-can... | [2026-12-29-anthropic-robot-exposure-plan-ref.md](2026-12-29-anthropic-robot-exposure-plan-ref.md) |
+| 2026-12-29 | **Del Monte semantic erosion in Chapter 3** — User asked to cite Del Monte's semantic-erosion report as in-the-wild evidence of grounding drift. | [2026-12-29-delmonte-semantic-erosion-ch03.md](2026-12-29-delmonte-semantic-erosion-ch03.md) |
+| 2026-12-29 | **METR findings on market field-evidence sections** — User asked whether METR’s embedded Anthropic findings relate to TSA subproblems, then asked to ad... | [2026-12-29-metr-market-field-evidence.md](2026-12-29-metr-market-field-evidence.md) |
+| 2026-12-29 | **Fold market field-evidence source sections** — User asked to make market Field evidence sections foldable and folded by default, then asked to k... | [2026-12-29-market-field-evidence-folds.md](2026-12-29-market-field-evidence-folds.md) |
 | 2026-12-29 | **LW P(doom) subproblems post in context** — User asked to add the LessWrong post [Instead of P(doom) predict AI Safety Subproblems](https://w... | [2026-12-29-lw-pdoom-subproblems-context.md](2026-12-29-lw-pdoom-subproblems-context.md) |
+| 2026-12-29 | **Anthropic robot exposure on robotics plan** — User linked Anthropic research [What work can robots do?](https://www.anthropic.com/research/what... | [2026-12-29-anthropic-robot-exposure-plan-ref.md](2026-12-29-anthropic-robot-exposure-plan-ref.md) |
 | 2026-12-24 | **Safety-case Market 14 complement copy** — Deploy without case (`o`) used Market 14 copy as raw YES; Market 14 YES means deployment criteria... | [2026-12-24-safety-case-market-14-complement.md](2026-12-24-safety-case-market-14-complement.md) |
 | 2026-12-24 | **Safety-case AND factors in product** — User asked to expand Correction integrity and Goodhart Selection in the Case passes product: corr... | [2026-12-24-safety-case-factor-expand.md](2026-12-24-safety-case-factor-expand.md) |
 | 2026-12-23 | **METR Anthropic control assessment field news** — User asked for a field-news card on METR’s 22 December 2026 Anthropic control assessment, using t... | [2026-12-23-metr-anthropic-control-assessment.md](2026-12-23-metr-anthropic-control-assessment.md) |
@@ -18,14 +21,10 @@
 | 2026-12-22 | **Correction integrity grain** — User asked to implement the correction-integrity grain plan, then to edit the manuscript for auth... | [2026-12-22-correction-integrity-grain.md](2026-12-22-correction-integrity-grain.md) |
 | 2026-12-22 | **Correction integrity grain plan** — User asked why the safety-case calculator combines Markets 4, 5, and 16 under correction integrit... | [2026-12-22-correction-integrity-grain-plan.md](2026-12-22-correction-integrity-grain-plan.md) |
 | 2026-12-22 | **Bridge restructure** — Author asked to revisit the admission rules in `docs/BRIDGES.md` and to carry out the small consi... | [2026-12-22-bridge-restructure.md](2026-12-22-bridge-restructure.md) |
-| 2026-12-22 | **Bridge restructure plan** — After the grain change, the author questioned `MB4a`'s status and the missing row for coverage/no... | [2026-12-22-bridge-restructure-plan.md](2026-12-22-bridge-restructure-plan.md) |
-| 2026-12-22 | **Bridge guidance** — User asked where the older bridge rules lived, then asked to synthesize current guidance, then si... | [2026-12-22-bridge-guidance.md](2026-12-22-bridge-guidance.md) |
-| 2026-12-22 | **AND routes: product only** — Author concluded that without a principled correlation argument, shared instruments should not ju... | [2026-12-22-and-dependence-default.md](2026-12-22-and-dependence-default.md) |
-| 2026-12-21 | **Safety-case derivation uses A_R and A_U** — Keep the calculator derivation block, but replace the expanded likelihoods with `P(represented | ... | [2026-12-21-safety-case-sr-su-derivation.md](2026-12-21-safety-case-sr-su-derivation.md) |
 
 ## Archive by month
 
-- **2026-12** (72): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
+- **2026-12** (73): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
 - **2026-11** (47): [2026-11-INDEX.md](archive/2026-11-INDEX.md)
 - **2026-10** (119): [2026-10-INDEX.md](archive/2026-10-INDEX.md)
 - **2026-09** (101): [2026-09-INDEX.md](archive/2026-09-INDEX.md)

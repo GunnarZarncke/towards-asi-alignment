@@ -408,6 +408,7 @@ step(
   [
     "metadata/predictions.yml",
     "metadata/predictions/ri-lab-testimony",
+    "metadata/predictions/metr-anthropic-embedded",
     "appendices",
     "tables",
     "references",

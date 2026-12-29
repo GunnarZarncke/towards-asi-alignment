@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-29 (Anthropic robot exposure on robotics 2.0 plan).
+Last updated: 2026-12-29 (market Field evidence source folds).
 
 ---
 
@@ -47,6 +47,12 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-29:** **Market Field evidence source folds** — Market cards keep the Field evidence heading, intro, and Sources line visible; Rhode Island and METR quote blocks fold closed by default. Log: `2026-12-29-market-field-evidence-folds.md`.
+
+**2026-12-29:** **Del Monte semantic erosion in Chapter 3** — Coding-assistant identifier drift cited as current-tool silent-gap evidence for grounding viability; not MB9 discharge. Log: `2026-12-29-delmonte-semantic-erosion-ch03.md`.
+
+**2026-12-29:** **METR findings on market field evidence** — Markets 1, 4, 5, 6, 8, 9, 10, 12, 13, 14, and 18 now carry quoted METR Anthropic assessment excerpts under Field evidence. Not qualifying attempts. Log: `2026-12-29-metr-market-field-evidence.md`.
 
 **2026-12-29:** **Anthropic robot exposure on robotics plan** — `drafts/plans/construct/robotics-embodied-v2.md` § External reference (E0–E3 tiers, labor/cost headline numbers, HuggingFace data link); not bibbed. Log: `2026-12-29-anthropic-robot-exposure-plan-ref.md`.
 

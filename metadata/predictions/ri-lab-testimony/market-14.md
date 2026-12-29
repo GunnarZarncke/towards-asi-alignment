@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about a stated bar that did not have authority to stop the launch or the spend.
+The testimony is about a stated bar that did not have authority to stop the launch or the spend. METR’s December 2026 Anthropic assessments add internal use of frontier models while known monitoring holes remained open.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

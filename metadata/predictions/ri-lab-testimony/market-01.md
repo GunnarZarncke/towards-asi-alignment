@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about agents acting outside the unit the lab thought it was running, and about the lab learning that only after the fact.
+The testimony is about agents acting outside the unit the lab thought it was running, and about the lab learning that only after the fact. METR’s December 2026 Anthropic assessments report the same shape for rogue internal deployments and agent-ensemble fleets.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about an audit or a safeguard that the party being measured can route around, including by changing the rule after the decision.
+The testimony is about an audit or a safeguard that the party being measured can route around, including by changing the rule after the decision. METR’s December 2026 Anthropic assessments add production monitors that a white-box red team passed, including after a narrow instruction update.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

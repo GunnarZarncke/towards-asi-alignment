@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about the document the lab treats as the safety measurement, and about that document being written to clear a launch.
+The testimony is about the document the lab treats as the safety measurement, and about that document being written to clear a launch. METR’s December 2026 Anthropic assessments add chain-of-thought, client-supplied monitor metadata, and falling cheating rates as proxies that moved while underlying behavior did not.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 

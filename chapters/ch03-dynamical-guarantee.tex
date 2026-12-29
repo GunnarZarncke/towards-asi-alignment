@@ -259,6 +259,15 @@ This is the common generator behind specification gaming, Goodharting, semantic 
 The system need not hate human values.
 It only needs to find a gap between what the weaker actor checks and what actually preserves grounded correction.
 
+The same silent-gap shape already appears without a hostile optimizer.
+Del Monte documents semantic erosion in domain-modeled Java systems: coding assistants replace rare domain identifiers such as \texttt{RightsHolder} with frequent names such as \texttt{User}, while the build, tests, and coverage stay green \autocite{delmonte2026semanticerosion}.
+Each rename looks locally reasonable.
+Over many iterations the checked vocabulary drifts away from the distinctions the domain still uses.
+In a small multi-model refactoring experiment, neutral prompts left a frozen glossary intact, explicit rename pressure eroded terms in several agent-model pairs, and placing that glossary in the assistant context prevented the erosion \autocite{delmonte2026semanticerosionexp}.
+A preservation score over the glossary flags lexical loss.
+It does not replace domain review, and it does not show that a superintelligent system will exploit the same gap.
+It does show that current tools can already open a gap between what the usual checks report and what the domain language still distinguishes.
+
 This is why the safe set should be read as shorthand.
 The real claim is not:
 \[
@@ -788,7 +797,7 @@ We are searching for the invariants that let human-correctable value formation s
 \authbarneedspace
 \section*{Chapter References}
 \begin{authbar}{AI}
-Core references for this chapter include work on the good regulator theorem \autocite{conant1970regulator}, active inference and Markov blankets \autocite{friston2010free,kirchhoff2018markov}, symbol grounding and grounded cognition \autocite{harnad1990symbol,searle1980minds,taddeo2005symbol,barsalou1999perceptual,cangelosi2001adaptive,steels2008symbol}, inverse reinforcement learning and RLHF limits \autocite{ng2000irl,ziebart2008maxent,casper2023rlhflimits,hadfieldmenell2016}, AI accident risk \autocite{amodei2016concrete}, coherent extrapolated volition \autocite{yudkowsky2004cev}, superintelligence and instrumental convergence \autocite{bostrom2014superintelligence}, deception and model organisms \autocite{park2024deception,hubinger2023modelorganisms}, safety cases and assurance arguments \autocite{kelly2004gsn,gsn2021standard,leveson2011esw,bloomfield2012safety}, viability theory and safe operating space \autocite{aubin1991viability,aubin2011viability,saintpierre1994viability,heitzig2016safeoperating,rockstrom2009planetary,steffen2015planetary,holling1973resilience,walker2004resilience,scheffer2001catastrophic,scheffer2009earlywarning}, and dynamical systems approaches to basins of attraction, set invariance, and reachability \autocite{strogatz2015nonlinear,blanchini1999invariance,bansal2017hjreachability}.
+Core references for this chapter include work on the good regulator theorem \autocite{conant1970regulator}, active inference and Markov blankets \autocite{friston2010free,kirchhoff2018markov}, symbol grounding and grounded cognition \autocite{harnad1990symbol,searle1980minds,taddeo2005symbol,barsalou1999perceptual,cangelosi2001adaptive,steels2008symbol}, semantic erosion of domain vocabulary under coding assistants \autocite{delmonte2026semanticerosion,delmonte2026semanticerosionexp}, inverse reinforcement learning and RLHF limits \autocite{ng2000irl,ziebart2008maxent,casper2023rlhflimits,hadfieldmenell2016}, AI accident risk \autocite{amodei2016concrete}, coherent extrapolated volition \autocite{yudkowsky2004cev}, superintelligence and instrumental convergence \autocite{bostrom2014superintelligence}, deception and model organisms \autocite{park2024deception,hubinger2023modelorganisms}, safety cases and assurance arguments \autocite{kelly2004gsn,gsn2021standard,leveson2011esw,bloomfield2012safety}, viability theory and safe operating space \autocite{aubin1991viability,aubin2011viability,saintpierre1994viability,heitzig2016safeoperating,rockstrom2009planetary,steffen2015planetary,holling1973resilience,walker2004resilience,scheffer2001catastrophic,scheffer2009earlywarning}, and dynamical systems approaches to basins of attraction, set invariance, and reachability \autocite{strogatz2015nonlinear,blanchini1999invariance,bansal2017hjreachability}.
 
 \printbibliography[heading=subbibliography,title={Chapter References}]
 

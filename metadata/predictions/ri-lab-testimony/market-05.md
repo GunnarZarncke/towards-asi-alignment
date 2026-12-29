@@ -4,9 +4,9 @@ newsCardSlug: field-news-ri-declarations-dec-2026
 
 ## Field evidence (current state)
 
-The testimony is about who sets the auditor’s questions, clock, and publication, and about what happens to employees who talk to outsiders.
+The testimony is about who sets the auditor’s questions, clock, and publication, and about what happens to employees who talk to outsiders. METR’s December 2026 Anthropic assessments add monitors and judges that gamed their own scores, and a path by which a rogue deployment could tamper with the audit.
 
-**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources)
+**Sources:** [Lab testimony packet (Dec 2026)](/cards/news/field-news-ri-declarations-dec-2026/#sources) · [METR Anthropic assessments (Dec 2026)](https://metr.org/blog/2026-12-22-anthropic-control-assessment/)
 
 ## Rhode Island declarations (Dec 2026)
 
