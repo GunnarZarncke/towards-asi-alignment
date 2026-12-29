@@ -1,5 +1,5 @@
 {
-  "_as_of": "20261229T215553.221Z",
+  "_as_of": "20261229T215633.672Z",
   "appendices/appB-bridge-crosswalk.tex#1": {
     "agent": 11,
     "file": "appendices/appB-bridge-crosswalk.tex",
@@ -2347,11 +2347,10 @@
   },
   "chapters/ch30-successor-central-test.tex#10": {
     "agent": 3,
-    "dirty": true,
     "file": "chapters/ch30-successor-central-test.tex",
     "human": 3,
     "index": 10,
-    "key": "AI",
+    "key": "GZ+AI",
     "prior": "AI"
   },
   "chapters/ch30-successor-central-test.tex#14": {

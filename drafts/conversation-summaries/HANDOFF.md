@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-29 (market Field evidence source folds).
+Last updated: 2026-12-29 (METR December cites in Chapters 30, 39, and 42).
 
 ---
 
@@ -47,6 +47,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-29:** **METR December cites in Chapters 30, 39, and 42** — Manuscript cites the December control and alignment assessments as late-2026 field evidence. Not MB11, MB7b, or SuccessorSafe discharge. PDF rebuild deferred. Log: `2026-12-29-metr-manuscript-cites-ch30-39-42.md`.
 
 **2026-12-29:** **Market Field evidence source folds** — Market cards keep the Field evidence heading, intro, and Sources line visible; Rhode Island and METR quote blocks fold closed by default. Log: `2026-12-29-market-field-evidence-folds.md`.
 

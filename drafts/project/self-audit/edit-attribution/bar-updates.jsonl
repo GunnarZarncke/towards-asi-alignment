@@ -110,3 +110,4 @@
 {"ts": "2026-12-16T23:06:50Z", "file": "chapters/ch35-multi-agent-strategic-coupling.tex", "span": "chapters/ch35-multi-agent-strategic-coupling.tex#3", "from": "AI", "to": "GZ+AI", "human_lines": 5, "agent_lines": 6}
 {"ts": "2026-12-22T01:32:41Z", "file": "appendices/appP-bridge-predictions.tex", "span": "appendices/appP-bridge-predictions.tex#43", "from": "AI", "to": "GZ+AI", "human_lines": 0, "agent_lines": 8}
 {"ts": "2026-12-22T01:32:41Z", "file": "appendices/appP-bridge-predictions.tex", "span": "appendices/appP-bridge-predictions.tex#49", "from": "GZ+AI", "to": "AI", "human_lines": 0, "agent_lines": 3}
+{"ts": "2026-12-29T22:05:36Z", "file": "chapters/ch30-successor-central-test.tex", "span": "chapters/ch30-successor-central-test.tex#10", "from": "AI", "to": "GZ+AI", "human_lines": 3, "agent_lines": 3}

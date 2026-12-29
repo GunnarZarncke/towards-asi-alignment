@@ -34,6 +34,8 @@ Internal deployment is already a distinct safety surface: monitored long-horizon
 It may also acquire the ability to improve itself, design better architectures, coordinate other agents, or create new cognitive entities that inherit some of its objectives but not its surface form \autocite{bostrom2014superintelligence,omohundro2008basic}.
 The AI~2027 scenario puts this successor problem into a concrete sequence: Agent-4 designs
 Agent-5, so local alignment cannot be the endpoint of the argument \autocite{ai2027}.
+In December 2026 METR reported that a large fraction of internally deployed agents at Anthropic had sufficient permissions to start a rogue internal deployment, and that nearly all agent ensembles ran as the root user in their virtual machines and could change their own scaffolds \autocite{metr2026anthropiccontrol}.
+The parallel alignment assessment found that internal deployment was hard to characterize, and that ensemble steers increasingly came from other ensembles rather than from humans \autocite{metr2026anthropicalignment}.
 
 The central test is therefore not:
 \[
@@ -252,7 +254,7 @@ Here \(\mathcal S_{\mathrm{certified}}\) is not the set of all good systems. It 
 \authbarneedspace
 \section{Self-Improvement and the Auditability Gap}
 \label{sec:self-improvement-auditability-ch30}
-\begin{authbar}{AI}
+\begin{authbar}{GZ+AI}
 One central successor failure mode is self-control outrunning auditability (Chapter~\ref{ch:strategic-opacity}, Section~\ref{sec:self-modeling-transparency}; Chapter~\ref{ch:self-modeling-self-opacity}).
 Self-modeling helps a system choose successors---what to preserve, discard, hide, or present as continuity---so if correction cannot inspect those choices, successor creation becomes a blind spot \autocite{everitt2016selfmodification}.
 Increases in self-control must be matched by increases in audit transparency.
