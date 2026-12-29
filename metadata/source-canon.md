@@ -11,6 +11,7 @@ source paths. `INSTRUCTIONS.md` §3 summarizes themes; this file holds paths and
 - `context/legible-alignment-messageing.md` — legibility constraints for funders and policy-adjacent readers
 - `context/writing-style-gunnar.md` — author voice and calibration
 - `context/lw-references.md` — chapter-indexed curated LessWrong and external alignment references (URLs, summaries); consult when wiring chapter citations; not auto-imported into `.bib` (see `INSTRUCTIONS.md` §7)
+- `context/extracts/instead-of-p-doom-predict-ai-safety-subproblems.md` — Gunnar Zarncke LW post (2026-12-24): decompose P(doom\|ASI_i) via safety-case subproblem markets; includes comments
 - `context/hanson-2026-12-ai-perfect-storm-abstractions.md` — Hanson (2026-12): 59 AI prediction abstractions; median five-LLM Match/Power scores; high-P(doom) lens flags
 - `context/towards-asi-alignment-deep-research-report.md` — external literature synthesis (German); maps field gaps to book thesis; chapter-indexed addition guide below
 - `context/lean_proof_dependency_graph.dot` / `.png` — full Lean proof dependency DAG (developer reference)

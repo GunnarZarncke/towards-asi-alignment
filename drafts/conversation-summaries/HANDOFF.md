@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-24 (safety-case Market 14 complement on deploy-without-case copy).
+Last updated: 2026-12-29 (LW P(doom) subproblems post added to context).
 
 ---
 
@@ -24,7 +24,7 @@ Last updated: 2026-12-24 (safety-case Market 14 complement on deploy-without-cas
 
 **Growth / integration regimes (v2 variant, author decisions):** Classify construction parts by regime before Families B/E; optional organic family and integration backtests. [`growth-integration-v2.md`](../plans/construct/growth-integration-v2.md). Log: `2026-12-07-growth-integration-v2.md`.
 
-**Robotics / embodied cognition (2.0 plan, author decisions):** Literature briefing mapped onto existing chapters and Construct families. Embodiment as coupling constraints. Cite-clean and bib intake done; no manuscript insert yet. Not v1. Author note: short-term aintelope funding via robot maintenance constraints, not benchmaxing; dual use unchanged. [`robotics-embodied-v2.md`](../plans/construct/robotics-embodied-v2.md). Log: `2026-12-21-robotics-embodied-v2-plan.md`.
+**Robotics / embodied cognition (2.0 plan, author decisions):** Literature briefing mapped onto existing chapters and Construct families. Embodiment as coupling constraints. Cite-clean and bib intake done; no manuscript insert yet. Not v1. Author note: short-term aintelope funding via robot maintenance constraints, not benchmaxing; dual use unchanged. [`robotics-embodied-v2.md`](../plans/construct/robotics-embodied-v2.md). Log: [`archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md`](archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md).
 
 **Harmful agentic activity detection (plan, author decisions open):** Production detection of agent units and harm indicators from operator logs, for regulators who do not take the provider's roster. EU AI Safety Tools tender as the adjacent purchase that is not yet this shape. Funding card drafted in the plan, not added. Next: author answers plan §10. [`harmful-agency-detection.md`](../plans/harmful-agency-detection.md). Log: `2026-12-05-harmful-agency-detection-plan.md`.
 
@@ -48,6 +48,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 ## Recently shipped
 
+**2026-12-29:** **LW P(doom) subproblems post in context** — Extract `context/extracts/instead-of-p-doom-predict-ai-safety-subproblems.md`; indexed in `lw-references.md` and `source-canon.md`. Log: `2026-12-29-lw-pdoom-subproblems-context.md`.
+
 **2026-12-24:** **Safety-case Market 14 complement** — Deploy without case market copy writes 1 − YES (binding criteria vs deploy without passing case); `complement` flag on `MarketCopyRow`. Log: `2026-12-24-safety-case-market-14-complement.md`.
 
 **2026-12-24:** **Safety-case factor expand** — Case passes product lists Markets 4/5 and 7/16 as separate factors; Goodhart scope gates each member. Log: `2026-12-24-safety-case-factor-expand.md`.
@@ -66,15 +68,15 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 **2026-12-22:** **Safety-case calculator and Appendix H assurance layer** — Relative accept rates `A_R`/`A_U`; doom-despite-case UI derivation only; result-line figure presets (Yudkowsky, Christiano, Optimists); substantive notes for `P(D|¬F,E)` and `κ`; no unpublished market names in calculator copy. Log: `2026-12-21-safety-case-sr-su-derivation.md`.
 
-**2026-12-21:** **Robotics / embodied cognition cite-clean** — Tokens stripped; selected references verified; bib keys and `\bibsummary` lines added; no manuscript insert. Log: `2026-12-21-robotics-embodied-v2-plan.md`.
+**2026-12-21:** **Robotics / embodied cognition cite-clean** — Tokens stripped; selected references verified; bib keys and `\bibsummary` lines added; no manuscript insert. Log: [`archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md`](archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md).
 
-**2026-12-21:** **Robotics / embodied cognition 2.0 plan** — Coupling-constraint briefing mapped onto existing chapters; cite-clean first; not v1. Log: `2026-12-21-robotics-embodied-v2-plan.md`.
+**2026-12-21:** **Robotics / embodied cognition 2.0 plan** — Coupling-constraint briefing mapped onto existing chapters; cite-clean first; not v1. Log: [`archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md`](archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md).
 
 **2026-12-21:** **Latent agency in Ch. 7** — Witkowski et al. quasi-agent hypothesis cited under Wrong Scale as a smaller-than-chatbot candidate. Log: `2026-12-21-latent-agency-ch07.md`.
 
 **2026-12-18:** **serve-site watch-sync** — Dev `./serve-site.sh` re-runs incremental `npm run sync` on metadata edits (`--no-watch-sync` to disable). Log: `2026-12-18-serve-site-watch-sync.md`.
 
-**2026-12-21:** **RI declarations field news polish** — Linked market headings, HTML anchors, narrow meme, Markets 14/18 sections; regen meme with quoted duct-tape line. Log: `2026-12-21-ri-declarations-news-polish.md`.
+**2026-12-21:** **RI declarations field news polish** — Linked market headings, HTML anchors, narrow meme, Markets 14/18 sections; regen meme with quoted duct-tape line. Log: [`archive/2026-12/2026-12-21-ri-declarations-news-polish.md`](archive/2026-12/2026-12-21-ri-declarations-news-polish.md).
 
 **2026-12-18:** **Rhode Island declarations field news** — `field-news-ri-declarations-dec-2026` with per-market testimony, TSA quotes, expectation/reality meme; extract `context/extracts/ri-openai-declarations-by-subproblem.md`. Logs: `2026-12-18-ri-declarations-by-subproblem.md`, `2026-12-18-ri-declarations-news-cards.md`.
 

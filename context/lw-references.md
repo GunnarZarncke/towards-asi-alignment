@@ -25,6 +25,12 @@ BibTeX keys for cited posts live in `references/external-alignment.bib`.
 |---|---|---|
 | [Comment on Towards The Autograntor](https://www.lesswrong.com/posts/Sfkv6JF2ozmAkggKu/towards-the-autograntor/comment/PeiopN6zMXaJQf2CF) (2026-11-03) | `context/extracts/scott-autograntor-zarncke-comment-2026-11-03.md` | Open-problem lens on Scott Alexander autograntor; tsa-on-itself parallel; Ch. 25 correction-channel failure modes in the small |
 
+### Author LW posts (context extracts)
+
+| Resource | Location | Use |
+|---|---|---|
+| [Instead of P(doom) predict AI Safety Subproblems](https://www.lesswrong.com/posts/Mur5whnHkhdhCYyNa/instead-of-p-doom-predict-ai-safety-subproblems) (Gunnar_Zarncke, 2026-12-24) | `context/extracts/instead-of-p-doom-predict-ai-safety-subproblems.md` | Public write-up of the Appendix P / safety-case calculator split: P(doom\|ASI_i) via case-pass, deploy-without-case, and leftover doom; product of 13 subproblem markets; A/B/C gap between science, case, and evidence. Comments on independence vs multiplying. Book safety-case chapter is currently ch42. |
+
 ### Field agenda index and term translation
 
 | Resource | Location | Use |
@@ -488,6 +494,11 @@ BibTeX keys for cited posts live in `references/external-alignment.bib`.
   Summary: Useful for distinguishing real agent-structure from arbitrary decompositions. **[T]** ([lesswrong.com][10])
 
 ## 39. A Safety Case for Superintelligence Alignment
+
+* **Gunnar Zarncke, “Instead of P(doom) predict AI Safety Subproblems,” 24 Dec 2026**
+  URL: [https://www.lesswrong.com/posts/Mur5whnHkhdhCYyNa/instead-of-p-doom-predict-ai-safety-subproblems](https://www.lesswrong.com/posts/Mur5whnHkhdhCYyNa/instead-of-p-doom-predict-ai-safety-subproblems)
+  Extract: `context/extracts/instead-of-p-doom-predict-ai-safety-subproblems.md`
+  Summary: Argues that P(doom) should be decomposed for a specific ASI deployment, with markets on safety-case subproblems rather than a headline doom probability. Book chapter is currently ch42; Appendix P is the catalog. **[T]**
 
 * **“Takeaways from sketching a control safety case,” 30 Jan 2025**
   URL: [https://www.lesswrong.com/posts/y6rBarAPTLmuhn9PJ/takeaways-from-sketching-a-control-safety-case](https://www.lesswrong.com/posts/y6rBarAPTLmuhn9PJ/takeaways-from-sketching-a-control-safety-case)

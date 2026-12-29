@@ -6,8 +6,9 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
-| 2026-12-24 | **Safety-case Market 14 complement** — Deploy without case market copy should use 1 − YES (criteria binding vs deploy without passi... | [2026-12-24-safety-case-market-14-complement.md](2026-12-24-safety-case-market-14-complement.md) |
-| 2026-12-24 | **Safety-case AND factors in product** — User asked to expand Correction integrity and Goodhart Selection in the Case passes produ... | [2026-12-24-safety-case-factor-expand.md](2026-12-24-safety-case-factor-expand.md) |
+| 2026-12-29 | **LW P(doom) subproblems post in context** — User asked to add the LessWrong post [Instead of P(doom) predict AI Safety Subproblems](https://w... | [2026-12-29-lw-pdoom-subproblems-context.md](2026-12-29-lw-pdoom-subproblems-context.md) |
+| 2026-12-24 | **Safety-case Market 14 complement copy** — Deploy without case (`o`) used Market 14 copy as raw YES; Market 14 YES means deployment criteria... | [2026-12-24-safety-case-market-14-complement.md](2026-12-24-safety-case-market-14-complement.md) |
+| 2026-12-24 | **Safety-case AND factors in product** — User asked to expand Correction integrity and Goodhart Selection in the Case passes product: corr... | [2026-12-24-safety-case-factor-expand.md](2026-12-24-safety-case-factor-expand.md) |
 | 2026-12-23 | **METR Anthropic control assessment field news** — User asked for a field-news card on METR’s 22 December 2026 Anthropic control assessment, using t... | [2026-12-23-metr-anthropic-control-assessment.md](2026-12-23-metr-anthropic-control-assessment.md) |
 | 2026-12-22 | **Safety-case component deadline notes** — User asked that each P(safety case) component deadline description mention the relevant market (b... | [2026-12-22-safety-case-deadline-notes.md](2026-12-22-safety-case-deadline-notes.md) |
 | 2026-12-22 | **Predictions v2 pending citation keys** — Run `make check` (citations failed on seven draft-only keys); park internal keys for safety-case ... | [2026-12-22-predictions-v2-pending-citations.md](2026-12-22-predictions-v2-pending-citations.md) |
@@ -20,13 +21,10 @@
 | 2026-12-22 | **Bridge guidance** — User asked where the older bridge rules lived, then asked to synthesize current guidance, then si... | [2026-12-22-bridge-guidance.md](2026-12-22-bridge-guidance.md) |
 | 2026-12-22 | **AND routes: product only** — Author concluded that without a principled correlation argument, shared instruments should not ju... | [2026-12-22-and-dependence-default.md](2026-12-22-and-dependence-default.md) |
 | 2026-12-21 | **Safety-case derivation uses A_R and A_U** — Keep the calculator derivation block, but replace the expanded likelihoods with `P(represented | ... | [2026-12-21-safety-case-sr-su-derivation.md](2026-12-21-safety-case-sr-su-derivation.md) |
-| 2026-12-21 | **Robotics and embodied cognition 2.0 plan** — Create a plan to integrate `drafts/robotics-emboddied-cognition-and-tsa.md` into TSA v2. Then add... | [2026-12-21-robotics-embodied-v2-plan.md](2026-12-21-robotics-embodied-v2-plan.md) |
-| 2026-12-21 | **RI declarations field news polish** — User follow-ups on `field-news-ri-declarations-dec-2026`: smaller in-page meme, quoted reality-pa... | [2026-12-21-ri-declarations-news-polish.md](2026-12-21-ri-declarations-news-polish.md) |
-| 2026-12-21 | **Closed lane plans to plans/attic** — User: move closed plans to an attic/ folder. | [2026-12-21-plans-attic.md](2026-12-21-plans-attic.md) |
 
 ## Archive by month
 
-- **2026-12** (69): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
+- **2026-12** (72): [2026-12-INDEX.md](archive/2026-12-INDEX.md)
 - **2026-11** (47): [2026-11-INDEX.md](archive/2026-11-INDEX.md)
 - **2026-10** (119): [2026-10-INDEX.md](archive/2026-10-INDEX.md)
 - **2026-09** (101): [2026-09-INDEX.md](archive/2026-09-INDEX.md)
