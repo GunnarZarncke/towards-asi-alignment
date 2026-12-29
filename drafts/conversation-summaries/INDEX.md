@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2026-12-29 | **Anthropic robot exposure on robotics plan** — User linked Anthropic [What work can robots do?](https://www.anthropic.com/research/what-work-can... | [2026-12-29-anthropic-robot-exposure-plan-ref.md](2026-12-29-anthropic-robot-exposure-plan-ref.md) |
 | 2026-12-29 | **LW P(doom) subproblems post in context** — User asked to add the LessWrong post [Instead of P(doom) predict AI Safety Subproblems](https://w... | [2026-12-29-lw-pdoom-subproblems-context.md](2026-12-29-lw-pdoom-subproblems-context.md) |
 | 2026-12-24 | **Safety-case Market 14 complement copy** — Deploy without case (`o`) used Market 14 copy as raw YES; Market 14 YES means deployment criteria... | [2026-12-24-safety-case-market-14-complement.md](2026-12-24-safety-case-market-14-complement.md) |
 | 2026-12-24 | **Safety-case AND factors in product** — User asked to expand Correction integrity and Goodhart Selection in the Case passes product: corr... | [2026-12-24-safety-case-factor-expand.md](2026-12-24-safety-case-factor-expand.md) |

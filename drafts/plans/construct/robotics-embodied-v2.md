@@ -62,6 +62,43 @@ Hedges that stay attached:
 
 No funding card is drafted here. If the author wants one, it should name the buyer, the decision the work would change, the frozen constraints, and a fail/refuse bar, in the same shape as the other `site/src/content/cards/funding/` cards.
 
+## External reference — Anthropic robot exposure (plan only; not bibbed)
+
+**Source:** Legate-Yang, Russell and Massenkoff, Maxim. *What work can robots do?* Anthropic, 2026-09-30. [https://www.anthropic.com/research/what-work-can-robots-do](https://www.anthropic.com/research/what-work-can-robots-do). Task- and occupation-level ratings and prompts: [Anthropic/EconomicIndex `robot_exposure/`](https://huggingface.co/datasets/Anthropic/EconomicIndex/tree/main/robot_exposure) on Hugging Face.
+
+**What it is:** A labor-economics exposure index, not an alignment or safe-control paper. Claude (with web search) rates O\*NET 29.3 **physical** tasks on whether **present-day** autonomous sense–act robots can perform them, and under how much **environmental control**:
+
+| Tier | Meaning |
+|------|---------|
+| E0 | Robot cannot perform task |
+| E1 | Purpose-built robotic work environment (e.g. factory line) |
+| E2 | Structured human workplace (e.g. warehouse, hospital) |
+| E3 | Unstructured environment (e.g. city road) |
+
+Occupation exposure is a 0–3 time-weighted average of task tiers. A parallel cost module asks whether cited robots are cheaper than human labor for the same annual output.
+
+**Load-bearing numbers for this plan (US, as reported):**
+
+- Robots can perform **74%** of physical tasks by working time (**34%** of all hours), mostly at E1–E2; only **~2%** of physical tasks are E3 (driving-heavy).
+- Robots plus LLMs expose **~81%** of tasks; robots cover work LLMs do not.
+- **Cost-competitive** robot automation: **0.3%** of tasks today; **~10%** at **~70%** uniform cost decline (~40 years at historical ~3%/year robot price trends, in their scenario).
+- **Capabilities** block scale adoption for **~70%** of physical tasks if unresolved; **manipulation** is the dominant missing skill; **planning/reasoning** blocks **~8%** (their split). Regulation **~14%**; human preferences **~25%**.
+- Historical backtest (1977–present task descriptions, today’s robot capabilities applied retrospectively): higher exposure predicts later wage and employment declines; robots gain **~2%/year** on previously impossible physical tasks.
+
+**Why it belongs on this plan:**
+
+- **Coupling constraints as environment tier:** The E1–E3 rubric is an empirical counterpart to “plant constraints” in the author note. Most deployed success is **engineered environment + body**, not a policy that “wants” safety.
+- **Capability ≠ deployment:** High technical exposure (34% of hours) with tiny cost-competitive share (0.3%) supports the funding hedge: near-term work is **frozen constraint measurement** on a body, not a claim that physical labor is imminently automatable.
+- **Wrong bottleneck for benchmaxing:** Language-eval progress does not substitute for manipulation; aligns with P7/P12 (local envelopes) vs reward training.
+- **Structured vs unstructured:** Family B/C construction coordinates \((Q,f,\theta,E)\) should name **which environment tier** a guarantee assumes; E3 is the stress case for capability-ceiling / decision-boundary follow-up.
+
+**Hedges (keep attached):**
+
+- Ratings are **demonstrated robot** claims judged by Claude, not TEVV of a single system under test. Method-dependent; reproducibility is the public dataset + prompts, not a bridge discharge.
+- Labor exposure does not imply corrigibility, evaluator capture, or alignment; interpersonal care and fine manipulation remain the residual human tasks.
+- Cost parity ≠ productivity explosion (they cite weak-link / bottleneck logic); preferences and regulation can remain binding even if capabilities improve.
+- Not v1 cite; optional `references/*.bib` + `\bibsummary` only if author opens P2 bib intake or a field-news / ch12–ch13 labor-market paragraph.
+
 ## Homographs (do not import as TSA names)
 
 | Draft usage | What it is | TSA home |
@@ -157,7 +194,7 @@ No manuscript edit in this plan. When the 2.0 gate opens, prefer these homes ove
 
 | Briefing content | 2.0 home |
 |------------------|----------|
-| Coupling constraints; causal leverage; morphology as safety outside the policy | Family C process conditions; Family B intervention coordinates \((Q,f,\theta,E)\). Physical limits (torque, workspace, energy) are construction coordinates, like institutional handles. |
+| Coupling constraints; causal leverage; morphology as safety outside the policy | Family C process conditions; Family B intervention coordinates \((Q,f,\theta,E)\). Physical limits (torque, workspace, energy) are construction coordinates, like institutional handles. Anthropic E1–E3 exposure tiers (§ External reference) as a worked example of **which environment class** a guarantee presumes. |
 | Runtime assurance / CBF / shielding | Family A certification vs construction; ch33 2.0 paragraph if it stays local and conditional. Comparison target for proof-based / GSAI agendas already in 2.0 planning scope. |
 | Dependency during development; remove later | Family E path: dependence is a property of early nodes, not of \(P^\star\). Organic family F if the author opens it in [`growth-integration-v2.md`](growth-integration-v2.md). |
 | Control envelope degrades under capability change | Decision-boundary / capability-ceiling lane ([`../spine/decision-boundary-and-capability-ceiling.md`](../spine/decision-boundary-and-capability-ceiling.md)): guarantees degrade when the model or the intervention authority changes. |
@@ -192,7 +229,7 @@ Unnamed body claims stay unnamed. No chapter, App B, or site insert.
 |-------|------|------|
 | **P0** | This plan | none |
 | **P1** | Cite-clean source draft; verification table; bib keys added; P1–P14 translation frozen | done 2026-12-21; still no manuscript insert |
-| **P2** | App B reverse-column sketch (robotics / safe control / developmental robotics as agendas); optional 2.0 bib list | P1; still not v1 |
+| **P2** | App B reverse-column sketch (robotics / safe control / developmental robotics as agendas); optional 2.0 bib list (incl. Legate-Yang & Massenkoff 2026 if manuscript or field layer needs labor exposure) | P1; still not v1 |
 | **P3** | 2.0 prose inserts at the homes above | 2.0 manuscript gate; target-composition inventory first ([`construct.md`](construct.md) P0-frame) |
 | **P4** | Experimental ecology | author schedules; methodology freeze; not Exp. 4 |
 

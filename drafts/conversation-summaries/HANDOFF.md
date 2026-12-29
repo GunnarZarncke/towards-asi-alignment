@@ -2,7 +2,7 @@
 
 **Read this first** when resuming work, then skim recent session logs in [INDEX.md](INDEX.md). Also `metadata/book.yml` and **`metadata/TODO.md`** (canonical work map). [RECOVERY.md](RECOVERY.md) lists only logs **pruned** because a later session superseded them.
 
-Last updated: 2026-12-29 (LW P(doom) subproblems post added to context).
+Last updated: 2026-12-29 (Anthropic robot exposure on robotics 2.0 plan).
 
 ---
 
@@ -24,7 +24,7 @@ Last updated: 2026-12-29 (LW P(doom) subproblems post added to context).
 
 **Growth / integration regimes (v2 variant, author decisions):** Classify construction parts by regime before Families B/E; optional organic family and integration backtests. [`growth-integration-v2.md`](../plans/construct/growth-integration-v2.md). Log: `2026-12-07-growth-integration-v2.md`.
 
-**Robotics / embodied cognition (2.0 plan, author decisions):** Literature briefing mapped onto existing chapters and Construct families. Embodiment as coupling constraints. Cite-clean and bib intake done; no manuscript insert yet. Not v1. Author note: short-term aintelope funding via robot maintenance constraints, not benchmaxing; dual use unchanged. [`robotics-embodied-v2.md`](../plans/construct/robotics-embodied-v2.md). Log: [`archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md`](archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md).
+**Robotics / embodied cognition (2.0 plan, author decisions):** Literature briefing mapped onto existing chapters and Construct families. Embodiment as coupling constraints. Cite-clean and bib intake done; no manuscript insert yet. Not v1. Author note: short-term aintelope funding via robot maintenance constraints, not benchmaxing; dual use unchanged. Plan now cites Anthropic Legate-Yang & Massenkoff (2026-09-30) robot exposure index (E0–E3 environment tiers; plan-only, not bibbed). [`robotics-embodied-v2.md`](../plans/construct/robotics-embodied-v2.md). Log: `2026-12-29-anthropic-robot-exposure-plan-ref.md`; cite-clean: [`archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md`](archive/2026-12/2026-12-21-robotics-embodied-v2-plan.md).
 
 **Harmful agentic activity detection (plan, author decisions open):** Production detection of agent units and harm indicators from operator logs, for regulators who do not take the provider's roster. EU AI Safety Tools tender as the adjacent purchase that is not yet this shape. Funding card drafted in the plan, not added. Next: author answers plan §10. [`harmful-agency-detection.md`](../plans/harmful-agency-detection.md). Log: `2026-12-05-harmful-agency-detection-plan.md`.
 
@@ -47,6 +47,8 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 ---
 
 ## Recently shipped
+
+**2026-12-29:** **Anthropic robot exposure on robotics plan** — `drafts/plans/construct/robotics-embodied-v2.md` § External reference (E0–E3 tiers, labor/cost headline numbers, HuggingFace data link); not bibbed. Log: `2026-12-29-anthropic-robot-exposure-plan-ref.md`.
 
 **2026-12-29:** **LW P(doom) subproblems post in context** — Extract `context/extracts/instead-of-p-doom-predict-ai-safety-subproblems.md`; indexed in `lw-references.md` and `source-canon.md`. Shipped `9f55cdd323`. Log: `2026-12-29-lw-pdoom-subproblems-context.md`.
 
