@@ -34,4 +34,4 @@ Prompts: `6502b550-076f-4f2e-8b54-34f9a817f590`, `06e786bd-2e2d-4218-8b34-93a27c
 
 ## Commits
 
-- none
+- `8c77bb9154` — Cite Del Monte semantic erosion in Chapter 3; METR market field evidence.

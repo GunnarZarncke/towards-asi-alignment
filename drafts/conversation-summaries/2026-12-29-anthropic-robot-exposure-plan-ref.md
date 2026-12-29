@@ -29,4 +29,4 @@ Prompts: (paraphrase-only; no resolvable prompt id in thread)
 
 ## Commits
 
-- (pending) Add Anthropic robot exposure study to robotics 2.0 plan.
+- `ea3585a17e` — Add Anthropic robot exposure study to robotics 2.0 plan.

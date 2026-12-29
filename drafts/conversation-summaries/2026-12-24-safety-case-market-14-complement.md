@@ -24,4 +24,4 @@ Deploy without case (`o`) used Market 14 copy as raw YES; Market 14 YES means de
 - `metadata/safety-case-model.yml` (`parameters.doomGivenAsi.o`)
 
 ## Commits
-- `df37d8fa24` Fix Market 14 copy for deploy-without-case as 1 − YES.
+- `c25c5ef3c9` Fix Market 14 copy for deploy-without-case as 1 − YES.
