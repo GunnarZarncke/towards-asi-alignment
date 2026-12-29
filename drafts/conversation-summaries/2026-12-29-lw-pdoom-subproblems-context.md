@@ -34,4 +34,4 @@ Prompts: `f9e2684b-aeaa-4261-89f4-d801186f88a8`, `8f24b36f-5ded-4b25-a718-8b72b6
 
 ## Commits
 
-- none
+- `9f55cdd323` — Add the LessWrong P(doom) subproblems post to context.

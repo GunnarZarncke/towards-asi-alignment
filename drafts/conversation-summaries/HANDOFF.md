@@ -48,7 +48,7 @@ Closed 2026-08-17–18 work: **Compressed history (Aug 2026)** and `drafts/attic
 
 ## Recently shipped
 
-**2026-12-29:** **LW P(doom) subproblems post in context** — Extract `context/extracts/instead-of-p-doom-predict-ai-safety-subproblems.md`; indexed in `lw-references.md` and `source-canon.md`. Log: `2026-12-29-lw-pdoom-subproblems-context.md`.
+**2026-12-29:** **LW P(doom) subproblems post in context** — Extract `context/extracts/instead-of-p-doom-predict-ai-safety-subproblems.md`; indexed in `lw-references.md` and `source-canon.md`. Shipped `9f55cdd323`. Log: `2026-12-29-lw-pdoom-subproblems-context.md`.
 
 **2026-12-24:** **Safety-case Market 14 complement** — Deploy without case market copy writes 1 − YES (binding criteria vs deploy without passing case); `complement` flag on `MarketCopyRow`. Log: `2026-12-24-safety-case-market-14-complement.md`.
 
