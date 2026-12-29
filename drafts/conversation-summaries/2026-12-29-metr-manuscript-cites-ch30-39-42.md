@@ -39,4 +39,4 @@ Prompts: `2b094bf1-a9fa-4cfc-907d-e1ff8ea46b17`, `5f58d05e-4fa3-4f7d-9a80-9c2056
 
 ## Commits
 
-- (pending)
+- `7d1cd8f592` — Cite METR December Anthropic assessments in Chapters 30, 39, and 42.
