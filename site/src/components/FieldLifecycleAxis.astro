@@ -39,7 +39,7 @@ const specifyConstructPeerRows = fieldV2.specifyConstructPeerRows ?? [];
 ---
 
 <section id="lifecycle-axis" class="lifecycle-section readable">
-  <HeadingTag>Lifecycle cycle</HeadingTag>
+  <HeadingTag>Lifecycle requirements</HeadingTag>
   <p class="lifecycle-intro">{fieldV2.meta.lifecycleIntro}</p>
   {fieldV2.meta.lifecycleBridgeAssignmentNote ? (
     <p class="lifecycle-note">{fieldV2.meta.lifecycleBridgeAssignmentNote}</p>
@@ -59,6 +59,11 @@ const specifyConstructPeerRows = fieldV2.specifyConstructPeerRows ?? [];
       <div class="role-block">
         <h3>{phase?.label ?? role}</h3>
         {phase?.summary ? <p class="role-summary">{phase.summary}</p> : null}
+        <p class="requirement"><code>{phase.formula}</code></p>
+        <p class="lean-crux">
+          <a href={`https://github.com/GunnarZarncke/towards-asi-alignment/blob/research/correction-hull/drafts/lens-bridge/${phase.file}.lean`}>{phase.file}.lean</a>
+          {" — "}{phase.lean}
+        </p>
         {bridges.length > 0 ? (
           <ul class="bridge-list">
             {bridges.map((b) => (
@@ -132,6 +137,11 @@ const specifyConstructPeerRows = fieldV2.specifyConstructPeerRows ?? [];
     <div class="role-block role-block--property">
       <h3>{property.label} <span class="property-tag">cycle property</span></h3>
       {property.summary ? <p class="role-summary">{property.summary}</p> : null}
+        <p class="requirement"><code>{property.formula}</code></p>
+        <p class="lean-crux">
+          <a href={`https://github.com/GunnarZarncke/towards-asi-alignment/blob/research/correction-hull/drafts/lens-bridge/${property.file}.lean`}>{property.file}.lean</a>
+          {" — "}{property.lean}
+        </p>
       {(bridgesByRole[property.id] ?? []).length > 0 ? (
         <ul class="bridge-list">
           {(bridgesByRole[property.id] ?? []).map((b) => (
@@ -164,6 +174,7 @@ const specifyConstructPeerRows = fieldV2.specifyConstructPeerRows ?? [];
 </section>
 
 <style>
+  .requirement code { white-space: normal; overflow-wrap: anywhere; }
   .lifecycle-section {
     margin-top: 2rem;
     max-width: 52rem;

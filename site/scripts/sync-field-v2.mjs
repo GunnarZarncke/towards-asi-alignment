@@ -51,12 +51,17 @@ async function main() {
     leanCrux: lifecycleByKey[row.key]?.leanCrux ?? row.leanAxiom ?? null
   }));
 
+  function requirement(row) {
+    if (!row?.formula || !row.lean || !row.file) throw new Error("Missing lifecycle requirement");
+    return { formula: row.formula, lean: row.lean, file: row.file };
+  }
   const lifecycleCycle = Array.isArray(lifecycle.cycle)
     ? lifecycle.cycle
-    : ["specify", "construct", "identify", "certify", "preserve"];
+    : ["specify", "construct", "identify", "certify", "plan", "act", "reassess"];
   const lifecyclePhases = lifecycleCycle.map((id) => ({
     id,
     kind: "stage",
+    ...requirement(lifecycle.phases[id]),
     label: lifecycle.phases[id]?.label ?? id,
     summary: lifecycle.phases[id]?.summary ?? ""
   }));
@@ -64,6 +69,7 @@ async function main() {
     ? {
         id: lifecycle.property.id ?? "preserve",
         kind: "property",
+        ...requirement(lifecycle.property),
         label: lifecycle.property.label ?? "Preserve",
         summary: lifecycle.property.summary ?? ""
       }

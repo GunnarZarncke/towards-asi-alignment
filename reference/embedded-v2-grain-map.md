@@ -106,7 +106,7 @@ Unsigned “the cut came back” is the same failure mode as unsigned basin. Fai
 
 ## Lifecycle ↔ grains
 
-Cycle: specify → construct → identify → certify → act/refuse ↻
+Cycle: specify → construct → identify → certify → plan → act/refuse → reassess ↻
 
 | Stage | Primary grain | Notes |
 |-------|---------------|-------|
@@ -114,7 +114,9 @@ Cycle: specify → construct → identify → certify → act/refuse ↻
 | Construct | Ecology + attractor \(I\) | Which coordinates of \((Q,f,\theta,E)\) or \(z\) does \(I\) move? Named restorer of the construction cut (Family C) |
 | Identify | Path + ecology | Snapshot cut of \(A\) and access; may force respecify. Silent about who pays after damage unless restorer is named |
 | Certify | Ecology + bridges | MB7/MB10/MB11 cuts; green dashboard ≠ act |
+| Plan | Path + ecology | Find a common strategy over indistinguishable cases and simultaneous requests ([Lean](../drafts/lens-bridge/HullBridges.lean)) |
 | Act/Refuse | Path + ecology | Backtest Exp. 4; `DeploymentOk` neighborhood |
+| Reassess | Episode + path | Justified transfer or fresh evidence before renewed use |
 | Preserve | Ecology (\(D_{\mathrm{joint}}\)) | **Not a stage** — MB3/MB4/MB5/MB6 are cycle-property constraints. “Converges back” = ecology-grain repair of \(z\) |
 
 ## Related

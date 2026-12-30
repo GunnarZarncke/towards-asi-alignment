@@ -104,7 +104,7 @@ The coverage matrix remains **evidential**. Institutional variables are often *i
 
 **Capacity vs structural field construction.** Explicit on [`roster.yml`](../../../reference/field-agendas/data/roster.yml) as `fieldConstruction`: `none` | `capacity` | `structural` | `mixed`. Capacity stays upstream of the matrix. Structural acts on context of MB4a/MB6/MB7/MB10/MB11 and does not discharge those bridges. Coverage matrix stays evidential — no `actsOnContextOf` cells. Construction/convergence is presented on the lifecycle cycle, not as matrix paint.
 
-**Lifecycle.** Cycle `specify → construct → identify → certify → act/refuse`. **Preserve** is a property of repeating that cycle (stability or convergence), not a fifth equal stage. Bridges tagged `preserve` are cycle-property constraints. Source: [`lifecycle.yml`](../../../reference/field-agendas/data/lifecycle.yml).
+**Lifecycle.** Cycle `specify → construct → identify → certify → plan → act/refuse → reassess`. **Preserve** is a property of repeating that cycle (stability or convergence). Bridges tagged `preserve` are cycle-property constraints. Source: [`lifecycle.yml`](../../../reference/field-agendas/data/lifecycle.yml).
 
 ## Research allocation, alignment tax, epistemic security, misuse
 

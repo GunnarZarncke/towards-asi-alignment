@@ -64,7 +64,7 @@ concepts:
     kind: concept
     status: framework
     title: Alignment Lifecycle
-    summary: Specify → construct → identify → certify → act/refuse; preserve is the property of repeating that cycle, not a fifth stage.
+    summary: Specify → Construct → Identify → Certify → Plan → Act / Refuse → Reassess. Preserve checks continued validity across changes.
     bookChapters:
       - ch42
     body: bodies/alignment-lifecycle.md

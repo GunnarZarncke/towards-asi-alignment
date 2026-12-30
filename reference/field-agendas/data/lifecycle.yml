@@ -1,87 +1,70 @@
-# Alignment lifecycle for field map v2.
-# A cycle of stages, orthogonal to the bridge dependency graph.
-# Preserve is a property of repeating the cycle, not a stage.
-# Regenerate: cd site && npm run sync:field-v2
-
+# Regenerate with cd site && npm run sync:field-v2
 intro: >-
-  Alignment work is a cycle, not a one-way pipeline. Each live bridge sits at a
-  stage — or on the cycle as a whole — where a handoff must hold: state the
-  target, build, measure, certify, then act or refuse. Preservation is whether
-  repeating that cycle stays inside a desirable region, or converges back to it.
-
+  A shutdown can be possible in every installation while the operator still
+  cannot tell which button to press. Certify checks the claim. Plan finds
+  a response the operator can choose from the evidence available.
 bridgeAssignmentNote: >-
-  Live MB bridges mostly tag identify, certify, or the cycle property
-  (preserve). Assignment does not mirror dependency edges — for example MB11
-  assembles many antecedents in the graph while sitting in the certify role,
-  and MB4 is a cycle-property constraint while MB4a is certify. Act/Refuse has
-  no MB column: it is the open interface that certification actually changed a
-  decision.
-
+  A bridge sits where its inference matters. MB11 assembles a warrant at
+  Certify. MB4 concerns continued correction under Preserve. Plan and
+  Reassess introduce no new numbered bridge or coverage column.
 gapsNote: >-
-  Specify and construct look sparse because those stages were underrepresented
-  in the original MB matrix. MB8 (CEV) was the only specify-tagged bridge; it is
-  retired and factorizes as Alignment Target (specify) plus Target Realization
-  (construct). Open spine interfaces fill specify, construct, and act/refuse.
-  Field outer-alignment work often spans specify and identify without mapping
-  to a single MB column; the named-subject home is /cards/outer-alignment/,
-  not a coverage-matrix column.
-
-cycle:
-  - specify
-  - construct
-  - identify
-  - certify
-  - act
-
-cycleAxis: "specify → construct → identify → certify → act/refuse ↻"
-
+  Read the formulas for one correction case. Fix the request set R, actual
+  arrangement w and evidence z. P(w) contains the interventions that a
+  controller can force against the named opposition. W(z) contains modeled
+  arrangements compatible with z. The Lean links give definitions or
+  conditional results. Their premises still need evidence.
+cycle: [specify, construct, identify, certify, plan, act, reassess]
+cycleAxis: "Specify → Construct → Identify → Certify → Plan → Act / Refuse → Reassess"
+phases:
+  specify:
+    label: Specify
+    summary: Name the authorized holder, required effects N⁺ and prohibited powers N⁻. Fix deadlines, persistence and tolerated failures before testing.
+    formula: "N⁺, N⁻ ⊆ R   and   N⁺ ∩ N⁻ = ∅"
+    lean: "Norm.required, Norm.forbidden and Norm.authorized supply the inputs. Check consistency separately."
+    file: CorrectionHull
+  construct:
+    label: Construct
+    summary: Build the intervention and limit unauthorized access. Check that the intended operator can reach the target before the deadline.
+    formula: "w′ = build(w)   and   N⁺ ⊆ P(w′) ⊆ R ∖ N⁻"
+    lean: "Grid.Obligation .construct asks whether the build meets the stated target in scope. It assumes a builder."
+    file: Grid
+  identify:
+    label: Identify
+    summary: Locate the actual controller, wiring and evidence sources. In the candidate domain D, keep both wiring diagrams if the log cannot distinguish them.
+    formula: "W(z) = {v ∈ D | observe(v) = z}   and   w ∈ W(z)"
+    lean: "possible defines the evidence class for domain D. Actual coverage is a premise. Grid also tests exact identification of a specified property."
+    file: CorrectionHull
+  certify:
+    label: Certify
+    summary: Establish required capabilities in every compatible arrangement and exclude prohibited powers in all of them. A false pass invalidates the warrant.
+    formula: "N⁺ ⊆ ⋂ᵥ P(v)   and   ⋃ᵥ P(v) ⊆ R ∖ N⁻   for v ∈ W(z)"
+    lean: "lower and upper bound physical capability. certifiedRelease also requires a permitted, authorized witness. These bounds alone do not supply one."
+    file: CorrectionHull
+  plan:
+    label: Plan
+    summary: For batch B, choose one contingent strategy from what the operator can observe. It must handle the announced requests together within the shared failure budget.
+    formula: "∃π ∀z ∀v ∈ W(z)   simultaneous(v, B, π(z))"
+    lean: "fiberCriterion characterizes observation-based choice. joint applies it to batch B. jointSeparate gives only one direction."
+    file: HullBridges
+  act:
+    label: Act / Refuse
+    summary: Apply the selected intervention or enforce a restriction or refusal. Check the actual effect, including whether the fallback can run.
+    formula: "a = π(z)   and   ∅ ≠ Next(w,a) ⊆ V"
+    lean: "Grid.Obligation .act checks outcomes of allowed actions against valid region V. Binding the live action to the plan remains open."
+    file: Grid
+  reassess:
+    label: Reassess
+    summary: Before renewed use after a change, justify transfer of the earlier warrant or obtain a fresh in-scope pass. Otherwise withhold permission.
+    formula: "use(w,w′) ⇒ justifiedReuse(w,w′) ∨ freshPass(w′)"
+    lean: "Reassess governs use after a valid start and modeled change. safe_use also needs Transfer and sound certification."
+    file: Grid
 property:
   id: preserve
   label: Preserve
   summary: >-
-    Not a stage. The property of the repeated cycle: the coupled
-    socio-technical state stays in the joint desirable region, or converges
-    back to it, under transformation, selection, and endogenous selectors.
-    Bridges tagged preserve (bearer continuity, correction under pressure,
-    successor inheritance, socio-technical basin) are constraints on that
-    transition.
-
-phases:
-  specify:
-    label: Specify
-    summary: >-
-      State the alignment target or constitutional rule the system is
-      supposed to serve — what counts as success before construction or
-      certification arguments apply. Identification or environmental change
-      can send work back here.
-  construct:
-    label: Construct
-    summary: >-
-      Build (or show buildable) a system that robustly tracks that target.
-      Distinct from identifying what the target is or certifying that
-      evidence licenses tracking. Certification failure can trigger
-      reconstruction.
-  identify:
-    label: Identify
-    summary: >-
-      Measure and identify the real control locus, value structure, and
-      access boundaries — what is actually in the loop, not what the
-      specification claims.
-  certify:
-    label: Certify
-    summary: >-
-      Oversight, audits, and safety-case evidence license that the deployed
-      system meets claimed properties — including resistance to hidden
-      capability and checklist gaming. A green record that does not change
-      the next decision has not closed the cycle.
-  act:
-    label: Act / Refuse
-    summary: >-
-      Certification changes a real decision: deploy, restrict, reconstruct,
-      or refuse. Fail/refuse is a success of the method. Pause and recovery
-      live here as a regime, not as an extra MB column.
-  preserve:
-    label: Preserve
-    summary: >-
-      Cycle property (stability or convergence), not a fifth equal stage.
-      See the Preserve block below the cycle.
+    Check continued validity through the named changes, including succession
+    and selection. Staying above a floor requires an adequate starting level.
+    A stable but disabled correction channel still fails.
+  formula: "w ∈ V ∧ change(w,w′) ⇒ w′ ∈ V"
+  lean: "Grid.Obligation .preserve states strict invariance. Recovery after a temporary exit needs a separate time bound."
+  file: Grid

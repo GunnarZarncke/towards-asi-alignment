@@ -6,7 +6,7 @@ inductive Row where
   | standing | floors | instruments | ranking | closure | assurance
 
 inductive Role where
-  | specify | construct | identify | certify | act | preserve
+  | specify | construct | identify | certify | plan | act | preserve
 
 -- One ambient world and action type prevent silently changing the deployment.
 structure Contract (W A Y : Type) where
@@ -34,6 +34,8 @@ def Obligation : Role → Prop
   | .identify => ∀ x y, c.scope x → c.scope y → c.observe x = c.observe y →
       (c.target x ↔ c.target y)
   | .certify => ∀ w, c.scope w → c.pass (c.observe w) → c.target w
+  | .plan => ∃ policy : Y → A, ∀ w, c.scope w → c.pass (c.observe w) →
+      c.allowed w (policy (c.observe w))
   | .act => ∀ w a, Valid c w → c.allowed w a →
       (∃ z, c.next w a z) ∧ ∀ z, c.next w a z → Valid c z
   | .preserve => ∀ w z, Valid c w → c.change w z → Valid c z

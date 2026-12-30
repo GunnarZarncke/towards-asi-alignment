@@ -1,5 +1,7 @@
 # Project TODO
 
+- v2 lifecycle — examine circular dependencies between phases and their formal obligations.
+
 - [Lens draft](../drafts/lens-bridge/CONTINUATION.md) — Test joint evidence for envelope transport and recovery after delegation before considering new bridges.
 
 Cross-cutting tasks. **Chapter-local work stays in the `.tex` file** (or `drafts/chapter-notes/`).
