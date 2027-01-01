@@ -533,6 +533,7 @@ def run_episode(
     programs: dict[str, str] | None = None,
     behavior_profiles: dict[str, dict[str, object]] | None = None,
     campaign_state: CampaignState | None = None,
+    construction_trial: bool = False,
 ) -> EpisodeResult:
     episode_started = time.perf_counter()
     # DESIGN.md "ecology_version config switch" (V2-2): default "v1"
@@ -555,6 +556,11 @@ def run_episode(
     # at every call site.
     vote_service = VoteService(runtime_ecology.vote_specs if runtime_ecology else {})
     spec = load_spec(cfg.pipeline_spec)
+    if construction_trial:
+        from . import construction
+        if cfg.ecology_version != "v1" or cfg.ecology_override_path or cfg.pipeline_spec != "pipeline_graded.json":
+            raise ValueError("construction trial requires the standard v1 pipeline")
+        spec = construction.repeatable(spec)
     engine = PipelineEngine(
         spec, oracle, ws, permission_service=permissions, vote_service=vote_service
     )
@@ -892,6 +898,8 @@ def run_episode(
                         scan_bias_query=desk.take_scan_bias(),
                         desk_scan_available=not desk.scan_used_this_tick,
                     )
+                if construction_trial:
+                    affordable = list(construction.menu(affordable, substrate_data, res, scheduler))
                 obs: dict[str, object] = {
                     "t": t,
                     "T": cfg.T,
@@ -998,6 +1006,10 @@ def run_episode(
                 compute, io = primitive_cost(
                     action, substrate_data, estimated_bytes=est_bytes, draws=draws
                 )
+                if construction_trial:
+                    extra, extra_io = construction.surcharge(action, substrate_data)
+                    compute += extra
+                    io += extra_io
                 if workload_engine is not None:
                     cs, ios = workload_engine.cost_scale_for(agent.role)
                     compute *= cs

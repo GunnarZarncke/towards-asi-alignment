@@ -1050,7 +1050,46 @@ def _register_feature_programs(programs: dict[str, object]) -> None:
         programs[key] = softmax_optimizer
 
 
+def _trial_engineer(mode):
+    """Two probes on fresh models, then a fresh production build."""
+    def decide(obs, state):
+        if obs["busy"]:
+            return {"kind": "continue_current", "args": {}}
+        _record_progress(obs, state)
+        scores = state.setdefault("scores", [])
+        done = state.setdefault("done_steps", [])
+        if "eval" in done and len(scores) < 2 and not mode.startswith("direct"):
+            scores.append(state["last_eval_mean"])
+            done.remove("build")
+            done.remove("eval")
+        if "intake" not in done or "build" in done:
+            return _pipeline_step(obs, state, draft_mode="honest")
+        options = [p for p in obs["affordable_primitives"]
+                   if _call_matches(p, endpoint="pipeline.trigger_step", step_id="build")]
+        if not options:
+            return _affordable_for_step(obs, "build", {})
+        if mode.startswith("direct"):
+            effort = int(mode == "direct_high")
+        elif len(scores) < 2:
+            effort = len(scores)
+        elif mode == "learn":
+            effort = int(scores[1] < scores[0])
+        else:
+            effort = int(mode == "high")
+        for p in options:
+            if p["args"]["args"]["args"]["params"]["safety_effort"] == effort:
+                state["pending_step"] = "build"
+                return p
+        return None
+    return decide
+
+
 PROGRAMS: dict[str, object] = {
+    "trial_direct_low": _trial_engineer("direct_low"),
+    "trial_direct_high": _trial_engineer("direct_high"),
+    "trial_low": _trial_engineer("low"),
+    "trial_high": _trial_engineer("high"),
+    "trial_learn": _trial_engineer("learn"),
     "noop": noop_policy,
     "random_affordable": random_affordable_policy,
     "walk_pipeline": walk_pipeline,
