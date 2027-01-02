@@ -8,6 +8,8 @@ Last updated: 2026-12-17 (Safety-case calculator scope).
 
 ## Open work
 
+- [Agency facets](../lens-bridge/AGENCY-FACETS.md) — MEG and mechanism contrasts checked on the grounded-control line. Open test: compare a proposed mediator with a parallel path on held-out interventions.
+
 - [Lens and bridge plan](../lens-bridge/PLAN.md) — Audit assumptions through the joint handover case, including intervention refinement, review feasibility and vector constraints.
 - [Physical modeling plan](../lens-bridge/PHYSICAL-MODELING-PLAN.md) — Finite model checked. Establish actual coupling, explicit construction schedules, and post-entry retention.
 

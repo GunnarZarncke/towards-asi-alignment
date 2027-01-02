@@ -1,5 +1,7 @@
 # Which distinctions must survive correction?
 
+[Agency lenses, goal-directedness and control relevance](AGENCY-FACETS.md) · [Decision information](DECISION-INFORMATION.md)
+
 [Physical grounding and stability plan](PHYSICAL-MODELING-PLAN.md)
 
 [Continuation proofs, symmetry breaking and Lean–prose review](CONTINUATION.md)

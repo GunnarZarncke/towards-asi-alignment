@@ -6,6 +6,7 @@
 
 | Date | Topic | Log |
 |------|-------|-----|
+| 2027-01-02 | Agency facets and goal-directedness | [2027-01-02-agency-facets.md](2027-01-02-agency-facets.md) |
 | 2026-12-19 | Physical model proofs | [2026-12-19-physical-proofs.md](2026-12-19-physical-proofs.md) |
 | 2026-12-19 | Physical grounding and stability plan | [2026-12-19-physical-grounding.md](2026-12-19-physical-grounding.md) |
 | 2026-12-19 | Lens and bridge interaction plan | [2026-12-19-interaction-plan.md](2026-12-19-interaction-plan.md) |
